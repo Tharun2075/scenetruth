@@ -11,6 +11,7 @@ Writes validation.md (summary) and validation.csv (one row per task)."""
 from __future__ import annotations
 
 import collections
+import concurrent.futures as cf
 import csv
 import io
 import json
@@ -31,11 +32,12 @@ ROOT = Path(__file__).resolve().parents[1]
 CANNOT_READ = {  # top abstain reasons per checker on the seed-42 run (scripts/audit_hmi.py verdicts.csv)
     "alarm_log": "LIVE VALUES readout tags and 7-segment wells under degradation (tag-length, well-unread, "
                  "no-wells), lists with a missed row (gap-in-list); value templates abstain most",
-    "annunciator": "d>=6 screens with three panels and pop-ups (deep-screen, 75); a tile row clipped below "
-                   "the grid; panel-count mismatch",
+    "annunciator": "d>=6 screens with three panels and pop-ups (deep-screen, 75); a tile missed after "
+                   "degradation (gap-in-grid, no-tiles) or an unclear lamp colour (cell-colour)",
     "gauge": "a panel face not recognised as dial, bar or 7-segment after degradation (no-face, ~40); dial "
              "or bar scale labels unread (~25); target tag unread; ranking margins under 2 units",
-    "lcd": "tag OCR on the plates (tag-ocr, 75); plates cut off or missed",
+    "lcd": "7-segment wells left blank or too faint to fit segments (empty-well 19, seg-fit 18); "
+           "well role or plate layout unclear (15)",
     "pid_count": "deep sheets (d>=8) where a crossover chain has no readable junction dot, or a crossover "
                  "valve tag scores under 0.6 (4 of 200)",
     "shift_diff": "d>=6 screens (deep-screen, 75); the two shift panels read different tag sets or a tag "
@@ -82,40 +84,49 @@ def _rederive(mod, arr, scene, mask, qa):
         return False
 
 
+def _check_task(job):
+    """Every check on one served task: hash, re-derivation, scorer, two mutations, the pixel checker."""
+    run, t, scene, rawtask = job
+    png = (run / t.image_path).read_bytes()
+    mpath = run / "masks" / f"{t.task_id}.png"
+    mask = np.asarray(Image.open(mpath)) if mpath.exists() else None
+    mod, arr = F.get(t.family), decode(png)
+    hash_ok = sha256(png) == t.meta["png_sha256"]
+    rederived = _rederive(mod, arr, scene, mask, _qa(t, t.answer))
+    scorer_ok = bool(score(t, str(t.answer)))
+    wrong = _wrong(t)
+    mut_answer = not _rederive(mod, arr, scene, mask, _qa(t, wrong)) and not score(t, str(wrong))
+    flat = np.empty_like(arr)
+    flat[...] = np.median(arr.reshape(-1, arr.shape[-1]), 0).astype(arr.dtype)
+    mut_pixels = not _rederive(mod, flat, scene, mask, _qa(t, t.answer))
+    check = _checkers()
+    mine, verdict, info = check(run, rawtask) if check else (None, "ABSTAIN", "checker not shipped")
+    row = {"task_id": t.task_id, "module": t.family, "template": t.meta["template"],
+           "answer": t.answer, "png_hash_ok": hash_ok, "rederived_ok": rederived,
+           "scorer_ok": scorer_ok, "wrong_key": wrong, "wrong_key_rejected": mut_answer,
+           "flat_pixels_rejected": mut_pixels, "checker": verdict,
+           "checker_answer": "" if mine is None else mine, "checker_info": str(info)[:120]}
+    return row, mut_answer, mut_pixels
+
+
 def validate_run(run_dir: str | Path, out_dir: str | Path) -> dict:
     run, out = Path(run_dir), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     store = Store(run / "manifest.sqlite")
-    check = _checkers()
     raw = {json.loads(l)["task_id"]: json.loads(l) for l in open(run / "tasks.jsonl")}
     rows, per = [], collections.defaultdict(collections.Counter)
-    for row in store.served_tasks():
-        t, scene = row["task"], row["scene"]
-        png = (run / t.image_path).read_bytes()
-        mpath = run / "masks" / f"{t.task_id}.png"
-        mask = np.asarray(Image.open(mpath)) if mpath.exists() else None
-        mod, arr = F.get(t.family), decode(png)
-        hash_ok = sha256(png) == t.meta["png_sha256"]
-        rederived = _rederive(mod, arr, scene, mask, _qa(t, t.answer))
-        scorer_ok = bool(score(t, str(t.answer)))
-        wrong = _wrong(t)
-        mut_answer = not _rederive(mod, arr, scene, mask, _qa(t, wrong)) and not score(t, str(wrong))
-        flat = np.empty_like(arr)
-        flat[...] = np.median(arr.reshape(-1, arr.shape[-1]), 0).astype(arr.dtype)
-        mut_pixels = not _rederive(mod, flat, scene, mask, _qa(t, t.answer))
-        mine, verdict, info = check(run, raw[t.task_id]) if check else (None, "ABSTAIN", "checker not shipped")
+    jobs = [(run, row["task"], row["scene"], raw[row["task"].task_id]) for row in store.served_tasks()]
+    with cf.ProcessPoolExecutor() as ex:  # each task is independent; the pixel work is the slow part
+        done = list(ex.map(_check_task, jobs, chunksize=8))
+    for t, (r, mut_answer, mut_pixels) in zip((j[1] for j in jobs), done):
         c = per[t.family]
         c["tasks"] += 1
         c["rejects"] += int(t.meta.get("attempt", 0))
-        c["ok"] += hash_ok and rederived and scorer_ok
+        c["ok"] += r["png_hash_ok"] and r["rederived_ok"] and r["scorer_ok"]
         c["mut_answer"] += mut_answer
         c["mut_pixels"] += mut_pixels
-        c[verdict] += 1
-        rows.append({"task_id": t.task_id, "module": t.family, "template": t.meta["template"],
-                     "answer": t.answer, "png_hash_ok": hash_ok, "rederived_ok": rederived,
-                     "scorer_ok": scorer_ok, "wrong_key": wrong, "wrong_key_rejected": mut_answer,
-                     "flat_pixels_rejected": mut_pixels, "checker": verdict,
-                     "checker_answer": "" if mine is None else mine, "checker_info": str(info)[:120]})
+        c[r["checker"]] += 1
+        rows.append(r)
     with open(out / "validation.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()

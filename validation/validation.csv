@@ -201,120 +201,120 @@ hmi_alarm_log-s42-01392,hmi_alarm_log,max_value_unack,AT-250,True,True,True,TT-9
 hmi_alarm_log-s42-01399,hmi_alarm_log,unack_nth_value,664,True,True,True,665,True,True,ABSTAIN,,tag-length FT-324
 hmi_annunciator-s42-00003,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00010,hmi_annunciator,row_state_tag,ST-411A,True,True,True,AT-420,True,True,AGREE,ST-411A,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-00017,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00024,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,uneven-rows
-hmi_annunciator-s42-00031,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,"uneven-panels [4, 2, 1]"
+hmi_annunciator-s42-00017,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00024,hmi_annunciator,count_state,8,True,True,True,9,True,True,AGREE,8,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00031,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00038,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00045,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00052,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00059,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
-hmi_annunciator-s42-00066,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00073,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00080,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00087,hmi_annunciator,row_state_tag,ST-704,True,True,True,ST-770,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00066,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00073,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00080,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00087,hmi_annunciator,row_state_tag,ST-704,True,True,True,ST-770,True,True,AGREE,ST-704,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00094,hmi_annunciator,busiest_panel_state,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00101,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00108,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00115,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00122,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-00129,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,"uneven-panels [2, 3]"
-hmi_annunciator-s42-00136,hmi_annunciator,row_state_tag,AT-205,True,True,True,PT-806,True,True,ABSTAIN,,"uneven-panels [3, 4]"
-hmi_annunciator-s42-00143,hmi_annunciator,count_state,6,True,True,True,7,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00129,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00136,hmi_annunciator,row_state_tag,AT-205,True,True,True,PT-806,True,True,AGREE,AT-205,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00143,hmi_annunciator,count_state,6,True,True,True,7,True,True,AGREE,6,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00150,hmi_annunciator,aligned_count,0,True,True,True,1,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00157,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00164,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
-hmi_annunciator-s42-00171,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,row-label 9!=1
-hmi_annunciator-s42-00178,hmi_annunciator,row_state_tag,TT-306B,True,True,True,TT-969,True,True,ABSTAIN,,row-label 9!=1
-hmi_annunciator-s42-00185,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00192,hmi_annunciator,count_state,6,True,True,True,7,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00199,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-00171,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00178,hmi_annunciator,row_state_tag,TT-306B,True,True,True,TT-969,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-00185,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00192,hmi_annunciator,count_state,6,True,True,True,7,True,True,AGREE,6,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00199,hmi_annunciator,count_state,8,True,True,True,9,True,True,AGREE,8,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00206,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00213,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00220,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00227,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
-hmi_annunciator-s42-00234,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-00234,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-00241,hmi_annunciator,count_state,6,True,True,True,7,True,True,AGREE,6,"{'panels': 2, 'tiles': 24}"
-hmi_annunciator-s42-00248,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,uneven-rows
-hmi_annunciator-s42-00255,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00248,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00255,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00262,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00269,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00276,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00283,hmi_annunciator,count_state,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
-hmi_annunciator-s42-00290,hmi_annunciator,row_state_tag,TT-656C,True,True,True,FT-564A,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00297,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00304,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00311,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-00290,hmi_annunciator,row_state_tag,TT-656C,True,True,True,FT-564A,True,True,AGREE,TT-656C,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00297,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00304,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00311,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00318,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00325,hmi_annunciator,busiest_panel_state,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00332,hmi_annunciator,aligned_count,0,True,True,True,1,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00339,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00346,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-00353,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00353,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 2, 'tiles': 24}"
 hmi_annunciator-s42-00360,hmi_annunciator,count_state,10,True,True,True,11,True,True,AGREE,10,"{'panels': 2, 'tiles': 32}"
-hmi_annunciator-s42-00367,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,"uneven-panels [4, 3]"
+hmi_annunciator-s42-00367,hmi_annunciator,count_state,9,True,True,True,10,True,True,AGREE,9,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00374,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00381,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00388,hmi_annunciator,exactly_one_lit,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00395,hmi_annunciator,row_state_tag,TT-708,True,True,True,ST-408,True,True,AGREE,TT-708,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00402,hmi_annunciator,row_state_tag,TT-820,True,True,True,FT-733,True,True,AGREE,TT-820,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-00409,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,"uneven-panels [2, 3]"
-hmi_annunciator-s42-00416,hmi_annunciator,row_state_tag,AT-709,True,True,True,AT-562B,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00423,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00409,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00416,hmi_annunciator,row_state_tag,AT-709,True,True,True,AT-562B,True,True,AGREE,AT-709,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00423,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00430,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00437,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00444,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00451,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
-hmi_annunciator-s42-00458,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00465,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00472,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00479,hmi_annunciator,row_state_tag,FT-298,True,True,True,LT-871A,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00458,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00465,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,AGREE,ALARM,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00472,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00479,hmi_annunciator,row_state_tag,FT-298,True,True,True,LT-871A,True,True,AGREE,FT-298,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00486,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00493,hmi_annunciator,busiest_panel_state,7,True,True,True,8,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00500,hmi_annunciator,busiest_panel_state,8,True,True,True,9,True,True,ABSTAIN,,deep-screen
-hmi_annunciator-s42-00507,hmi_annunciator,row_state_tag,AT-773C,True,True,True,FT-810,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-00507,hmi_annunciator,row_state_tag,AT-773C,True,True,True,FT-810,True,True,AGREE,AT-773C,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00514,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00521,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00528,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,"uneven-panels [2, 1, 4]"
-hmi_annunciator-s42-00535,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00521,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00528,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00535,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00542,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00549,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00556,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00563,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,AGREE,WARN,"{'panels': 1, 'tiles': 12}"
-hmi_annunciator-s42-00570,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00577,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00570,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00577,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 24}"
 hmi_annunciator-s42-00584,hmi_annunciator,count_state,5,True,True,True,6,True,True,AGREE,5,"{'panels': 2, 'tiles': 32}"
-hmi_annunciator-s42-00591,hmi_annunciator,row_state_tag,FT-264B,True,True,True,AT-892A,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-00591,hmi_annunciator,row_state_tag,FT-264B,True,True,True,AT-892A,True,True,AGREE,FT-264B,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00598,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00605,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00612,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
-hmi_annunciator-s42-00619,hmi_annunciator,row_state_tag,TT-697,True,True,True,PT-367,True,True,ABSTAIN,,row-label 9!=1
-hmi_annunciator-s42-00626,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00633,hmi_annunciator,row_state_tag,PT-255,True,True,True,PT-418,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00640,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,"uneven-panels [4, 3]"
-hmi_annunciator-s42-00647,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00619,hmi_annunciator,row_state_tag,TT-697,True,True,True,PT-367,True,True,AGREE,TT-697,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00626,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00633,hmi_annunciator,row_state_tag,PT-255,True,True,True,PT-418,True,True,AGREE,PT-255,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00640,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00647,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,AGREE,ALARM,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00654,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00661,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00668,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00675,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00682,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-00689,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00696,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00703,hmi_annunciator,busiest_row,5,True,True,True,6,True,True,ABSTAIN,,"uneven-panels [2, 1, 1]"
+hmi_annunciator-s42-00689,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00696,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00703,hmi_annunciator,busiest_row,5,True,True,True,6,True,True,ABSTAIN,,gap-in-grid
 hmi_annunciator-s42-00710,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00717,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00724,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
-hmi_annunciator-s42-00731,hmi_annunciator,row_state_tag,FT-976,True,True,True,FT-317,True,True,ABSTAIN,,row-label 9!=1
-hmi_annunciator-s42-00738,hmi_annunciator,row_state_tag,TT-973A,True,True,True,PT-780,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00745,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00752,hmi_annunciator,row_state_tag,ST-221,True,True,True,FT-249,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00759,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00731,hmi_annunciator,row_state_tag,FT-976,True,True,True,FT-317,True,True,AGREE,FT-976,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00738,hmi_annunciator,row_state_tag,TT-973A,True,True,True,PT-780,True,True,AGREE,TT-973A,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00745,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00752,hmi_annunciator,row_state_tag,ST-221,True,True,True,FT-249,True,True,AGREE,ST-221,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00759,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,AGREE,WARN,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00766,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00773,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00780,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00787,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00794,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-00801,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00808,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00801,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00808,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,AGREE,WARN,"{'panels': 2, 'tiles': 32}"
 hmi_annunciator-s42-00815,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,no-tiles
 hmi_annunciator-s42-00822,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00829,hmi_annunciator,busiest_panel_state,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
@@ -322,80 +322,80 @@ hmi_annunciator-s42-00836,hmi_annunciator,busiest_panel_state,1,True,True,True,2
 hmi_annunciator-s42-00843,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00850,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-00857,hmi_annunciator,count_state,6,True,True,True,7,True,True,AGREE,6,"{'panels': 2, 'tiles': 24}"
-hmi_annunciator-s42-00864,hmi_annunciator,row_state_tag,ST-151A,True,True,True,PT-627B,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00864,hmi_annunciator,row_state_tag,ST-151A,True,True,True,PT-627B,True,True,AGREE,ST-151A,"{'panels': 2, 'tiles': 32}"
 hmi_annunciator-s42-00871,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no-tiles
 hmi_annunciator-s42-00878,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00885,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00892,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00899,hmi_annunciator,count_state,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00906,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-00913,hmi_annunciator,row_state_tag,TT-112,True,True,True,ST-814C,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00920,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,"uneven-panels [2, 1, 4]"
-hmi_annunciator-s42-00927,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,"uneven-panels [3, 4]"
+hmi_annunciator-s42-00913,hmi_annunciator,row_state_tag,TT-112,True,True,True,ST-814C,True,True,AGREE,TT-112,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00920,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00927,hmi_annunciator,count_state,9,True,True,True,10,True,True,AGREE,9,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-00934,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00941,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00948,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00955,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,AGREE,ALARM,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00962,hmi_annunciator,row_state_tag,TT-507,True,True,True,FT-926,True,True,AGREE,TT-507,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-00969,hmi_annunciator,row_state_tag,ST-776,True,True,True,TT-213B,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-00976,hmi_annunciator,row_state_tag,AT-663,True,True,True,AT-201,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-00983,hmi_annunciator,row_state_tag,TT-924B,True,True,True,PT-311,True,True,ABSTAIN,,"uneven-panels [3, 4]"
+hmi_annunciator-s42-00969,hmi_annunciator,row_state_tag,ST-776,True,True,True,TT-213B,True,True,AGREE,ST-776,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00976,hmi_annunciator,row_state_tag,AT-663,True,True,True,AT-201,True,True,AGREE,AT-663,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00983,hmi_annunciator,row_state_tag,TT-924B,True,True,True,PT-311,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00990,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-00997,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01004,hmi_annunciator,exactly_one_lit,10,True,True,True,11,True,True,ABSTAIN,,deep-screen
-hmi_annunciator-s42-01011,hmi_annunciator,row_state_tag,FT-787C,True,True,True,TT-592,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-01011,hmi_annunciator,row_state_tag,FT-787C,True,True,True,TT-592,True,True,ABSTAIN,,row-below-grid
 hmi_annunciator-s42-01018,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-01025,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-01032,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-01039,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-01025,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-01032,hmi_annunciator,count_state,9,True,True,True,10,True,True,AGREE,9,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-01039,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-01046,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01053,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01060,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01067,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,AGREE,ALARM,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01074,hmi_annunciator,row_state_tag,TT-415B,True,True,True,LT-888A,True,True,AGREE,TT-415B,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-01081,hmi_annunciator,count_state,8,True,True,True,9,True,True,AGREE,8,"{'panels': 2, 'tiles': 24}"
-hmi_annunciator-s42-01088,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-01095,hmi_annunciator,busiest_row,5,True,True,True,6,True,True,ABSTAIN,,"uneven-panels [2, 1, 1]"
+hmi_annunciator-s42-01088,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-01095,hmi_annunciator,busiest_row,5,True,True,True,6,True,True,ABSTAIN,,gap-in-grid
 hmi_annunciator-s42-01102,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01109,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01116,hmi_annunciator,busiest_panel_state,8,True,True,True,9,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01123,hmi_annunciator,count_state,5,True,True,True,6,True,True,AGREE,5,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01130,hmi_annunciator,row_state_tag,TT-394,True,True,True,ST-219A,True,True,AGREE,TT-394,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-01137,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,"uneven-panels [1, 1, 3]"
-hmi_annunciator-s42-01144,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-01151,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,"uneven-panels [2, 1, 4]"
+hmi_annunciator-s42-01137,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-01144,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,AGREE,WARN,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-01151,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-01158,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01165,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01172,hmi_annunciator,busiest_panel_state,9,True,True,True,10,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01179,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01186,hmi_annunciator,row_state_tag,AT-882,True,True,True,ST-736,True,True,AGREE,AT-882,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-01193,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-01200,hmi_annunciator,row_state_tag,TT-472A,True,True,True,AT-428,True,True,ABSTAIN,,gap-in-grid
-hmi_annunciator-s42-01207,hmi_annunciator,row_state_tag,PT-379,True,True,True,TT-971,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-01193,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-01200,hmi_annunciator,row_state_tag,TT-472A,True,True,True,AT-428,True,True,AGREE,TT-472A,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-01207,hmi_annunciator,row_state_tag,PT-379,True,True,True,TT-971,True,True,AGREE,PT-379,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-01214,hmi_annunciator,busiest_panel_state,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01221,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01228,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01235,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
-hmi_annunciator-s42-01242,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,row-label 7!=1
-hmi_annunciator-s42-01249,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-01256,hmi_annunciator,row_state_tag,ST-167C,True,True,True,AT-848,True,True,ABSTAIN,,uneven-rows
-hmi_annunciator-s42-01263,hmi_annunciator,row_state_tag,ST-548A,True,True,True,LT-506,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-01242,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-01249,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-01256,hmi_annunciator,row_state_tag,ST-167C,True,True,True,AT-848,True,True,AGREE,ST-167C,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-01263,hmi_annunciator,row_state_tag,ST-548A,True,True,True,LT-506,True,True,AGREE,ST-548A,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-01270,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01277,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01284,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
-hmi_annunciator-s42-01291,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-01291,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01298,hmi_annunciator,count_state,5,True,True,True,6,True,True,AGREE,5,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-01305,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-01312,hmi_annunciator,count_state,10,True,True,True,11,True,True,ABSTAIN,,uneven-rows
-hmi_annunciator-s42-01319,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,"uneven-panels [4, 1]"
+hmi_annunciator-s42-01305,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-01312,hmi_annunciator,count_state,10,True,True,True,11,True,True,AGREE,10,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-01319,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-01326,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01333,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01340,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
-hmi_annunciator-s42-01347,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-01347,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01354,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 1, 'tiles': 20}"
-hmi_annunciator-s42-01361,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,panel-count
-hmi_annunciator-s42-01368,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,row-below-grid
-hmi_annunciator-s42-01375,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-01361,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-01368,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,AGREE,ALARM,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-01375,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 40}"
 hmi_annunciator-s42-01382,hmi_annunciator,busiest_panel_state,7,True,True,True,8,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01389,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01396,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
@@ -602,203 +602,203 @@ hmi_gauge-s42-01393,hmi_gauge,type_alarm_count,0,True,True,True,1,True,True,ABST
 hmi_lcd-s42-00004,hmi_lcd,manual_output,86,True,True,True,87,True,True,AGREE,86,{'loops': 2}
 hmi_lcd-s42-00011,hmi_lcd,read_pv,794,True,True,True,795,True,True,AGREE,794,{'loops': 3}
 hmi_lcd-s42-00018,hmi_lcd,manual_output,23,True,True,True,24,True,True,AGREE,23,{'loops': 4}
-hmi_lcd-s42-00025,hmi_lcd,manual_output,35,True,True,True,36,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00032,hmi_lcd,pv_minus_sp,220,True,True,True,221,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00039,hmi_lcd,cas_below,0,True,True,True,1,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00046,hmi_lcd,count_mode,1,True,True,True,2,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00053,hmi_lcd,mode_maxout_dev,-4,True,True,True,-3,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00060,hmi_lcd,sum_not,-64,True,True,True,-63,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00067,hmi_lcd,spread,33,True,True,True,34,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00074,hmi_lcd,read_pv,38,True,True,True,39,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00025,hmi_lcd,manual_output,35,True,True,True,36,True,True,AGREE,35,{'loops': 5}
+hmi_lcd-s42-00032,hmi_lcd,pv_minus_sp,220,True,True,True,221,True,True,AGREE,220,{'loops': 6}
+hmi_lcd-s42-00039,hmi_lcd,cas_below,0,True,True,True,1,True,True,AGREE,0,{'loops': 7}
+hmi_lcd-s42-00046,hmi_lcd,count_mode,1,True,True,True,2,True,True,AGREE,1,{'loops': 8}
+hmi_lcd-s42-00053,hmi_lcd,mode_maxout_dev,-4,True,True,True,-3,True,True,ABSTAIN,,seg-fit 0.34
+hmi_lcd-s42-00060,hmi_lcd,sum_not,-64,True,True,True,-63,True,True,ABSTAIN,,seg-fit 0.46
+hmi_lcd-s42-00067,hmi_lcd,spread,33,True,True,True,34,True,True,AGREE,33,{'loops': 9}
+hmi_lcd-s42-00074,hmi_lcd,read_pv,38,True,True,True,39,True,True,AGREE,38,{'loops': 2}
 hmi_lcd-s42-00081,hmi_lcd,manual_output,40,True,True,True,41,True,True,AGREE,40,{'loops': 3}
-hmi_lcd-s42-00088,hmi_lcd,read_pv,64,True,True,True,65,True,True,ABSTAIN,,no-lit-mode
-hmi_lcd-s42-00095,hmi_lcd,manual_output,4,True,True,True,5,True,True,ABSTAIN,,missed-plate 0 bars
-hmi_lcd-s42-00102,hmi_lcd,manual_output,22,True,True,True,23,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00109,hmi_lcd,man_dev,10,True,True,True,11,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00116,hmi_lcd,count_mode,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00123,hmi_lcd,sum_mode,-100,True,True,True,-99,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00130,hmi_lcd,below_dev,-19,True,True,True,-18,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00137,hmi_lcd,sum_all,-107,True,True,True,-106,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00144,hmi_lcd,read_pv,56,True,True,True,57,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00088,hmi_lcd,read_pv,64,True,True,True,65,True,True,AGREE,64,{'loops': 4}
+hmi_lcd-s42-00095,hmi_lcd,manual_output,4,True,True,True,5,True,True,AGREE,4,{'loops': 5}
+hmi_lcd-s42-00102,hmi_lcd,manual_output,22,True,True,True,23,True,True,ABSTAIN,,seg-fit 0.40
+hmi_lcd-s42-00109,hmi_lcd,man_dev,10,True,True,True,11,True,True,AGREE,10,{'loops': 7}
+hmi_lcd-s42-00116,hmi_lcd,count_mode,1,True,True,True,2,True,True,AGREE,1,{'loops': 8}
+hmi_lcd-s42-00123,hmi_lcd,sum_mode,-100,True,True,True,-99,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00130,hmi_lcd,below_dev,-19,True,True,True,-18,True,True,AGREE,-19,{'loops': 9}
+hmi_lcd-s42-00137,hmi_lcd,sum_all,-107,True,True,True,-106,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00144,hmi_lcd,read_pv,56,True,True,True,57,True,True,AGREE,56,{'loops': 2}
 hmi_lcd-s42-00151,hmi_lcd,pv_minus_sp,-56,True,True,True,-55,True,True,AGREE,-56,{'loops': 3}
-hmi_lcd-s42-00158,hmi_lcd,furthest_loop,FC-528C,True,True,True,LC-801B,True,True,ABSTAIN,,missed-plate 2 bars
-hmi_lcd-s42-00165,hmi_lcd,pv_minus_sp,8,True,True,True,9,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00172,hmi_lcd,manual_output,85,True,True,True,86,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00179,hmi_lcd,count_above,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00186,hmi_lcd,mode_maxout_dev,14,True,True,True,15,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00193,hmi_lcd,sum_mode,-56,True,True,True,-55,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00200,hmi_lcd,sum_not,-73,True,True,True,-72,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00207,hmi_lcd,spread,36,True,True,True,37,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00214,hmi_lcd,furthest_loop,PC-774,True,True,True,FC-855,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00158,hmi_lcd,furthest_loop,FC-528C,True,True,True,LC-801B,True,True,AGREE,FC-528C,{'loops': 4}
+hmi_lcd-s42-00165,hmi_lcd,pv_minus_sp,8,True,True,True,9,True,True,AGREE,8,{'loops': 5}
+hmi_lcd-s42-00172,hmi_lcd,manual_output,85,True,True,True,86,True,True,AGREE,85,{'loops': 6}
+hmi_lcd-s42-00179,hmi_lcd,count_above,1,True,True,True,2,True,True,AGREE,1,{'loops': 7}
+hmi_lcd-s42-00186,hmi_lcd,mode_maxout_dev,14,True,True,True,15,True,True,AGREE,14,{'loops': 8}
+hmi_lcd-s42-00193,hmi_lcd,sum_mode,-56,True,True,True,-55,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00200,hmi_lcd,sum_not,-73,True,True,True,-72,True,True,AGREE,-73,{'loops': 9}
+hmi_lcd-s42-00207,hmi_lcd,spread,36,True,True,True,37,True,True,AGREE,36,{'loops': 9}
+hmi_lcd-s42-00214,hmi_lcd,furthest_loop,PC-774,True,True,True,FC-855,True,True,AGREE,PC-774,{'loops': 2}
 hmi_lcd-s42-00221,hmi_lcd,manual_output,24,True,True,True,25,True,True,AGREE,24,{'loops': 3}
-hmi_lcd-s42-00228,hmi_lcd,furthest_loop,LC-873A,True,True,True,FC-584,True,True,ABSTAIN,,missed-plate 4 bars
-hmi_lcd-s42-00235,hmi_lcd,manual_output,33,True,True,True,34,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00242,hmi_lcd,pv_minus_sp,-28,True,True,True,-27,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00249,hmi_lcd,furthest_loop,FC-379B,True,True,True,TC-950,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00256,hmi_lcd,rank2_loop,TC-283A,True,True,True,TC-252,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00263,hmi_lcd,mode_maxout_dev,-47,True,True,True,-46,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00270,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00277,hmi_lcd,sum_not,82,True,True,True,83,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00284,hmi_lcd,pv_minus_sp,-162,True,True,True,-161,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00228,hmi_lcd,furthest_loop,LC-873A,True,True,True,FC-584,True,True,AGREE,LC-873A,{'loops': 4}
+hmi_lcd-s42-00235,hmi_lcd,manual_output,33,True,True,True,34,True,True,AGREE,33,{'loops': 5}
+hmi_lcd-s42-00242,hmi_lcd,pv_minus_sp,-28,True,True,True,-27,True,True,ABSTAIN,,well-role sp at out
+hmi_lcd-s42-00249,hmi_lcd,furthest_loop,FC-379B,True,True,True,TC-950,True,True,AGREE,FC-379B,{'loops': 7}
+hmi_lcd-s42-00256,hmi_lcd,rank2_loop,TC-283A,True,True,True,TC-252,True,True,AGREE,TC-283A,{'loops': 8}
+hmi_lcd-s42-00263,hmi_lcd,mode_maxout_dev,-47,True,True,True,-46,True,True,ABSTAIN,,seg-fit 0.59
+hmi_lcd-s42-00270,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,"bad-digit ['e', 'f']"
+hmi_lcd-s42-00277,hmi_lcd,sum_not,82,True,True,True,83,True,True,AGREE,82,{'loops': 9}
+hmi_lcd-s42-00284,hmi_lcd,pv_minus_sp,-162,True,True,True,-161,True,True,AGREE,-162,{'loops': 2}
 hmi_lcd-s42-00291,hmi_lcd,manual_output,66,True,True,True,67,True,True,AGREE,66,{'loops': 3}
-hmi_lcd-s42-00298,hmi_lcd,furthest_loop,LC-884,True,True,True,FC-227B,True,True,ABSTAIN,,missed-plate 4 bars
-hmi_lcd-s42-00305,hmi_lcd,furthest_loop,FC-232,True,True,True,PC-223,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00312,hmi_lcd,pv_minus_sp,-6,True,True,True,-5,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00319,hmi_lcd,count_above,3,True,True,True,4,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00326,hmi_lcd,man_dev,-3,True,True,True,-2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00333,hmi_lcd,mode_maxout_dev,-39,True,True,True,-38,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00340,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,"bad-digit ['a', 'b', 'c', 'f', 'g']"
-hmi_lcd-s42-00347,hmi_lcd,spread,89,True,True,True,90,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00354,hmi_lcd,pv_minus_sp,-6,True,True,True,-5,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00298,hmi_lcd,furthest_loop,LC-884,True,True,True,FC-227B,True,True,AGREE,LC-884,{'loops': 4}
+hmi_lcd-s42-00305,hmi_lcd,furthest_loop,FC-232,True,True,True,PC-223,True,True,AGREE,FC-232,{'loops': 5}
+hmi_lcd-s42-00312,hmi_lcd,pv_minus_sp,-6,True,True,True,-5,True,True,AGREE,-6,{'loops': 6}
+hmi_lcd-s42-00319,hmi_lcd,count_above,3,True,True,True,4,True,True,AGREE,3,{'loops': 7}
+hmi_lcd-s42-00326,hmi_lcd,man_dev,-3,True,True,True,-2,True,True,AGREE,-3,{'loops': 8}
+hmi_lcd-s42-00333,hmi_lcd,mode_maxout_dev,-39,True,True,True,-38,True,True,AGREE,-39,{'loops': 9}
+hmi_lcd-s42-00340,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00347,hmi_lcd,spread,89,True,True,True,90,True,True,ABSTAIN,,well-role sp at out
+hmi_lcd-s42-00354,hmi_lcd,pv_minus_sp,-6,True,True,True,-5,True,True,AGREE,-6,{'loops': 2}
 hmi_lcd-s42-00361,hmi_lcd,read_pv,34,True,True,True,35,True,True,AGREE,34,{'loops': 3}
 hmi_lcd-s42-00368,hmi_lcd,pv_minus_sp,37,True,True,True,38,True,True,AGREE,37,{'loops': 4}
-hmi_lcd-s42-00375,hmi_lcd,manual_output,15,True,True,True,16,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00382,hmi_lcd,pv_minus_sp,-4,True,True,True,-3,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00389,hmi_lcd,count_above,1,True,True,True,2,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00396,hmi_lcd,man_dev,6,True,True,True,7,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00403,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00410,hmi_lcd,spread,104,True,True,True,105,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00417,hmi_lcd,sum_not,-19,True,True,True,-18,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00424,hmi_lcd,furthest_loop,TC-116,True,True,True,PC-973A,True,True,ABSTAIN,,incomplete-plate
+hmi_lcd-s42-00375,hmi_lcd,manual_output,15,True,True,True,16,True,True,ABSTAIN,,well-role sp at out
+hmi_lcd-s42-00382,hmi_lcd,pv_minus_sp,-4,True,True,True,-3,True,True,AGREE,-4,{'loops': 6}
+hmi_lcd-s42-00389,hmi_lcd,count_above,1,True,True,True,2,True,True,ABSTAIN,,seg-fit 0.58
+hmi_lcd-s42-00396,hmi_lcd,man_dev,6,True,True,True,7,True,True,AGREE,6,{'loops': 8}
+hmi_lcd-s42-00403,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops': 9}
+hmi_lcd-s42-00410,hmi_lcd,spread,104,True,True,True,105,True,True,AGREE,104,{'loops': 9}
+hmi_lcd-s42-00417,hmi_lcd,sum_not,-19,True,True,True,-18,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00424,hmi_lcd,furthest_loop,TC-116,True,True,True,PC-973A,True,True,ABSTAIN,,well-role sp at out
 hmi_lcd-s42-00431,hmi_lcd,manual_output,44,True,True,True,45,True,True,AGREE,44,{'loops': 3}
-hmi_lcd-s42-00438,hmi_lcd,read_pv,509,True,True,True,510,True,True,ABSTAIN,,missed-plate 0 bars
-hmi_lcd-s42-00445,hmi_lcd,pv_minus_sp,-12,True,True,True,-11,True,True,ABSTAIN,,"bad-digit ['a', 'b', 'c', 'f', 'g']"
-hmi_lcd-s42-00452,hmi_lcd,manual_output,39,True,True,True,40,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00459,hmi_lcd,furthest_loop,TC-170,True,True,True,LC-863,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00466,hmi_lcd,rank2_loop,LC-244,True,True,True,PC-707,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00473,hmi_lcd,mode_maxout_dev,2,True,True,True,3,True,True,ABSTAIN,,bad-digit ['c']
-hmi_lcd-s42-00480,hmi_lcd,spread,52,True,True,True,53,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00487,hmi_lcd,sum_not,53,True,True,True,54,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00494,hmi_lcd,furthest_loop,TC-292,True,True,True,TC-428C,True,True,ABSTAIN,,missed-plate 3 bars
-hmi_lcd-s42-00501,hmi_lcd,manual_output,70,True,True,True,71,True,True,AGREE,70,{'loops': 3}
-hmi_lcd-s42-00508,hmi_lcd,furthest_loop,PC-462,True,True,True,LC-891,True,True,AGREE,PC-462,{'loops': 4}
-hmi_lcd-s42-00515,hmi_lcd,furthest_loop,TC-843C,True,True,True,FC-724A,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00522,hmi_lcd,pv_minus_sp,80,True,True,True,81,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00529,hmi_lcd,furthest_loop,TC-343,True,True,True,PC-438B,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00536,hmi_lcd,rank2_loop,PC-420,True,True,True,FC-983B,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00543,hmi_lcd,below_dev,-35,True,True,True,-34,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00550,hmi_lcd,spread,84,True,True,True,85,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00557,hmi_lcd,sum_all,21,True,True,True,22,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00564,hmi_lcd,manual_output,90,True,True,True,91,True,True,ABSTAIN,,missed-plate 3 bars
-hmi_lcd-s42-00571,hmi_lcd,furthest_loop,FC-815,True,True,True,FC-255,True,True,AGREE,FC-815,{'loops': 3}
-hmi_lcd-s42-00578,hmi_lcd,read_pv,1195,True,True,True,1196,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00585,hmi_lcd,manual_output,42,True,True,True,43,True,True,ABSTAIN,,missed-plate 0 bars
-hmi_lcd-s42-00592,hmi_lcd,furthest_loop,FC-739,True,True,True,PC-287,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00599,hmi_lcd,cas_below,2,True,True,True,3,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00606,hmi_lcd,count_mode,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00613,hmi_lcd,mode_maxout_dev,28,True,True,True,29,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00620,hmi_lcd,below_dev,-3,True,True,True,-2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00627,hmi_lcd,sum_not,-9,True,True,True,-8,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
+hmi_lcd-s42-00438,hmi_lcd,read_pv,509,True,True,True,510,True,True,AGREE,509,{'loops': 4}
+hmi_lcd-s42-00445,hmi_lcd,pv_minus_sp,-12,True,True,True,-11,True,True,ABSTAIN,,layout cols 0.24 vs 0.23
+hmi_lcd-s42-00452,hmi_lcd,manual_output,39,True,True,True,40,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00459,hmi_lcd,furthest_loop,TC-170,True,True,True,LC-863,True,True,AGREE,TC-170,{'loops': 7}
+hmi_lcd-s42-00466,hmi_lcd,rank2_loop,LC-244,True,True,True,PC-707,True,True,AGREE,LC-244,{'loops': 8}
+hmi_lcd-s42-00473,hmi_lcd,mode_maxout_dev,2,True,True,True,3,True,True,AGREE,2,{'loops': 9}
+hmi_lcd-s42-00480,hmi_lcd,spread,52,True,True,True,53,True,True,AGREE,52,{'loops': 9}
+hmi_lcd-s42-00487,hmi_lcd,sum_not,53,True,True,True,54,True,True,AGREE,53,{'loops': 9}
+hmi_lcd-s42-00494,hmi_lcd,furthest_loop,TC-292,True,True,True,TC-428C,True,True,AGREE,TC-292,{'loops': 2}
+hmi_lcd-s42-00501,hmi_lcd,manual_output,70,True,True,True,71,True,True,ABSTAIN,,well-role sp at out
+hmi_lcd-s42-00508,hmi_lcd,furthest_loop,PC-462,True,True,True,LC-891,True,True,ABSTAIN,,well-role sp at out
+hmi_lcd-s42-00515,hmi_lcd,furthest_loop,TC-843C,True,True,True,FC-724A,True,True,ABSTAIN,,seg-fit 0.65
+hmi_lcd-s42-00522,hmi_lcd,pv_minus_sp,80,True,True,True,81,True,True,AGREE,80,{'loops': 6}
+hmi_lcd-s42-00529,hmi_lcd,furthest_loop,TC-343,True,True,True,PC-438B,True,True,AGREE,TC-343,{'loops': 7}
+hmi_lcd-s42-00536,hmi_lcd,rank2_loop,PC-420,True,True,True,FC-983B,True,True,ABSTAIN,,seg-fit 0.68
+hmi_lcd-s42-00543,hmi_lcd,below_dev,-35,True,True,True,-34,True,True,AGREE,-35,{'loops': 9}
+hmi_lcd-s42-00550,hmi_lcd,spread,84,True,True,True,85,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00557,hmi_lcd,sum_all,21,True,True,True,22,True,True,AGREE,21,{'loops': 9}
+hmi_lcd-s42-00564,hmi_lcd,manual_output,90,True,True,True,91,True,True,AGREE,90,{'loops': 2}
+hmi_lcd-s42-00571,hmi_lcd,furthest_loop,FC-815,True,True,True,FC-255,True,True,ABSTAIN,,well-role sp at out
+hmi_lcd-s42-00578,hmi_lcd,read_pv,1195,True,True,True,1196,True,True,AGREE,1195,{'loops': 4}
+hmi_lcd-s42-00585,hmi_lcd,manual_output,42,True,True,True,43,True,True,AGREE,42,{'loops': 5}
+hmi_lcd-s42-00592,hmi_lcd,furthest_loop,FC-739,True,True,True,PC-287,True,True,ABSTAIN,,seg-fit 0.44
+hmi_lcd-s42-00599,hmi_lcd,cas_below,2,True,True,True,3,True,True,AGREE,2,{'loops': 7}
+hmi_lcd-s42-00606,hmi_lcd,count_mode,1,True,True,True,2,True,True,AGREE,1,{'loops': 8}
+hmi_lcd-s42-00613,hmi_lcd,mode_maxout_dev,28,True,True,True,29,True,True,AGREE,28,{'loops': 9}
+hmi_lcd-s42-00620,hmi_lcd,below_dev,-3,True,True,True,-2,True,True,AGREE,-3,{'loops': 9}
+hmi_lcd-s42-00627,hmi_lcd,sum_not,-9,True,True,True,-8,True,True,AGREE,-9,{'loops': 9}
 hmi_lcd-s42-00634,hmi_lcd,furthest_loop,FC-153,True,True,True,LC-962,True,True,AGREE,FC-153,{'loops': 2}
 hmi_lcd-s42-00641,hmi_lcd,furthest_loop,LC-799,True,True,True,PC-197,True,True,AGREE,LC-799,{'loops': 3}
 hmi_lcd-s42-00648,hmi_lcd,manual_output,72,True,True,True,73,True,True,AGREE,72,{'loops': 4}
-hmi_lcd-s42-00655,hmi_lcd,furthest_loop,PC-649,True,True,True,LC-229,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00662,hmi_lcd,pv_minus_sp,46,True,True,True,47,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00669,hmi_lcd,cas_below,0,True,True,True,1,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00676,hmi_lcd,man_dev,-44,True,True,True,-43,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00683,hmi_lcd,count_not,2,True,True,True,3,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00690,hmi_lcd,spread,72,True,True,True,73,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00697,hmi_lcd,spread,52,True,True,True,53,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00704,hmi_lcd,manual_output,43,True,True,True,44,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00655,hmi_lcd,furthest_loop,PC-649,True,True,True,LC-229,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00662,hmi_lcd,pv_minus_sp,46,True,True,True,47,True,True,AGREE,46,{'loops': 6}
+hmi_lcd-s42-00669,hmi_lcd,cas_below,0,True,True,True,1,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00676,hmi_lcd,man_dev,-44,True,True,True,-43,True,True,ABSTAIN,,seg-fit 0.55
+hmi_lcd-s42-00683,hmi_lcd,count_not,2,True,True,True,3,True,True,ABSTAIN,,well-role sp at out
+hmi_lcd-s42-00690,hmi_lcd,spread,72,True,True,True,73,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00697,hmi_lcd,spread,52,True,True,True,53,True,True,AGREE,52,{'loops': 9}
+hmi_lcd-s42-00704,hmi_lcd,manual_output,43,True,True,True,44,True,True,AGREE,43,{'loops': 2}
 hmi_lcd-s42-00711,hmi_lcd,read_pv,82,True,True,True,83,True,True,AGREE,82,{'loops': 3}
-hmi_lcd-s42-00718,hmi_lcd,read_pv,877,True,True,True,878,True,True,ABSTAIN,,missed-plate 4 bars
-hmi_lcd-s42-00725,hmi_lcd,read_pv,836,True,True,True,837,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00732,hmi_lcd,manual_output,51,True,True,True,52,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00739,hmi_lcd,furthest_loop,PC-482,True,True,True,PC-604,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00746,hmi_lcd,count_mode,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00753,hmi_lcd,mode_maxout_dev,12,True,True,True,13,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00760,hmi_lcd,spread,74,True,True,True,75,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00767,hmi_lcd,rank3_loop,LC-377,True,True,True,LC-840C,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00774,hmi_lcd,read_pv,78,True,True,True,79,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00718,hmi_lcd,read_pv,877,True,True,True,878,True,True,AGREE,877,{'loops': 4}
+hmi_lcd-s42-00725,hmi_lcd,read_pv,836,True,True,True,837,True,True,AGREE,836,{'loops': 5}
+hmi_lcd-s42-00732,hmi_lcd,manual_output,51,True,True,True,52,True,True,AGREE,51,{'loops': 6}
+hmi_lcd-s42-00739,hmi_lcd,furthest_loop,PC-482,True,True,True,PC-604,True,True,AGREE,PC-482,{'loops': 7}
+hmi_lcd-s42-00746,hmi_lcd,count_mode,1,True,True,True,2,True,True,AGREE,1,{'loops': 8}
+hmi_lcd-s42-00753,hmi_lcd,mode_maxout_dev,12,True,True,True,13,True,True,AGREE,12,{'loops': 9}
+hmi_lcd-s42-00760,hmi_lcd,spread,74,True,True,True,75,True,True,AGREE,74,{'loops': 9}
+hmi_lcd-s42-00767,hmi_lcd,rank3_loop,LC-377,True,True,True,LC-840C,True,True,AGREE,LC-377,{'loops': 9}
+hmi_lcd-s42-00774,hmi_lcd,read_pv,78,True,True,True,79,True,True,AGREE,78,{'loops': 2}
 hmi_lcd-s42-00781,hmi_lcd,furthest_loop,LC-109,True,True,True,LC-591B,True,True,AGREE,LC-109,{'loops': 3}
 hmi_lcd-s42-00788,hmi_lcd,furthest_loop,LC-295,True,True,True,FC-542B,True,True,AGREE,LC-295,{'loops': 4}
-hmi_lcd-s42-00795,hmi_lcd,furthest_loop,PC-877,True,True,True,LC-859C,True,True,ABSTAIN,,missed-plate 0 bars
-hmi_lcd-s42-00802,hmi_lcd,manual_output,84,True,True,True,85,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00809,hmi_lcd,count_above,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00816,hmi_lcd,count_mode,1,True,True,True,2,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00823,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00830,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00837,hmi_lcd,spread,25,True,True,True,26,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00844,hmi_lcd,furthest_loop,FC-527B,True,True,True,LC-574,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00795,hmi_lcd,furthest_loop,PC-877,True,True,True,LC-859C,True,True,AGREE,PC-877,{'loops': 5}
+hmi_lcd-s42-00802,hmi_lcd,manual_output,84,True,True,True,85,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00809,hmi_lcd,count_above,1,True,True,True,2,True,True,AGREE,1,{'loops': 7}
+hmi_lcd-s42-00816,hmi_lcd,count_mode,1,True,True,True,2,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-00823,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,seg-fit 0.66
+hmi_lcd-s42-00830,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,seg-fit 0.49
+hmi_lcd-s42-00837,hmi_lcd,spread,25,True,True,True,26,True,True,ABSTAIN,,seg-fit 0.38
+hmi_lcd-s42-00844,hmi_lcd,furthest_loop,FC-527B,True,True,True,LC-574,True,True,AGREE,FC-527B,{'loops': 2}
 hmi_lcd-s42-00851,hmi_lcd,manual_output,40,True,True,True,41,True,True,AGREE,40,{'loops': 3}
-hmi_lcd-s42-00858,hmi_lcd,pv_minus_sp,9,True,True,True,10,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00865,hmi_lcd,furthest_loop,LC-176A,True,True,True,PC-132B,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00872,hmi_lcd,furthest_loop,TC-289,True,True,True,LC-205,True,True,ABSTAIN,,missed-plate 0 bars
-hmi_lcd-s42-00879,hmi_lcd,count_above,2,True,True,True,3,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00886,hmi_lcd,mode_maxout_dev,-16,True,True,True,-15,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00893,hmi_lcd,sum_mode,-37,True,True,True,-36,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00900,hmi_lcd,sum_not,-33,True,True,True,-32,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00907,hmi_lcd,sum_not,19,True,True,True,20,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00914,hmi_lcd,manual_output,55,True,True,True,56,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00858,hmi_lcd,pv_minus_sp,9,True,True,True,10,True,True,AGREE,9,{'loops': 4}
+hmi_lcd-s42-00865,hmi_lcd,furthest_loop,LC-176A,True,True,True,PC-132B,True,True,AGREE,LC-176A,{'loops': 5}
+hmi_lcd-s42-00872,hmi_lcd,furthest_loop,TC-289,True,True,True,LC-205,True,True,ABSTAIN,,layout cols 0.15 vs 0.01
+hmi_lcd-s42-00879,hmi_lcd,count_above,2,True,True,True,3,True,True,ABSTAIN,,"bad-digit ['a', 'b', 'c', 'g']"
+hmi_lcd-s42-00886,hmi_lcd,mode_maxout_dev,-16,True,True,True,-15,True,True,AGREE,-16,{'loops': 8}
+hmi_lcd-s42-00893,hmi_lcd,sum_mode,-37,True,True,True,-36,True,True,AGREE,-37,{'loops': 9}
+hmi_lcd-s42-00900,hmi_lcd,sum_not,-33,True,True,True,-32,True,True,AGREE,-33,{'loops': 9}
+hmi_lcd-s42-00907,hmi_lcd,sum_not,19,True,True,True,20,True,True,AGREE,19,{'loops': 9}
+hmi_lcd-s42-00914,hmi_lcd,manual_output,55,True,True,True,56,True,True,AGREE,55,{'loops': 2}
 hmi_lcd-s42-00921,hmi_lcd,manual_output,60,True,True,True,61,True,True,AGREE,60,{'loops': 3}
 hmi_lcd-s42-00928,hmi_lcd,pv_minus_sp,16,True,True,True,17,True,True,AGREE,16,{'loops': 4}
-hmi_lcd-s42-00935,hmi_lcd,manual_output,26,True,True,True,27,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00942,hmi_lcd,pv_minus_sp,76,True,True,True,77,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00949,hmi_lcd,count_above,3,True,True,True,4,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00956,hmi_lcd,man_dev,50,True,True,True,51,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00963,hmi_lcd,count_not,3,True,True,True,4,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-00970,hmi_lcd,below_dev,-2,True,True,True,-1,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-00977,hmi_lcd,sum_all,75,True,True,True,76,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-00984,hmi_lcd,pv_minus_sp,10,True,True,True,11,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00935,hmi_lcd,manual_output,26,True,True,True,27,True,True,ABSTAIN,,layout cols 0.41 vs 0.32
+hmi_lcd-s42-00942,hmi_lcd,pv_minus_sp,76,True,True,True,77,True,True,AGREE,76,{'loops': 6}
+hmi_lcd-s42-00949,hmi_lcd,count_above,3,True,True,True,4,True,True,AGREE,3,{'loops': 7}
+hmi_lcd-s42-00956,hmi_lcd,man_dev,50,True,True,True,51,True,True,ABSTAIN,,seg-fit 0.61
+hmi_lcd-s42-00963,hmi_lcd,count_not,3,True,True,True,4,True,True,AGREE,3,{'loops': 9}
+hmi_lcd-s42-00970,hmi_lcd,below_dev,-2,True,True,True,-1,True,True,AGREE,-2,{'loops': 9}
+hmi_lcd-s42-00977,hmi_lcd,sum_all,75,True,True,True,76,True,True,ABSTAIN,,seg-fit 0.58
+hmi_lcd-s42-00984,hmi_lcd,pv_minus_sp,10,True,True,True,11,True,True,AGREE,10,{'loops': 2}
 hmi_lcd-s42-00991,hmi_lcd,manual_output,5,True,True,True,6,True,True,AGREE,5,{'loops': 3}
-hmi_lcd-s42-00998,hmi_lcd,pv_minus_sp,212,True,True,True,213,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-01005,hmi_lcd,read_pv,138,True,True,True,139,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-01012,hmi_lcd,manual_output,61,True,True,True,62,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01019,hmi_lcd,cas_below,0,True,True,True,1,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-01026,hmi_lcd,count_mode,1,True,True,True,2,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-01033,hmi_lcd,sum_mode,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01040,hmi_lcd,below_dev,38,True,True,True,39,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01047,hmi_lcd,sum_not,0,True,True,True,1,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-01054,hmi_lcd,furthest_loop,LC-295B,True,True,True,PC-892,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-00998,hmi_lcd,pv_minus_sp,212,True,True,True,213,True,True,AGREE,212,{'loops': 4}
+hmi_lcd-s42-01005,hmi_lcd,read_pv,138,True,True,True,139,True,True,AGREE,138,{'loops': 5}
+hmi_lcd-s42-01012,hmi_lcd,manual_output,61,True,True,True,62,True,True,ABSTAIN,,layout cols 0.19 vs 0.14
+hmi_lcd-s42-01019,hmi_lcd,cas_below,0,True,True,True,1,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-01026,hmi_lcd,count_mode,1,True,True,True,2,True,True,AGREE,1,{'loops': 8}
+hmi_lcd-s42-01033,hmi_lcd,sum_mode,1,True,True,True,2,True,True,AGREE,1,{'loops': 9}
+hmi_lcd-s42-01040,hmi_lcd,below_dev,38,True,True,True,39,True,True,AGREE,38,{'loops': 9}
+hmi_lcd-s42-01047,hmi_lcd,sum_not,0,True,True,True,1,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-01054,hmi_lcd,furthest_loop,LC-295B,True,True,True,PC-892,True,True,AGREE,LC-295B,{'loops': 2}
 hmi_lcd-s42-01061,hmi_lcd,furthest_loop,LC-454,True,True,True,TC-290B,True,True,AGREE,LC-454,{'loops': 3}
 hmi_lcd-s42-01068,hmi_lcd,manual_output,85,True,True,True,86,True,True,AGREE,85,{'loops': 4}
-hmi_lcd-s42-01075,hmi_lcd,furthest_loop,LC-757,True,True,True,FC-719,True,True,ABSTAIN,,"bad-digit ['a', 'b', 'c', 'd']"
-hmi_lcd-s42-01082,hmi_lcd,pv_minus_sp,64,True,True,True,65,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-01089,hmi_lcd,man_dev,14,True,True,True,15,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01096,hmi_lcd,rank2_loop,FC-878,True,True,True,TC-499C,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01103,hmi_lcd,mode_maxout_dev,5,True,True,True,6,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01110,hmi_lcd,spread,34,True,True,True,35,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-01117,hmi_lcd,sum_not,-5,True,True,True,-4,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01124,hmi_lcd,furthest_loop,FC-814A,True,True,True,LC-570,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-01075,hmi_lcd,furthest_loop,LC-757,True,True,True,FC-719,True,True,ABSTAIN,,layout cols 0.27 vs 0.21
+hmi_lcd-s42-01082,hmi_lcd,pv_minus_sp,64,True,True,True,65,True,True,ABSTAIN,,layout cols 0.12 vs 0.05
+hmi_lcd-s42-01089,hmi_lcd,man_dev,14,True,True,True,15,True,True,ABSTAIN,,"bad-digit ['a', 'b', 'c', 'g']"
+hmi_lcd-s42-01096,hmi_lcd,rank2_loop,FC-878,True,True,True,TC-499C,True,True,AGREE,FC-878,{'loops': 8}
+hmi_lcd-s42-01103,hmi_lcd,mode_maxout_dev,5,True,True,True,6,True,True,AGREE,5,{'loops': 9}
+hmi_lcd-s42-01110,hmi_lcd,spread,34,True,True,True,35,True,True,AGREE,34,{'loops': 9}
+hmi_lcd-s42-01117,hmi_lcd,sum_not,-5,True,True,True,-4,True,True,ABSTAIN,,seg-fit 0.69
+hmi_lcd-s42-01124,hmi_lcd,furthest_loop,FC-814A,True,True,True,LC-570,True,True,AGREE,FC-814A,{'loops': 2}
 hmi_lcd-s42-01131,hmi_lcd,furthest_loop,PC-650B,True,True,True,TC-553,True,True,AGREE,PC-650B,{'loops': 3}
-hmi_lcd-s42-01138,hmi_lcd,read_pv,29,True,True,True,30,True,True,ABSTAIN,,missed-plate 0 bars
-hmi_lcd-s42-01145,hmi_lcd,read_pv,50,True,True,True,51,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01152,hmi_lcd,read_pv,37,True,True,True,38,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01159,hmi_lcd,count_above,2,True,True,True,3,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01166,hmi_lcd,count_mode,1,True,True,True,2,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-01173,hmi_lcd,below_dev,4,True,True,True,5,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01180,hmi_lcd,rank3_loop,TC-382,True,True,True,PC-213,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-01187,hmi_lcd,spread,70,True,True,True,71,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
+hmi_lcd-s42-01138,hmi_lcd,read_pv,29,True,True,True,30,True,True,AGREE,29,{'loops': 4}
+hmi_lcd-s42-01145,hmi_lcd,read_pv,50,True,True,True,51,True,True,AGREE,50,{'loops': 5}
+hmi_lcd-s42-01152,hmi_lcd,read_pv,37,True,True,True,38,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-01159,hmi_lcd,count_above,2,True,True,True,3,True,True,AGREE,2,{'loops': 7}
+hmi_lcd-s42-01166,hmi_lcd,count_mode,1,True,True,True,2,True,True,AGREE,1,{'loops': 8}
+hmi_lcd-s42-01173,hmi_lcd,below_dev,4,True,True,True,5,True,True,AGREE,4,{'loops': 9}
+hmi_lcd-s42-01180,hmi_lcd,rank3_loop,TC-382,True,True,True,PC-213,True,True,AGREE,TC-382,{'loops': 9}
+hmi_lcd-s42-01187,hmi_lcd,spread,70,True,True,True,71,True,True,AGREE,70,{'loops': 9}
 hmi_lcd-s42-01194,hmi_lcd,pv_minus_sp,73,True,True,True,74,True,True,AGREE,73,{'loops': 2}
 hmi_lcd-s42-01201,hmi_lcd,furthest_loop,PC-106,True,True,True,TC-120,True,True,AGREE,PC-106,{'loops': 3}
-hmi_lcd-s42-01208,hmi_lcd,pv_minus_sp,-26,True,True,True,-25,True,True,ABSTAIN,,missed-plate 0 bars
+hmi_lcd-s42-01208,hmi_lcd,pv_minus_sp,-26,True,True,True,-25,True,True,AGREE,-26,{'loops': 4}
 hmi_lcd-s42-01215,hmi_lcd,furthest_loop,PC-151,True,True,True,FC-804,True,True,ABSTAIN,,empty-well
-hmi_lcd-s42-01222,hmi_lcd,furthest_loop,TC-374A,True,True,True,LC-545A,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01229,hmi_lcd,max_out_pv,78,True,True,True,79,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01236,hmi_lcd,man_dev,-12,True,True,True,-11,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01243,hmi_lcd,count_not,3,True,True,True,4,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01250,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01257,hmi_lcd,spread,114,True,True,True,115,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-01264,hmi_lcd,read_pv,111,True,True,True,112,True,True,ABSTAIN,,missed-plate 3 bars
-hmi_lcd-s42-01271,hmi_lcd,read_pv,571,True,True,True,572,True,True,ABSTAIN,,tag-not-read 'PC-253C'
-hmi_lcd-s42-01278,hmi_lcd,manual_output,54,True,True,True,55,True,True,ABSTAIN,,missed-plate 0 bars
-hmi_lcd-s42-01285,hmi_lcd,read_pv,88,True,True,True,89,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-01292,hmi_lcd,pv_minus_sp,-47,True,True,True,-46,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-01299,hmi_lcd,count_above,1,True,True,True,2,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-01306,hmi_lcd,man_dev,34,True,True,True,35,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01313,hmi_lcd,sum_mode,26,True,True,True,27,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01320,hmi_lcd,rank3_loop,TC-676,True,True,True,LC-217,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-01327,hmi_lcd,spread,90,True,True,True,91,True,True,ABSTAIN,,no-loops
-hmi_lcd-s42-01334,hmi_lcd,furthest_loop,LC-715B,True,True,True,LC-692,True,True,ABSTAIN,,missed-plate 3 bars
+hmi_lcd-s42-01222,hmi_lcd,furthest_loop,TC-374A,True,True,True,LC-545A,True,True,AGREE,TC-374A,{'loops': 6}
+hmi_lcd-s42-01229,hmi_lcd,max_out_pv,78,True,True,True,79,True,True,AGREE,78,{'loops': 7}
+hmi_lcd-s42-01236,hmi_lcd,man_dev,-12,True,True,True,-11,True,True,AGREE,-12,{'loops': 8}
+hmi_lcd-s42-01243,hmi_lcd,count_not,3,True,True,True,4,True,True,AGREE,3,{'loops': 9}
+hmi_lcd-s42-01250,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops': 9}
+hmi_lcd-s42-01257,hmi_lcd,spread,114,True,True,True,115,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-01264,hmi_lcd,read_pv,111,True,True,True,112,True,True,AGREE,111,{'loops': 2}
+hmi_lcd-s42-01271,hmi_lcd,read_pv,571,True,True,True,572,True,True,AGREE,571,{'loops': 3}
+hmi_lcd-s42-01278,hmi_lcd,manual_output,54,True,True,True,55,True,True,AGREE,54,{'loops': 4}
+hmi_lcd-s42-01285,hmi_lcd,read_pv,88,True,True,True,89,True,True,ABSTAIN,,seg-fit 0.55
+hmi_lcd-s42-01292,hmi_lcd,pv_minus_sp,-47,True,True,True,-46,True,True,ABSTAIN,,seg-fit 0.58
+hmi_lcd-s42-01299,hmi_lcd,count_above,1,True,True,True,2,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-01306,hmi_lcd,man_dev,34,True,True,True,35,True,True,AGREE,34,{'loops': 8}
+hmi_lcd-s42-01313,hmi_lcd,sum_mode,26,True,True,True,27,True,True,AGREE,26,{'loops': 9}
+hmi_lcd-s42-01320,hmi_lcd,rank3_loop,TC-676,True,True,True,LC-217,True,True,ABSTAIN,,seg-fit 0.58
+hmi_lcd-s42-01327,hmi_lcd,spread,90,True,True,True,91,True,True,ABSTAIN,,empty-well
+hmi_lcd-s42-01334,hmi_lcd,furthest_loop,LC-715B,True,True,True,LC-692,True,True,AGREE,LC-715B,{'loops': 2}
 hmi_lcd-s42-01341,hmi_lcd,furthest_loop,LC-495,True,True,True,TC-385,True,True,AGREE,LC-495,{'loops': 3}
-hmi_lcd-s42-01348,hmi_lcd,manual_output,20,True,True,True,21,True,True,ABSTAIN,,incomplete-plate
-hmi_lcd-s42-01355,hmi_lcd,manual_output,36,True,True,True,37,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01362,hmi_lcd,pv_minus_sp,269,True,True,True,270,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01369,hmi_lcd,furthest_loop,FC-442A,True,True,True,LC-543,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01376,hmi_lcd,rank2_loop,FC-303,True,True,True,TC-138B,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01383,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01390,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
-hmi_lcd-s42-01397,hmi_lcd,sum_not,-20,True,True,True,-19,True,True,ABSTAIN,,"tag-ocr (None, -1.0)"
+hmi_lcd-s42-01348,hmi_lcd,manual_output,20,True,True,True,21,True,True,AGREE,20,{'loops': 4}
+hmi_lcd-s42-01355,hmi_lcd,manual_output,36,True,True,True,37,True,True,AGREE,36,{'loops': 5}
+hmi_lcd-s42-01362,hmi_lcd,pv_minus_sp,269,True,True,True,270,True,True,ABSTAIN,,layout cols 0.14 vs 0.02
+hmi_lcd-s42-01369,hmi_lcd,furthest_loop,FC-442A,True,True,True,LC-543,True,True,AGREE,FC-442A,{'loops': 7}
+hmi_lcd-s42-01376,hmi_lcd,rank2_loop,FC-303,True,True,True,TC-138B,True,True,AGREE,FC-303,{'loops': 8}
+hmi_lcd-s42-01383,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops': 9}
+hmi_lcd-s42-01390,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops': 9}
+hmi_lcd-s42-01397,hmi_lcd,sum_not,-20,True,True,True,-19,True,True,AGREE,-20,{'loops': 9}
 hmi_pid_count-s42-00002,hmi_pid_count,restore_flow,XV-330,True,True,True,XV-370,True,True,AGREE,XV-330,lines=2 valves=4 cross=0 deep=0
 hmi_pid_count-s42-00009,hmi_pid_count,valve_state,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,lines=3 valves=8 cross=1 deep=0
 hmi_pid_count-s42-00016,hmi_pid_count,not_open_on_line,2,True,True,True,3,True,True,AGREE,2,lines=4 valves=13 cross=2 deep=0
