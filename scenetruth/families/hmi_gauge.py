@@ -21,7 +21,9 @@ from .gauge import _pt, _ring
 
 KINDS = ["dial", "bar", "7seg"]
 MAXES = [50, 100, 150, 200, 250]
-N_WIDGETS = {1: (2, 3), 2: (3, 4), 3: (4, 5), 4: (5, 6), 5: (6, 6)}
+# widgets per screen; d6..d8 add reasoning load (more widgets, readings close to their HI limit, two-step
+# lookups) while the display degradation stays capped at the d5 level
+LEVELS = {1: (2, 3), 2: (3, 4), 3: (4, 5), 4: (5, 6), 5: (6, 6), 6: (7, 7), 7: (8, 8), 8: (10, 10)}
 CAP = 13
 FACE = {"dark": (24, 29, 35), "light": (238, 240, 242)}
 NEEDLE = {"dark": (238, 242, 246), "light": (18, 22, 26)}
@@ -109,24 +111,30 @@ DRAW = {"dial": _draw_dial, "bar": _draw_bar, "7seg": _draw_seg}
 def generate(rng, d):
     theme = pick(rng, ["dark", "light"])
     th = K.THEMES[theme]
-    n = int(rng.integers(N_WIDGETS[d][0], N_WIDGETS[d][1] + 1))
+    n = int(rng.integers(LEVELS[d][0], LEVELS[d][1] + 1))
+    deep = d >= 6
     pa, pb = pick(rng, ["PT", "TT", "FT", "LT", "PI", "TI"], 2)
     maxes = {pa: pick(rng, MAXES), pb: pick(rng, MAXES)}
     kinds = KINDS if d >= 2 else ["dial", "7seg"]
     used: set = set()
     widgets = []
     for i in range(n):
-        p = pa if (i < 2 or rng.random() < 0.5) else pb
+        p = pa if (i < (3 if deep else 2) or rng.random() < 0.5) else pb
         mx = maxes[p]
         hi = mx * int(rng.integers(6, 10)) // 10
         v = hi
+        if deep and rng.random() < 0.8:  # close to the limit, but still a clear half-tick or more away from it
+            off = float(rng.uniform(0.06, 0.17)) * mx
+            v = int(round(min(0.97 * mx, hi + off) if rng.random() < 0.45 else hi - off))
+            if v - hi < mx / 20 and v > hi - mx / 20:
+                v = int(hi - off)
         while abs(v - hi) < mx / 20:  # keep every reading clearly on one side of its HI limit
             v = int(rng.integers(int(0.04 * mx), int(0.93 * mx) + 1))
         widgets.append({"tag": K.tag(rng, p, used), "kind": pick(rng, kinds), "max": mx, "hi": hi, "value": v,
                         "unit": K.PREFIX_UNITS[p]})
     widgets = [widgets[int(i)] for i in rng.permutation(n)]
     img, dr, (cx0, cy0, cx1, cy1) = K.chassis(rng, theme, K.plant_name(rng), "INSTRUMENTS")
-    cols = min(n, 3)
+    cols = min(n, 3) if n <= 6 else (4 if n <= 8 else 5)
     rows = -(-n // cols)
     cw, ch = (cx1 - cx0) // cols, (cy1 - cy0) // rows
     render = []
@@ -139,6 +147,8 @@ def generate(rng, d):
         render.append({"kind": w["kind"], "cap_xy": (box[0] + 7, box[1] + 5), **geo})
     img, deg = K.degrade(img, rng, d)
     scene = {"theme": theme, "widgets": widgets, "render": render, "degradation": deg}
+    if deep:
+        return Instance(image=img, scene=scene, qas=_deep_qas(rng, d, widgets, pa, pb, maxes, n, deg))
 
     qas = []
     t = pick(rng, widgets)
@@ -161,6 +171,46 @@ def generate(rng, d):
                       choices=options(rng, best, [w["tag"] for w in same]),
                       params={"q": "highest", "prefix": pa, "axes": K.axes("mixed", 2, n, True, False, deg)}))
     return Instance(image=img, scene=scene, qas=qas)
+
+
+def _deep_qas(rng, d, widgets, pa, pb, maxes, n, deg):
+    """d6..d8: counting near-limit readings, per-type counts and two-step lookups across the screen."""
+    qas = [QA("alarm_count", "How many instruments on this screen are above their HI alarm limit "
+              "(the red zone of a dial or bar, or the HI value under a digital readout)?", "int",
+              sum(w["value"] > w["hi"] for w in widgets),
+              params={"q": "count", "axes": K.axes("mixed", n, n, True, False, deg)})]
+    if d <= 7:
+        u = pick(rng, widgets)
+        qas.append(QA("headroom", f"How far is {u['tag']} below its HI alarm limit, in {u['unit']}? "
+                      "(HI limit minus reading; negative if it is above)", "int", u["hi"] - u["value"],
+                      tolerance=_tol(u["kind"], u["max"]),
+                      params={"q": "headroom", "tag": u["tag"], "axes": K.axes(u["kind"], 2, n, False, False, deg)}))
+    else:
+        p = pb if sum(w["tag"].startswith(pb + "-") for w in widgets) >= 3 else pa
+        qas.append(QA("type_alarm_count", f"How many {p} instruments on this screen are above their HI alarm "
+                      "limit?", "int", sum(w["value"] > w["hi"] for w in widgets if w["tag"].startswith(p + "-")),
+                      params={"q": "type_count", "prefix": p, "axes": K.axes("mixed", n, n, True, False, deg)}))
+    same = sorted((w for w in widgets if w["tag"].startswith(pa + "-")), key=lambda w: -w["value"])
+    unit = same[0]["unit"]
+    if same[0]["value"] - same[1]["value"] >= maxes[pa] / 10:
+        best = same[0]
+        if d == 6:
+            qas.append(QA("highest_of_type", f"Which {pa} transmitter shows the highest reading?", "choice",
+                          best["tag"], choices=options(rng, best["tag"], [w["tag"] for w in same]),
+                          params={"q": "highest", "prefix": pa, "axes": K.axes("mixed", 2, n, True, False, deg)}))
+        qas.append(QA("hi_of_highest", f"Find the {pa} transmitter with the highest reading. What is its HI alarm "
+                      f"limit, in {unit}?", "int", best["hi"],
+                      params={"q": "hi_of_highest", "prefix": pa, "axes": K.axes("mixed", 3, n, True, False, deg)}))
+    if d >= 7:
+        room = sorted(same, key=lambda w: w["hi"] - w["value"])
+        if (room[1]["hi"] - room[1]["value"]) - (room[0]["hi"] - room[0]["value"]) >= maxes[pa] / 10:
+            t = room[0]["tag"]
+            qas.append(QA("least_headroom", f"Which {pa} transmitter has the least headroom to its HI alarm limit "
+                          "(HI limit minus reading; negative when it is already above)?", "choice", t,
+                          choices=options(rng, t, [w["tag"] for w in same]),
+                          params={"q": "least_headroom", "prefix": pa,
+                                  "axes": K.axes("mixed", 3, n, True, False, deg)}))
+    return qas
 
 
 def _red(arr):
@@ -229,9 +279,16 @@ def answer(facts, params):
     q = params["q"]
     if q == "count":
         return sum(f["value"] > f["hi"] for f in facts.values())
-    if q == "highest":
-        same = {k: f["value"] for k, f in facts.items() if k.startswith(params["prefix"] + "-")}
-        return max(same, key=same.get) if len(same) >= 2 else None
+    if q == "type_count":
+        return sum(f["value"] > f["hi"] for k, f in facts.items() if k.startswith(params["prefix"] + "-"))
+    if q in ("highest", "hi_of_highest", "least_headroom"):
+        same = {k: f for k, f in facts.items() if k.startswith(params["prefix"] + "-")}
+        if len(same) < 2:
+            return None
+        if q == "least_headroom":
+            return min(same, key=lambda k: same[k]["hi"] - same[k]["value"])
+        best = max(same, key=lambda k: same[k]["value"])
+        return best if q == "highest" else same[best]["hi"]
     f = facts.get(params["tag"])
     if f is None:
         return None
