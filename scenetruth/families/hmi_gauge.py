@@ -92,13 +92,36 @@ def _draw_bar(d, th, theme, inner, v, mx, hi, rng):
     return {"bx0": bx0, "bw": bw, "by0": by0, "by1": by1, "max_xy": max_xy, "size": size}
 
 
+def _seg_poly(p, q, t):
+    """One segment as a bar with small bevelled joints (narrow gaps keep the digit shape continuous)."""
+    (xa, ya), (xb, yb) = p, q
+    g, e = t * 0.18, t / 2
+    if abs(ya - yb) < 1e-6:
+        xa, xb = xa + g, xb - g
+        return [(xa, ya), (xa + e, ya - e), (xb - e, ya - e), (xb, ya), (xb - e, ya + e), (xa + e, ya + e)]
+    ya, yb = ya + g, yb - g
+    return [(xa, ya), (xa + e, ya + e), (xa + e, yb - e), (xa, yb), (xa - e, yb - e), (xa - e, ya + e)]
+
+
+def _draw_digits(d, org, text, h, colour):
+    """7-segment digits with only the lit segments drawn: no dim 'ghost 8' behind each digit, so a reader
+    sees the digit itself (ghost segments made 1/7/4 look like 8 in the model probes). Same geometry as
+    K.draw_7seg, so K.read_7seg samples the same segment centres."""
+    on = K.SEG_COLOURS[colour]
+    t = 0.13 * h
+    for i, ch in enumerate(text):
+        for name, (p, q) in K.seg_geom(org[0] + i * K.digit_w(h), org[1], h).items():
+            if name in K.SEGS[ch]:
+                d.polygon(_seg_poly(p, q, t), fill=on)
+
+
 def _draw_seg(d, th, theme, inner, v, mx, hi, rng):
     x0, y0, x1, y1 = inner
     n = len(str(mx))
     h = int(min(64, (y1 - y0) * 0.42, (x1 - x0 - 24) / (n * 0.74 + 0.3)))
     ww = int(n * K.digit_w(h) + 0.3 * h)
     org, win = K.seg_window(d, ((x0 + x1) // 2 - ww // 2, y0 + int((y1 - y0) * 0.16)), th, n, h)
-    K.draw_7seg(d, org, str(v).rjust(n), h, SEG[int(rng.integers(len(SEG)))], th["well"])
+    _draw_digits(d, org, str(v).rjust(n), h, SEG[int(rng.integers(len(SEG)))])
     size = 16
     hx, hy = (x0 + x1) // 2 - K.mono_w("HI 000", size) // 2, win[3] + 12
     K.draw_mono(d, (hx, hy), f"HI {hi:>3}", size, K.ALARM if theme == "light" else (255, 96, 80), bold=True)
