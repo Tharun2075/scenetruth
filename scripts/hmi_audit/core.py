@@ -506,6 +506,8 @@ def seg_value(txt):
 def seg_colour(a: np.ndarray, wl: dict):
     sub = a[wl["y0"]:wl["y1"] + 1, wl["x0"]:wl["x1"] + 1].reshape(-1, 3)
     br = sub[sub.max(1) > 150]
+    sat = br[br.max(1) - br.min(1) > 60]  # a lit segment is saturated; a grey frame caught by the box is not
+    br = sat if len(sat) >= 5 else br
     if len(br) < 5:
         return None
     return nearest(np.median(br, 0), SEG_COLOURS)
