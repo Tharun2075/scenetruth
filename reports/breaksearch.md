@@ -18,9 +18,6 @@
 | claude-sonnet-5-5 | binding | >5 | d5: 20/20 |
 | claude-sonnet-5-5 | spotdiff | >5 | d5: 17/20 |
 | claude-sonnet-5-5 | grid | >5 | d5: 20/20 |
-
-| model | family | break-point | probed bins (correct/n) |
-|---|---|---|---|
 | random | counting | 1 | d1: 0/20, d2: 2/20, d3: 1/20, d5: 0/20 |
 | random | spatial | 1 | d1: 8/20, d2: 4/20, d3: 9/20, d5: 9/20 |
 | random | chart | 1 | d1: 2/20, d2: 1/20, d3: 4/20, d5: 2/20 |
