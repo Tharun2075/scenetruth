@@ -15,14 +15,19 @@ from __future__ import annotations
 from ..core import QA, Instance, Reject, options, pick
 from . import _hmi as K
 
-LEVELS = {1: (4, 1), 2: (5, 1), 3: (6, 2), 4: (8, 2), 5: (10, 3)}  # breakers, planted changes
+LEVELS = {1: (4, 1), 2: (5, 1), 3: (6, 2), 4: (8, 2), 5: (10, 3),
+          6: (10, 3), 7: (12, 4), 8: (14, 5)}  # breakers per panel, planted state changes
 STATE_FILL = {"CLOSED": K.ALARM, "OPEN": K.OK}
 TAG = 12
 SHIFTS = ["A", "B"]
 
 
+def _states(rows):
+    return {r[0]: r[1] for r in rows}
+
+
 def _diff(facts):
-    a, b = dict(facts["A"]), dict(facts["B"])
+    a, b = _states(facts["A"]), _states(facts["B"])
     if set(a) != set(b):
         return None
     return {t: (a[t], b[t]) for t in a if a[t] != b[t]}
@@ -30,6 +35,8 @@ def _diff(facts):
 
 def answer(facts, params):
     q = params["q"]
+    if q in DEEP_Q:
+        return _answer_deep(facts, params)
     ch = _diff(facts)
     if ch is None:
         return None
@@ -40,10 +47,12 @@ def answer(facts, params):
     if q == "opened":
         hits = [t for t, (sa, sb) in ch.items() if sa == "CLOSED" and sb == "OPEN"]
         return hits[0] if len(hits) == 1 else None
-    return dict(facts["B"]).get(params["tag"])  # q == "state_b"
+    return _states(facts["B"]).get(params["tag"])  # q == "state_b"
 
 
 def generate(rng, d):
+    if d >= 6:
+        return _generate_deep(rng, d)
     n, k = LEVELS[d]
     theme = pick(rng, ["dark", "light"])
     th = K.THEMES[theme]
@@ -137,6 +146,8 @@ def generate(rng, d):
 
 def measure(arr, scene, mask):
     bright = scene["theme"] == "dark"
+    if scene.get("deep"):
+        return _measure_deep(arr, scene, bright)
     out = {}
     for s in SHIFTS:
         rows, seen = [], set()
@@ -149,5 +160,252 @@ def measure(arr, scene, mask):
                 return None
             seen.add(t)
             rows.append((t, st))
+        out[s] = rows
+    return out
+
+
+# ---------------------------------------------------------------- d>=6: load (amps) diffs, added/removed feeders
+# Each breaker also shows its load in amps (OPEN = 0A) in a fixed right-aligned field. SHIFT B is reordered;
+# at d>=7 one feeder is racked out (shown in A only) and one is new (shown in B only), and tags come in
+# look-alike groups (CB-412 / CB-412A / CB-421). Questions aggregate over every pair with two conditions,
+# compare near a threshold, take an argmax over a derived quantity, or use negation. "Switched state" always
+# means OPEN <-> CLOSED of a tag shown in both shifts; a tag shown in one shift only is "does not appear".
+DEEP = {6: {"r": 0, "look": False, "stagger": False}, 7: {"r": 1, "look": True, "stagger": False},
+        8: {"r": 1, "look": True, "stagger": True}}
+DEEP_Q = {"rose_over", "fell_closed", "largest_change", "largest_rise", "not_changed", "changed_both",
+          "added", "removed"}
+AMP = 11  # amps field: 4 mono cells, "999A" right-aligned
+
+
+def _rows(rows):
+    return {r[0]: (r[1], r[2]) for r in rows}
+
+
+def _closed_both(facts):
+    a, b = _rows(facts["A"]), _rows(facts["B"])
+    return {t: b[t][1] - a[t][1] for t in a if t in b and a[t][0] == b[t][0] == "CLOSED"}
+
+
+def _unique_max(vals: dict):
+    if not vals:
+        return None
+    order = sorted(vals, key=lambda t: vals[t], reverse=True)
+    if len(order) > 1 and vals[order[0]] == vals[order[1]]:
+        return None
+    return order[0]
+
+
+def _answer_deep(facts, params):
+    q = params["q"]
+    a, b = _rows(facts["A"]), _rows(facts["B"])
+    cb = _closed_both(facts)
+    if q == "rose_over":
+        return sum(1 for v in cb.values() if v > params["x"])
+    if q == "fell_closed":
+        return sum(1 for v in cb.values() if v < 0)
+    if q == "largest_change":
+        return _unique_max({t: abs(v) for t, v in cb.items()})
+    if q == "largest_rise":
+        return _unique_max({t: v for t, v in cb.items() if v > 0})
+    if q == "not_changed":
+        same = [t for t in params["cands"] if t in a and t in b and a[t][0] == b[t][0]]
+        return same[0] if len(same) == 1 else None
+    if q == "changed_both":
+        return sum(1 for t in a if t in b and a[t][0] != b[t][0])
+    only = [t for t in b if t not in a] if q == "added" else [t for t in a if t not in b]
+    return only[0] if len(only) == 1 else None
+
+
+def _sibling(rng, t, used):
+    """A look-alike of CB-412[s]: other suffix, no suffix, or the two last digits swapped."""
+    dg = t[3:6]
+    cands = [f"CB-{dg}{s}" for s in ["", "A", "B", "C"]] + [f"CB-{dg[0]}{dg[2]}{dg[1]}"]
+    cands = [c for c in dict.fromkeys(cands) if c not in used]
+    if not cands:
+        return K.tag(rng, "CB", used)
+    c = pick(rng, cands)
+    used.add(c)
+    return c
+
+
+def _tags_deep(rng, m, look):
+    used: set = set()
+    if not look:
+        return [K.tag(rng, "CB", used) for _ in range(m)]
+    out = []
+    while len(out) < m:
+        base = K.tag(rng, "CB", used)
+        out.append(base)
+        for _ in range(int(rng.integers(1, 3))):
+            if len(out) < m:
+                out.append(_sibling(rng, base, used))
+    return [out[int(i)] for i in rng.permutation(m)]
+
+
+def _deltas(rng, m, x, d):
+    """Load changes for the m breakers CLOSED in both shifts: one just over and one just under x, one clear
+    argmax of |change| (more often a drop at d8: the trap for 'largest increase'), and a clear largest rise."""
+    vals = [int(rng.integers(x + 3, x + 10)), int(rng.integers(x - 9, x - 2))]
+    while len(vals) < m - 1:
+        v = int(rng.integers(-240, x + 140))
+        if abs(v - x) >= 3 and abs(v) >= 5:
+            vals.append(v)
+    vals = vals[:m - 1]
+    pos = sorted(v for v in vals if v > 0)
+    if len(pos) >= 2 and pos[-1] - pos[-2] < 12:
+        vals[vals.index(pos[-1])] = pos[-2] + int(rng.integers(12, 30))
+    big = max(abs(v) for v in vals) + int(rng.integers(18, 70))
+    sign = -1 if rng.random() < (0.65 if d >= 8 else 0.45) else 1
+    vals.append(sign * big)
+    return [vals[int(i)] for i in rng.permutation(len(vals))]
+
+
+def _generate_deep(rng, d):
+    n, k = LEVELS[d]
+    cfg = DEEP[d]
+    r = cfg["r"]
+    theme = pick(rng, ["dark", "light"])
+    th = K.THEMES[theme]
+    tags = _tags_deep(rng, n + r, cfg["look"])
+    common, removed, added = tags[:n - r], tags[n - r:n], tags[n:]
+    nc = len(common)
+    flip = set(int(i) for i in rng.permutation(nc)[:k])
+    sa = {}
+    for i, t in enumerate(common):
+        sa[t] = ("CLOSED" if rng.random() < 0.5 else "OPEN") if i in flip else \
+            ("CLOSED" if rng.random() < 0.75 else "OPEN")
+    sb = {t: (("OPEN" if sa[t] == "CLOSED" else "CLOSED") if i in flip else sa[t]) for i, t in enumerate(common)}
+    for t in removed:
+        sa[t] = pick(rng, ["CLOSED", "OPEN"])
+    for t in added:
+        sb[t] = pick(rng, ["CLOSED", "OPEN"])
+    both = [t for t in common if sa[t] == sb[t] == "CLOSED"]
+    if len(both) < 5:
+        raise Reject("too few breakers closed in both shifts")
+    x = pick(rng, [50, 60, 75, 80, 100, 120, 150])
+    amp_a = {t: 0 for t in sa}
+    amp_b = {t: 0 for t in sb}
+    for t, dv in zip(both, _deltas(rng, len(both), x, d)):
+        lo, hi = max(20, 20 - dv), min(999, 999 - dv)
+        if lo > hi:
+            raise Reject("load change out of range")
+        amp_a[t] = int(rng.integers(lo, hi + 1))
+        amp_b[t] = amp_a[t] + dv
+    for t in sa:
+        if sa[t] == "CLOSED" and t not in both:
+            amp_a[t] = int(rng.integers(40, 900))
+    for t in sb:
+        if sb[t] == "CLOSED" and t not in both:
+            amp_b[t] = int(rng.integers(40, 900))
+    tags_a = common + removed
+    tags_a = [tags_a[int(i)] for i in rng.permutation(n)]
+    tags_b = common + added
+    tags_b = [tags_b[int(i)] for i in rng.permutation(n)]
+    facts = {"A": [(t, sa[t], amp_a[t]) for t in tags_a], "B": [(t, sb[t], amp_b[t]) for t in tags_b]}
+
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "SHIFT HANDOVER")
+    hh = (y1 - y0 - 8) // 2
+    times = {"A": f"{int(rng.integers(5, 8)):02d}:00", "B": f"{int(rng.integers(13, 16)):02d}:00"}
+    kv = pick(rng, ["11KV", "6.6KV", "33KV", "415V"])
+    render = {}
+    tw = K.mono_w("XX-999X", TAG)
+    aw = K.mono_w("999A", AMP)
+    for si, s in enumerate(SHIFTS):
+        box = (x0, y0 + si * (hh + 8), x1, y0 + si * (hh + 8) + hh)
+        ix0, iy0, ix1, iy1 = K.panel(dr, box, th, f"SHIFT {s}  {times[s]}  {kv} BUS  LOAD AMPS", cap_size=TAG)
+        if si == 0:
+            lx = box[2] - 12
+            for st in ["OPEN", "CLOSED"]:
+                lx -= K.mono_w(st, 10)
+                K.draw_mono(dr, (lx, box[1] + 6), st, 10, th["header_text"])
+                dr.rectangle([lx - 14, box[1] + 7, lx - 4, box[1] + 17], fill=STATE_FILL[st], outline=(10, 10, 10))
+                lx -= 24
+        slot = (ix1 - ix0 - 20) / n
+        bus_y = iy0 + 12
+        dr.line([(ix0 + 8, bus_y), (ix1 - 8, bus_y)], fill=th["pipe"], width=5)
+        bs = int(min(28, slot * 0.5))
+        brec = []
+        for j, (t, st, amps) in enumerate(facts[s]):
+            cx = int(ix0 + 10 + (j + 0.5) * slot)
+            by0 = bus_y + 16
+            dr.line([(cx, bus_y), (cx, iy1 - 30)], fill=th["pipe"], width=3)
+            dr.polygon([(cx - 6, iy1 - 34), (cx + 6, iy1 - 34), (cx, iy1 - 24)], fill=th["pipe"])
+            b = (cx - bs // 2, by0, cx + bs // 2, by0 + bs)
+            dr.rectangle([b[0] - 2, b[1] - 2, b[2] + 2, b[3] + 2], fill=(12, 12, 14))
+            dr.rectangle(b, fill=STATE_FILL[st])
+            if st == "CLOSED":
+                dr.line([(cx, b[1] + 3), (cx, b[3] - 3)], fill=(255, 255, 255), width=2)
+            else:
+                dr.line([(cx - bs // 4, b[3] - 4), (cx + bs // 4, b[1] + 4)], fill=(255, 255, 255), width=2)
+            ty = b[3] + 8 + ((K.line_h(TAG) + 5) if cfg["stagger"] and j % 2 else 0)
+            txy = (cx - tw // 2, ty)
+            dr.rectangle([txy[0] - 2, ty - 1, txy[0] + tw + 2, ty + K.line_h(TAG)], fill=th["face"])
+            K.draw_mono(dr, txy, t, TAG, th["text"], bold=True)
+            axy = (cx - aw // 2, iy1 - 19)
+            dr.rectangle([axy[0] - 2, axy[1] - 1, axy[0] + aw + 2, axy[1] + K.line_h(AMP)], fill=th["face"])
+            K.draw_mono(dr, axy, f"{amps}A".rjust(4), AMP, th["text"], bold=True)
+            brec.append({"box": b, "tag_xy": txy, "amp_xy": axy})
+        render[s] = brec
+    img, deg = K.degrade(img, rng, d)
+    scene = {"theme": theme, "A": facts["A"], "B": facts["B"], "times": times, "render": render,
+             "degradation": deg, "deep": True, "threshold": x}
+
+    cb = _closed_both(facts)
+    ax = lambda hops: K.axes("colour+text", hops, 2 * n, True, True, deg)  # noqa: E731
+    by_abs = sorted(cb, key=lambda t: abs(cb[t]), reverse=True)
+    pre = "Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. "
+    qas = [QA("load_rose_over", pre + f"How many of them carry MORE THAN {x}A of extra load in SHIFT B compared "
+              "with SHIFT A?", "int", _answer_deep(facts, {"q": "rose_over", "x": x}),
+              params={"q": "rose_over", "x": x, "axes": ax(4)}),
+           QA("load_fell_count", pre + "How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?", "int",
+              _answer_deep(facts, {"q": "fell_closed"}), params={"q": "fell_closed", "axes": ax(3)})]
+    lc = _answer_deep(facts, {"q": "largest_change"})
+    qas.append(QA("largest_load_change", pre + "Which one has the largest change in load between the two shifts "
+                  "(an increase or a decrease, whichever is bigger in amps)?", "choice", lc,
+                  choices=options(rng, lc, by_abs[:4]), params={"q": "largest_change", "axes": ax(4)}))
+    changed = [t for t in common if sa[t] != sb[t]]
+    same = [t for t in common if sa[t] == sb[t]]
+    cands = pick(rng, changed, 3) + [pick(rng, same)]
+    cands = [cands[int(i)] for i in rng.permutation(4)]
+    qas.append(QA("not_changed_state", "All but one of these breakers switched between OPEN and CLOSED from SHIFT A "
+                  "to SHIFT B. Which one is in the SAME state in both shifts?", "choice",
+                  _answer_deep(facts, {"q": "not_changed", "cands": cands}), choices=cands,
+                  params={"q": "not_changed", "cands": cands, "axes": ax(3)}))
+    if d >= 7:
+        lr = _answer_deep(facts, {"q": "largest_rise"})
+        rises = sorted([t for t in cb if cb[t] > 0], key=lambda t: cb[t], reverse=True)
+        pool = [t for t in dict.fromkeys([by_abs[0]] + rises + by_abs) if t != lr][:3]
+        qas.append(QA("largest_load_rise", pre + "Which one shows the largest load INCREASE (in amps) from SHIFT A "
+                      "to SHIFT B?", "choice", lr, choices=options(rng, lr, pool),
+                      params={"q": "largest_rise", "axes": ax(4)}))
+        qas.append(QA("changed_state_both", "Counting only breaker tags that are shown in BOTH shifts, how many are in "
+                      "a different OPEN/CLOSED state in SHIFT B than in SHIFT A?", "int",
+                      _answer_deep(facts, {"q": "changed_both"}), params={"q": "changed_both", "axes": ax(3)}))
+        for key, qn, extra, src in [("added", "added_feeder", added[0], tags_b),
+                                    ("removed", "removed_feeder", removed[0], tags_a)]:
+            sh, other = ("B", "A") if key == "added" else ("A", "B")
+            look = [t for t in src if t != extra and sorted(t[3:6]) == sorted(extra[3:6])] + list(src)
+            look = [t for t in dict.fromkeys(look) if t != extra][:3]
+            qas.append(QA(qn, f"Exactly one breaker tag is shown in SHIFT {sh} but does not appear anywhere in "
+                          f"SHIFT {other}. Which tag is it?", "choice", _answer_deep(facts, {"q": key}),
+                          choices=options(rng, extra, look), params={"q": key, "axes": ax(2)}))
+    if any(qa.answer is None for qa in qas):
+        raise Reject("unanswerable question")
+    return Instance(image=img, scene=scene, qas=qas)
+
+
+def _measure_deep(arr, scene, bright):
+    out = {}
+    for s in SHIFTS:
+        rows, seen = [], set()
+        for b in scene["render"][s]:
+            x0, y0, x1, y1 = b["box"]
+            st = K.classify(K.patch(arr, x0 + 4, y1 - 4, 1), STATE_FILL, 100)
+            t = K.read_mono(arr, b["tag_xy"], 7, TAG, bright, bold=True, pattern="CB-999s")
+            a = K.read_mono(arr, b["amp_xy"], 4, AMP, bright, bold=True, pattern="999A")
+            if st is None or not t or len(t) < 6 or t in seen or not a or not a.endswith("A") or not a[:-1].isdigit():
+                return None
+            seen.add(t)
+            rows.append((t, st, int(a[:-1])))
         out[s] = rows
     return out
