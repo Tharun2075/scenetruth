@@ -1,6 +1,5 @@
 """The independent pixel checker (scripts/audit_pixels.py) agrees with the generator and is not lenient."""
 import json
-import subprocess
 import sys
 from pathlib import Path
 
@@ -14,9 +13,11 @@ import audit_pixels as AP  # noqa: E402
 @pytest.fixture(scope="module")
 def checked(tmp_path_factory):
     out = tmp_path_factory.mktemp("audit")
-    subprocess.run([sys.executable, "-m", "scenetruth.cli", "make", "--seed", "3", "--n", "120",
-                    "--out", str(out), "--run", "t"], check=True, cwd=ROOT, capture_output=True)
+    # audit_pixels.py checks the legacy (v1) families only; the CLI default set is now the HMI modules
+    from scenetruth.core import LEGACY_FAMILIES
+    from scenetruth.factory import make_run
     run = out / "t"
+    make_run(run, 3, 120, LEGACY_FAMILIES, log=lambda *a, **k: None)
     rows = []
     for line in open(run / "tasks.jsonl"):
         t = json.loads(line)
