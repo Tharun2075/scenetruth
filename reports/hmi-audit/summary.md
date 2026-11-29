@@ -1,14 +1,14 @@
 # HMI pixel truth audit
 
-run: out/b8-seed42  tasks: 1400  checker time: 96s
-AGREE 827  DISAGREE 0  ABSTAIN 573
+run: out/b8-seed42  tasks: 1400  checker time: 104s
+AGREE 904  DISAGREE 0  ABSTAIN 496
 
 ## Per module
 
 | group | n | agree | disagree | abstain | abstain % |
 |---|---|---|---|---|---|
 | hmi_alarm_log | 200 | 98 | 0 | 102 | 51 |
-| hmi_annunciator | 200 | 38 | 0 | 162 | 81 |
+| hmi_annunciator | 200 | 115 | 0 | 85 | 42 |
 | hmi_gauge | 200 | 117 | 0 | 83 | 42 |
 | hmi_lcd | 200 | 145 | 0 | 55 | 28 |
 | hmi_pid_count | 200 | 196 | 0 | 4 | 2 |
@@ -33,11 +33,11 @@ AGREE 827  DISAGREE 0  ABSTAIN 573
 | hmi_alarm_log:value_diff | 21 | 0 | 0 | 21 | 100 |
 | hmi_annunciator:aligned_count | 19 | 0 | 0 | 19 | 100 |
 | hmi_annunciator:busiest_panel_state | 34 | 0 | 0 | 34 | 100 |
-| hmi_annunciator:busiest_row | 40 | 6 | 0 | 34 | 85 |
-| hmi_annunciator:count_state | 30 | 17 | 0 | 13 | 43 |
+| hmi_annunciator:busiest_row | 40 | 36 | 0 | 4 | 10 |
+| hmi_annunciator:count_state | 30 | 27 | 0 | 3 | 10 |
 | hmi_annunciator:exactly_one_lit | 2 | 0 | 0 | 2 | 100 |
-| hmi_annunciator:right_neighbour | 25 | 8 | 0 | 17 | 68 |
-| hmi_annunciator:row_state_tag | 30 | 7 | 0 | 23 | 77 |
+| hmi_annunciator:right_neighbour | 25 | 25 | 0 | 0 | 0 |
+| hmi_annunciator:row_state_tag | 30 | 27 | 0 | 3 | 10 |
 | hmi_annunciator:tag_row_cross | 20 | 0 | 0 | 20 | 100 |
 | hmi_gauge:alarm_count | 69 | 28 | 0 | 41 | 59 |
 | hmi_gauge:headroom | 57 | 46 | 0 | 11 | 19 |
@@ -115,11 +115,11 @@ AGREE 827  DISAGREE 0  ABSTAIN 573
 | hmi_alarm_log:d7 | 20 | 4 | 0 | 16 | 80 |
 | hmi_alarm_log:d8 | 20 | 9 | 0 | 11 | 55 |
 | hmi_alarm_log:d9 | 20 | 7 | 0 | 13 | 65 |
-| hmi_annunciator:d1 | 25 | 18 | 0 | 7 | 28 |
-| hmi_annunciator:d2 | 25 | 15 | 0 | 10 | 40 |
-| hmi_annunciator:d3 | 25 | 3 | 0 | 22 | 88 |
-| hmi_annunciator:d4 | 25 | 2 | 0 | 23 | 92 |
-| hmi_annunciator:d5 | 25 | 0 | 0 | 25 | 100 |
+| hmi_annunciator:d1 | 25 | 24 | 0 | 1 | 4 |
+| hmi_annunciator:d2 | 25 | 23 | 0 | 2 | 8 |
+| hmi_annunciator:d3 | 25 | 25 | 0 | 0 | 0 |
+| hmi_annunciator:d4 | 25 | 25 | 0 | 0 | 0 |
+| hmi_annunciator:d5 | 25 | 18 | 0 | 7 | 28 |
 | hmi_annunciator:d6 | 25 | 0 | 0 | 25 | 100 |
 | hmi_annunciator:d7 | 25 | 0 | 0 | 25 | 100 |
 | hmi_annunciator:d8 | 25 | 0 | 0 | 25 | 100 |

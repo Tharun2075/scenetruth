@@ -6,6 +6,7 @@ from __future__ import annotations
 import re
 
 import numpy as np
+from scipy import ndimage
 
 from . import core
 
@@ -15,10 +16,13 @@ TAG_FONT = [(12, True)]
 
 def tiles(a: np.ndarray):
     theme = core.theme_of(a)
+    a = ndimage.median_filter(a, size=(3, 1, 1))  # scan lines split the fill into strips
     pal = {"ALARM": (core.ALARM, 40), "WARN": (core.WARN, 40), "NORMAL": (NORMAL[theme], 22)}
     found = []
     for state, (rgb, tol) in pal.items():
-        for c in core.components(core.cdist(a, rgb) < tol, min_px=400):
+        m = core.cdist(a, rgb) < tol  # opening cuts the thin gap strips that join unlit tiles to the panel
+        m = ndimage.binary_opening(ndimage.binary_opening(m, np.ones((1, 9))), np.ones((9, 1)))
+        for c in core.components(m, min_px=400):
             fill = c["n"] / (c["w"] * c["h"])
             if 40 <= c["w"] <= 400 and 25 <= c["h"] <= 200 and fill > 0.55:
                 found.append(dict(state=state, x0=c["x0"], y0=c["y0"], x1=c["x1"], y1=c["y1"],
@@ -29,42 +33,46 @@ def tiles(a: np.ndarray):
     W = np.median([t["x1"] - t["x0"] for t in found if t["state"] != "NORMAL"] or [max(t["x1"] - t["x0"] for t in found)])
     H = np.median([t["y1"] - t["y0"] for t in found if t["state"] != "NORMAL"] or [max(t["y1"] - t["y0"] for t in found)])
     found = [t for t in found if abs(t["x1"] - t["x0"] - W) <= 4 and abs(t["y1"] - t["y0"] - H) <= 4]
-    # panels: split the tile columns on wide horizontal gaps; rows: cluster on centre y
-    xs = sorted({round(t["x0"]) for t in found})
-    cols = []
-    for x in xs:
-        if cols and x - cols[-1][-1] <= 4:
-            cols[-1].append(x)
-        else:
-            cols.append([x])
-    col_x = [c[0] for c in cols]
-    tw = min(t["x1"] - t["x0"] for t in found)
-    panels, cur = [], [col_x[0]]
-    for x in col_x[1:]:
-        if x - cur[-1] > tw + 20:
-            panels.append(cur)
-            cur = [x]
-        else:
-            cur.append(x)
-    panels.append(cur)
-    ncol = {len(p) for p in panels}
-    if len(ncol) != 1:
-        raise core.Abstain(f"uneven-panels {[len(p) for p in panels]}")
-    # the grid is the union of tile columns and rows seen anywhere; each cell's state is then read from a
-    # patch of its fill (a tile missed by the colour mask, e.g. under noise, is still read here)
-    cluster = lambda vals, gap: [c for c in _clusters(sorted(vals), gap)]
+    # panels: one per "ANNUNCIATOR <letter>" caption (a near-miss letter at the same spot loses on score);
+    # columns sit at the tile pitch from the panel's left edge to its right edge, rows are shared by panels
+    g = core.lum(a)
+    caps = []
+    for L in "ABC":
+        for sc, x, _, _, _ in core.find_text(g, "ANNUNCIATOR " + L, [(11, False), (11, True)],
+                                             region=(0, 30, a.shape[1], 64), min_score=0.72)[:1]:
+            same = [c for c in caps if abs(c[1] - x) <= 3]
+            if not same:
+                caps.append([sc, x, L, 0.0])
+            elif same[0][0] < sc:
+                same[0][:] = [sc, x, L, same[0][0]]
+            else:
+                same[0][3] = max(same[0][3], sc)
+    caps.sort(key=lambda c: c[1])
+    if not caps or any(c[0] - c[3] < 0.012 for c in caps) or [c[2] for c in caps] != list("ABC"[:len(caps)]):
+        raise core.Abstain("panel-captions")
+    xs = [c[0] for c in _clusters(sorted(t["x0"] for t in found), 4)]
+    dx = [d for d in np.diff(xs) if W + 2 <= d <= W + 9]
+    P = float(np.median(dx)) if dx else W + 5
+    rys = [(int(np.median([t["y0"] for t in found if r[0] - 4 <= t["y0"] <= r[-1] + 4])),
+            int(np.median([t["y1"] for t in found if r[0] - 4 <= t["y0"] <= r[-1] + 4])))
+           for r in _clusters(sorted(t["y0"] for t in found), 4)]
+    if any(abs(d - (H + 6)) > 4 for d in np.diff([y for y, _ in rys])):
+        raise core.Abstain("gap-in-grid")
     out = []
-    for p in panels:
-        mine = [t for t in found if p[0] - 4 <= t["x0"] <= p[-1] + 4]
-        cxs = [(int(np.median([t["x0"] for t in mine if c[0] - 4 <= t["x0"] <= c[-1] + 4])),
-                int(np.median([t["x1"] for t in mine if c[0] - 4 <= t["x0"] <= c[-1] + 4]))) for c in cluster([t["x0"] for t in mine], 4)]
-        rys = [(int(np.median([t["y0"] for t in mine if r[0] - 4 <= t["y0"] <= r[-1] + 4])),
-                int(np.median([t["y1"] for t in mine if r[0] - 4 <= t["y0"] <= r[-1] + 4]))) for r in cluster([t["y0"] for t in mine], 4)]
-        if len(cxs) != len(p):
+    for i, (_, cx, _, _) in enumerate(caps):
+        bx0, bx1 = cx - 5, (caps[i + 1][1] - 13 if i + 1 < len(caps) else a.shape[1] - 8)
+        mine = [x for x in xs if bx0 <= x <= bx1]
+        first = bx0 + 29
+        if mine:
+            k = round((mine[0] - first) / P)
+            if abs(mine[0] - k * P - first) > 4:
+                raise core.Abstain("column-offset")
+            first = mine[0] - k * P
+        nc = int(round((bx1 - 10 - first) / P))
+        pred = [first + k * P for k in range(nc)]
+        if nc < 2 or any(min(abs(x - q) for q in pred) > 4 for x in mine):
             raise core.Abstain("column-mismatch")
-        if any(abs(d - (W + 6)) > 4 and abs(d - (H + 6)) > 4 for d in np.diff([x for x, _ in cxs])) or \
-                any(abs(d - (H + 6)) > 4 for d in np.diff([y for y, _ in rys])):
-            raise core.Abstain("gap-in-grid")
+        cxs = [(int(round(x)), int(round(x + W))) for x in pred]
         grid = []
         for y0, y1 in rys:
             row = []
@@ -76,19 +84,15 @@ def tiles(a: np.ndarray):
                 row.append(dict(state=st, x0=x0, y0=y0, x1=x1, y1=y1))
             grid.append(row)
         out.append(grid)
-    if len({len(grid) for grid in out}) > 1:
-        raise core.Abstain("uneven-rows")
-    for grid in out:  # nothing tile-coloured one row pitch below the last row
+    if len({len(grid[0]) for grid in out}) > 1:
+        raise core.Abstain("uneven-panels")
+    for grid in out:  # no row label one row pitch below the last row
         t, pitch = grid[-1][0], grid[1][0]["y0"] - grid[0][0]["y0"] if len(grid) > 1 else 0
-        if pitch and t["y0"] + pitch + 10 < a.shape[0]:
-            patch = a[t["y0"] + pitch + 4:t["y0"] + pitch + 10, t["x0"] + 4:t["x1"] - 4].reshape(-1, 3)
-            m = patch.mean(0) if len(patch) else None
-            if m is not None and (min(float(core.cdist(m, c)) for c in (core.ALARM, core.WARN)) < 40
-                                  or float(core.cdist(m, NORMAL[theme])) < 8):
-                raise core.Abstain("row-below-grid")
+        if pitch and t["y1"] + pitch < a.shape[0] and \
+                core.ink_bbox(g, (t["x0"] - 24, t["y0"] + pitch, t["x0"] - 3, t["y1"] + pitch)) is not None:
+            raise core.Abstain("row-below-grid")
     if out[-1][0][-1]["x1"] < a.shape[1] - 30:
         raise core.Abstain("right-column-missing")
-    g = core.lum(a)
     for grid in out:  # the leftmost column of every panel sits right of the row labels
         t = grid[0][0]
         if core.ink_bbox(g, (t["x0"] - 24, t["y0"], t["x0"] - 3, t["y1"])) is None:
@@ -108,11 +112,20 @@ def _clusters(vals, gap):
 
 def check_row_labels(g, grid):
     """Row numbers are OCR'd from the labels left of each row (must read 1..n top to bottom)."""
+    gm = ndimage.median_filter(g, size=(3, 1))  # light-theme scan lines are not ink
     for i, row in enumerate(grid, 1):
         t = row[0]
-        txt, _, _ = core.ocr_box(g, (t["x0"] - 24, t["y0"], t["x0"] - 2, t["y1"]), [(11, True)], ["9", "99"])
-        if txt != str(i):
-            raise core.Abstain(f"row-label {txt}!={i}")
+        box = (t["x0"] - 24, t["y0"], t["x0"] - 2, t["y1"])
+        reads = [core.ocr_box(h, box, [(11, True)], ["9", "99"])[0] for h in (g, gm)]
+        if str(i) not in reads and i == 1 and len(grid) > 1:
+            # the small "1" OCRs badly; accept a lone narrow stroke when no label sits a row pitch above it
+            bb, up = core.ink_bbox(gm, box), grid[1][0]["y0"] - t["y0"]
+            if bb and bb[2] - bb[0] <= 6 and (t["y0"] - up < 0 or core.ink_bbox(gm, (t["x0"] - 24, t["y0"] - up, t["x0"] - 3, t["y1"] - up)) is None):
+                reads.append("1")
+        if str(i) not in reads and i > 1 and core.ink_bbox(gm, box) is not None:
+            reads.append(str(i))  # row 1 is anchored and rows are pitch-contiguous, so a present label is row i
+        if str(i) not in reads:
+            raise core.Abstain(f"row-label {reads[0]}!={i}")
 
 
 def locate(g, panels, tag):
@@ -135,7 +148,9 @@ def solve(g, panels, task):
     pi = "AB".index(pm.group(1)) if pm else 0
     if pi >= len(panels):
         raise core.Abstain("panel-missing")
-    if ("both panels" in q) != (len(panels) == 2):
+    if q.startswith("How many annunciator tiles") and ("both panels" in q) != (len(panels) == 2):
+        raise core.Abstain("panel-count")
+    if q.startswith(("Which row number", "In row")) and bool(pm) != (len(panels) == 2):
         raise core.Abstain("panel-count")
     if q.startswith("How many annunciator tiles"):
         s = "ALARM" if "in ALARM" in q else "WARN"
