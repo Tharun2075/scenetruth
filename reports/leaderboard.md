@@ -1,16 +1,18 @@
 # Leaderboard
 
+Run: `out/b8-seed42` (B8 generator, seed 42, n=1400). Claude models and random: all 1400 tasks. Gemma and local (Qwen) ran offline on the subset they had cached; Gemini cache keys no longer match the B8 images and no new Gemini calls were made, so Gemini is excluded (see Skipped).
+
 Accuracy per family (n in brackets); break-point = first difficulty with accuracy < 50%.
 
 | family | claude-haiku-5-5 | claude-opus-5-5 | claude-sonnet-5-5 | gemma-4-31b-it-4bit | local | random | max spread |
 |---|---|---|---|---|---|---|---|
-| hmi_alarm_log | 80% (200); bp=- | 94% (50); bp=7 | 86% (200); bp=- | 46% (50); bp=6 | 33% (200); bp=4 | 12% (200); bp=1 | 82 pts |
-| hmi_annunciator | 98% (200); bp=- | 100% (40); bp=- | 98% (200); bp=- | 75% (40); bp=6 | 23% (200); bp=1 | 12% (200); bp=1 | 88 pts |
-| hmi_gauge | 74% (200); bp=8 | 100% (40); bp=- | 86% (200); bp=- | 52% (40); bp=5 | 20% (200); bp=1 | 6% (200); bp=1 | 94 pts |
-| hmi_lcd | 98% (200); bp=- | 100% (46); bp=- | 100% (200); bp=- | 67% (46); bp=7 | 35% (200); bp=3 | 10% (200); bp=1 | 90 pts |
-| hmi_pid_count | 83% (200); bp=10 | 100% (40); bp=- | 90% (200); bp=- | 42% (40); bp=6 | 50% (200); bp=6 | 16% (200); bp=1 | 84 pts |
-| hmi_shift_diff | 99% (200); bp=- | 100% (32); bp=- | 100% (200); bp=- | 41% (32); bp=3 | 40% (200); bp=5 | 20% (200); bp=1 | 80 pts |
-| hmi_trend | 98% (200); bp=- | 100% (32); bp=- | 99% (200); bp=- | 69% (32); bp=8 | 35% (200); bp=3 | 16% (200); bp=1 | 84 pts |
+| hmi_alarm_log | 72% (200); bp=- | 82% (200); bp=- | 78% (200); bp=- | 67% (33); bp=6 | 42% (124); bp=4 | 13% (200); bp=1 | 69 pts |
+| hmi_annunciator | 98% (200); bp=- | 100% (200); bp=- | 98% (200); bp=- | 75% (40); bp=6 | 23% (200); bp=1 | 12% (200); bp=1 | 87 pts |
+| hmi_gauge | 74% (200); bp=8 | 98% (200); bp=- | 86% (200); bp=- | 52% (40); bp=5 | 20% (200); bp=1 | 6% (200); bp=1 | 92 pts |
+| hmi_lcd | 98% (200); bp=- | 100% (200); bp=- | 100% (200); bp=- | 67% (46); bp=7 | 35% (200); bp=3 | 10% (200); bp=1 | 90 pts |
+| hmi_pid_count | 83% (200); bp=10 | 96% (200); bp=- | 90% (200); bp=- | 36% (33); bp=6 | 47% (165); bp=5 | 14% (200); bp=1 | 82 pts |
+| hmi_shift_diff | 99% (200); bp=- | 100% (200); bp=- | 100% (200); bp=- | 41% (32); bp=3 | 40% (200); bp=5 | 20% (200); bp=1 | 80 pts |
+| hmi_trend | 98% (200); bp=- | 100% (200); bp=- | 99% (200); bp=- | 69% (32); bp=8 | 35% (200); bp=3 | 16% (200); bp=1 | 84 pts |
 
 ## Accuracy by difficulty
 
@@ -18,19 +20,19 @@ Accuracy per family (n in brackets); break-point = first difficulty with accurac
 
 | model | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| claude-haiku-5-5 | 85% | 95% | 95% | 85% | 75% | 50% | 65% | 90% | 100% | 65% |
-| claude-opus-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 40% | 100% | 100% | 100% |
-| claude-sonnet-5-5 | 80% | 100% | 90% | 85% | 80% | 70% | 85% | 90% | 100% | 75% |
-| gemma-4-31b-it-4bit | 100% | 80% | 100% | 80% | 80% | 0% | 20% | 0% | 0% | 0% |
-| local | 55% | 55% | 60% | 40% | 35% | 15% | 35% | 0% | 20% | 15% |
-| random | 0% | 5% | 5% | 10% | 15% | 20% | 20% | 10% | 25% | 15% |
+| claude-haiku-5-5 | 85% | 95% | 95% | 85% | 75% | 50% | 60% | 65% | 65% | 50% |
+| claude-opus-5-5 | 85% | 100% | 95% | 85% | 80% | 75% | 80% | 80% | 75% | 65% |
+| claude-sonnet-5-5 | 80% | 100% | 90% | 85% | 80% | 70% | 70% | 80% | 60% | 65% |
+| gemma-4-31b-it-4bit | 100% | 80% | 100% | 80% | 80% | 0% | 0% | - | - | - |
+| local | 55% | 55% | 60% | 40% | 35% | 15% | 0% | - | - | - |
+| random | 0% | 5% | 5% | 10% | 15% | 20% | 20% | 15% | 35% | 5% |
 
 ### hmi_annunciator
 
 | model | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 100% | 100% | 100% | 100% | 100% | 96% | 100% | 92% |
-| claude-opus-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| claude-opus-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 96% | 100% |
 | claude-sonnet-5-5 | 100% | 100% | 100% | 100% | 100% | 92% | 100% | 96% |
 | gemma-4-31b-it-4bit | 100% | 100% | 100% | 100% | 80% | 40% | 60% | 20% |
 | local | 44% | 40% | 24% | 28% | 16% | 16% | 16% | 0% |
@@ -41,7 +43,7 @@ Accuracy per family (n in brackets); break-point = first difficulty with accurac
 | model | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 100% | 88% | 96% | 80% | 80% | 64% | 56% | 28% |
-| claude-opus-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| claude-opus-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 96% | 88% |
 | claude-sonnet-5-5 | 100% | 100% | 92% | 88% | 96% | 88% | 68% | 56% |
 | gemma-4-31b-it-4bit | 100% | 80% | 60% | 60% | 40% | 80% | 0% | 0% |
 | local | 28% | 24% | 36% | 16% | 24% | 12% | 16% | 8% |
@@ -63,11 +65,11 @@ Accuracy per family (n in brackets); break-point = first difficulty with accurac
 | model | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 80% | 55% | 65% | 30% |
-| claude-opus-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| claude-opus-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 85% | 100% | 80% |
 | claude-sonnet-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 85% | 70% | 75% | 65% |
-| gemma-4-31b-it-4bit | 100% | 100% | 50% | 50% | 100% | 25% | 0% | 0% | 0% | 0% |
-| local | 75% | 60% | 55% | 55% | 50% | 40% | 45% | 65% | 30% | 30% |
-| random | 45% | 35% | 25% | 5% | 15% | 10% | 5% | 0% | 15% | 5% |
+| gemma-4-31b-it-4bit | - | 100% | 67% | 67% | 100% | 25% | 0% | 0% | 0% | 0% |
+| local | - | 55% | 53% | 61% | 47% | 40% | 45% | 65% | 30% | 30% |
+| random | 25% | 25% | 25% | 15% | 15% | 10% | 5% | 0% | 15% | 5% |
 
 ### hmi_shift_diff
 
@@ -85,7 +87,7 @@ Accuracy per family (n in brackets); break-point = first difficulty with accurac
 | model | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | claude-haiku-5-5 | 100% | 96% | 96% | 96% | 100% | 92% | 100% | 100% |
-| claude-opus-5-5 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| claude-opus-5-5 | 100% | 100% | 100% | 96% | 100% | 100% | 100% | 100% |
 | claude-sonnet-5-5 | 100% | 100% | 100% | 100% | 100% | 96% | 100% | 96% |
 | gemma-4-31b-it-4bit | 100% | 100% | 75% | 75% | 75% | 50% | 75% | 0% |
 | local | 52% | 52% | 28% | 28% | 24% | 40% | 28% | 28% |
@@ -93,4 +95,6 @@ Accuracy per family (n in brackets); break-point = first difficulty with accurac
 
 ## Skipped / errored (excluded from accuracy)
 
-- gemini: 70 tasks
+- gemini-3.8-flash: 1400 tasks
+- gemma-4-31b-it-4bit: 1144 tasks
+- local: 111 tasks
