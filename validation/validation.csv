@@ -199,406 +199,406 @@ hmi_alarm_log-s42-01378,hmi_alarm_log,count_pri_between,2,True,True,True,3,True,
 hmi_alarm_log-s42-01385,hmi_alarm_log,value_diff,1046,True,True,True,1047,True,True,ABSTAIN,,no checker for family
 hmi_alarm_log-s42-01392,hmi_alarm_log,max_value_unack,AT-250,True,True,True,TT-955B,True,True,ABSTAIN,,no checker for family
 hmi_alarm_log-s42-01399,hmi_alarm_log,unack_nth_value,664,True,True,True,665,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00003,hmi_annunciator,count_state,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00010,hmi_annunciator,row_state_tag,ST-411A,True,True,True,AT-420,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00017,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00024,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00031,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00038,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00045,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00052,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00059,hmi_annunciator,count_state,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00066,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00073,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00080,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00087,hmi_annunciator,row_state_tag,ST-704,True,True,True,ST-770,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00094,hmi_annunciator,busiest_panel_state,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00101,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00108,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00115,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00122,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00129,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00136,hmi_annunciator,row_state_tag,AT-205,True,True,True,PT-806,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00143,hmi_annunciator,count_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00150,hmi_annunciator,aligned_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00157,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00164,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00171,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00178,hmi_annunciator,row_state_tag,TT-306B,True,True,True,TT-969,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00185,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00192,hmi_annunciator,count_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00199,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00206,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00213,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00220,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00227,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00234,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00241,hmi_annunciator,count_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00248,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00255,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00262,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00269,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00276,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00283,hmi_annunciator,count_state,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00290,hmi_annunciator,row_state_tag,TT-656C,True,True,True,FT-564A,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00297,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00304,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00311,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00318,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00325,hmi_annunciator,busiest_panel_state,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00332,hmi_annunciator,aligned_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00339,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00346,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00353,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00360,hmi_annunciator,count_state,10,True,True,True,11,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00367,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00374,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00381,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00388,hmi_annunciator,exactly_one_lit,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00395,hmi_annunciator,row_state_tag,TT-708,True,True,True,ST-408,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00402,hmi_annunciator,row_state_tag,TT-820,True,True,True,FT-733,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00409,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00416,hmi_annunciator,row_state_tag,AT-709,True,True,True,AT-562B,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00423,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00430,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00437,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00444,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00451,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00458,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00465,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00472,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00479,hmi_annunciator,row_state_tag,FT-298,True,True,True,LT-871A,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00486,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00493,hmi_annunciator,busiest_panel_state,7,True,True,True,8,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00500,hmi_annunciator,busiest_panel_state,8,True,True,True,9,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00507,hmi_annunciator,row_state_tag,AT-773C,True,True,True,FT-810,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00514,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00521,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00528,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00535,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00542,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00549,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00556,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00563,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00570,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00577,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00584,hmi_annunciator,count_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00591,hmi_annunciator,row_state_tag,FT-264B,True,True,True,AT-892A,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00598,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00605,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00612,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00619,hmi_annunciator,row_state_tag,TT-697,True,True,True,PT-367,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00626,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00633,hmi_annunciator,row_state_tag,PT-255,True,True,True,PT-418,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00640,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00647,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00654,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00661,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00668,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00675,hmi_annunciator,count_state,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00682,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00689,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00696,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00703,hmi_annunciator,busiest_row,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00710,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00717,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00724,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00731,hmi_annunciator,row_state_tag,FT-976,True,True,True,FT-317,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00738,hmi_annunciator,row_state_tag,TT-973A,True,True,True,PT-780,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00745,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00752,hmi_annunciator,row_state_tag,ST-221,True,True,True,FT-249,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00759,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00766,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00773,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00780,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00787,hmi_annunciator,count_state,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00794,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00801,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00808,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00815,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00822,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00829,hmi_annunciator,busiest_panel_state,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00836,hmi_annunciator,busiest_panel_state,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00843,hmi_annunciator,count_state,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00850,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00857,hmi_annunciator,count_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00864,hmi_annunciator,row_state_tag,ST-151A,True,True,True,PT-627B,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00871,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00878,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00885,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00892,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00899,hmi_annunciator,count_state,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00906,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00913,hmi_annunciator,row_state_tag,TT-112,True,True,True,ST-814C,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00920,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00927,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00934,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00941,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00948,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00955,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00962,hmi_annunciator,row_state_tag,TT-507,True,True,True,FT-926,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00969,hmi_annunciator,row_state_tag,ST-776,True,True,True,TT-213B,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00976,hmi_annunciator,row_state_tag,AT-663,True,True,True,AT-201,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00983,hmi_annunciator,row_state_tag,TT-924B,True,True,True,PT-311,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00990,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-00997,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01004,hmi_annunciator,exactly_one_lit,10,True,True,True,11,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01011,hmi_annunciator,row_state_tag,FT-787C,True,True,True,TT-592,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01018,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01025,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01032,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01039,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01046,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01053,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01060,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01067,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01074,hmi_annunciator,row_state_tag,TT-415B,True,True,True,LT-888A,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01081,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01088,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01095,hmi_annunciator,busiest_row,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01102,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01109,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01116,hmi_annunciator,busiest_panel_state,8,True,True,True,9,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01123,hmi_annunciator,count_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01130,hmi_annunciator,row_state_tag,TT-394,True,True,True,ST-219A,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01137,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01144,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01151,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01158,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01165,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01172,hmi_annunciator,busiest_panel_state,9,True,True,True,10,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01179,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01186,hmi_annunciator,row_state_tag,AT-882,True,True,True,ST-736,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01193,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01200,hmi_annunciator,row_state_tag,TT-472A,True,True,True,AT-428,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01207,hmi_annunciator,row_state_tag,PT-379,True,True,True,TT-971,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01214,hmi_annunciator,busiest_panel_state,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01221,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01228,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01235,hmi_annunciator,count_state,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01242,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01249,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01256,hmi_annunciator,row_state_tag,ST-167C,True,True,True,AT-848,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01263,hmi_annunciator,row_state_tag,ST-548A,True,True,True,LT-506,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01270,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01277,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01284,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01291,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01298,hmi_annunciator,count_state,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01305,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01312,hmi_annunciator,count_state,10,True,True,True,11,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01319,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01326,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01333,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01340,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01347,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01354,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01361,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01368,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01375,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01382,hmi_annunciator,busiest_panel_state,7,True,True,True,8,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01389,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_annunciator-s42-01396,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00000,hmi_gauge,highest_of_type,TT-533B,True,True,True,TT-690,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00007,hmi_gauge,headroom,27,True,True,True,28,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00014,hmi_gauge,read_value,62,True,True,True,63,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00021,hmi_gauge,read_value,36,True,True,True,39,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00028,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00035,hmi_gauge,headroom,-5,True,True,True,-4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00042,hmi_gauge,headroom,-20,True,True,True,-7,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00049,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00056,hmi_gauge,highest_of_type,FT-530A,True,True,True,FT-591A,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00063,hmi_gauge,headroom,-22,True,True,True,-9,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00070,hmi_gauge,read_value,18,True,True,True,24,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00077,hmi_gauge,headroom,11,True,True,True,14,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00084,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00091,hmi_gauge,headroom,12,True,True,True,20,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00098,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00105,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00112,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00119,hmi_gauge,headroom,37,True,True,True,38,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00126,hmi_gauge,highest_of_type,LT-266,True,True,True,LT-404,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00133,hmi_gauge,headroom,37,True,True,True,40,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00140,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00147,hmi_gauge,hi_of_highest,180,True,True,True,181,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00154,hmi_gauge,headroom,-24,True,True,True,-11,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00161,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00168,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00175,hmi_gauge,highest_of_type,TT-535,True,True,True,TT-864,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00182,hmi_gauge,read_value,49,True,True,True,57,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00189,hmi_gauge,headroom,45,True,True,True,46,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00196,hmi_gauge,highest_of_type,FT-142C,True,True,True,FT-964,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00203,hmi_gauge,headroom,17,True,True,True,25,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00210,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00217,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00224,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00231,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00238,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00245,hmi_gauge,read_value,18,True,True,True,29,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00252,hmi_gauge,headroom,103,True,True,True,111,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00259,hmi_gauge,headroom,-16,True,True,True,-15,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00266,hmi_gauge,headroom,25,True,True,True,36,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00273,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00280,hmi_gauge,headroom,28,True,True,True,29,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00287,hmi_gauge,read_value,172,True,True,True,183,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00294,hmi_gauge,highest_of_type,TT-426B,True,True,True,TT-750C,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00301,hmi_gauge,highest_of_type,LT-576,True,True,True,LT-487,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00308,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00315,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00322,hmi_gauge,headroom,8,True,True,True,14,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00329,hmi_gauge,type_alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00336,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00343,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00350,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00357,hmi_gauge,read_value,87,True,True,True,93,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00364,hmi_gauge,read_value,68,True,True,True,69,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00371,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00378,hmi_gauge,headroom,-16,True,True,True,-15,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00385,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00392,hmi_gauge,read_value,32,True,True,True,33,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00399,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00406,hmi_gauge,headroom,141,True,True,True,152,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00413,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00420,hmi_gauge,headroom,10,True,True,True,16,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00427,hmi_gauge,headroom,27,True,True,True,38,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00434,hmi_gauge,hi_of_highest,105,True,True,True,106,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00441,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00448,hmi_gauge,read_value,44,True,True,True,45,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00455,hmi_gauge,headroom,111,True,True,True,122,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00462,hmi_gauge,headroom,61,True,True,True,62,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00469,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00476,hmi_gauge,headroom,28,True,True,True,31,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00483,hmi_gauge,headroom,-8,True,True,True,-5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00490,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00497,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00504,hmi_gauge,highest_of_type,FT-277,True,True,True,FT-699,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00511,hmi_gauge,headroom,48,True,True,True,49,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00518,hmi_gauge,highest_of_type,TT-947B,True,True,True,TT-515B,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00525,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00532,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00539,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00546,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00553,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00560,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00567,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00574,hmi_gauge,read_value,41,True,True,True,49,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00581,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00588,hmi_gauge,read_value,147,True,True,True,148,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00595,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00602,hmi_gauge,headroom,-9,True,True,True,-8,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00609,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00616,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00623,hmi_gauge,headroom,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00630,hmi_gauge,highest_of_type,FT-412C,True,True,True,FT-630,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00637,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00644,hmi_gauge,headroom,65,True,True,True,66,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00651,hmi_gauge,headroom,213,True,True,True,214,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00658,hmi_gauge,headroom,31,True,True,True,32,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00665,hmi_gauge,least_headroom,PI-774,True,True,True,PI-218,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00672,hmi_gauge,highest_of_type,PT-844,True,True,True,PT-774A,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00679,hmi_gauge,highest_of_type,PT-482C,True,True,True,PT-206B,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00686,hmi_gauge,headroom,23,True,True,True,29,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00693,hmi_gauge,read_value,17,True,True,True,25,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00700,hmi_gauge,read_value,111,True,True,True,124,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00707,hmi_gauge,headroom,-25,True,True,True,-17,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00714,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00721,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00728,hmi_gauge,headroom,62,True,True,True,63,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00735,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00742,hmi_gauge,read_value,112,True,True,True,120,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00749,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00756,hmi_gauge,headroom,-25,True,True,True,-24,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00763,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00770,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00777,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00784,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00791,hmi_gauge,read_value,9,True,True,True,10,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00798,hmi_gauge,read_value,49,True,True,True,55,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00805,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00812,hmi_gauge,read_value,43,True,True,True,44,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00819,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00826,hmi_gauge,least_headroom,FT-177,True,True,True,FT-682A,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00833,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00840,hmi_gauge,headroom,22,True,True,True,23,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00847,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00854,hmi_gauge,headroom,75,True,True,True,88,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00861,hmi_gauge,read_value,17,True,True,True,18,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00868,hmi_gauge,highest_of_type,TI-111A,True,True,True,TI-689A,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00875,hmi_gauge,highest_of_type,TT-238,True,True,True,TT-737,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00882,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00889,hmi_gauge,least_headroom,TI-496,True,True,True,TI-501B,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00896,hmi_gauge,highest_of_type,PT-643C,True,True,True,PT-773,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00903,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00910,hmi_gauge,highest_of_type,LT-507,True,True,True,LT-348,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00917,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00924,hmi_gauge,read_value,4,True,True,True,10,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00931,hmi_gauge,highest_of_type,PI-881A,True,True,True,PI-751A,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00938,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00945,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00952,hmi_gauge,headroom,101,True,True,True,102,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00959,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00966,hmi_gauge,headroom,36,True,True,True,47,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00973,hmi_gauge,headroom,38,True,True,True,39,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00980,hmi_gauge,headroom,46,True,True,True,57,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00987,hmi_gauge,highest_of_type,PT-469,True,True,True,PT-718C,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-00994,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01001,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01008,hmi_gauge,read_value,59,True,True,True,67,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01015,hmi_gauge,read_value,12,True,True,True,15,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01022,hmi_gauge,highest_of_type,PT-539C,True,True,True,PT-569A,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01029,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01036,hmi_gauge,read_value,95,True,True,True,103,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01043,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01050,hmi_gauge,headroom,-18,True,True,True,-10,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01057,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01064,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01071,hmi_gauge,highest_of_type,FT-124,True,True,True,FT-966,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01078,hmi_gauge,read_value,10,True,True,True,13,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01085,hmi_gauge,read_value,43,True,True,True,51,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01092,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01099,hmi_gauge,headroom,4,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01106,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01113,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01120,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01127,hmi_gauge,headroom,-59,True,True,True,-48,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01134,hmi_gauge,read_value,41,True,True,True,49,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01141,hmi_gauge,headroom,27,True,True,True,35,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01148,hmi_gauge,headroom,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01155,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01162,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01169,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01176,hmi_gauge,headroom,7,True,True,True,10,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01183,hmi_gauge,headroom,69,True,True,True,70,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01190,hmi_gauge,read_value,33,True,True,True,34,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01197,hmi_gauge,read_value,79,True,True,True,80,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01204,hmi_gauge,headroom,-3,True,True,True,0,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01211,hmi_gauge,highest_of_type,TT-325,True,True,True,TT-107A,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01218,hmi_gauge,headroom,-7,True,True,True,-4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01225,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01232,hmi_gauge,headroom,19,True,True,True,20,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01239,hmi_gauge,headroom,-9,True,True,True,-1,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01246,hmi_gauge,read_value,34,True,True,True,47,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01253,hmi_gauge,read_value,52,True,True,True,65,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01260,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01267,hmi_gauge,headroom,-10,True,True,True,-9,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01274,hmi_gauge,headroom,8,True,True,True,11,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01281,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01288,hmi_gauge,read_value,129,True,True,True,130,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01295,hmi_gauge,highest_of_type,PT-521,True,True,True,PT-311,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01302,hmi_gauge,headroom,-21,True,True,True,-10,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01309,hmi_gauge,read_value,75,True,True,True,76,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01316,hmi_gauge,highest_of_type,TT-351,True,True,True,TT-369,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01323,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01330,hmi_gauge,headroom,-9,True,True,True,-8,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01337,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01344,hmi_gauge,highest_of_type,TI-825,True,True,True,TI-916,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01351,hmi_gauge,headroom,117,True,True,True,118,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01358,hmi_gauge,read_value,135,True,True,True,146,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01365,hmi_gauge,headroom,25,True,True,True,26,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01372,hmi_gauge,read_value,109,True,True,True,110,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01379,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01386,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_gauge-s42-01393,hmi_gauge,type_alarm_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
+hmi_annunciator-s42-00003,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00010,hmi_annunciator,row_state_tag,ST-411A,True,True,True,AT-420,True,True,AGREE,ST-411A,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00017,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00024,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,uneven-rows
+hmi_annunciator-s42-00031,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,"uneven-panels [4, 2, 1]"
+hmi_annunciator-s42-00038,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00045,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00052,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00059,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00066,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00073,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00080,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00087,hmi_annunciator,row_state_tag,ST-704,True,True,True,ST-770,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00094,hmi_annunciator,busiest_panel_state,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00101,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00108,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00115,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00122,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00129,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,"uneven-panels [2, 3]"
+hmi_annunciator-s42-00136,hmi_annunciator,row_state_tag,AT-205,True,True,True,PT-806,True,True,ABSTAIN,,"uneven-panels [3, 4]"
+hmi_annunciator-s42-00143,hmi_annunciator,count_state,6,True,True,True,7,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00150,hmi_annunciator,aligned_count,0,True,True,True,1,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00157,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00164,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00171,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-00178,hmi_annunciator,row_state_tag,TT-306B,True,True,True,TT-969,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-00185,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00192,hmi_annunciator,count_state,6,True,True,True,7,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00199,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-00206,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00213,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00220,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00227,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00234,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-00241,hmi_annunciator,count_state,6,True,True,True,7,True,True,AGREE,6,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00248,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,uneven-rows
+hmi_annunciator-s42-00255,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00262,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00269,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00276,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00283,hmi_annunciator,count_state,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00290,hmi_annunciator,row_state_tag,TT-656C,True,True,True,FT-564A,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00297,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00304,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00311,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-00318,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00325,hmi_annunciator,busiest_panel_state,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00332,hmi_annunciator,aligned_count,0,True,True,True,1,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00339,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00346,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00353,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00360,hmi_annunciator,count_state,10,True,True,True,11,True,True,AGREE,10,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00367,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,"uneven-panels [4, 3]"
+hmi_annunciator-s42-00374,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00381,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00388,hmi_annunciator,exactly_one_lit,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00395,hmi_annunciator,row_state_tag,TT-708,True,True,True,ST-408,True,True,AGREE,TT-708,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00402,hmi_annunciator,row_state_tag,TT-820,True,True,True,FT-733,True,True,AGREE,TT-820,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00409,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,"uneven-panels [2, 3]"
+hmi_annunciator-s42-00416,hmi_annunciator,row_state_tag,AT-709,True,True,True,AT-562B,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00423,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00430,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00437,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00444,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00451,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00458,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00465,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00472,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00479,hmi_annunciator,row_state_tag,FT-298,True,True,True,LT-871A,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00486,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00493,hmi_annunciator,busiest_panel_state,7,True,True,True,8,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00500,hmi_annunciator,busiest_panel_state,8,True,True,True,9,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00507,hmi_annunciator,row_state_tag,AT-773C,True,True,True,FT-810,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-00514,hmi_annunciator,count_state,8,True,True,True,9,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00521,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00528,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,"uneven-panels [2, 1, 4]"
+hmi_annunciator-s42-00535,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00542,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00549,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00556,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00563,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,AGREE,WARN,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00570,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00577,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00584,hmi_annunciator,count_state,5,True,True,True,6,True,True,AGREE,5,"{'panels': 2, 'tiles': 32}"
+hmi_annunciator-s42-00591,hmi_annunciator,row_state_tag,FT-264B,True,True,True,AT-892A,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-00598,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00605,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00612,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00619,hmi_annunciator,row_state_tag,TT-697,True,True,True,PT-367,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-00626,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00633,hmi_annunciator,row_state_tag,PT-255,True,True,True,PT-418,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00640,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,"uneven-panels [4, 3]"
+hmi_annunciator-s42-00647,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00654,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00661,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00668,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00675,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00682,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00689,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00696,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00703,hmi_annunciator,busiest_row,5,True,True,True,6,True,True,ABSTAIN,,"uneven-panels [2, 1, 1]"
+hmi_annunciator-s42-00710,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00717,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00724,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00731,hmi_annunciator,row_state_tag,FT-976,True,True,True,FT-317,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-00738,hmi_annunciator,row_state_tag,TT-973A,True,True,True,PT-780,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00745,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00752,hmi_annunciator,row_state_tag,ST-221,True,True,True,FT-249,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00759,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00766,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00773,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00780,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00787,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00794,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00801,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00808,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00815,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,no-tiles
+hmi_annunciator-s42-00822,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00829,hmi_annunciator,busiest_panel_state,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00836,hmi_annunciator,busiest_panel_state,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00843,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00850,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00857,hmi_annunciator,count_state,6,True,True,True,7,True,True,AGREE,6,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-00864,hmi_annunciator,row_state_tag,ST-151A,True,True,True,PT-627B,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00871,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,no-tiles
+hmi_annunciator-s42-00878,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00885,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00892,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00899,hmi_annunciator,count_state,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00906,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00913,hmi_annunciator,row_state_tag,TT-112,True,True,True,ST-814C,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00920,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,"uneven-panels [2, 1, 4]"
+hmi_annunciator-s42-00927,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,"uneven-panels [3, 4]"
+hmi_annunciator-s42-00934,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00941,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00948,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00955,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,AGREE,ALARM,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-00962,hmi_annunciator,row_state_tag,TT-507,True,True,True,FT-926,True,True,AGREE,TT-507,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-00969,hmi_annunciator,row_state_tag,ST-776,True,True,True,TT-213B,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-00976,hmi_annunciator,row_state_tag,AT-663,True,True,True,AT-201,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-00983,hmi_annunciator,row_state_tag,TT-924B,True,True,True,PT-311,True,True,ABSTAIN,,"uneven-panels [3, 4]"
+hmi_annunciator-s42-00990,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-00997,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01004,hmi_annunciator,exactly_one_lit,10,True,True,True,11,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01011,hmi_annunciator,row_state_tag,FT-787C,True,True,True,TT-592,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-01018,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-01025,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-01032,hmi_annunciator,count_state,9,True,True,True,10,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-01039,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-01046,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01053,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01060,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01067,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,AGREE,ALARM,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-01074,hmi_annunciator,row_state_tag,TT-415B,True,True,True,LT-888A,True,True,AGREE,TT-415B,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-01081,hmi_annunciator,count_state,8,True,True,True,9,True,True,AGREE,8,"{'panels': 2, 'tiles': 24}"
+hmi_annunciator-s42-01088,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-01095,hmi_annunciator,busiest_row,5,True,True,True,6,True,True,ABSTAIN,,"uneven-panels [2, 1, 1]"
+hmi_annunciator-s42-01102,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01109,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01116,hmi_annunciator,busiest_panel_state,8,True,True,True,9,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01123,hmi_annunciator,count_state,5,True,True,True,6,True,True,AGREE,5,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-01130,hmi_annunciator,row_state_tag,TT-394,True,True,True,ST-219A,True,True,AGREE,TT-394,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-01137,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,"uneven-panels [1, 1, 3]"
+hmi_annunciator-s42-01144,hmi_annunciator,right_neighbour,WARN,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-01151,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,"uneven-panels [2, 1, 4]"
+hmi_annunciator-s42-01158,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01165,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01172,hmi_annunciator,busiest_panel_state,9,True,True,True,10,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01179,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-01186,hmi_annunciator,row_state_tag,AT-882,True,True,True,ST-736,True,True,AGREE,AT-882,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-01193,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-01200,hmi_annunciator,row_state_tag,TT-472A,True,True,True,AT-428,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-01207,hmi_annunciator,row_state_tag,PT-379,True,True,True,TT-971,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-01214,hmi_annunciator,busiest_panel_state,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01221,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01228,hmi_annunciator,busiest_panel_state,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01235,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
+hmi_annunciator-s42-01242,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,ABSTAIN,,row-label 7!=1
+hmi_annunciator-s42-01249,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-01256,hmi_annunciator,row_state_tag,ST-167C,True,True,True,AT-848,True,True,ABSTAIN,,uneven-rows
+hmi_annunciator-s42-01263,hmi_annunciator,row_state_tag,ST-548A,True,True,True,LT-506,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-01270,hmi_annunciator,busiest_panel_state,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01277,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01284,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01291,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-01298,hmi_annunciator,count_state,5,True,True,True,6,True,True,AGREE,5,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-01305,hmi_annunciator,count_state,4,True,True,True,5,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-01312,hmi_annunciator,count_state,10,True,True,True,11,True,True,ABSTAIN,,uneven-rows
+hmi_annunciator-s42-01319,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,"uneven-panels [4, 1]"
+hmi_annunciator-s42-01326,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01333,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01340,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01347,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,row-label 9!=1
+hmi_annunciator-s42-01354,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 1, 'tiles': 20}"
+hmi_annunciator-s42-01361,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-01368,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,ABSTAIN,,row-below-grid
+hmi_annunciator-s42-01375,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
+hmi_annunciator-s42-01382,hmi_annunciator,busiest_panel_state,7,True,True,True,8,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01389,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_annunciator-s42-01396,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_gauge-s42-00000,hmi_gauge,highest_of_type,TT-533B,True,True,True,TT-690,True,True,ABSTAIN,,template
+hmi_gauge-s42-00007,hmi_gauge,headroom,27,True,True,True,28,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00014,hmi_gauge,read_value,62,True,True,True,63,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00021,hmi_gauge,read_value,36,True,True,True,39,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00028,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00035,hmi_gauge,headroom,-5,True,True,True,-4,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00042,hmi_gauge,headroom,-20,True,True,True,-7,True,True,ABSTAIN,,no-rim
+hmi_gauge-s42-00049,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
+hmi_gauge-s42-00056,hmi_gauge,highest_of_type,FT-530A,True,True,True,FT-591A,True,True,ABSTAIN,,template
+hmi_gauge-s42-00063,hmi_gauge,headroom,-22,True,True,True,-9,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00070,hmi_gauge,read_value,18,True,True,True,24,True,True,AGREE,18,"{'angle': -86.3, 'R': 80, 'max': 100}"
+hmi_gauge-s42-00077,hmi_gauge,headroom,11,True,True,True,14,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00084,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-00091,hmi_gauge,headroom,12,True,True,True,20,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00098,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
+hmi_gauge-s42-00105,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
+hmi_gauge-s42-00112,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00119,hmi_gauge,headroom,37,True,True,True,38,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00126,hmi_gauge,highest_of_type,LT-266,True,True,True,LT-404,True,True,ABSTAIN,,template
+hmi_gauge-s42-00133,hmi_gauge,headroom,37,True,True,True,40,True,True,AGREE,37,"{'angle': -119.4, 'R': 80, 'max': 50}"
+hmi_gauge-s42-00140,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00147,hmi_gauge,hi_of_highest,180,True,True,True,181,True,True,ABSTAIN,,template
+hmi_gauge-s42-00154,hmi_gauge,headroom,-24,True,True,True,-11,True,True,AGREE,-23,"{'angle': 79.3, 'R': 80, 'max': 250}"
+hmi_gauge-s42-00161,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
+hmi_gauge-s42-00168,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00175,hmi_gauge,highest_of_type,TT-535,True,True,True,TT-864,True,True,ABSTAIN,,template
+hmi_gauge-s42-00182,hmi_gauge,read_value,49,True,True,True,57,True,True,AGREE,48,"{'angle': -49.1, 'R': 80, 'max': 150}"
+hmi_gauge-s42-00189,hmi_gauge,headroom,45,True,True,True,46,True,True,ABSTAIN,,no-rim
+hmi_gauge-s42-00196,hmi_gauge,highest_of_type,FT-142C,True,True,True,FT-964,True,True,ABSTAIN,,template
+hmi_gauge-s42-00203,hmi_gauge,headroom,17,True,True,True,25,True,True,AGREE,18,"{'angle': 49.2, 'R': 80, 'max': 150}"
+hmi_gauge-s42-00210,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-00217,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
+hmi_gauge-s42-00224,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00231,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00238,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00245,hmi_gauge,read_value,18,True,True,True,29,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00252,hmi_gauge,headroom,103,True,True,True,111,True,True,AGREE,104,"{'angle': -78.6, 'R': 79, 'max': 150}"
+hmi_gauge-s42-00259,hmi_gauge,headroom,-16,True,True,True,-15,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00266,hmi_gauge,headroom,25,True,True,True,36,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00273,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
+hmi_gauge-s42-00280,hmi_gauge,headroom,28,True,True,True,29,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00287,hmi_gauge,read_value,172,True,True,True,183,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00294,hmi_gauge,highest_of_type,TT-426B,True,True,True,TT-750C,True,True,ABSTAIN,,template
+hmi_gauge-s42-00301,hmi_gauge,highest_of_type,LT-576,True,True,True,LT-487,True,True,ABSTAIN,,template
+hmi_gauge-s42-00308,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00315,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
+hmi_gauge-s42-00322,hmi_gauge,headroom,8,True,True,True,14,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00329,hmi_gauge,type_alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
+hmi_gauge-s42-00336,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00343,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00350,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00357,hmi_gauge,read_value,87,True,True,True,93,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00364,hmi_gauge,read_value,68,True,True,True,69,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00371,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-00378,hmi_gauge,headroom,-16,True,True,True,-15,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00385,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00392,hmi_gauge,read_value,32,True,True,True,33,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00399,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00406,hmi_gauge,headroom,141,True,True,True,152,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00413,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00420,hmi_gauge,headroom,10,True,True,True,16,True,True,ABSTAIN,,no-rim
+hmi_gauge-s42-00427,hmi_gauge,headroom,27,True,True,True,38,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00434,hmi_gauge,hi_of_highest,105,True,True,True,106,True,True,ABSTAIN,,template
+hmi_gauge-s42-00441,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
+hmi_gauge-s42-00448,hmi_gauge,read_value,44,True,True,True,45,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00455,hmi_gauge,headroom,111,True,True,True,122,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00462,hmi_gauge,headroom,61,True,True,True,62,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00469,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-00476,hmi_gauge,headroom,28,True,True,True,31,True,True,AGREE,28,"{'angle': -44.2, 'R': 80, 'max': 50}"
+hmi_gauge-s42-00483,hmi_gauge,headroom,-8,True,True,True,-5,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00490,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00497,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
+hmi_gauge-s42-00504,hmi_gauge,highest_of_type,FT-277,True,True,True,FT-699,True,True,ABSTAIN,,template
+hmi_gauge-s42-00511,hmi_gauge,headroom,48,True,True,True,49,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00518,hmi_gauge,highest_of_type,TT-947B,True,True,True,TT-515B,True,True,ABSTAIN,,template
+hmi_gauge-s42-00525,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-00532,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00539,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
+hmi_gauge-s42-00546,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-00553,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
+hmi_gauge-s42-00560,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00567,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00574,hmi_gauge,read_value,41,True,True,True,49,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00581,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00588,hmi_gauge,read_value,147,True,True,True,148,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00595,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
+hmi_gauge-s42-00602,hmi_gauge,headroom,-9,True,True,True,-8,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00609,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
+hmi_gauge-s42-00616,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00623,hmi_gauge,headroom,5,True,True,True,6,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00630,hmi_gauge,highest_of_type,FT-412C,True,True,True,FT-630,True,True,ABSTAIN,,template
+hmi_gauge-s42-00637,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-00644,hmi_gauge,headroom,65,True,True,True,66,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00651,hmi_gauge,headroom,213,True,True,True,214,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00658,hmi_gauge,headroom,31,True,True,True,32,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00665,hmi_gauge,least_headroom,PI-774,True,True,True,PI-218,True,True,ABSTAIN,,template
+hmi_gauge-s42-00672,hmi_gauge,highest_of_type,PT-844,True,True,True,PT-774A,True,True,ABSTAIN,,template
+hmi_gauge-s42-00679,hmi_gauge,highest_of_type,PT-482C,True,True,True,PT-206B,True,True,ABSTAIN,,template
+hmi_gauge-s42-00686,hmi_gauge,headroom,23,True,True,True,29,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00693,hmi_gauge,read_value,17,True,True,True,25,True,True,AGREE,17,"{'angle': -103.8, 'R': 80, 'max': 150}"
+hmi_gauge-s42-00700,hmi_gauge,read_value,111,True,True,True,124,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00707,hmi_gauge,headroom,-25,True,True,True,-17,True,True,AGREE,-25,"{'angle': 98.8, 'R': 80, 'max': 150}"
+hmi_gauge-s42-00714,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-00721,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
+hmi_gauge-s42-00728,hmi_gauge,headroom,62,True,True,True,63,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00735,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00742,hmi_gauge,read_value,112,True,True,True,120,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00749,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00756,hmi_gauge,headroom,-25,True,True,True,-24,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00763,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-00770,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-00777,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00784,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00791,hmi_gauge,read_value,9,True,True,True,10,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00798,hmi_gauge,read_value,49,True,True,True,55,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00805,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00812,hmi_gauge,read_value,43,True,True,True,44,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00819,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-00826,hmi_gauge,least_headroom,FT-177,True,True,True,FT-682A,True,True,ABSTAIN,,template
+hmi_gauge-s42-00833,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-00840,hmi_gauge,headroom,22,True,True,True,23,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00847,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00854,hmi_gauge,headroom,75,True,True,True,88,True,True,AGREE,75,"{'angle': 26.9, 'R': 80, 'max': 250}"
+hmi_gauge-s42-00861,hmi_gauge,read_value,17,True,True,True,18,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00868,hmi_gauge,highest_of_type,TI-111A,True,True,True,TI-689A,True,True,ABSTAIN,,template
+hmi_gauge-s42-00875,hmi_gauge,highest_of_type,TT-238,True,True,True,TT-737,True,True,ABSTAIN,,template
+hmi_gauge-s42-00882,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
+hmi_gauge-s42-00889,hmi_gauge,least_headroom,TI-496,True,True,True,TI-501B,True,True,ABSTAIN,,template
+hmi_gauge-s42-00896,hmi_gauge,highest_of_type,PT-643C,True,True,True,PT-773,True,True,ABSTAIN,,template
+hmi_gauge-s42-00903,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00910,hmi_gauge,highest_of_type,LT-507,True,True,True,LT-348,True,True,ABSTAIN,,template
+hmi_gauge-s42-00917,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00924,hmi_gauge,read_value,4,True,True,True,10,True,True,AGREE,3,"{'angle': -126.3, 'R': 79, 'max': 100}"
+hmi_gauge-s42-00931,hmi_gauge,highest_of_type,PI-881A,True,True,True,PI-751A,True,True,ABSTAIN,,template
+hmi_gauge-s42-00938,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-00945,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
+hmi_gauge-s42-00952,hmi_gauge,headroom,101,True,True,True,102,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00959,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-00966,hmi_gauge,headroom,36,True,True,True,47,True,True,AGREE,37,"{'angle': 30.5, 'R': 80, 'max': 200}"
+hmi_gauge-s42-00973,hmi_gauge,headroom,38,True,True,True,39,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-00980,hmi_gauge,headroom,46,True,True,True,57,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-00987,hmi_gauge,highest_of_type,PT-469,True,True,True,PT-718C,True,True,ABSTAIN,,template
+hmi_gauge-s42-00994,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
+hmi_gauge-s42-01001,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-01008,hmi_gauge,read_value,59,True,True,True,67,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01015,hmi_gauge,read_value,12,True,True,True,15,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01022,hmi_gauge,highest_of_type,PT-539C,True,True,True,PT-569A,True,True,ABSTAIN,,template
+hmi_gauge-s42-01029,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-01036,hmi_gauge,read_value,95,True,True,True,103,True,True,ABSTAIN,,label-unread 0.78
+hmi_gauge-s42-01043,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
+hmi_gauge-s42-01050,hmi_gauge,headroom,-18,True,True,True,-10,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01057,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
+hmi_gauge-s42-01064,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-01071,hmi_gauge,highest_of_type,FT-124,True,True,True,FT-966,True,True,ABSTAIN,,template
+hmi_gauge-s42-01078,hmi_gauge,read_value,10,True,True,True,13,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01085,hmi_gauge,read_value,43,True,True,True,51,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01092,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-01099,hmi_gauge,headroom,4,True,True,True,7,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01106,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-01113,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
+hmi_gauge-s42-01120,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-01127,hmi_gauge,headroom,-59,True,True,True,-48,True,True,AGREE,-59,"{'angle': 107.0, 'R': 80, 'max': 200}"
+hmi_gauge-s42-01134,hmi_gauge,read_value,41,True,True,True,49,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01141,hmi_gauge,headroom,27,True,True,True,35,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01148,hmi_gauge,headroom,6,True,True,True,7,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01155,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-01162,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-01169,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-01176,hmi_gauge,headroom,7,True,True,True,10,True,True,ABSTAIN,,no-rim
+hmi_gauge-s42-01183,hmi_gauge,headroom,69,True,True,True,70,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01190,hmi_gauge,read_value,33,True,True,True,34,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01197,hmi_gauge,read_value,79,True,True,True,80,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01204,hmi_gauge,headroom,-3,True,True,True,0,True,True,AGREE,-3,"{'angle': 96.9, 'R': 80, 'max': 50}"
+hmi_gauge-s42-01211,hmi_gauge,highest_of_type,TT-325,True,True,True,TT-107A,True,True,ABSTAIN,,template
+hmi_gauge-s42-01218,hmi_gauge,headroom,-7,True,True,True,-4,True,True,AGREE,-7,"{'angle': 92.2, 'R': 80, 'max': 50}"
+hmi_gauge-s42-01225,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-01232,hmi_gauge,headroom,19,True,True,True,20,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01239,hmi_gauge,headroom,-9,True,True,True,-1,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01246,hmi_gauge,read_value,34,True,True,True,47,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01253,hmi_gauge,read_value,52,True,True,True,65,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01260,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-01267,hmi_gauge,headroom,-10,True,True,True,-9,True,True,ABSTAIN,,no-rim
+hmi_gauge-s42-01274,hmi_gauge,headroom,8,True,True,True,11,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01281,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-01288,hmi_gauge,read_value,129,True,True,True,130,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01295,hmi_gauge,highest_of_type,PT-521,True,True,True,PT-311,True,True,ABSTAIN,,template
+hmi_gauge-s42-01302,hmi_gauge,headroom,-21,True,True,True,-10,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01309,hmi_gauge,read_value,75,True,True,True,76,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01316,hmi_gauge,highest_of_type,TT-351,True,True,True,TT-369,True,True,ABSTAIN,,template
+hmi_gauge-s42-01323,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-01330,hmi_gauge,headroom,-9,True,True,True,-8,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01337,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
+hmi_gauge-s42-01344,hmi_gauge,highest_of_type,TI-825,True,True,True,TI-916,True,True,ABSTAIN,,template
+hmi_gauge-s42-01351,hmi_gauge,headroom,117,True,True,True,118,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01358,hmi_gauge,read_value,135,True,True,True,146,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01365,hmi_gauge,headroom,25,True,True,True,26,True,True,ABSTAIN,,not-a-dial
+hmi_gauge-s42-01372,hmi_gauge,read_value,109,True,True,True,110,True,True,ABSTAIN,,no-hub
+hmi_gauge-s42-01379,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-01386,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
+hmi_gauge-s42-01393,hmi_gauge,type_alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
 hmi_lcd-s42-00004,hmi_lcd,manual_output,86,True,True,True,87,True,True,AGREE,86,{'loops': 2}
 hmi_lcd-s42-00011,hmi_lcd,read_pv,794,True,True,True,795,True,True,AGREE,794,{'loops': 3}
 hmi_lcd-s42-00018,hmi_lcd,manual_output,23,True,True,True,24,True,True,AGREE,23,{'loops': 4}
@@ -999,206 +999,206 @@ hmi_pid_count-s42-01374,hmi_pid_count,reachable_count,1,True,True,True,2,True,Tr
 hmi_pid_count-s42-01381,hmi_pid_count,restore_flow,XV-474A,True,True,True,XV-102,True,True,ABSTAIN,,no checker for family
 hmi_pid_count-s42-01388,hmi_pid_count,fed_despite_blocked_line,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
 hmi_pid_count-s42-01395,hmi_pid_count,vessels_lost_if_two_closed,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00005,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00012,hmi_shift_diff,changed_breaker,CB-808C,True,True,True,CB-515B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00019,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00026,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00033,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00040,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00047,hmi_shift_diff,load_change_over_abs,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00054,hmi_shift_diff,switched_on_load,1753,True,True,True,1754,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00061,hmi_shift_diff,changed_breaker,CB-490,True,True,True,CB-642B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00068,hmi_shift_diff,changed_breaker,CB-472,True,True,True,CB-682,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00075,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00082,hmi_shift_diff,changed_breaker,CB-848B,True,True,True,CB-486B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00089,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00096,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00103,hmi_shift_diff,switched_on_load,891,True,True,True,892,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00110,hmi_shift_diff,load_change_over_abs,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00117,hmi_shift_diff,changed_breaker,CB-390,True,True,True,CB-788,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00124,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00131,hmi_shift_diff,changed_breaker,CB-426,True,True,True,CB-674,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00138,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00145,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00152,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00159,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00166,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00173,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00180,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00187,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00194,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00201,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00208,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00215,hmi_shift_diff,largest_load_change,CB-430C,True,True,True,CB-197,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00222,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00229,hmi_shift_diff,opened_breaker,CB-530B,True,True,True,CB-714C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00236,hmi_shift_diff,opened_breaker,CB-472B,True,True,True,CB-436,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00243,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00250,hmi_shift_diff,opened_breaker,CB-620A,True,True,True,CB-985,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00257,hmi_shift_diff,opened_breaker,CB-107C,True,True,True,CB-312B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00264,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00271,hmi_shift_diff,changed_state_both,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00278,hmi_shift_diff,largest_load_rise,CB-876B,True,True,True,CB-807,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00285,hmi_shift_diff,opened_breaker,CB-220C,True,True,True,CB-980C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00292,hmi_shift_diff,changed_breaker,CB-174,True,True,True,CB-778B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00299,hmi_shift_diff,changed_breaker,CB-922,True,True,True,CB-746C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00306,hmi_shift_diff,opened_breaker,CB-134,True,True,True,CB-433,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00313,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00320,hmi_shift_diff,load_rose_over,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00327,hmi_shift_diff,largest_load_change,CB-194A,True,True,True,CB-610B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00334,hmi_shift_diff,net_load_total,-257,True,True,True,-256,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00341,hmi_shift_diff,changed_breaker,CB-533B,True,True,True,CB-778,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00348,hmi_shift_diff,opened_breaker,CB-750,True,True,True,CB-965,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00355,hmi_shift_diff,opened_breaker,CB-779C,True,True,True,CB-803,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00362,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00369,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00376,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00383,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00390,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00397,hmi_shift_diff,opened_breaker,CB-285C,True,True,True,CB-842,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00404,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00411,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00418,hmi_shift_diff,opened_breaker,CB-998,True,True,True,CB-721,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00425,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00432,hmi_shift_diff,not_changed_state,CB-273,True,True,True,CB-456,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00439,hmi_shift_diff,added_feeder,CB-944B,True,True,True,CB-351A,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00446,hmi_shift_diff,largest_load_change,CB-493A,True,True,True,CB-869A,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00453,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00460,hmi_shift_diff,changed_breaker,CB-889,True,True,True,CB-588,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00467,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00474,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00481,hmi_shift_diff,opened_breaker,CB-781,True,True,True,CB-946,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00488,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00495,hmi_shift_diff,not_changed_state,CB-455A,True,True,True,CB-409,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00502,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00509,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00516,hmi_shift_diff,opened_breaker,CB-529,True,True,True,CB-385,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00523,hmi_shift_diff,opened_breaker,CB-569,True,True,True,CB-564,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00530,hmi_shift_diff,opened_breaker,CB-451A,True,True,True,CB-192,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00537,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00544,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00551,hmi_shift_diff,largest_load_rise,CB-389A,True,True,True,CB-389,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00558,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00565,hmi_shift_diff,opened_breaker,CB-982,True,True,True,CB-167,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00572,hmi_shift_diff,changed_breaker,CB-411B,True,True,True,CB-556,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00579,hmi_shift_diff,opened_breaker,CB-124,True,True,True,CB-202,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00586,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00593,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00600,hmi_shift_diff,largest_load_change,CB-831,True,True,True,CB-658B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00607,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00614,hmi_shift_diff,largest_load_change,CB-918,True,True,True,CB-933C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00621,hmi_shift_diff,changed_breaker,CB-426A,True,True,True,CB-466,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00628,hmi_shift_diff,opened_breaker,CB-824,True,True,True,CB-216,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00635,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00642,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00649,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00656,hmi_shift_diff,largest_load_change,CB-920,True,True,True,CB-822,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00663,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00670,hmi_shift_diff,net_load_total,-1710,True,True,True,-1709,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00677,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00684,hmi_shift_diff,opened_breaker,CB-193,True,True,True,CB-755,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00691,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00698,hmi_shift_diff,changed_breaker,CB-437B,True,True,True,CB-575C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00705,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00712,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00719,hmi_shift_diff,removed_feeder,CB-722,True,True,True,CB-722B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00726,hmi_shift_diff,largest_load_rise,CB-716B,True,True,True,CB-617,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00733,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00740,hmi_shift_diff,opened_breaker,CB-426,True,True,True,CB-389,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00747,hmi_shift_diff,opened_breaker,CB-499,True,True,True,CB-301,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00754,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00761,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00768,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00775,hmi_shift_diff,switched_on_load,702,True,True,True,703,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00782,hmi_shift_diff,net_load_total,144,True,True,True,145,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00789,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00796,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00803,hmi_shift_diff,opened_breaker,CB-229,True,True,True,CB-105,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00810,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00817,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00824,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00831,hmi_shift_diff,largest_load_change,CB-676B,True,True,True,CB-685C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00838,hmi_shift_diff,largest_load_change,CB-450,True,True,True,CB-118,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00845,hmi_shift_diff,changed_breaker,CB-860C,True,True,True,CB-617C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00852,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00859,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00866,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00873,hmi_shift_diff,opened_breaker,CB-559A,True,True,True,CB-814,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00880,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00887,hmi_shift_diff,largest_load_change,CB-107A,True,True,True,CB-306,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00894,hmi_shift_diff,load_change_over_abs,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00901,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00908,hmi_shift_diff,changed_breaker,CB-711,True,True,True,CB-621C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00915,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00922,hmi_shift_diff,opened_breaker,CB-200C,True,True,True,CB-430C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00929,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00936,hmi_shift_diff,largest_load_change,CB-694,True,True,True,CB-724,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00943,hmi_shift_diff,largest_load_change,CB-861A,True,True,True,CB-341,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00950,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00957,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00964,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00971,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00978,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00985,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00992,hmi_shift_diff,largest_load_change,CB-462,True,True,True,CB-139C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00999,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01006,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01013,hmi_shift_diff,opened_breaker,CB-504,True,True,True,CB-536,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01020,hmi_shift_diff,changed_breaker,CB-242,True,True,True,CB-974,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01027,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01034,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01041,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01048,hmi_shift_diff,not_changed_state,CB-900,True,True,True,CB-921,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01055,hmi_shift_diff,largest_load_change,CB-410B,True,True,True,CB-282,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01062,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01069,hmi_shift_diff,opened_breaker,CB-390C,True,True,True,CB-437,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01076,hmi_shift_diff,opened_breaker,CB-859,True,True,True,CB-917,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01083,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01090,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01097,hmi_shift_diff,opened_breaker,CB-808,True,True,True,CB-705C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01104,hmi_shift_diff,largest_load_change,CB-483C,True,True,True,CB-662,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01111,hmi_shift_diff,switched_on_load,646,True,True,True,647,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01118,hmi_shift_diff,load_change_over_abs,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01125,hmi_shift_diff,opened_breaker,CB-955A,True,True,True,CB-285,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01132,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01139,hmi_shift_diff,opened_breaker,CB-150,True,True,True,CB-179,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01146,hmi_shift_diff,opened_breaker,CB-477,True,True,True,CB-576A,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01153,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01160,hmi_shift_diff,largest_load_change,CB-283C,True,True,True,CB-368A,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01167,hmi_shift_diff,largest_load_change,CB-343,True,True,True,CB-196,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01174,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01181,hmi_shift_diff,opened_breaker,CB-391,True,True,True,CB-948,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01188,hmi_shift_diff,opened_breaker,CB-733,True,True,True,CB-979B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01195,hmi_shift_diff,opened_breaker,CB-119B,True,True,True,CB-512C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01202,hmi_shift_diff,changed_breaker,CB-390,True,True,True,CB-856,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01209,hmi_shift_diff,opened_breaker,CB-465,True,True,True,CB-993A,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01216,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01223,hmi_shift_diff,added_feeder,CB-470A,True,True,True,CB-470C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01230,hmi_shift_diff,largest_load_rise,CB-504,True,True,True,CB-741,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01237,hmi_shift_diff,opened_breaker,CB-791A,True,True,True,CB-516,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01244,hmi_shift_diff,changed_breaker,CB-211C,True,True,True,CB-771,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01251,hmi_shift_diff,opened_breaker,CB-529,True,True,True,CB-482C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01258,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01265,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01272,hmi_shift_diff,load_fell_count,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01279,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01286,hmi_shift_diff,net_load_total,-1266,True,True,True,-1265,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01293,hmi_shift_diff,changed_breaker,CB-700B,True,True,True,CB-878B,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01300,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01307,hmi_shift_diff,opened_breaker,CB-757,True,True,True,CB-904A,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01314,hmi_shift_diff,opened_breaker,CB-256,True,True,True,CB-271,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01321,hmi_shift_diff,opened_breaker,CB-648C,True,True,True,CB-411,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01328,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01335,hmi_shift_diff,added_feeder,CB-247,True,True,True,CB-432,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01342,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01349,hmi_shift_diff,opened_breaker,CB-223,True,True,True,CB-548,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01356,hmi_shift_diff,changed_breaker,CB-475,True,True,True,CB-418,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01363,hmi_shift_diff,opened_breaker,CB-191,True,True,True,CB-755C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01370,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01377,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01384,hmi_shift_diff,not_changed_state,CB-248,True,True,True,CB-109C,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01391,hmi_shift_diff,added_feeder,CB-708A,True,True,True,CB-553,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-01398,hmi_shift_diff,largest_load_change,CB-504,True,True,True,CB-417B,True,True,ABSTAIN,,no checker for family
+hmi_shift_diff-s42-00005,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread AU-223
+hmi_shift_diff-s42-00012,hmi_shift_diff,changed_breaker,CB-808C,True,True,True,CB-515B,True,True,ABSTAIN,,tag-unread LL-641B
+hmi_shift_diff-s42-00019,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 6, 'changed': 1}"
+hmi_shift_diff-s42-00026,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00033,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread LM-416
+hmi_shift_diff-s42-00040,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00047,hmi_shift_diff,load_change_over_abs,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00054,hmi_shift_diff,switched_on_load,1753,True,True,True,1754,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00061,hmi_shift_diff,changed_breaker,CB-490,True,True,True,CB-642B,True,True,ABSTAIN,,tag-unread AU-252
+hmi_shift_diff-s42-00068,hmi_shift_diff,changed_breaker,CB-472,True,True,True,CB-682,True,True,ABSTAIN,,tag-unread LL-621
+hmi_shift_diff-s42-00075,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00082,hmi_shift_diff,changed_breaker,CB-848B,True,True,True,CB-486B,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-00089,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-twice CB-184
+hmi_shift_diff-s42-00096,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00103,hmi_shift_diff,switched_on_load,891,True,True,True,892,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00110,hmi_shift_diff,load_change_over_abs,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00117,hmi_shift_diff,changed_breaker,CB-390,True,True,True,CB-788,True,True,AGREE,CB-390,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00124,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00131,hmi_shift_diff,changed_breaker,CB-426,True,True,True,CB-674,True,True,AGREE,CB-426,"{'breakers': 6, 'changed': 1}"
+hmi_shift_diff-s42-00138,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 8, 'changed': 1}"
+hmi_shift_diff-s42-00145,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread LM-491
+hmi_shift_diff-s42-00152,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00159,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00166,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00173,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00180,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00187,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-00194,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LJ-212
+hmi_shift_diff-s42-00201,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00208,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00215,hmi_shift_diff,largest_load_change,CB-430C,True,True,True,CB-197,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00222,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00229,hmi_shift_diff,opened_breaker,CB-530B,True,True,True,CB-714C,True,True,ABSTAIN,,tag-unread AU-450
+hmi_shift_diff-s42-00236,hmi_shift_diff,opened_breaker,CB-472B,True,True,True,CB-436,True,True,ABSTAIN,,tag-unread LL-604
+hmi_shift_diff-s42-00243,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00250,hmi_shift_diff,opened_breaker,CB-620A,True,True,True,CB-985,True,True,ABSTAIN,,tag-unread AU-202
+hmi_shift_diff-s42-00257,hmi_shift_diff,opened_breaker,CB-107C,True,True,True,CB-312B,True,True,ABSTAIN,,tag-unread LL-161A
+hmi_shift_diff-s42-00264,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00271,hmi_shift_diff,changed_state_both,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00278,hmi_shift_diff,largest_load_rise,CB-876B,True,True,True,CB-807,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00285,hmi_shift_diff,opened_breaker,CB-220C,True,True,True,CB-980C,True,True,AGREE,CB-220C,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00292,hmi_shift_diff,changed_breaker,CB-174,True,True,True,CB-778B,True,True,AGREE,CB-174,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00299,hmi_shift_diff,changed_breaker,CB-922,True,True,True,CB-746C,True,True,AGREE,CB-922,"{'breakers': 6, 'changed': 1}"
+hmi_shift_diff-s42-00306,hmi_shift_diff,opened_breaker,CB-134,True,True,True,CB-433,True,True,ABSTAIN,,tag-unread NN-444
+hmi_shift_diff-s42-00313,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread AU-932
+hmi_shift_diff-s42-00320,hmi_shift_diff,load_rose_over,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00327,hmi_shift_diff,largest_load_change,CB-194A,True,True,True,CB-610B,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00334,hmi_shift_diff,net_load_total,-257,True,True,True,-256,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00341,hmi_shift_diff,changed_breaker,CB-533B,True,True,True,CB-778,True,True,AGREE,CB-533B,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00348,hmi_shift_diff,opened_breaker,CB-750,True,True,True,CB-965,True,True,ABSTAIN,,tag-unread AU-592
+hmi_shift_diff-s42-00355,hmi_shift_diff,opened_breaker,CB-779C,True,True,True,CB-803,True,True,ABSTAIN,,no-breakers
+hmi_shift_diff-s42-00362,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread NN-444
+hmi_shift_diff-s42-00369,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00376,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00383,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00390,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00397,hmi_shift_diff,opened_breaker,CB-285C,True,True,True,CB-842,True,True,AGREE,CB-285C,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00404,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread LL-621B
+hmi_shift_diff-s42-00411,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00418,hmi_shift_diff,opened_breaker,CB-998,True,True,True,CB-721,True,True,ABSTAIN,,tag-unread AU-012
+hmi_shift_diff-s42-00425,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread VN-499
+hmi_shift_diff-s42-00432,hmi_shift_diff,not_changed_state,CB-273,True,True,True,CB-456,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00439,hmi_shift_diff,added_feeder,CB-944B,True,True,True,CB-351A,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00446,hmi_shift_diff,largest_load_change,CB-493A,True,True,True,CB-869A,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00453,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00460,hmi_shift_diff,changed_breaker,CB-889,True,True,True,CB-588,True,True,AGREE,CB-889,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00467,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-00474,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread LM-614A
+hmi_shift_diff-s42-00481,hmi_shift_diff,opened_breaker,CB-781,True,True,True,CB-946,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00488,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00495,hmi_shift_diff,not_changed_state,CB-455A,True,True,True,CB-409,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00502,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00509,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00516,hmi_shift_diff,opened_breaker,CB-529,True,True,True,CB-385,True,True,AGREE,CB-529,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00523,hmi_shift_diff,opened_breaker,CB-569,True,True,True,CB-564,True,True,AGREE,CB-569,"{'breakers': 6, 'changed': 1}"
+hmi_shift_diff-s42-00530,hmi_shift_diff,opened_breaker,CB-451A,True,True,True,CB-192,True,True,ABSTAIN,,tag-unread LM-464A
+hmi_shift_diff-s42-00537,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LM-461
+hmi_shift_diff-s42-00544,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00551,hmi_shift_diff,largest_load_rise,CB-389A,True,True,True,CB-389,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00558,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00565,hmi_shift_diff,opened_breaker,CB-982,True,True,True,CB-167,True,True,AGREE,CB-982,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00572,hmi_shift_diff,changed_breaker,CB-411B,True,True,True,CB-556,True,True,ABSTAIN,,tag-unread AU-923
+hmi_shift_diff-s42-00579,hmi_shift_diff,opened_breaker,CB-124,True,True,True,CB-202,True,True,ABSTAIN,,tag-unread LL-842A
+hmi_shift_diff-s42-00586,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread LM-944A
+hmi_shift_diff-s42-00593,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LL-612A
+hmi_shift_diff-s42-00600,hmi_shift_diff,largest_load_change,CB-831,True,True,True,CB-658B,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00607,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00614,hmi_shift_diff,largest_load_change,CB-918,True,True,True,CB-933C,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00621,hmi_shift_diff,changed_breaker,CB-426A,True,True,True,CB-466,True,True,AGREE,CB-426A,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00628,hmi_shift_diff,opened_breaker,CB-824,True,True,True,CB-216,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00635,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00642,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00649,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-00656,hmi_shift_diff,largest_load_change,CB-920,True,True,True,CB-822,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00663,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00670,hmi_shift_diff,net_load_total,-1710,True,True,True,-1709,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00677,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00684,hmi_shift_diff,opened_breaker,CB-193,True,True,True,CB-755,True,True,ABSTAIN,,tag-unread AU-222
+hmi_shift_diff-s42-00691,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread AU-340
+hmi_shift_diff-s42-00698,hmi_shift_diff,changed_breaker,CB-437B,True,True,True,CB-575C,True,True,ABSTAIN,,tag-unread AU-220
+hmi_shift_diff-s42-00705,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-00712,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00719,hmi_shift_diff,removed_feeder,CB-722,True,True,True,CB-722B,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00726,hmi_shift_diff,largest_load_rise,CB-716B,True,True,True,CB-617,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00733,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread AU-454
+hmi_shift_diff-s42-00740,hmi_shift_diff,opened_breaker,CB-426,True,True,True,CB-389,True,True,ABSTAIN,,tag-unread AU-423
+hmi_shift_diff-s42-00747,hmi_shift_diff,opened_breaker,CB-499,True,True,True,CB-301,True,True,ABSTAIN,,tag-unread VJ-743
+hmi_shift_diff-s42-00754,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-00761,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-00768,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00775,hmi_shift_diff,switched_on_load,702,True,True,True,703,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00782,hmi_shift_diff,net_load_total,144,True,True,True,145,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00789,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00796,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread VH-073
+hmi_shift_diff-s42-00803,hmi_shift_diff,opened_breaker,CB-229,True,True,True,CB-105,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00810,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread LL-146A
+hmi_shift_diff-s42-00817,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 10, 'changed': 2}"
+hmi_shift_diff-s42-00824,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00831,hmi_shift_diff,largest_load_change,CB-676B,True,True,True,CB-685C,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00838,hmi_shift_diff,largest_load_change,CB-450,True,True,True,CB-118,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00845,hmi_shift_diff,changed_breaker,CB-860C,True,True,True,CB-617C,True,True,AGREE,CB-860C,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00852,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00859,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00866,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread LM-961
+hmi_shift_diff-s42-00873,hmi_shift_diff,opened_breaker,CB-559A,True,True,True,CB-814,True,True,ABSTAIN,,no-breakers
+hmi_shift_diff-s42-00880,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00887,hmi_shift_diff,largest_load_change,CB-107A,True,True,True,CB-306,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00894,hmi_shift_diff,load_change_over_abs,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00901,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread AU-522
+hmi_shift_diff-s42-00908,hmi_shift_diff,changed_breaker,CB-711,True,True,True,CB-621C,True,True,AGREE,CB-711,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00915,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread VJ-370
+hmi_shift_diff-s42-00922,hmi_shift_diff,opened_breaker,CB-200C,True,True,True,CB-430C,True,True,ABSTAIN,,tag-unread LL-111A
+hmi_shift_diff-s42-00929,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread LM-409A
+hmi_shift_diff-s42-00936,hmi_shift_diff,largest_load_change,CB-694,True,True,True,CB-724,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00943,hmi_shift_diff,largest_load_change,CB-861A,True,True,True,CB-341,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00950,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00957,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00964,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00971,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread VJ-743
+hmi_shift_diff-s42-00978,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread IJ-503
+hmi_shift_diff-s42-00985,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread AU-223
+hmi_shift_diff-s42-00992,hmi_shift_diff,largest_load_change,CB-462,True,True,True,CB-139C,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-00999,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01006,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01013,hmi_shift_diff,opened_breaker,CB-504,True,True,True,CB-536,True,True,ABSTAIN,,tag-unread LL-410
+hmi_shift_diff-s42-01020,hmi_shift_diff,changed_breaker,CB-242,True,True,True,CB-974,True,True,ABSTAIN,,tag-unread LL-011
+hmi_shift_diff-s42-01027,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-01034,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-01041,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread LM-499A
+hmi_shift_diff-s42-01048,hmi_shift_diff,not_changed_state,CB-900,True,True,True,CB-921,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01055,hmi_shift_diff,largest_load_change,CB-410B,True,True,True,CB-282,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01062,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01069,hmi_shift_diff,opened_breaker,CB-390C,True,True,True,CB-437,True,True,ABSTAIN,,tag-unread LL-861
+hmi_shift_diff-s42-01076,hmi_shift_diff,opened_breaker,CB-859,True,True,True,CB-917,True,True,AGREE,CB-859,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-01083,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 6, 'changed': 2}"
+hmi_shift_diff-s42-01090,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread TW-777
+hmi_shift_diff-s42-01097,hmi_shift_diff,opened_breaker,CB-808,True,True,True,CB-705C,True,True,ABSTAIN,,tag-unread LL-421B
+hmi_shift_diff-s42-01104,hmi_shift_diff,largest_load_change,CB-483C,True,True,True,CB-662,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01111,hmi_shift_diff,switched_on_load,646,True,True,True,647,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01118,hmi_shift_diff,load_change_over_abs,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01125,hmi_shift_diff,opened_breaker,CB-955A,True,True,True,CB-285,True,True,ABSTAIN,,tag-unread LL-604A
+hmi_shift_diff-s42-01132,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01139,hmi_shift_diff,opened_breaker,CB-150,True,True,True,CB-179,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01146,hmi_shift_diff,opened_breaker,CB-477,True,True,True,CB-576A,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01153,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread LM-441A
+hmi_shift_diff-s42-01160,hmi_shift_diff,largest_load_change,CB-283C,True,True,True,CB-368A,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01167,hmi_shift_diff,largest_load_change,CB-343,True,True,True,CB-196,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01174,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01181,hmi_shift_diff,opened_breaker,CB-391,True,True,True,CB-948,True,True,ABSTAIN,,tag-unread LL-641A
+hmi_shift_diff-s42-01188,hmi_shift_diff,opened_breaker,CB-733,True,True,True,CB-979B,True,True,ABSTAIN,,tag-unread AU-222
+hmi_shift_diff-s42-01195,hmi_shift_diff,opened_breaker,CB-119B,True,True,True,CB-512C,True,True,ABSTAIN,,tag-unread VH-774
+hmi_shift_diff-s42-01202,hmi_shift_diff,changed_breaker,CB-390,True,True,True,CB-856,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-01209,hmi_shift_diff,opened_breaker,CB-465,True,True,True,CB-993A,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-01216,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01223,hmi_shift_diff,added_feeder,CB-470A,True,True,True,CB-470C,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01230,hmi_shift_diff,largest_load_rise,CB-504,True,True,True,CB-741,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01237,hmi_shift_diff,opened_breaker,CB-791A,True,True,True,CB-516,True,True,ABSTAIN,,tag-unread LL-691
+hmi_shift_diff-s42-01244,hmi_shift_diff,changed_breaker,CB-211C,True,True,True,CB-771,True,True,AGREE,CB-211C,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-01251,hmi_shift_diff,opened_breaker,CB-529,True,True,True,CB-482C,True,True,ABSTAIN,,tag-unread AU-240
+hmi_shift_diff-s42-01258,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread LM-616
+hmi_shift_diff-s42-01265,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 10, 'changed': 3}"
+hmi_shift_diff-s42-01272,hmi_shift_diff,load_fell_count,0,True,True,True,1,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01279,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01286,hmi_shift_diff,net_load_total,-1266,True,True,True,-1265,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01293,hmi_shift_diff,changed_breaker,CB-700B,True,True,True,CB-878B,True,True,ABSTAIN,,tag-unread LL-186
+hmi_shift_diff-s42-01300,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread TW-773
+hmi_shift_diff-s42-01307,hmi_shift_diff,opened_breaker,CB-757,True,True,True,CB-904A,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01314,hmi_shift_diff,opened_breaker,CB-256,True,True,True,CB-271,True,True,ABSTAIN,,tag-unread LM-641
+hmi_shift_diff-s42-01321,hmi_shift_diff,opened_breaker,CB-648C,True,True,True,CB-411,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-01328,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01335,hmi_shift_diff,added_feeder,CB-247,True,True,True,CB-432,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01342,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01349,hmi_shift_diff,opened_breaker,CB-223,True,True,True,CB-548,True,True,AGREE,CB-223,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-01356,hmi_shift_diff,changed_breaker,CB-475,True,True,True,CB-418,True,True,ABSTAIN,,tag-unread AU-222
+hmi_shift_diff-s42-01363,hmi_shift_diff,opened_breaker,CB-191,True,True,True,CB-755C,True,True,ABSTAIN,,panel-split
+hmi_shift_diff-s42-01370,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01377,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01384,hmi_shift_diff,not_changed_state,CB-248,True,True,True,CB-109C,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01391,hmi_shift_diff,added_feeder,CB-708A,True,True,True,CB-553,True,True,ABSTAIN,,deep-screen
+hmi_shift_diff-s42-01398,hmi_shift_diff,largest_load_change,CB-504,True,True,True,CB-417B,True,True,ABSTAIN,,deep-screen
 hmi_trend-s42-00001,hmi_trend,highest_at,LT-992,True,True,True,LT-289A,True,True,ABSTAIN,,no checker for family
 hmi_trend-s42-00008,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
 hmi_trend-s42-00015,hmi_trend,highest_at,LT-123,True,True,True,LT-839,True,True,ABSTAIN,,no checker for family
