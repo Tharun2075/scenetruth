@@ -86,11 +86,11 @@ def generate(rng: np.random.Generator, d: int) -> Instance:
     qas.append(QA("count", "The right picture was made from the left one with a few edits. How many differences "
                   "are there?", "int", answer(facts, p), params=p))
     p = {"t": "added"}
-    qas.append(QA("added", "Does the right picture contain an object that is missing from the left picture? "
-                  "Answer yes or no.", "choice", answer(facts, p), ["yes", "no"], params=p))
+    qas.append(QA("added", "Does the right picture contain an object that is not in the left picture at all (ignore objects that "
+                  "only changed colour, size or shape)? Answer yes or no.", "choice", answer(facts, p), ["yes", "no"], params=p))
     p = {"t": "removed"}
-    qas.append(QA("removed", "Was an object removed in the right picture (present on the left, gone on the right)? "
-                  "Answer yes or no.", "choice", answer(facts, p), ["yes", "no"], params=p))
+    qas.append(QA("removed", "Is there an object in the left picture that is not in the right picture at all (ignore objects that "
+                  "only changed colour, size or shape)? Answer yes or no.", "choice", answer(facts, p), ["yes", "no"], params=p))
     if k == 1 and min(abs(ed[0]["x"] - P / 2), abs(ed[0]["y"] - P / 2)) >= QUAD_MARGIN:
         p = {"t": "quadrant"}
         qas.append(QA("quadrant", "There is exactly one difference between the pictures. In which quadrant of the "

@@ -8,7 +8,7 @@ from typing import List, Optional
 
 import typer
 
-from .core import FAMILIES
+from .core import MAX_DIFFICULTY, resolve_families
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help="Verifiable visual reasoning tasks.")
 report_app = typer.Typer(no_args_is_help=True, help="Run reports.")
@@ -22,17 +22,18 @@ def _run_dir(out: str, run: Optional[str], seed: int) -> Path:
 @app.command()
 def make(seed: int = typer.Option(42, help="master seed"),
          n: int = typer.Option(80, help="number of tasks"),
-         families: str = typer.Option(",".join(FAMILIES), help="comma-separated families"),
-         difficulty: Optional[int] = typer.Option(None, min=1, max=5, help="fix difficulty (default: cycle 1-5)"),
+         families: str = typer.Option("hmi", help="legacy | hmi | all | comma-separated family names"),
+         difficulty: Optional[int] = typer.Option(None, min=1, max=MAX_DIFFICULTY,
+                                                  help="fix difficulty (default: cycle 1..MAX_DIFFICULTY)"),
          out: str = typer.Option("out", help="output root"),
          run: Optional[str] = typer.Option(None, help="run name (default seed<seed>)")):
     """Generate tasks into out/<run>/ (images/, tasks.jsonl, manifest.sqlite)."""
     from .factory import make_run
 
-    fams = [f.strip() for f in families.split(",") if f.strip()]
-    bad = [f for f in fams if f not in FAMILIES]
-    if bad:
-        raise typer.BadParameter(f"unknown families {bad}; choose from {FAMILIES}")
+    try:
+        fams = resolve_families(families)
+    except ValueError as e:
+        raise typer.BadParameter(str(e))
     d = _run_dir(out, run, seed)
     s = make_run(d, seed, n, fams, difficulty, log=typer.echo)
     typer.echo(f"wrote {s['tasks']} tasks to {d} ({s['rejected_candidates']} candidate scenes rejected by the gate)")

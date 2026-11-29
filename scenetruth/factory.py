@@ -79,12 +79,16 @@ def build(family: str, seed: int, index: int, difficulty: int) -> Built:
 
 
 def plan(n: int, families: list[str] | None = None, difficulty: int | None = None):
-    """(family, index, difficulty) for n tasks: families round-robin, difficulties cycle 1..5."""
+    """(family, index, difficulty) for n tasks: families round-robin, difficulties cycle 1..top of each
+    family's dial (legacy 5, HMI MAX_DIFFICULTY); a fixed difficulty is capped at the family's top."""
+    from .families import max_difficulty
     fams = families or FAMILIES
+    top = {f: max_difficulty(f) for f in fams}
     out = []
     for i in range(n):
-        d = difficulty or 1 + (i // len(fams)) % 5
-        out.append((fams[i % len(fams)], i, d))
+        f = fams[i % len(fams)]
+        d = min(difficulty, top[f]) if difficulty else 1 + (i // len(fams)) % top[f]
+        out.append((f, i, d))
     return out
 
 

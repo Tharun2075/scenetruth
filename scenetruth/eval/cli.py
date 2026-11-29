@@ -10,7 +10,7 @@ from .breakpoints import write_reports
 from .demo import run_demo
 from .runner import load_tasks, run_eval
 from .search import run_search
-from ..core import FAMILIES
+from ..core import resolve_families
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -33,7 +33,8 @@ def main(argv: list[str] | None = None) -> int:
                    help="local = cached/local VLM; random = keyless baseline (Docker)")
     b = sub.add_parser("breaksearch", help="binary-search the difficulty break-point")
     b.add_argument("--models", default="random")
-    b.add_argument("--families", default=",".join(FAMILIES))
+    b.add_argument("--sweep", default="", help="comma list of levels to probe in full besides the binary search")
+    b.add_argument("--families", default="hmi", help="legacy | hmi | all | comma list")
     b.add_argument("--k", type=int, default=20, help="fresh tasks per probe")
     b.add_argument("--out", default="out/breaksearch")
     b.add_argument("--cache", default="out/cache")
@@ -41,7 +42,8 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     if a.cmd == "breaksearch":
         ads = make_adapters(a.models.split(","))
-        res = run_search(ads, a.families.split(","), a.out, a.cache, k=a.k, offline=a.offline)
+        res = run_search(ads, resolve_families(a.families), a.out, a.cache, k=a.k, offline=a.offline,
+                         sweep=[int(x) for x in a.sweep.split(",") if x])
         for r in res:
             print(f"{r['model']:24s} {r['family']:9s} bp={r['breakpoint']} {r['probes']}")
         for ad in ads:

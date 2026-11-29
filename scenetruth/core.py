@@ -28,6 +28,20 @@ HMI_FAMILIES = ["hmi_gauge", "hmi_trend", "hmi_pid_count", "hmi_annunciator", "h
 # Order is part of the seed derivation (rng_for): append only, never reorder.
 ALL_FAMILIES = LEGACY_FAMILIES + HMI_FAMILIES
 FAMILIES = list(HMI_FAMILIES)
+MAX_DIFFICULTY = 8  # difficulty dial 1..MAX_DIFFICULTY (HMI modules define every level)
+FAMILY_SETS = {"legacy": LEGACY_FAMILIES, "hmi": HMI_FAMILIES, "all": ALL_FAMILIES}
+
+
+def resolve_families(spec: str) -> list:
+    """'legacy' | 'hmi' | 'all' | comma list of family names -> list of names (ValueError on unknown)."""
+    out = []
+    for part in [x.strip() for x in spec.split(",") if x.strip()]:
+        for f in FAMILY_SETS.get(part, [part]):
+            if f not in ALL_FAMILIES:
+                raise ValueError(f"unknown family {f!r}; choose legacy|hmi|all or from {ALL_FAMILIES}")
+            if f not in out:
+                out.append(f)
+    return out
 
 # Flat, well-separated colours (min pairwise RGB distance > 90) so pixel-level
 # re-derivation can classify them even with the difficulty-5 noise (|n| <= 18).

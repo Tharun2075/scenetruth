@@ -19,6 +19,12 @@ def get(name: str):
     return import_module(f"{__name__}.{name}")
 
 
+def max_difficulty(name: str) -> int:
+    """Top of a family's difficulty dial: max(LEVELS) for HMI modules, 5 for the legacy families."""
+    levels = getattr(get(name), "LEVELS", None)
+    return max(levels) if isinstance(levels, dict) else 5
+
+
 def agrees(qa, measured) -> bool:
     if measured is None:
         return False

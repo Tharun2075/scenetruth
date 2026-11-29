@@ -5,6 +5,19 @@ from collections import defaultdict
 from pathlib import Path
 
 
+# Fixed colour per model family so every chart and every run uses the same legend colours.
+MODEL_COLOURS = [("random", "#9e9e9e"), ("haiku", "#1f77b4"), ("sonnet", "#ff7f0e"), ("opus", "#d62728"),
+                 ("qwen", "#2ca02c"), ("gemma", "#9467bd"), ("gemini", "#17becf"), ("oracle", "#000000")]
+
+
+def model_colour(model: str, i: int = 0) -> str:
+    low = model.lower()
+    for key, c in MODEL_COLOURS:
+        if key in low:
+            return c
+    return f"C{(i + 5) % 10}"
+
+
 def accuracy_table(rows: list[dict]) -> dict:
     """{family: {model: {difficulty: (n_correct, n)}}}; skipped/error rows are excluded."""
     t: dict = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: [0, 0])))
@@ -55,7 +68,7 @@ def plot_breakpoints(rows: list[dict], path: str | Path) -> None:
     for ax in axes.flat[len(fams):]:
         ax.axis("off")
     all_models = sorted({m for f in t.values() for m in f})
-    color = {m: f"C{i % 10}" for i, m in enumerate(all_models)}  # same colour in every panel
+    color = {m: model_colour(m, i) for i, m in enumerate(all_models)}  # fixed colour per model, every chart
     for ax, fam in zip(axes.flat, fams):
         for model, bd in sorted(t[fam].items()):
             ds = sorted(bd)
