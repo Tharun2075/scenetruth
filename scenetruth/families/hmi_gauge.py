@@ -97,7 +97,7 @@ def _draw_seg(d, th, theme, inner, v, mx, hi, rng):
     ww = int(n * K.digit_w(h) + 0.3 * h)
     org, win = K.seg_window(d, ((x0 + x1) // 2 - ww // 2, y0 + int((y1 - y0) * 0.16)), th, n, h)
     K.draw_7seg(d, org, str(v).rjust(n), h, SEG[int(rng.integers(len(SEG)))], th["well"])
-    size = 12
+    size = 16
     hx, hy = (x0 + x1) // 2 - K.mono_w("HI 000", size) // 2, win[3] + 12
     K.draw_mono(d, (hx, hy), f"HI {hi:>3}", size, K.ALARM if theme == "light" else (255, 96, 80), bold=True)
     return {"org": org, "n": n, "h": h, "hi_xy": (hx, hy), "size": size}
