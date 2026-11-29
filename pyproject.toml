@@ -1,0 +1,35 @@
+[project]
+name = "scenetruth"
+version = "0.1.0"
+description = "Procedural visual task factory: synthetic images + questions with ground truth by construction, independently re-derived."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy==2.4.6",
+    "pillow==13.0.0",
+    "matplotlib==3.11.2",
+    "scipy==1.17.1",
+    "imagehash==4.3.2",
+    "pywavelets==1.9.0",
+    "typer==0.29.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+scenetruth = "scenetruth.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["scenetruth*"]
+
+[tool.setuptools.package-data]
+scenetruth = ["assets/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
