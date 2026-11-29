@@ -1,6 +1,6 @@
 # Leaderboard
 
-Run: `out/b8-seed42` (B8 generator, seed 42, n=1400). Claude models and random: all 1400 tasks. Gemma and local (Qwen) ran offline on the subset they had cached; Gemini cache keys no longer match the B8 images and no new Gemini calls were made, so Gemini is excluded (see Skipped).
+Run: `hmi-seed42 (seed 42, n 1400, 7 HMI modules x 200 tasks)`, rendered by `scripts/report.py` from `results/hmi-seed42/`. Exact decimals and Wilson intervals: `RESULTS.md`. Partial runs (fewer than 200 scored per module) are not comparable with complete ones.
 
 Accuracy per family (n in brackets); break-point = first difficulty with accuracy < 50%.
 

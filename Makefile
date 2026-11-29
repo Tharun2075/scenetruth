@@ -1,12 +1,15 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python)
 IMAGE ?= scenetruth:latest
-.PHONY: install test validate determinism demo-data demo hashes docker-build docker-demo docker-t4 clean
+.PHONY: install test report validate determinism demo-data demo hashes docker-build docker-demo docker-t4 clean
 install:
 	uv venv --python 3.11 .venv || true
 	uv pip install --python $(PY) -e '.[dev]'
 test:
 	$(PY) -m pytest -q
-VRUN ?= out/b8-seed42
+VRUN ?= out/hmi-seed42
+# re-render every published number from the stored canonical run (no API key)
+report:
+	$(PY) scripts/report.py
 validate:
 	test -f $(VRUN)/run.json || $(PY) -m scenetruth.cli make --seed 42 --n 1400 --families hmi --out $(dir $(VRUN)) --run $(notdir $(VRUN))
 	$(PY) -m scenetruth.cli validate --run $(VRUN) --out validation

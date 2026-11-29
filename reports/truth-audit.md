@@ -54,8 +54,8 @@ for scenes whose other edits are themselves additions/removals.
 Model API: upper bound 5.70 USD (priced at 15 / 75 USD per MTok in/out, at or above the real price),
 first run 3.80 + reblind 1.46 + rejudge 0.44. Cap 10 USD.
 
-## B7: HMI modules (seed 42, n 1400)
-Set: `out/b7-seed42` (7 HMI modules x 200 tasks, d1-d10).
+## HMI modules v1 (seed 42, n 1400)
+Set: HMI v1 (7 HMI modules x 200 tasks, d1-d10).
 - Model audit (claude-opus-5-5, `scripts/audit_hmi.py`): 140 tasks, 20 per module, stratified over
   template x difficulty. Blind agree 136/140, judge yes 139/140; every miss was opened and ruled by hand:
   **140/140 ground truths correct**, no generator fix needed.

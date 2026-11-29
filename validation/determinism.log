@@ -4,7 +4,7 @@ run2 tasks=1400 png_sha256=1e1b0b2365a9489ac52fc404f7a7687b61fec0407b691ea2512fe
 run3 tasks=1400 png_sha256=1e1b0b2365a9489ac52fc404f7a7687b61fec0407b691ea2512fee0b6ae630a2 pixels_sha256=65e0116d205b2fe32076cc0cb57108eb42d42ba5d2e74482cfacbaf2425c8be8 qa_sha256=f540e25dff17116818e1577766f1f633712b47ac4c14feab995d732ecdd9e4c2
 build_secs=171 (runs in parallel)
 verdict tasks=IDENTICAL png=IDENTICAL pixels=IDENTICAL qa=IDENTICAL
-note Mac vs Docker (python:3.11.11-slim, B7, seed 42 n 1400; see reports/repeatability.md):
+note Mac vs Docker (python:3.11.11-slim, HMI v1, seed 42 n 1400; see reports/repeatability.md):
 note   decoded pixels 1400/1400 and question/answer/choices 1400/1400 identical;
 note   PNG bytes differ only because the system zlib (zlib-ng on Mac, zlib 1.2.13 on Debian)
 note   compresses the same pixels differently, so cross-machine checks use pixels_sha256.

@@ -65,7 +65,7 @@ def main() -> int:
     lines.append(f"build_secs={time.time() - t0:.0f} (runs in parallel)")
     same = {k: len({r[k] for r in res}) == 1 for k in ("tasks", "png", "pixels", "qa")}
     lines.append("verdict " + " ".join(f"{k}={'IDENTICAL' if v else 'DIFFERENT'}" for k, v in same.items()))
-    lines += ["note Mac vs Docker (python:3.11.11-slim, B7, seed 42 n 1400; see reports/repeatability.md):",
+    lines += ["note Mac vs Docker (python:3.11.11-slim, HMI v1, seed 42 n 1400; see reports/repeatability.md):",
               "note   decoded pixels 1400/1400 and question/answer/choices 1400/1400 identical;",
               "note   PNG bytes differ only because the system zlib (zlib-ng on Mac, zlib 1.2.13 on Debian)",
               "note   compresses the same pixels differently, so cross-machine checks use pixels_sha256."]

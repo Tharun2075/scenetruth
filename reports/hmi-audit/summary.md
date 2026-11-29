@@ -1,6 +1,6 @@
 # HMI pixel truth audit
 
-run: out/b7-seed42  tasks: 1400  checker time: 78s
+run: HMI set v1 (seed 42)  tasks: 1400  checker time: 78s
 AGREE 29  DISAGREE 0  ABSTAIN 1371
 
 ## Per module
