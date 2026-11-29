@@ -76,15 +76,29 @@ def main() -> None:
     ap.add_argument("out")
     ap.add_argument("--per-family", type=int, default=25)
     ap.add_argument("--cap", type=float, default=10.0)
+    ap.add_argument("--reblind", help="model.jsonl from a first run: re-ask blind answers that came back empty "
+                    "or disagreeing, with room to think and a fixed 'ANSWER:' line; writes to <out>")
+    ap.add_argument("--rejudge", help="model.jsonl from a first run: re-ask judge replies that came back empty, "
+                    "with room to think; writes to <out>")
+    ap.add_argument("--spent", type=float, default=0.0, help="spend already used by earlier runs")
     a = ap.parse_args()
     run = Path(a.run_dir)
     tasks = [json.loads(x) for x in open(run / "tasks.jsonl")]
     sample = stratified(tasks, a.per_family)
+    if a.rejudge:
+        first = {json.loads(x)["task_id"]: json.loads(x) for x in open(a.rejudge)}
+        sample = [t for t in sample if t["task_id"] in first and not first[t["task_id"]]["verdict"].strip()]
+    elif a.reblind:
+        from audit_report import parse_blind
+        from audit_pixels import agrees
+        first = {json.loads(x)["task_id"]: json.loads(x) for x in open(a.reblind)}
+        sample = [t for t in sample if t["task_id"] in first
+                  and not agrees(t["answer"], parse_blind(first[t["task_id"]]["blind"], t), t)]
     done = set()
     if Path(a.out).exists():
         done = {json.loads(x)["task_id"] for x in open(a.out)}
     client = anthropic.Anthropic()
-    spent = 0.0
+    spent = a.spent
     with open(a.out, "a") as f:
         for i, t in enumerate(sample):
             if t["task_id"] in done:
@@ -93,8 +107,19 @@ def main() -> None:
                 print(f"stopping at spend {spent:.2f} USD (cap {a.cap})", flush=True)
                 break
             img = base64.b64encode((run / t["image_path"]).read_bytes()).decode()
-            blind, i1, o1 = call(client, img, ask_text(t), 64)
-            verdict, i2, o2 = call(client, img, judge_text(t), 200)
+            if a.rejudge:
+                blind, i1, o1 = first[t["task_id"]]["blind"], 0, 0
+                verdict, i2, o2 = call(client, img, judge_text(t), 1500)
+            elif a.reblind:
+                txt, i1, o1 = call(client, img, t["question"] + (
+                    "\nOptions: " + ", ".join(map(str, t["choices"])) if t.get("choices") else "")
+                    + "\nWork it out briefly, then end with one line 'ANSWER: <answer>'.", 1500)
+                hits = [ln for ln in txt.splitlines() if ln.strip().upper().startswith("ANSWER:")]
+                blind = hits[-1].split(":", 1)[1].strip() if hits else txt[-80:]
+                verdict, i2, o2 = first[t["task_id"]]["verdict"], 0, 0
+            else:
+                blind, i1, o1 = call(client, img, ask_text(t), 64)
+                verdict, i2, o2 = call(client, img, judge_text(t), 200)
             cost = ((i1 + i2) * PRICE_IN + (o1 + o2) * PRICE_OUT) / 1e6
             spent += cost
             f.write(json.dumps({"task_id": t["task_id"], "family": t["family"], "template": t["meta"]["params"]["t"],

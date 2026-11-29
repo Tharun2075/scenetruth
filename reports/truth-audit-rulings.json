@@ -1,0 +1,26 @@
+{
+ "spotdiff-s7-00174": {
+  "verdict": "checker error, ours correct",
+  "note": "first checker version said 'yes' (added); PNG shows the yellow circle grew small->large, a size change, so 'no' is right; checker fixed (added threshold 0.02)"
+ },
+ "spotdiff-s7-00310": {
+  "verdict": "checker error, ours correct",
+  "note": "first checker version counted 6 edits; PNG shows orange square->circle, blue triangle removed, cyan triangle added = 3; the shape change had split into slivers; checker fixed (group edits per object footprint)"
+ },
+ "spotdiff-s7-00046": {
+  "verdict": "ambiguous question",
+  "note": "AMBIGUOUS QUESTION: 'Does the right picture contain an object that is missing from the left picture?' - ours 'no' treats the large circle red->brown as a change, but read literally the right picture does hold an object (that colour/size) absent from the left; model blind=(empty, re-asked), judge=no (said AMBIGUOUS). Pixels and answer key agree with the generator's intent."
+ },
+ "spotdiff-s7-00094": {
+  "verdict": "ambiguous question",
+  "note": "AMBIGUOUS QUESTION: 'Does the right picture contain an object that is missing from the left picture?' - ours 'no' treats the circle yellow->purple and the red diamond shrinking as a change, but read literally the right picture does hold an object (that colour/size) absent from the left; model blind=yes, judge=no. Pixels and answer key agree with the generator's intent."
+ },
+ "spotdiff-s7-00142": {
+  "verdict": "ambiguous question",
+  "note": "AMBIGUOUS QUESTION: 'Does the right picture contain an object that is missing from the left picture?' - ours 'no' treats the small diamond purple->brown and the large triangle brown->yellow as a change, but read literally the right picture does hold an object (that colour/size) absent from the left; model blind=yes, judge=yes. Pixels and answer key agree with the generator's intent."
+ },
+ "spotdiff-s7-00190": {
+  "verdict": "ambiguous question",
+  "note": "AMBIGUOUS QUESTION: 'Does the right picture contain an object that is missing from the left picture?' - ours 'no' treats the cyan square growing and the blue square turning yellow as a change, but read literally the right picture does hold an object (that colour/size) absent from the left; model blind=yes, judge=yes. Pixels and answer key agree with the generator's intent."
+ }
+}
