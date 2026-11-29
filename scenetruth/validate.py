@@ -30,10 +30,10 @@ from .store import Store
 ROOT = Path(__file__).resolve().parents[1]
 
 CANNOT_READ = {  # top abstain reasons per checker on the seed-42 run (scripts/audit_hmi.py verdicts.csv)
-    "alarm_log": "LIVE VALUES readout tags and 7-segment wells under degradation (tag-length, well-unread, "
-                 "no-wells), lists with a missed row (gap-in-list); value templates abstain most",
-    "annunciator": "d>=6 screens with three panels and pop-ups (deep-screen, 75); a tile missed after "
-                   "degradation (gap-in-grid, no-tiles) or an unclear lamp colour (cell-colour)",
+    "alarm_log": "LIVE VALUES readout tags cut or not matched to a well under degradation (tag-length 9, "
+                 "tag-not-in-live 6), wells missed after a smear (wells-missed 4); 36 of 200",
+    "annunciator": "d>=6 three-panel screens whose tile rows cannot be spaced (deep-row-height 18, gap-in-grid 17) "
+                   "or whose panel captions are hidden (8); an unclear lamp colour (cell-colour 5)",
     "gauge": "a panel face not recognised as dial, bar or 7-segment after degradation (no-face, ~40); dial "
              "or bar scale labels unread (~25); target tag unread; ranking margins under 2 units",
     "lcd": "7-segment wells left blank or too faint to fit segments (empty-well 19, seg-fit 18); "
