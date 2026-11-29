@@ -23,7 +23,8 @@ def agrees(qa, measured) -> bool:
     if measured is None:
         return False
     if qa.answer_type == "int":
-        return abs(float(measured) - float(qa.answer)) <= qa.tolerance / 2 + 1e-9
+        # measured pixel values are floats; they must ROUND to the answer (0.45) within half the tolerance
+        return abs(float(measured) - float(qa.answer)) <= qa.tolerance / 2 + 0.45
     if qa.norm == "time":
         from ..scoring import parse_time
         a, b = parse_time(str(measured)), parse_time(str(qa.answer))
