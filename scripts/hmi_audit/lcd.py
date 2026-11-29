@@ -51,6 +51,8 @@ def _read_digits(a: np.ndarray, wl: dict, delta: float):
     on[on.mean(1) > 0.7] = False                       # bevel / frame lines, never glyph ink
     on[:, on.mean(0) > 0.9] = False
     on[:, on.sum(0) < 3] = False
+    edge = np.r_[0:2, on.shape[1] - 2:on.shape[1]]     # a well-frame column cut by the well box: never a glyph
+    on[:, edge[on[:, edge].mean(0) > 0.3]] = False
     ys, xs_ = np.nonzero(on.sum(1) >= 3)[0], np.nonzero(on.any(0))[0]
     if len(ys) < 5 or len(xs_) < 2:
         raise core.Abstain("empty-well")
