@@ -33,8 +33,8 @@ CANNOT_READ = {  # top abstain reasons per checker on the seed-42 run (scripts/a
                  "no-wells), lists with a missed row (gap-in-list); value templates abstain most",
     "annunciator": "d>=6 screens with three panels and pop-ups (deep-screen, 75); a tile row clipped below "
                    "the grid; panel-count mismatch",
-    "gauge": "templates other than the single needle reading (template, 109); non-dial faces; hub or rim "
-             "not found",
+    "gauge": "a panel face not recognised as dial, bar or 7-segment after degradation (no-face, ~40); dial "
+             "or bar scale labels unread (~25); target tag unread; ranking margins under 2 units",
     "lcd": "tag OCR on the plates (tag-ocr, 75); plates cut off or missed",
     "pid_count": "deep sheets (d>=8) where a crossover chain has no readable junction dot, or a crossover "
                  "valve tag scores under 0.6 (4 of 200)",

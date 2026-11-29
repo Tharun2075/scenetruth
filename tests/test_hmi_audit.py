@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import audit_hmi  # noqa: E402
 from hmi_audit import core  # noqa: E402
 
-FAMS = ["hmi_trend", "hmi_alarm_log", "hmi_shift_diff", "hmi_pid_count"]
+FAMS = ["hmi_trend", "hmi_alarm_log", "hmi_shift_diff", "hmi_pid_count", "hmi_gauge"]
 
 
 @pytest.fixture(scope="module")

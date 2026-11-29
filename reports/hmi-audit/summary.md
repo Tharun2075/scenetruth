@@ -1,7 +1,7 @@
 # HMI pixel truth audit
 
-run: out/b8-seed42  tasks: 1400  checker time: 237s
-AGREE 583  DISAGREE 0  ABSTAIN 817
+run: out/b8-seed42  tasks: 1400  checker time: 238s
+AGREE 685  DISAGREE 0  ABSTAIN 715
 
 ## Per module
 
@@ -9,7 +9,7 @@ AGREE 583  DISAGREE 0  ABSTAIN 817
 |---|---|---|---|---|---|
 | hmi_alarm_log | 200 | 98 | 0 | 102 | 51 |
 | hmi_annunciator | 200 | 38 | 0 | 162 | 81 |
-| hmi_gauge | 200 | 15 | 0 | 185 | 92 |
+| hmi_gauge | 200 | 117 | 0 | 83 | 42 |
 | hmi_lcd | 200 | 29 | 0 | 171 | 86 |
 | hmi_pid_count | 200 | 196 | 0 | 4 | 2 |
 | hmi_shift_diff | 200 | 64 | 0 | 136 | 68 |
@@ -39,12 +39,12 @@ AGREE 583  DISAGREE 0  ABSTAIN 817
 | hmi_annunciator:right_neighbour | 25 | 8 | 0 | 17 | 68 |
 | hmi_annunciator:row_state_tag | 30 | 7 | 0 | 23 | 77 |
 | hmi_annunciator:tag_row_cross | 20 | 0 | 0 | 20 | 100 |
-| hmi_gauge:alarm_count | 69 | 0 | 0 | 69 | 100 |
-| hmi_gauge:headroom | 57 | 11 | 0 | 46 | 81 |
+| hmi_gauge:alarm_count | 69 | 28 | 0 | 41 | 59 |
+| hmi_gauge:headroom | 57 | 46 | 0 | 11 | 19 |
 | hmi_gauge:hi_of_highest | 2 | 0 | 0 | 2 | 100 |
-| hmi_gauge:highest_of_type | 24 | 0 | 0 | 24 | 100 |
+| hmi_gauge:highest_of_type | 24 | 16 | 0 | 8 | 33 |
 | hmi_gauge:least_headroom | 3 | 0 | 0 | 3 | 100 |
-| hmi_gauge:read_value | 34 | 4 | 0 | 30 | 88 |
+| hmi_gauge:read_value | 34 | 27 | 0 | 7 | 21 |
 | hmi_gauge:type_alarm_count | 11 | 0 | 0 | 11 | 100 |
 | hmi_lcd:below_dev | 6 | 0 | 0 | 6 | 100 |
 | hmi_lcd:cas_below | 4 | 0 | 0 | 4 | 100 |
@@ -123,13 +123,13 @@ AGREE 583  DISAGREE 0  ABSTAIN 817
 | hmi_annunciator:d6 | 25 | 0 | 0 | 25 | 100 |
 | hmi_annunciator:d7 | 25 | 0 | 0 | 25 | 100 |
 | hmi_annunciator:d8 | 25 | 0 | 0 | 25 | 100 |
-| hmi_gauge:d1 | 25 | 0 | 0 | 25 | 100 |
-| hmi_gauge:d2 | 25 | 1 | 0 | 24 | 96 |
-| hmi_gauge:d3 | 25 | 4 | 0 | 21 | 84 |
-| hmi_gauge:d4 | 25 | 2 | 0 | 23 | 92 |
-| hmi_gauge:d5 | 25 | 4 | 0 | 21 | 84 |
-| hmi_gauge:d6 | 25 | 2 | 0 | 23 | 92 |
-| hmi_gauge:d7 | 25 | 2 | 0 | 23 | 92 |
+| hmi_gauge:d1 | 25 | 25 | 0 | 0 | 0 |
+| hmi_gauge:d2 | 25 | 21 | 0 | 4 | 16 |
+| hmi_gauge:d3 | 25 | 20 | 0 | 5 | 20 |
+| hmi_gauge:d4 | 25 | 17 | 0 | 8 | 32 |
+| hmi_gauge:d5 | 25 | 14 | 0 | 11 | 44 |
+| hmi_gauge:d6 | 25 | 9 | 0 | 16 | 64 |
+| hmi_gauge:d7 | 25 | 11 | 0 | 14 | 56 |
 | hmi_gauge:d8 | 25 | 0 | 0 | 25 | 100 |
 | hmi_lcd:d1 | 20 | 3 | 0 | 17 | 85 |
 | hmi_lcd:d10 | 20 | 0 | 0 | 20 | 100 |

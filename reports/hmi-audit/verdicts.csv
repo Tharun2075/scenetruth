@@ -399,206 +399,206 @@ hmi_annunciator-s42-01375,hmi_annunciator,right_neighbour,5,NORMAL,,ABSTAIN,pane
 hmi_annunciator-s42-01382,hmi_annunciator,busiest_panel_state,6,7,,ABSTAIN,deep-screen,"On the annunciator panel with the most lit tiles (ALARM or WARN), how many tiles are in WARN?"
 hmi_annunciator-s42-01389,hmi_annunciator,aligned_count,7,1,,ABSTAIN,deep-screen,How many tiles on ANNUNCIATOR A are in WARN and sit at the same row and column position as a lit tile (ALARM or WARN) on ANNUNCIATOR C?
 hmi_annunciator-s42-01396,hmi_annunciator,busiest_panel_state,8,4,,ABSTAIN,deep-screen,"On the annunciator panel with the most lit tiles (ALARM or WARN), how many tiles are in WARN?"
-hmi_gauge-s42-00000,hmi_gauge,highest_of_type,1,TT-533B,,ABSTAIN,template,Which TT transmitter shows the highest reading?
-hmi_gauge-s42-00007,hmi_gauge,headroom,2,27,,ABSTAIN,not-a-dial,"How far is FT-771 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00014,hmi_gauge,read_value,3,62,,ABSTAIN,no-hub,"What does PI-856C read, in BAR?"
-hmi_gauge-s42-00021,hmi_gauge,read_value,4,36,,ABSTAIN,not-a-dial,"What does FT-586 read, in M3/H?"
-hmi_gauge-s42-00028,hmi_gauge,alarm_count,5,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00035,hmi_gauge,headroom,6,-5,,ABSTAIN,not-a-dial,"How far is TI-396 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00042,hmi_gauge,headroom,7,-20,,ABSTAIN,no-rim,"How far is LT-803 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00049,hmi_gauge,alarm_count,8,4,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00056,hmi_gauge,highest_of_type,1,FT-530A,,ABSTAIN,template,Which FT transmitter shows the highest reading?
-hmi_gauge-s42-00063,hmi_gauge,headroom,2,-22,,ABSTAIN,not-a-dial,"How far is FT-110A below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00070,hmi_gauge,read_value,3,18,18,AGREE,"{'angle': -86.3, 'R': 80, 'max': 100}","What does PT-638 read, in BAR?"
-hmi_gauge-s42-00077,hmi_gauge,headroom,4,11,,ABSTAIN,not-a-dial,"How far is TI-636 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00084,hmi_gauge,alarm_count,5,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00091,hmi_gauge,headroom,6,12,,ABSTAIN,not-a-dial,"How far is TT-538 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00098,hmi_gauge,alarm_count,7,4,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00105,hmi_gauge,alarm_count,8,6,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00112,hmi_gauge,alarm_count,1,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00119,hmi_gauge,headroom,2,37,,ABSTAIN,not-a-dial,"How far is TI-497 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00126,hmi_gauge,highest_of_type,3,LT-266,,ABSTAIN,template,Which LT transmitter shows the highest reading?
-hmi_gauge-s42-00133,hmi_gauge,headroom,4,37,37,AGREE,"{'angle': -119.4, 'R': 80, 'max': 50}","How far is LT-693B below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00140,hmi_gauge,alarm_count,5,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00147,hmi_gauge,hi_of_highest,6,180,,ABSTAIN,template,"Find the PT transmitter with the highest reading. What is its HI alarm limit, in BAR?"
-hmi_gauge-s42-00154,hmi_gauge,headroom,7,-24,-23,AGREE,"{'angle': 79.3, 'R': 80, 'max': 250}","How far is FT-131A below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00161,hmi_gauge,alarm_count,8,5,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00168,hmi_gauge,alarm_count,1,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00175,hmi_gauge,highest_of_type,2,TT-535,,ABSTAIN,template,Which TT transmitter shows the highest reading?
-hmi_gauge-s42-00182,hmi_gauge,read_value,3,49,48,AGREE,"{'angle': -49.1, 'R': 80, 'max': 150}","What does LT-473B read, in %?"
-hmi_gauge-s42-00189,hmi_gauge,headroom,4,45,,ABSTAIN,no-rim,"How far is FT-644A below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00196,hmi_gauge,highest_of_type,5,FT-142C,,ABSTAIN,template,Which FT transmitter shows the highest reading?
-hmi_gauge-s42-00203,hmi_gauge,headroom,6,17,18,AGREE,"{'angle': 49.2, 'R': 80, 'max': 150}","How far is PT-173B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00210,hmi_gauge,alarm_count,7,3,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00217,hmi_gauge,type_alarm_count,8,5,,ABSTAIN,template,How many FT instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-00224,hmi_gauge,alarm_count,1,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00231,hmi_gauge,alarm_count,2,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00238,hmi_gauge,alarm_count,3,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00245,hmi_gauge,read_value,4,18,,ABSTAIN,not-a-dial,"What does FT-371 read, in M3/H?"
-hmi_gauge-s42-00252,hmi_gauge,headroom,5,103,104,AGREE,"{'angle': -78.6, 'R': 79, 'max': 150}","How far is FT-412 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00259,hmi_gauge,headroom,6,-16,,ABSTAIN,no-hub,"How far is LT-658 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00266,hmi_gauge,headroom,7,25,,ABSTAIN,no-hub,"How far is LT-345C below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00273,hmi_gauge,alarm_count,8,5,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00280,hmi_gauge,headroom,1,28,,ABSTAIN,no-hub,"How far is TT-865 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00287,hmi_gauge,read_value,2,172,,ABSTAIN,no-hub,"What does TI-341 read, in DEGC?"
-hmi_gauge-s42-00294,hmi_gauge,highest_of_type,3,TT-426B,,ABSTAIN,template,Which TT transmitter shows the highest reading?
-hmi_gauge-s42-00301,hmi_gauge,highest_of_type,4,LT-576,,ABSTAIN,template,Which LT transmitter shows the highest reading?
-hmi_gauge-s42-00308,hmi_gauge,alarm_count,5,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00315,hmi_gauge,alarm_count,6,4,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00322,hmi_gauge,headroom,7,8,,ABSTAIN,not-a-dial,"How far is PT-183A below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00329,hmi_gauge,type_alarm_count,8,4,,ABSTAIN,template,How many PI instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-00336,hmi_gauge,alarm_count,1,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00343,hmi_gauge,alarm_count,2,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00350,hmi_gauge,alarm_count,3,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00357,hmi_gauge,read_value,4,87,,ABSTAIN,not-a-dial,"What does FT-390 read, in M3/H?"
-hmi_gauge-s42-00364,hmi_gauge,read_value,5,68,,ABSTAIN,not-a-dial,"What does TT-920 read, in DEGC?"
-hmi_gauge-s42-00371,hmi_gauge,alarm_count,6,3,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00378,hmi_gauge,headroom,7,-16,,ABSTAIN,not-a-dial,"How far is LT-119 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00385,hmi_gauge,type_alarm_count,8,1,,ABSTAIN,template,How many TT instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-00392,hmi_gauge,read_value,1,32,,ABSTAIN,no-hub,"What does TI-136 read, in DEGC?"
-hmi_gauge-s42-00399,hmi_gauge,alarm_count,2,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00406,hmi_gauge,headroom,3,141,,ABSTAIN,no-hub,"How far is PT-997A below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00413,hmi_gauge,alarm_count,4,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00420,hmi_gauge,headroom,5,10,,ABSTAIN,no-rim,"How far is PI-985B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00427,hmi_gauge,headroom,6,27,,ABSTAIN,no-hub,"How far is LT-698 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00434,hmi_gauge,hi_of_highest,7,105,,ABSTAIN,template,"Find the TI transmitter with the highest reading. What is its HI alarm limit, in DEGC?"
-hmi_gauge-s42-00441,hmi_gauge,alarm_count,8,6,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00448,hmi_gauge,read_value,1,44,,ABSTAIN,not-a-dial,"What does PI-721 read, in BAR?"
-hmi_gauge-s42-00455,hmi_gauge,headroom,2,111,,ABSTAIN,no-hub,"How far is TI-299 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00462,hmi_gauge,headroom,3,61,,ABSTAIN,not-a-dial,"How far is PI-129 below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00469,hmi_gauge,alarm_count,4,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00476,hmi_gauge,headroom,5,28,28,AGREE,"{'angle': -44.2, 'R': 80, 'max': 50}","How far is LT-749B below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00483,hmi_gauge,headroom,6,-8,,ABSTAIN,not-a-dial,"How far is TI-525 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00490,hmi_gauge,alarm_count,7,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00497,hmi_gauge,alarm_count,8,6,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00504,hmi_gauge,highest_of_type,1,FT-277,,ABSTAIN,template,Which FT transmitter shows the highest reading?
-hmi_gauge-s42-00511,hmi_gauge,headroom,2,48,,ABSTAIN,not-a-dial,"How far is PI-843B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00518,hmi_gauge,highest_of_type,3,TT-947B,,ABSTAIN,template,Which TT transmitter shows the highest reading?
-hmi_gauge-s42-00525,hmi_gauge,alarm_count,4,3,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00532,hmi_gauge,alarm_count,5,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00539,hmi_gauge,alarm_count,6,5,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00546,hmi_gauge,alarm_count,7,3,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00553,hmi_gauge,type_alarm_count,8,5,,ABSTAIN,template,How many PI instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-00560,hmi_gauge,alarm_count,1,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00567,hmi_gauge,alarm_count,2,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00574,hmi_gauge,read_value,3,41,,ABSTAIN,no-hub,"What does PI-679A read, in BAR?"
-hmi_gauge-s42-00581,hmi_gauge,alarm_count,4,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00588,hmi_gauge,read_value,5,147,,ABSTAIN,not-a-dial,"What does LT-963B read, in %?"
-hmi_gauge-s42-00595,hmi_gauge,alarm_count,6,4,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00602,hmi_gauge,headroom,7,-9,,ABSTAIN,no-hub,"How far is FT-947 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00609,hmi_gauge,alarm_count,8,6,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00616,hmi_gauge,alarm_count,1,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00623,hmi_gauge,headroom,2,5,,ABSTAIN,not-a-dial,"How far is LT-263C below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00630,hmi_gauge,highest_of_type,3,FT-412C,,ABSTAIN,template,Which FT transmitter shows the highest reading?
-hmi_gauge-s42-00637,hmi_gauge,alarm_count,4,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00644,hmi_gauge,headroom,5,65,,ABSTAIN,no-hub,"How far is LT-786C below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00651,hmi_gauge,headroom,6,213,,ABSTAIN,not-a-dial,"How far is PI-472 below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00658,hmi_gauge,headroom,7,31,,ABSTAIN,not-a-dial,"How far is TI-350 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00665,hmi_gauge,least_headroom,8,PI-774,,ABSTAIN,template,Which PI transmitter has the least headroom to its HI alarm limit (HI limit minus reading; negative when it is already above)?
-hmi_gauge-s42-00672,hmi_gauge,highest_of_type,1,PT-844,,ABSTAIN,template,Which PT transmitter shows the highest reading?
-hmi_gauge-s42-00679,hmi_gauge,highest_of_type,2,PT-482C,,ABSTAIN,template,Which PT transmitter shows the highest reading?
-hmi_gauge-s42-00686,hmi_gauge,headroom,3,23,,ABSTAIN,not-a-dial,"How far is FT-782 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00693,hmi_gauge,read_value,4,17,17,AGREE,"{'angle': -103.8, 'R': 80, 'max': 150}","What does TT-720 read, in DEGC?"
-hmi_gauge-s42-00700,hmi_gauge,read_value,5,111,,ABSTAIN,no-hub,"What does TI-247 read, in DEGC?"
-hmi_gauge-s42-00707,hmi_gauge,headroom,6,-25,-25,AGREE,"{'angle': 98.8, 'R': 80, 'max': 150}","How far is LT-213B below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00714,hmi_gauge,alarm_count,7,3,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00721,hmi_gauge,alarm_count,8,4,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00728,hmi_gauge,headroom,1,62,,ABSTAIN,not-a-dial,"How far is TT-284 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00735,hmi_gauge,alarm_count,2,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00742,hmi_gauge,read_value,3,112,,ABSTAIN,not-a-dial,"What does TI-242C read, in DEGC?"
-hmi_gauge-s42-00749,hmi_gauge,alarm_count,4,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00756,hmi_gauge,headroom,5,-25,,ABSTAIN,not-a-dial,"How far is TT-847A below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00763,hmi_gauge,alarm_count,6,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00770,hmi_gauge,alarm_count,7,3,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00777,hmi_gauge,type_alarm_count,8,1,,ABSTAIN,template,How many LT instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-00784,hmi_gauge,alarm_count,1,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00791,hmi_gauge,read_value,2,9,,ABSTAIN,no-hub,"What does TI-937 read, in DEGC?"
-hmi_gauge-s42-00798,hmi_gauge,read_value,3,49,,ABSTAIN,not-a-dial,"What does TT-871A read, in DEGC?"
-hmi_gauge-s42-00805,hmi_gauge,alarm_count,4,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00812,hmi_gauge,read_value,5,43,,ABSTAIN,not-a-dial,"What does PI-793 read, in BAR?"
-hmi_gauge-s42-00819,hmi_gauge,alarm_count,6,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00826,hmi_gauge,least_headroom,7,FT-177,,ABSTAIN,template,Which FT transmitter has the least headroom to its HI alarm limit (HI limit minus reading; negative when it is already above)?
-hmi_gauge-s42-00833,hmi_gauge,type_alarm_count,8,3,,ABSTAIN,template,How many FT instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-00840,hmi_gauge,headroom,1,22,,ABSTAIN,not-a-dial,"How far is LT-661 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00847,hmi_gauge,alarm_count,2,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00854,hmi_gauge,headroom,3,75,75,AGREE,"{'angle': 26.9, 'R': 80, 'max': 250}","How far is PT-285 below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00861,hmi_gauge,read_value,4,17,,ABSTAIN,no-hub,"What does FT-381B read, in M3/H?"
-hmi_gauge-s42-00868,hmi_gauge,highest_of_type,5,TI-111A,,ABSTAIN,template,Which TI transmitter shows the highest reading?
-hmi_gauge-s42-00875,hmi_gauge,highest_of_type,6,TT-238,,ABSTAIN,template,Which TT transmitter shows the highest reading?
-hmi_gauge-s42-00882,hmi_gauge,alarm_count,7,5,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00889,hmi_gauge,least_headroom,8,TI-496,,ABSTAIN,template,Which TI transmitter has the least headroom to its HI alarm limit (HI limit minus reading; negative when it is already above)?
-hmi_gauge-s42-00896,hmi_gauge,highest_of_type,1,PT-643C,,ABSTAIN,template,Which PT transmitter shows the highest reading?
-hmi_gauge-s42-00903,hmi_gauge,alarm_count,2,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00910,hmi_gauge,highest_of_type,3,LT-507,,ABSTAIN,template,Which LT transmitter shows the highest reading?
-hmi_gauge-s42-00917,hmi_gauge,alarm_count,4,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00924,hmi_gauge,read_value,5,4,3,AGREE,"{'angle': -126.3, 'R': 79, 'max': 100}","What does PI-777 read, in BAR?"
-hmi_gauge-s42-00931,hmi_gauge,highest_of_type,6,PI-881A,,ABSTAIN,template,Which PI transmitter shows the highest reading?
-hmi_gauge-s42-00938,hmi_gauge,alarm_count,7,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00945,hmi_gauge,alarm_count,8,4,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00952,hmi_gauge,headroom,1,101,,ABSTAIN,no-hub,"How far is FT-160 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00959,hmi_gauge,alarm_count,2,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-00966,hmi_gauge,headroom,3,36,37,AGREE,"{'angle': 30.5, 'R': 80, 'max': 200}","How far is PI-546B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00973,hmi_gauge,headroom,4,38,,ABSTAIN,no-hub,"How far is LT-231 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00980,hmi_gauge,headroom,5,46,,ABSTAIN,not-a-dial,"How far is FT-292C below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-00987,hmi_gauge,highest_of_type,6,PT-469,,ABSTAIN,template,Which PT transmitter shows the highest reading?
-hmi_gauge-s42-00994,hmi_gauge,alarm_count,7,4,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01001,hmi_gauge,type_alarm_count,8,1,,ABSTAIN,template,How many PI instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-01008,hmi_gauge,read_value,1,59,,ABSTAIN,not-a-dial,"What does FT-325C read, in M3/H?"
-hmi_gauge-s42-01015,hmi_gauge,read_value,2,12,,ABSTAIN,no-hub,"What does TT-457A read, in DEGC?"
-hmi_gauge-s42-01022,hmi_gauge,highest_of_type,3,PT-539C,,ABSTAIN,template,Which PT transmitter shows the highest reading?
-hmi_gauge-s42-01029,hmi_gauge,alarm_count,4,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00000,hmi_gauge,highest_of_type,1,TT-533B,TT-533B,AGREE,"{'TT-533B': ['7seg', 24, 30, None], 'TT-690': ['dial', 5, 35, 50]}",Which TT transmitter shows the highest reading?
+hmi_gauge-s42-00007,hmi_gauge,headroom,2,27,27,AGREE,"{'kind': '7seg', 'v': 33, 'hi': 60, 'max': None}","How far is FT-771 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00014,hmi_gauge,read_value,3,62,,ABSTAIN,tag-not-on-screen,"What does PI-856C read, in BAR?"
+hmi_gauge-s42-00021,hmi_gauge,read_value,4,36,36,AGREE,"{'kind': 'bar', 'v': 36, 'hi': 40, 'max': 50}","What does FT-586 read, in M3/H?"
+hmi_gauge-s42-00028,hmi_gauge,alarm_count,5,1,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00035,hmi_gauge,headroom,6,-5,-5,AGREE,"{'kind': '7seg', 'v': 35, 'hi': 30, 'max': None}","How far is TI-396 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00042,hmi_gauge,headroom,7,-20,-20,AGREE,"{'kind': 'bar', 'v': 195, 'hi': 175, 'max': 250}","How far is LT-803 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00049,hmi_gauge,alarm_count,8,4,,ABSTAIN,"kind ['7seg'] [2, 3]","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00056,hmi_gauge,highest_of_type,1,FT-530A,FT-530A,AGREE,"{'FT-530A': ['7seg', 72, 105, None], 'FT-591A': ['dial', 15, 90, 150], 'FT-378': ['7seg', 29, 90, None]}",Which FT transmitter shows the highest reading?
+hmi_gauge-s42-00063,hmi_gauge,headroom,2,-22,,ABSTAIN,tag-not-on-screen,"How far is FT-110A below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00070,hmi_gauge,read_value,3,18,19,AGREE,"{'kind': 'dial', 'v': 19, 'hi': 80, 'max': 100}","What does PT-638 read, in BAR?"
+hmi_gauge-s42-00077,hmi_gauge,headroom,4,11,,ABSTAIN,seg-text '   ',"How far is TI-636 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00084,hmi_gauge,alarm_count,5,2,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00091,hmi_gauge,headroom,6,12,,ABSTAIN,kind [] [],"How far is TT-538 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00098,hmi_gauge,alarm_count,7,4,4,AGREE,"{'TT-569': ['dial', 81, 70, 100], 'TT-565': ['7seg', 86, 70, None], 'PI-587C': ['bar', 74, 135, 150], 'PI-541': ['7seg', 76, 90, None], 'PI-340': ['dial', 126, 90, 150], 'PI-486': ['7seg', 146, 135, None], 'PI-280': ['bar', 17, 105, 150], 'PI-144': ['dial', 126, 135, 150]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00105,hmi_gauge,alarm_count,8,6,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00112,hmi_gauge,alarm_count,1,0,0,AGREE,"{'PT-426A': ['dial', 25, 30, 50], 'PT-127': ['7seg', 25, 35, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00119,hmi_gauge,headroom,2,37,37,AGREE,"{'kind': '7seg', 'v': 123, 'hi': 160, 'max': None}","How far is TI-497 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00126,hmi_gauge,highest_of_type,3,LT-266,,ABSTAIN,label-unread 0.99,Which LT transmitter shows the highest reading?
+hmi_gauge-s42-00133,hmi_gauge,headroom,4,37,37,AGREE,"{'kind': 'dial', 'v': 3, 'hi': 40, 'max': 50}","How far is LT-693B below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00140,hmi_gauge,alarm_count,5,1,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00147,hmi_gauge,hi_of_highest,6,180,,ABSTAIN,kind [] [],"Find the PT transmitter with the highest reading. What is its HI alarm limit, in BAR?"
+hmi_gauge-s42-00154,hmi_gauge,headroom,7,-24,-22,AGREE,"{'kind': 'dial', 'v': 197, 'hi': 175, 'max': 250}","How far is FT-131A below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00161,hmi_gauge,alarm_count,8,5,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00168,hmi_gauge,alarm_count,1,0,0,AGREE,"{'PI-613': ['7seg', 53, 80, None], 'PI-129': ['7seg', 13, 90, None], 'PI-687C': ['dial', 26, 80, 100]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00175,hmi_gauge,highest_of_type,2,TT-535,TT-535,AGREE,"{'TT-864': ['7seg', 21, 40, None], 'TT-535': ['7seg', 26, 40, None], 'TT-825': ['bar', 6, 30, 50], 'TT-587': ['7seg', 13, 35, None]}",Which TT transmitter shows the highest reading?
+hmi_gauge-s42-00182,hmi_gauge,read_value,3,49,48,AGREE,"{'kind': 'dial', 'v': 48, 'hi': 135, 'max': 150}","What does LT-473B read, in %?"
+hmi_gauge-s42-00189,hmi_gauge,headroom,4,45,45,AGREE,"{'kind': '7seg', 'v': 90, 'hi': 135, 'max': None}","How far is FT-644A below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00196,hmi_gauge,highest_of_type,5,FT-142C,FT-142C,AGREE,"{'FT-437': ['7seg', 103, 90, None], 'FT-689B': ['dial', 59, 90, 150], 'FT-408': ['7seg', 81, 90, None], 'FT-692': ['7seg', 83, 135, None], 'FT-964': ['dial', 69, 120, 150], 'FT-142C': ['bar', 129, 120, 150]}",Which FT transmitter shows the highest reading?
+hmi_gauge-s42-00203,hmi_gauge,headroom,6,17,19,AGREE,"{'kind': 'dial', 'v': 101, 'hi': 120, 'max': 150}","How far is PT-173B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00210,hmi_gauge,alarm_count,7,3,3,AGREE,"{'TT-193': ['7seg', 110, 135, None], 'TT-111': ['dial', 92, 105, 150], 'TT-884': ['bar', 146, 135, 150], 'PI-462': ['dial', 145, 135, 150], 'PI-897': ['dial', 93, 105, 150], 'TT-894C': ['bar', 72, 90, 150], 'TT-542B': ['dial', 145, 135, 150], 'TT-668B': ['7seg', 117, 135, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00217,hmi_gauge,type_alarm_count,8,5,,ABSTAIN,layout 0,How many FT instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-00224,hmi_gauge,alarm_count,1,1,1,AGREE,"{'PT-992': ['7seg', 173, 200, None], 'TI-756': ['dial', 12, 70, 100], 'PT-113C': ['7seg', 188, 150, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00231,hmi_gauge,alarm_count,2,0,,ABSTAIN,label-unread 1.00,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00238,hmi_gauge,alarm_count,3,1,1,AGREE,"{'LT-125A': ['dial', 7, 30, 50], 'LT-694': ['7seg', 43, 30, None], 'TT-498': ['7seg', 50, 80, None], 'TT-946': ['dial', 39, 90, 100]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00245,hmi_gauge,read_value,4,18,18,AGREE,"{'kind': 'bar', 'v': 18, 'hi': 120, 'max': 200}","What does FT-371 read, in M3/H?"
+hmi_gauge-s42-00252,hmi_gauge,headroom,5,103,103,AGREE,"{'kind': 'dial', 'v': 32, 'hi': 135, 'max': 150}","How far is FT-412 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00259,hmi_gauge,headroom,6,-16,-16,AGREE,"{'kind': '7seg', 'v': 216, 'hi': 200, 'max': None}","How far is LT-658 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00266,hmi_gauge,headroom,7,25,25,AGREE,"{'kind': 'bar', 'v': 95, 'hi': 120, 'max': 200}","How far is LT-345C below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00273,hmi_gauge,alarm_count,8,5,,ABSTAIN,"kind ['7seg'] [2, 3]","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00280,hmi_gauge,headroom,1,28,28,AGREE,"{'kind': '7seg', 'v': 42, 'hi': 70, 'max': None}","How far is TT-865 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00287,hmi_gauge,read_value,2,172,172,AGREE,"{'kind': 'bar', 'v': 172, 'hi': 160, 'max': 200}","What does TI-341 read, in DEGC?"
+hmi_gauge-s42-00294,hmi_gauge,highest_of_type,3,TT-426B,TT-426B,AGREE,"{'TT-800': ['dial', 31, 70, 100], 'TT-281': ['bar', 9, 80, 100], 'TT-426B': ['7seg', 82, 90, None], 'TT-750C': ['7seg', 47, 90, None], 'TT-436C': ['7seg', 58, 70, None]}",Which TT transmitter shows the highest reading?
+hmi_gauge-s42-00301,hmi_gauge,highest_of_type,4,LT-576,LT-576,AGREE,"{'TT-459': ['bar', 13, 35, 50], 'LT-220C': ['bar', 22, 40, 50], 'LT-576': ['dial', 42, 35, 50], 'LT-209': ['dial', 33, 40, 50], 'LT-487': ['bar', 11, 40, 50]}",Which LT transmitter shows the highest reading?
+hmi_gauge-s42-00308,hmi_gauge,alarm_count,5,0,,ABSTAIN,label-unread 1.00,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00315,hmi_gauge,alarm_count,6,4,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00322,hmi_gauge,headroom,7,8,,ABSTAIN,tag-not-on-screen,"How far is PT-183A below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00329,hmi_gauge,type_alarm_count,8,4,,ABSTAIN,"kind ['7seg'] [2, 3]",How many PI instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-00336,hmi_gauge,alarm_count,1,1,1,AGREE,"{'PT-333': ['dial', 41, 90, 150], 'TI-137': ['7seg', 88, 80, None], 'PT-869A': ['dial', 41, 105, 150]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00343,hmi_gauge,alarm_count,2,1,1,AGREE,"{'FT-586': ['bar', 9, 60, 100], 'TT-237': ['dial', 126, 105, 150], 'FT-747A': ['dial', 26, 70, 100]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00350,hmi_gauge,alarm_count,3,1,1,AGREE,"{'FT-257': ['7seg', 38, 35, None], 'TT-534': ['bar', 145, 225, 250], 'TT-309': ['bar', 26, 225, 250], 'FT-642': ['bar', 30, 45, 50]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00357,hmi_gauge,read_value,4,87,87,AGREE,"{'kind': 'bar', 'v': 87, 'hi': 60, 'max': 100}","What does FT-390 read, in M3/H?"
+hmi_gauge-s42-00364,hmi_gauge,read_value,5,68,68,AGREE,"{'kind': '7seg', 'v': 68, 'hi': 120, 'max': None}","What does TT-920 read, in DEGC?"
+hmi_gauge-s42-00371,hmi_gauge,alarm_count,6,3,3,AGREE,"{'FT-409': ['7seg', 37, 30, None], 'TI-571': ['7seg', 28, 35, None], 'TI-238C': ['bar', 42, 35, 50], 'TI-609': ['dial', 20, 45, 50], 'FT-177': ['7seg', 12, 35, None], 'FT-322C': ['bar', 46, 40, 50], 'FT-768C': ['7seg', 32, 35, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00378,hmi_gauge,headroom,7,-16,,ABSTAIN,kind [] [],"How far is LT-119 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00385,hmi_gauge,type_alarm_count,8,1,,ABSTAIN,kind [] [],How many TT instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-00392,hmi_gauge,read_value,1,32,32,AGREE,"{'kind': '7seg', 'v': 32, 'hi': 90, 'max': None}","What does TI-136 read, in DEGC?"
+hmi_gauge-s42-00399,hmi_gauge,alarm_count,2,0,0,AGREE,"{'TI-679': ['bar', 22, 80, 100], 'TI-639': ['dial', 10, 70, 100], 'TI-655B': ['7seg', 73, 80, None], 'TI-384A': ['dial', 43, 90, 100]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00406,hmi_gauge,headroom,3,141,,ABSTAIN,tag-not-on-screen,"How far is PT-997A below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00413,hmi_gauge,alarm_count,4,1,1,AGREE,"{'FT-367': ['dial', 7, 30, 50], 'FT-753A': ['dial', 41, 30, 50], 'FT-650': ['dial', 40, 45, 50], 'FT-883': ['dial', 14, 45, 50], 'FT-398': ['dial', 33, 45, 50]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00420,hmi_gauge,headroom,5,10,10,AGREE,"{'kind': 'dial', 'v': 80, 'hi': 90, 'max': 100}","How far is PI-985B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00427,hmi_gauge,headroom,6,27,27,AGREE,"{'kind': 'bar', 'v': 153, 'hi': 180, 'max': 200}","How far is LT-698 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00434,hmi_gauge,hi_of_highest,7,105,,ABSTAIN,kind [] [],"Find the TI transmitter with the highest reading. What is its HI alarm limit, in DEGC?"
+hmi_gauge-s42-00441,hmi_gauge,alarm_count,8,6,,ABSTAIN,"kind ['7seg'] [2, 3]","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00448,hmi_gauge,read_value,1,44,44,AGREE,"{'kind': '7seg', 'v': 44, 'hi': 60, 'max': None}","What does PI-721 read, in BAR?"
+hmi_gauge-s42-00455,hmi_gauge,headroom,2,111,110,AGREE,"{'kind': 'bar', 'v': 10, 'hi': 120, 'max': 200}","How far is TI-299 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00462,hmi_gauge,headroom,3,61,61,AGREE,"{'kind': '7seg', 'v': 29, 'hi': 90, 'max': None}","How far is PI-129 below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00469,hmi_gauge,alarm_count,4,2,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00476,hmi_gauge,headroom,5,28,28,AGREE,"{'kind': 'dial', 'v': 17, 'hi': 45, 'max': 50}","How far is LT-749B below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00483,hmi_gauge,headroom,6,-8,-8,AGREE,"{'kind': 'bar', 'v': 48, 'hi': 40, 'max': 50}","How far is TI-525 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00490,hmi_gauge,alarm_count,7,1,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00497,hmi_gauge,alarm_count,8,6,,ABSTAIN,label-unread 0.88,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00504,hmi_gauge,highest_of_type,1,FT-277,FT-277,AGREE,"{'FT-699': ['dial', 20, 30, 50], 'FT-277': ['dial', 46, 40, 50]}",Which FT transmitter shows the highest reading?
+hmi_gauge-s42-00511,hmi_gauge,headroom,2,48,48,AGREE,"{'kind': '7seg', 'v': 132, 'hi': 180, 'max': None}","How far is PI-843B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00518,hmi_gauge,highest_of_type,3,TT-947B,TT-947B,AGREE,"{'TT-947B': ['dial', 121, 105, 150], 'TT-664A': ['bar', 69, 120, 150], 'TT-495': ['dial', 39, 120, 150], 'TT-523': ['7seg', 10, 105, None], 'TT-515B': ['bar', 95, 135, 150]}",Which TT transmitter shows the highest reading?
+hmi_gauge-s42-00525,hmi_gauge,alarm_count,4,3,,ABSTAIN,"kind ['7seg', 'dial'] [3]","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00532,hmi_gauge,alarm_count,5,0,,ABSTAIN,label-unread 0.99,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00539,hmi_gauge,alarm_count,6,5,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00546,hmi_gauge,alarm_count,7,3,,ABSTAIN,label-unread 0.81,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00553,hmi_gauge,type_alarm_count,8,5,,ABSTAIN,layout 0,How many PI instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-00560,hmi_gauge,alarm_count,1,0,0,AGREE,"{'LT-828B': ['dial', 32, 90, 150], 'LT-524': ['dial', 23, 90, 150]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00567,hmi_gauge,alarm_count,2,1,1,AGREE,"{'PT-236C': ['dial', 74, 140, 200], 'PT-979': ['7seg', 177, 160, None], 'FT-835': ['bar', 38, 105, 150]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00574,hmi_gauge,read_value,3,41,41,AGREE,"{'kind': 'bar', 'v': 41, 'hi': 120, 'max': 150}","What does PI-679A read, in BAR?"
+hmi_gauge-s42-00581,hmi_gauge,alarm_count,4,0,0,AGREE,"{'TI-726B': ['dial', 113, 140, 200], 'TI-879': ['bar', 29, 180, 200], 'TI-775A': ['dial', 10, 160, 200], 'TI-305A': ['bar', 59, 160, 200], 'FT-564C': ['dial', 86, 160, 200]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00588,hmi_gauge,read_value,5,147,147,AGREE,"{'kind': '7seg', 'v': 147, 'hi': 175, 'max': None}","What does LT-963B read, in %?"
+hmi_gauge-s42-00595,hmi_gauge,alarm_count,6,4,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00602,hmi_gauge,headroom,7,-9,-9,AGREE,"{'kind': '7seg', 'v': 79, 'hi': 70, 'max': None}","How far is FT-947 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00609,hmi_gauge,alarm_count,8,6,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00616,hmi_gauge,alarm_count,1,0,0,AGREE,"{'PI-443': ['dial', 45, 140, 200], 'PI-802': ['7seg', 154, 180, None], 'PI-564': ['dial', 113, 140, 200]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00623,hmi_gauge,headroom,2,5,5,AGREE,"{'kind': '7seg', 'v': 65, 'hi': 70, 'max': None}","How far is LT-263C below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00630,hmi_gauge,highest_of_type,3,FT-412C,FT-412C,AGREE,"{'FT-412C': ['7seg', 160, 140, None], 'PI-998': ['bar', 87, 160, 200], 'FT-630': ['bar', 51, 180, 200], 'FT-957B': ['bar', 88, 140, 200], 'PI-856': ['bar', 175, 160, 200]}",Which FT transmitter shows the highest reading?
+hmi_gauge-s42-00637,hmi_gauge,alarm_count,4,2,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00644,hmi_gauge,headroom,5,65,,ABSTAIN,tag-not-on-screen,"How far is LT-786C below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00651,hmi_gauge,headroom,6,213,213,AGREE,"{'kind': '7seg', 'v': 12, 'hi': 225, 'max': None}","How far is PI-472 below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00658,hmi_gauge,headroom,7,31,,ABSTAIN,kind [] [],"How far is TI-350 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00665,hmi_gauge,least_headroom,8,PI-774,,ABSTAIN,label-unread 1.00,Which PI transmitter has the least headroom to its HI alarm limit (HI limit minus reading; negative when it is already above)?
+hmi_gauge-s42-00672,hmi_gauge,highest_of_type,1,PT-844,PT-844,AGREE,"{'FT-513': ['7seg', 185, 140, None], 'PT-774A': ['7seg', 74, 120, None], 'PT-844': ['7seg', 161, 140, None]}",Which PT transmitter shows the highest reading?
+hmi_gauge-s42-00679,hmi_gauge,highest_of_type,2,PT-482C,PT-482C,AGREE,"{'PT-482C': ['7seg', 46, 30, None], 'PT-639C': ['7seg', 4, 30, None], 'PT-648C': ['bar', 26, 35, 50], 'PT-206B': ['bar', 16, 30, 50]}",Which PT transmitter shows the highest reading?
+hmi_gauge-s42-00686,hmi_gauge,headroom,3,23,23,AGREE,"{'kind': 'bar', 'v': 67, 'hi': 90, 'max': 100}","How far is FT-782 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00693,hmi_gauge,read_value,4,17,18,AGREE,"{'kind': 'dial', 'v': 18, 'hi': 105, 'max': 150}","What does TT-720 read, in DEGC?"
+hmi_gauge-s42-00700,hmi_gauge,read_value,5,111,110,AGREE,"{'kind': 'bar', 'v': 110, 'hi': 225, 'max': 250}","What does TI-247 read, in DEGC?"
+hmi_gauge-s42-00707,hmi_gauge,headroom,6,-25,-24,AGREE,"{'kind': 'dial', 'v': 129, 'hi': 105, 'max': 150}","How far is LT-213B below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00714,hmi_gauge,alarm_count,7,3,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00721,hmi_gauge,alarm_count,8,4,,ABSTAIN,"kind ['7seg'] [2, 3]","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00728,hmi_gauge,headroom,1,62,62,AGREE,"{'kind': '7seg', 'v': 18, 'hi': 80, 'max': None}","How far is TT-284 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00735,hmi_gauge,alarm_count,2,0,0,AGREE,"{'LT-834': ['7seg', 15, 90, None], 'TT-140C': ['7seg', 8, 35, None], 'TT-630': ['dial', 5, 35, 50]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00742,hmi_gauge,read_value,3,112,112,AGREE,"{'kind': 'bar', 'v': 112, 'hi': 135, 'max': 150}","What does TI-242C read, in DEGC?"
+hmi_gauge-s42-00749,hmi_gauge,alarm_count,4,0,0,AGREE,"{'PI-103': ['bar', 11, 40, 50], 'FT-552': ['dial', 10, 40, 50], 'FT-583': ['7seg', 4, 40, None], 'FT-236': ['7seg', 23, 35, None], 'FT-327B': ['dial', 16, 40, 50], 'FT-222': ['7seg', 27, 40, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00756,hmi_gauge,headroom,5,-25,-25,AGREE,"{'kind': '7seg', 'v': 200, 'hi': 175, 'max': None}","How far is TT-847A below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00763,hmi_gauge,alarm_count,6,2,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00770,hmi_gauge,alarm_count,7,3,3,AGREE,"{'LT-342': ['7seg', 159, 140, None], 'FT-603': ['7seg', 64, 80, None], 'LT-400': ['7seg', 8, 160, None], 'FT-771': ['dial', 81, 70, 100], 'LT-126': ['dial', 138, 160, 200], 'LT-535C': ['dial', 193, 180, 200], 'FT-568C': ['7seg', 79, 90, None], 'FT-918': ['bar', 49, 60, 100]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00777,hmi_gauge,type_alarm_count,8,1,,ABSTAIN,kind [] [],How many LT instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-00784,hmi_gauge,alarm_count,1,0,0,AGREE,"{'TT-754': ['dial', 91, 140, 200], 'TT-279': ['dial', 39, 180, 200]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00791,hmi_gauge,read_value,2,9,9,AGREE,"{'kind': '7seg', 'v': 9, 'hi': 90, 'max': None}","What does TI-937 read, in DEGC?"
+hmi_gauge-s42-00798,hmi_gauge,read_value,3,49,49,AGREE,"{'kind': 'bar', 'v': 49, 'hi': 60, 'max': 100}","What does TT-871A read, in DEGC?"
+hmi_gauge-s42-00805,hmi_gauge,alarm_count,4,1,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00812,hmi_gauge,read_value,5,43,,ABSTAIN,kind [] [],"What does PI-793 read, in BAR?"
+hmi_gauge-s42-00819,hmi_gauge,alarm_count,6,2,,ABSTAIN,label-unread 1.00,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00826,hmi_gauge,least_headroom,7,FT-177,,ABSTAIN,label-unread 0.79,Which FT transmitter has the least headroom to its HI alarm limit (HI limit minus reading; negative when it is already above)?
+hmi_gauge-s42-00833,hmi_gauge,type_alarm_count,8,3,,ABSTAIN,kind [] [],How many FT instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-00840,hmi_gauge,headroom,1,22,22,AGREE,"{'kind': '7seg', 'v': 113, 'hi': 135, 'max': None}","How far is LT-661 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00847,hmi_gauge,alarm_count,2,1,1,AGREE,"{'FT-309': ['7seg', 125, 160, None], 'FT-852': ['7seg', 123, 180, None], 'TI-804': ['7seg', 39, 35, None], 'FT-223': ['bar', 40, 180, 200]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00854,hmi_gauge,headroom,3,75,77,AGREE,"{'kind': 'dial', 'v': 148, 'hi': 225, 'max': 250}","How far is PT-285 below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00861,hmi_gauge,read_value,4,17,,ABSTAIN,tag-not-on-screen,"What does FT-381B read, in M3/H?"
+hmi_gauge-s42-00868,hmi_gauge,highest_of_type,5,TI-111A,TI-111A,AGREE,"{'TI-111A': ['dial', 91, 60, 100], 'FT-363': ['7seg', 4, 90, None], 'FT-127C': ['7seg', 50, 60, None], 'TI-113': ['dial', 31, 60, 100], 'TI-147': ['dial', 22, 70, 100], 'TI-689A': ['7seg', 55, 60, None]}",Which TI transmitter shows the highest reading?
+hmi_gauge-s42-00875,hmi_gauge,highest_of_type,6,TT-238,,ABSTAIN,kind [] [],Which TT transmitter shows the highest reading?
+hmi_gauge-s42-00882,hmi_gauge,alarm_count,7,5,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00889,hmi_gauge,least_headroom,8,TI-496,,ABSTAIN,label-unread 0.77,Which TI transmitter has the least headroom to its HI alarm limit (HI limit minus reading; negative when it is already above)?
+hmi_gauge-s42-00896,hmi_gauge,highest_of_type,1,PT-643C,PT-643C,AGREE,"{'PT-773': ['7seg', 36, 80, None], 'PT-643C': ['dial', 59, 70, 100]}",Which PT transmitter shows the highest reading?
+hmi_gauge-s42-00903,hmi_gauge,alarm_count,2,0,0,AGREE,"{'TT-624': ['dial', 108, 120, 200], 'LT-537A': ['dial', 109, 200, 250], 'TT-902': ['7seg', 47, 180, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00910,hmi_gauge,highest_of_type,3,LT-507,LT-507,AGREE,"{'TI-843C': ['bar', 134, 120, 150], 'TI-607': ['bar', 41, 105, 150], 'LT-507': ['bar', 75, 90, 100], 'LT-348': ['7seg', 48, 70, None]}",Which LT transmitter shows the highest reading?
+hmi_gauge-s42-00917,hmi_gauge,alarm_count,4,1,1,AGREE,"{'LT-922': ['7seg', 136, 120, None], 'TI-162C': ['7seg', 158, 180, None], 'TI-866': ['7seg', 99, 120, None], 'LT-212': ['bar', 68, 105, 150], 'LT-237': ['bar', 79, 90, 150]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00924,hmi_gauge,read_value,5,4,4,AGREE,"{'kind': 'dial', 'v': 4, 'hi': 60, 'max': 100}","What does PI-777 read, in BAR?"
+hmi_gauge-s42-00931,hmi_gauge,highest_of_type,6,PI-881A,,ABSTAIN,kind [] [],Which PI transmitter shows the highest reading?
+hmi_gauge-s42-00938,hmi_gauge,alarm_count,7,0,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00945,hmi_gauge,alarm_count,8,4,,ABSTAIN,label-unread 0.82,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00952,hmi_gauge,headroom,1,101,101,AGREE,"{'kind': '7seg', 'v': 79, 'hi': 180, 'max': None}","How far is FT-160 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00959,hmi_gauge,alarm_count,2,1,1,AGREE,"{'TI-143A': ['dial', 55, 150, 250], 'LT-475A': ['7seg', 24, 80, None], 'TI-510C': ['7seg', 96, 200, None], 'LT-676B': ['bar', 93, 60, 100]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-00966,hmi_gauge,headroom,3,36,39,AGREE,"{'kind': 'dial', 'v': 121, 'hi': 160, 'max': 200}","How far is PI-546B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00973,hmi_gauge,headroom,4,38,38,AGREE,"{'kind': '7seg', 'v': 162, 'hi': 200, 'max': None}","How far is LT-231 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00980,hmi_gauge,headroom,5,46,46,AGREE,"{'kind': 'bar', 'v': 114, 'hi': 160, 'max': 200}","How far is FT-292C below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-00987,hmi_gauge,highest_of_type,6,PT-469,,ABSTAIN,label-unread 0.86,Which PT transmitter shows the highest reading?
+hmi_gauge-s42-00994,hmi_gauge,alarm_count,7,4,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01001,hmi_gauge,type_alarm_count,8,1,,ABSTAIN,kind [] [],How many PI instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-01008,hmi_gauge,read_value,1,59,59,AGREE,"{'kind': 'dial', 'v': 59, 'hi': 120, 'max': 150}","What does FT-325C read, in M3/H?"
+hmi_gauge-s42-01015,hmi_gauge,read_value,2,12,12,AGREE,"{'kind': 'bar', 'v': 12, 'hi': 45, 'max': 50}","What does TT-457A read, in DEGC?"
+hmi_gauge-s42-01022,hmi_gauge,highest_of_type,3,PT-539C,PT-539C,AGREE,"{'PT-429C': ['7seg', 31, 120, None], 'PT-539C': ['bar', 94, 160, 200], 'LT-258A': ['7seg', 10, 90, None], 'PT-569A': ['bar', 26, 140, 200]}",Which PT transmitter shows the highest reading?
+hmi_gauge-s42-01029,hmi_gauge,alarm_count,4,2,,ABSTAIN,label-unread 0.86,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
 hmi_gauge-s42-01036,hmi_gauge,read_value,5,95,,ABSTAIN,label-unread 0.78,"What does FT-487C read, in M3/H?"
-hmi_gauge-s42-01043,hmi_gauge,alarm_count,6,5,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01050,hmi_gauge,headroom,7,-18,,ABSTAIN,not-a-dial,"How far is PT-738C below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01057,hmi_gauge,alarm_count,8,5,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01064,hmi_gauge,alarm_count,1,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01071,hmi_gauge,highest_of_type,2,FT-124,,ABSTAIN,template,Which FT transmitter shows the highest reading?
-hmi_gauge-s42-01078,hmi_gauge,read_value,3,10,,ABSTAIN,not-a-dial,"What does PI-681 read, in BAR?"
-hmi_gauge-s42-01085,hmi_gauge,read_value,4,43,,ABSTAIN,no-hub,"What does PT-963 read, in BAR?"
-hmi_gauge-s42-01092,hmi_gauge,alarm_count,5,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01099,hmi_gauge,headroom,6,4,,ABSTAIN,not-a-dial,"How far is FT-569C below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01106,hmi_gauge,alarm_count,7,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01113,hmi_gauge,alarm_count,8,6,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01120,hmi_gauge,alarm_count,1,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01127,hmi_gauge,headroom,2,-59,-59,AGREE,"{'angle': 107.0, 'R': 80, 'max': 200}","How far is FT-973A below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01134,hmi_gauge,read_value,3,41,,ABSTAIN,no-hub,"What does LT-717B read, in %?"
-hmi_gauge-s42-01141,hmi_gauge,headroom,4,27,,ABSTAIN,no-hub,"How far is PT-654C below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01148,hmi_gauge,headroom,5,6,,ABSTAIN,not-a-dial,"How far is TT-939 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01155,hmi_gauge,alarm_count,6,0,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01162,hmi_gauge,alarm_count,7,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01169,hmi_gauge,alarm_count,8,1,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01176,hmi_gauge,headroom,1,7,,ABSTAIN,no-rim,"How far is FT-490 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01183,hmi_gauge,headroom,2,69,,ABSTAIN,not-a-dial,"How far is TI-317A below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01190,hmi_gauge,read_value,3,33,,ABSTAIN,no-hub,"What does FT-997B read, in M3/H?"
-hmi_gauge-s42-01197,hmi_gauge,read_value,4,79,,ABSTAIN,not-a-dial,"What does PT-956 read, in BAR?"
-hmi_gauge-s42-01204,hmi_gauge,headroom,5,-3,-3,AGREE,"{'angle': 96.9, 'R': 80, 'max': 50}","How far is TI-516 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01211,hmi_gauge,highest_of_type,6,TT-325,,ABSTAIN,template,Which TT transmitter shows the highest reading?
-hmi_gauge-s42-01218,hmi_gauge,headroom,7,-7,-7,AGREE,"{'angle': 92.2, 'R': 80, 'max': 50}","How far is PT-260A below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01225,hmi_gauge,type_alarm_count,8,3,,ABSTAIN,template,How many FT instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-01232,hmi_gauge,headroom,1,19,,ABSTAIN,not-a-dial,"How far is FT-543 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01239,hmi_gauge,headroom,2,-9,,ABSTAIN,no-hub,"How far is PT-395A below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01246,hmi_gauge,read_value,3,34,,ABSTAIN,no-hub,"What does FT-812B read, in M3/H?"
-hmi_gauge-s42-01253,hmi_gauge,read_value,4,52,,ABSTAIN,not-a-dial,"What does FT-490 read, in M3/H?"
-hmi_gauge-s42-01260,hmi_gauge,alarm_count,5,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01267,hmi_gauge,headroom,6,-10,,ABSTAIN,no-rim,"How far is TT-190B below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01274,hmi_gauge,headroom,7,8,,ABSTAIN,not-a-dial,"How far is FT-354C below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01281,hmi_gauge,type_alarm_count,8,3,,ABSTAIN,template,How many LT instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-01288,hmi_gauge,read_value,1,129,,ABSTAIN,no-hub,"What does FT-517 read, in M3/H?"
-hmi_gauge-s42-01295,hmi_gauge,highest_of_type,2,PT-521,,ABSTAIN,template,Which PT transmitter shows the highest reading?
-hmi_gauge-s42-01302,hmi_gauge,headroom,3,-21,,ABSTAIN,not-a-dial,"How far is PI-319B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01309,hmi_gauge,read_value,4,75,,ABSTAIN,not-a-dial,"What does PI-335 read, in BAR?"
-hmi_gauge-s42-01316,hmi_gauge,highest_of_type,5,TT-351,,ABSTAIN,template,Which TT transmitter shows the highest reading?
-hmi_gauge-s42-01323,hmi_gauge,alarm_count,6,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01330,hmi_gauge,headroom,7,-9,,ABSTAIN,not-a-dial,"How far is TI-779 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01337,hmi_gauge,type_alarm_count,8,1,,ABSTAIN,template,How many PT instruments on this screen are above their HI alarm limit?
-hmi_gauge-s42-01344,hmi_gauge,highest_of_type,1,TI-825,,ABSTAIN,template,Which TI transmitter shows the highest reading?
-hmi_gauge-s42-01351,hmi_gauge,headroom,2,117,,ABSTAIN,no-hub,"How far is PI-520B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01358,hmi_gauge,read_value,3,135,,ABSTAIN,not-a-dial,"What does PT-268 read, in BAR?"
-hmi_gauge-s42-01365,hmi_gauge,headroom,4,25,,ABSTAIN,not-a-dial,"How far is LT-616 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
-hmi_gauge-s42-01372,hmi_gauge,read_value,5,109,,ABSTAIN,no-hub,"What does PT-316C read, in BAR?"
-hmi_gauge-s42-01379,hmi_gauge,alarm_count,6,2,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01386,hmi_gauge,alarm_count,7,3,,ABSTAIN,template,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
-hmi_gauge-s42-01393,hmi_gauge,type_alarm_count,8,0,,ABSTAIN,template,How many LT instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-01043,hmi_gauge,alarm_count,6,5,,ABSTAIN,label-unread 0.80,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01050,hmi_gauge,headroom,7,-18,,ABSTAIN,tag-not-on-screen,"How far is PT-738C below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01057,hmi_gauge,alarm_count,8,5,,ABSTAIN,"kind ['7seg'] [2, 3]","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01064,hmi_gauge,alarm_count,1,0,0,AGREE,"{'LT-996': ['7seg', 17, 45, None], 'PI-406': ['dial', 79, 180, 200], 'LT-466': ['7seg', 39, 45, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01071,hmi_gauge,highest_of_type,2,FT-124,,ABSTAIN,"kind ['7seg', 'dial'] [3]",Which FT transmitter shows the highest reading?
+hmi_gauge-s42-01078,hmi_gauge,read_value,3,10,10,AGREE,"{'kind': 'bar', 'v': 10, 'hi': 30, 'max': 50}","What does PI-681 read, in BAR?"
+hmi_gauge-s42-01085,hmi_gauge,read_value,4,43,43,AGREE,"{'kind': 'bar', 'v': 43, 'hi': 105, 'max': 150}","What does PT-963 read, in BAR?"
+hmi_gauge-s42-01092,hmi_gauge,alarm_count,5,1,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01099,hmi_gauge,headroom,6,4,4,AGREE,"{'kind': 'bar', 'v': 31, 'hi': 35, 'max': 50}","How far is FT-569C below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01106,hmi_gauge,alarm_count,7,2,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01113,hmi_gauge,alarm_count,8,6,,ABSTAIN,label-unread 0.87,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01120,hmi_gauge,alarm_count,1,0,0,AGREE,"{'FT-787': ['7seg', 28, 35, None], 'FT-882': ['7seg', 22, 35, None], 'FT-602': ['7seg', 35, 40, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01127,hmi_gauge,headroom,2,-59,-59,AGREE,"{'kind': 'dial', 'v': 179, 'hi': 120, 'max': 200}","How far is FT-973A below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01134,hmi_gauge,read_value,3,41,41,AGREE,"{'kind': 'bar', 'v': 41, 'hi': 120, 'max': 150}","What does LT-717B read, in %?"
+hmi_gauge-s42-01141,hmi_gauge,headroom,4,27,27,AGREE,"{'kind': 'bar', 'v': 108, 'hi': 135, 'max': 150}","How far is PT-654C below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01148,hmi_gauge,headroom,5,6,,ABSTAIN,kind [] [],"How far is TT-939 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01155,hmi_gauge,alarm_count,6,0,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01162,hmi_gauge,alarm_count,7,2,2,AGREE,"{'LT-672': ['7seg', 8, 45, None], 'LT-702A': ['dial', 41, 45, 50], 'LT-620': ['dial', 37, 45, 50], 'PI-872': ['dial', 128, 120, 150], 'PI-622': ['dial', 8, 120, 150], 'PI-494': ['bar', 146, 135, 150], 'LT-402B': ['7seg', 37, 45, None], 'PI-599C': ['7seg', 50, 120, None]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01169,hmi_gauge,alarm_count,8,1,,ABSTAIN,label-unread 0.83,"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01176,hmi_gauge,headroom,1,7,7,AGREE,"{'kind': 'dial', 'v': 33, 'hi': 40, 'max': 50}","How far is FT-490 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01183,hmi_gauge,headroom,2,69,69,AGREE,"{'kind': '7seg', 'v': 71, 'hi': 140, 'max': None}","How far is TI-317A below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01190,hmi_gauge,read_value,3,33,,ABSTAIN,tag-not-on-screen,"What does FT-997B read, in M3/H?"
+hmi_gauge-s42-01197,hmi_gauge,read_value,4,79,79,AGREE,"{'kind': '7seg', 'v': 79, 'hi': 150, 'max': None}","What does PT-956 read, in BAR?"
+hmi_gauge-s42-01204,hmi_gauge,headroom,5,-3,-3,AGREE,"{'kind': 'dial', 'v': 43, 'hi': 40, 'max': 50}","How far is TI-516 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01211,hmi_gauge,highest_of_type,6,TT-325,,ABSTAIN,label-unread 0.99,Which TT transmitter shows the highest reading?
+hmi_gauge-s42-01218,hmi_gauge,headroom,7,-7,-7,AGREE,"{'kind': 'dial', 'v': 42, 'hi': 35, 'max': 50}","How far is PT-260A below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01225,hmi_gauge,type_alarm_count,8,3,,ABSTAIN,kind [] [],How many FT instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-01232,hmi_gauge,headroom,1,19,19,AGREE,"{'kind': '7seg', 'v': 101, 'hi': 120, 'max': None}","How far is FT-543 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01239,hmi_gauge,headroom,2,-9,-9,AGREE,"{'kind': 'bar', 'v': 129, 'hi': 120, 'max': 150}","How far is PT-395A below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01246,hmi_gauge,read_value,3,34,,ABSTAIN,tag-not-on-screen,"What does FT-812B read, in M3/H?"
+hmi_gauge-s42-01253,hmi_gauge,read_value,4,52,,ABSTAIN,kind [] [],"What does FT-490 read, in M3/H?"
+hmi_gauge-s42-01260,hmi_gauge,alarm_count,5,2,2,AGREE,"{'TT-317': ['dial', 118, 90, 150], 'PT-343': ['7seg', 45, 105, None], 'TT-787B': ['7seg', 39, 90, None], 'PT-619': ['7seg', 87, 135, None], 'PT-483C': ['dial', 137, 90, 150], 'PT-228': ['dial', 42, 120, 150]}","How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01267,hmi_gauge,headroom,6,-10,,ABSTAIN,kind [] [],"How far is TT-190B below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01274,hmi_gauge,headroom,7,8,8,AGREE,"{'kind': 'bar', 'v': 37, 'hi': 45, 'max': 50}","How far is FT-354C below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01281,hmi_gauge,type_alarm_count,8,3,,ABSTAIN,label-unread 0.99,How many LT instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-01288,hmi_gauge,read_value,1,129,129,AGREE,"{'kind': '7seg', 'v': 129, 'hi': 140, 'max': None}","What does FT-517 read, in M3/H?"
+hmi_gauge-s42-01295,hmi_gauge,highest_of_type,2,PT-521,,ABSTAIN,label-unread 1.00,Which PT transmitter shows the highest reading?
+hmi_gauge-s42-01302,hmi_gauge,headroom,3,-21,-21,AGREE,"{'kind': 'bar', 'v': 181, 'hi': 160, 'max': 200}","How far is PI-319B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01309,hmi_gauge,read_value,4,75,75,AGREE,"{'kind': '7seg', 'v': 75, 'hi': 60, 'max': None}","What does PI-335 read, in BAR?"
+hmi_gauge-s42-01316,hmi_gauge,highest_of_type,5,TT-351,,ABSTAIN,kind [] [],Which TT transmitter shows the highest reading?
+hmi_gauge-s42-01323,hmi_gauge,alarm_count,6,2,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01330,hmi_gauge,headroom,7,-9,-9,AGREE,"{'kind': '7seg', 'v': 39, 'hi': 30, 'max': None}","How far is TI-779 below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01337,hmi_gauge,type_alarm_count,8,1,,ABSTAIN,kind [] [],How many PT instruments on this screen are above their HI alarm limit?
+hmi_gauge-s42-01344,hmi_gauge,highest_of_type,1,TI-825,TI-825,AGREE,"{'TI-825': ['dial', 72, 60, 100], 'PT-497B': ['7seg', 75, 70, None], 'TI-916': ['7seg', 50, 80, None]}",Which TI transmitter shows the highest reading?
+hmi_gauge-s42-01351,hmi_gauge,headroom,2,117,117,AGREE,"{'kind': '7seg', 'v': 33, 'hi': 150, 'max': None}","How far is PI-520B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01358,hmi_gauge,read_value,3,135,135,AGREE,"{'kind': 'bar', 'v': 135, 'hi': 160, 'max': 200}","What does PT-268 read, in BAR?"
+hmi_gauge-s42-01365,hmi_gauge,headroom,4,25,25,AGREE,"{'kind': '7seg', 'v': 15, 'hi': 40, 'max': None}","How far is LT-616 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)"
+hmi_gauge-s42-01372,hmi_gauge,read_value,5,109,109,AGREE,"{'kind': '7seg', 'v': 109, 'hi': 135, 'max': None}","What does PT-316C read, in BAR?"
+hmi_gauge-s42-01379,hmi_gauge,alarm_count,6,2,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01386,hmi_gauge,alarm_count,7,3,,ABSTAIN,kind [] [],"How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?"
+hmi_gauge-s42-01393,hmi_gauge,type_alarm_count,8,0,,ABSTAIN,"kind ['7seg'] [2, 3]",How many LT instruments on this screen are above their HI alarm limit?
 hmi_lcd-s42-00004,hmi_lcd,manual_output,1,86,86,AGREE,{'loops': 2},One loop is in MAN mode. What output (OUT %) is it driving?
 hmi_lcd-s42-00011,hmi_lcd,read_pv,2,794,794,AGREE,{'loops': 3},What is the process value (PV) shown on the LC-622 faceplate?
 hmi_lcd-s42-00018,hmi_lcd,manual_output,3,23,23,AGREE,{'loops': 4},One loop is in MAN mode. What output (OUT %) is it driving?

@@ -399,206 +399,206 @@ hmi_annunciator-s42-01375,hmi_annunciator,right_neighbour,NORMAL,True,True,True,
 hmi_annunciator-s42-01382,hmi_annunciator,busiest_panel_state,7,True,True,True,8,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01389,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_annunciator-s42-01396,hmi_annunciator,busiest_panel_state,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
-hmi_gauge-s42-00000,hmi_gauge,highest_of_type,TT-533B,True,True,True,TT-690,True,True,ABSTAIN,,template
-hmi_gauge-s42-00007,hmi_gauge,headroom,27,True,True,True,28,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00014,hmi_gauge,read_value,62,True,True,True,63,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00021,hmi_gauge,read_value,36,True,True,True,39,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00028,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00035,hmi_gauge,headroom,-5,True,True,True,-4,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00042,hmi_gauge,headroom,-20,True,True,True,-7,True,True,ABSTAIN,,no-rim
-hmi_gauge-s42-00049,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
-hmi_gauge-s42-00056,hmi_gauge,highest_of_type,FT-530A,True,True,True,FT-591A,True,True,ABSTAIN,,template
-hmi_gauge-s42-00063,hmi_gauge,headroom,-22,True,True,True,-9,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00070,hmi_gauge,read_value,18,True,True,True,24,True,True,AGREE,18,"{'angle': -86.3, 'R': 80, 'max': 100}"
-hmi_gauge-s42-00077,hmi_gauge,headroom,11,True,True,True,14,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00084,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-00091,hmi_gauge,headroom,12,True,True,True,20,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00098,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
-hmi_gauge-s42-00105,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
-hmi_gauge-s42-00112,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00119,hmi_gauge,headroom,37,True,True,True,38,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00126,hmi_gauge,highest_of_type,LT-266,True,True,True,LT-404,True,True,ABSTAIN,,template
-hmi_gauge-s42-00133,hmi_gauge,headroom,37,True,True,True,40,True,True,AGREE,37,"{'angle': -119.4, 'R': 80, 'max': 50}"
-hmi_gauge-s42-00140,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00147,hmi_gauge,hi_of_highest,180,True,True,True,181,True,True,ABSTAIN,,template
-hmi_gauge-s42-00154,hmi_gauge,headroom,-24,True,True,True,-11,True,True,AGREE,-23,"{'angle': 79.3, 'R': 80, 'max': 250}"
-hmi_gauge-s42-00161,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
-hmi_gauge-s42-00168,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00175,hmi_gauge,highest_of_type,TT-535,True,True,True,TT-864,True,True,ABSTAIN,,template
-hmi_gauge-s42-00182,hmi_gauge,read_value,49,True,True,True,57,True,True,AGREE,48,"{'angle': -49.1, 'R': 80, 'max': 150}"
-hmi_gauge-s42-00189,hmi_gauge,headroom,45,True,True,True,46,True,True,ABSTAIN,,no-rim
-hmi_gauge-s42-00196,hmi_gauge,highest_of_type,FT-142C,True,True,True,FT-964,True,True,ABSTAIN,,template
-hmi_gauge-s42-00203,hmi_gauge,headroom,17,True,True,True,25,True,True,AGREE,18,"{'angle': 49.2, 'R': 80, 'max': 150}"
-hmi_gauge-s42-00210,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-00217,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
-hmi_gauge-s42-00224,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00231,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00238,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00245,hmi_gauge,read_value,18,True,True,True,29,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00252,hmi_gauge,headroom,103,True,True,True,111,True,True,AGREE,104,"{'angle': -78.6, 'R': 79, 'max': 150}"
-hmi_gauge-s42-00259,hmi_gauge,headroom,-16,True,True,True,-15,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00266,hmi_gauge,headroom,25,True,True,True,36,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00273,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
-hmi_gauge-s42-00280,hmi_gauge,headroom,28,True,True,True,29,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00287,hmi_gauge,read_value,172,True,True,True,183,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00294,hmi_gauge,highest_of_type,TT-426B,True,True,True,TT-750C,True,True,ABSTAIN,,template
-hmi_gauge-s42-00301,hmi_gauge,highest_of_type,LT-576,True,True,True,LT-487,True,True,ABSTAIN,,template
-hmi_gauge-s42-00308,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00315,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
-hmi_gauge-s42-00322,hmi_gauge,headroom,8,True,True,True,14,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00329,hmi_gauge,type_alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
-hmi_gauge-s42-00336,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00343,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00350,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00357,hmi_gauge,read_value,87,True,True,True,93,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00364,hmi_gauge,read_value,68,True,True,True,69,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00371,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-00378,hmi_gauge,headroom,-16,True,True,True,-15,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00385,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00392,hmi_gauge,read_value,32,True,True,True,33,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00399,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00406,hmi_gauge,headroom,141,True,True,True,152,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00413,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00420,hmi_gauge,headroom,10,True,True,True,16,True,True,ABSTAIN,,no-rim
-hmi_gauge-s42-00427,hmi_gauge,headroom,27,True,True,True,38,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00434,hmi_gauge,hi_of_highest,105,True,True,True,106,True,True,ABSTAIN,,template
-hmi_gauge-s42-00441,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
-hmi_gauge-s42-00448,hmi_gauge,read_value,44,True,True,True,45,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00455,hmi_gauge,headroom,111,True,True,True,122,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00462,hmi_gauge,headroom,61,True,True,True,62,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00469,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-00476,hmi_gauge,headroom,28,True,True,True,31,True,True,AGREE,28,"{'angle': -44.2, 'R': 80, 'max': 50}"
-hmi_gauge-s42-00483,hmi_gauge,headroom,-8,True,True,True,-5,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00490,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00497,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
-hmi_gauge-s42-00504,hmi_gauge,highest_of_type,FT-277,True,True,True,FT-699,True,True,ABSTAIN,,template
-hmi_gauge-s42-00511,hmi_gauge,headroom,48,True,True,True,49,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00518,hmi_gauge,highest_of_type,TT-947B,True,True,True,TT-515B,True,True,ABSTAIN,,template
-hmi_gauge-s42-00525,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-00532,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00539,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
-hmi_gauge-s42-00546,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-00553,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
-hmi_gauge-s42-00560,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00567,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00574,hmi_gauge,read_value,41,True,True,True,49,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00581,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00588,hmi_gauge,read_value,147,True,True,True,148,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00595,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
-hmi_gauge-s42-00602,hmi_gauge,headroom,-9,True,True,True,-8,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00609,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
-hmi_gauge-s42-00616,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00623,hmi_gauge,headroom,5,True,True,True,6,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00630,hmi_gauge,highest_of_type,FT-412C,True,True,True,FT-630,True,True,ABSTAIN,,template
-hmi_gauge-s42-00637,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-00644,hmi_gauge,headroom,65,True,True,True,66,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00651,hmi_gauge,headroom,213,True,True,True,214,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00658,hmi_gauge,headroom,31,True,True,True,32,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00665,hmi_gauge,least_headroom,PI-774,True,True,True,PI-218,True,True,ABSTAIN,,template
-hmi_gauge-s42-00672,hmi_gauge,highest_of_type,PT-844,True,True,True,PT-774A,True,True,ABSTAIN,,template
-hmi_gauge-s42-00679,hmi_gauge,highest_of_type,PT-482C,True,True,True,PT-206B,True,True,ABSTAIN,,template
-hmi_gauge-s42-00686,hmi_gauge,headroom,23,True,True,True,29,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00693,hmi_gauge,read_value,17,True,True,True,25,True,True,AGREE,17,"{'angle': -103.8, 'R': 80, 'max': 150}"
-hmi_gauge-s42-00700,hmi_gauge,read_value,111,True,True,True,124,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00707,hmi_gauge,headroom,-25,True,True,True,-17,True,True,AGREE,-25,"{'angle': 98.8, 'R': 80, 'max': 150}"
-hmi_gauge-s42-00714,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-00721,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
-hmi_gauge-s42-00728,hmi_gauge,headroom,62,True,True,True,63,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00735,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00742,hmi_gauge,read_value,112,True,True,True,120,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00749,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00756,hmi_gauge,headroom,-25,True,True,True,-24,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00763,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-00770,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-00777,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00784,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00791,hmi_gauge,read_value,9,True,True,True,10,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00798,hmi_gauge,read_value,49,True,True,True,55,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00805,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00812,hmi_gauge,read_value,43,True,True,True,44,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00819,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-00826,hmi_gauge,least_headroom,FT-177,True,True,True,FT-682A,True,True,ABSTAIN,,template
-hmi_gauge-s42-00833,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-00840,hmi_gauge,headroom,22,True,True,True,23,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00847,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00854,hmi_gauge,headroom,75,True,True,True,88,True,True,AGREE,75,"{'angle': 26.9, 'R': 80, 'max': 250}"
-hmi_gauge-s42-00861,hmi_gauge,read_value,17,True,True,True,18,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00868,hmi_gauge,highest_of_type,TI-111A,True,True,True,TI-689A,True,True,ABSTAIN,,template
-hmi_gauge-s42-00875,hmi_gauge,highest_of_type,TT-238,True,True,True,TT-737,True,True,ABSTAIN,,template
-hmi_gauge-s42-00882,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
-hmi_gauge-s42-00889,hmi_gauge,least_headroom,TI-496,True,True,True,TI-501B,True,True,ABSTAIN,,template
-hmi_gauge-s42-00896,hmi_gauge,highest_of_type,PT-643C,True,True,True,PT-773,True,True,ABSTAIN,,template
-hmi_gauge-s42-00903,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00910,hmi_gauge,highest_of_type,LT-507,True,True,True,LT-348,True,True,ABSTAIN,,template
-hmi_gauge-s42-00917,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00924,hmi_gauge,read_value,4,True,True,True,10,True,True,AGREE,3,"{'angle': -126.3, 'R': 79, 'max': 100}"
-hmi_gauge-s42-00931,hmi_gauge,highest_of_type,PI-881A,True,True,True,PI-751A,True,True,ABSTAIN,,template
-hmi_gauge-s42-00938,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-00945,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
-hmi_gauge-s42-00952,hmi_gauge,headroom,101,True,True,True,102,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00959,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-00966,hmi_gauge,headroom,36,True,True,True,47,True,True,AGREE,37,"{'angle': 30.5, 'R': 80, 'max': 200}"
-hmi_gauge-s42-00973,hmi_gauge,headroom,38,True,True,True,39,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-00980,hmi_gauge,headroom,46,True,True,True,57,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-00987,hmi_gauge,highest_of_type,PT-469,True,True,True,PT-718C,True,True,ABSTAIN,,template
-hmi_gauge-s42-00994,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,template
-hmi_gauge-s42-01001,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-01008,hmi_gauge,read_value,59,True,True,True,67,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01015,hmi_gauge,read_value,12,True,True,True,15,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01022,hmi_gauge,highest_of_type,PT-539C,True,True,True,PT-569A,True,True,ABSTAIN,,template
-hmi_gauge-s42-01029,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
+hmi_gauge-s42-00000,hmi_gauge,highest_of_type,TT-533B,True,True,True,TT-690,True,True,AGREE,TT-533B,"{'TT-533B': ['7seg', 24, 30, None], 'TT-690': ['dial', 5, 35, 50]}"
+hmi_gauge-s42-00007,hmi_gauge,headroom,27,True,True,True,28,True,True,AGREE,27,"{'kind': '7seg', 'v': 33, 'hi': 60, 'max': None}"
+hmi_gauge-s42-00014,hmi_gauge,read_value,62,True,True,True,63,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-00021,hmi_gauge,read_value,36,True,True,True,39,True,True,AGREE,36,"{'kind': 'bar', 'v': 36, 'hi': 40, 'max': 50}"
+hmi_gauge-s42-00028,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00035,hmi_gauge,headroom,-5,True,True,True,-4,True,True,AGREE,-5,"{'kind': '7seg', 'v': 35, 'hi': 30, 'max': None}"
+hmi_gauge-s42-00042,hmi_gauge,headroom,-20,True,True,True,-7,True,True,AGREE,-20,"{'kind': 'bar', 'v': 195, 'hi': 175, 'max': 250}"
+hmi_gauge-s42-00049,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,"kind ['7seg'] [2, 3]"
+hmi_gauge-s42-00056,hmi_gauge,highest_of_type,FT-530A,True,True,True,FT-591A,True,True,AGREE,FT-530A,"{'FT-530A': ['7seg', 72, 105, None], 'FT-591A': ['dial', 15, 90, 150], 'FT-378': ['7seg', 29, 90, None]}"
+hmi_gauge-s42-00063,hmi_gauge,headroom,-22,True,True,True,-9,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-00070,hmi_gauge,read_value,18,True,True,True,24,True,True,AGREE,19,"{'kind': 'dial', 'v': 19, 'hi': 80, 'max': 100}"
+hmi_gauge-s42-00077,hmi_gauge,headroom,11,True,True,True,14,True,True,ABSTAIN,,seg-text '   '
+hmi_gauge-s42-00084,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00091,hmi_gauge,headroom,12,True,True,True,20,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00098,hmi_gauge,alarm_count,4,True,True,True,5,True,True,AGREE,4,"{'TT-569': ['dial', 81, 70, 100], 'TT-565': ['7seg', 86, 70, None], 'PI-587C': ['bar', 74, 135, 150], 'PI-541': ['7seg',"
+hmi_gauge-s42-00105,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00112,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'PT-426A': ['dial', 25, 30, 50], 'PT-127': ['7seg', 25, 35, None]}"
+hmi_gauge-s42-00119,hmi_gauge,headroom,37,True,True,True,38,True,True,AGREE,37,"{'kind': '7seg', 'v': 123, 'hi': 160, 'max': None}"
+hmi_gauge-s42-00126,hmi_gauge,highest_of_type,LT-266,True,True,True,LT-404,True,True,ABSTAIN,,label-unread 0.99
+hmi_gauge-s42-00133,hmi_gauge,headroom,37,True,True,True,40,True,True,AGREE,37,"{'kind': 'dial', 'v': 3, 'hi': 40, 'max': 50}"
+hmi_gauge-s42-00140,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00147,hmi_gauge,hi_of_highest,180,True,True,True,181,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00154,hmi_gauge,headroom,-24,True,True,True,-11,True,True,AGREE,-22,"{'kind': 'dial', 'v': 197, 'hi': 175, 'max': 250}"
+hmi_gauge-s42-00161,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00168,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'PI-613': ['7seg', 53, 80, None], 'PI-129': ['7seg', 13, 90, None], 'PI-687C': ['dial', 26, 80, 100]}"
+hmi_gauge-s42-00175,hmi_gauge,highest_of_type,TT-535,True,True,True,TT-864,True,True,AGREE,TT-535,"{'TT-864': ['7seg', 21, 40, None], 'TT-535': ['7seg', 26, 40, None], 'TT-825': ['bar', 6, 30, 50], 'TT-587': ['7seg', 13"
+hmi_gauge-s42-00182,hmi_gauge,read_value,49,True,True,True,57,True,True,AGREE,48,"{'kind': 'dial', 'v': 48, 'hi': 135, 'max': 150}"
+hmi_gauge-s42-00189,hmi_gauge,headroom,45,True,True,True,46,True,True,AGREE,45,"{'kind': '7seg', 'v': 90, 'hi': 135, 'max': None}"
+hmi_gauge-s42-00196,hmi_gauge,highest_of_type,FT-142C,True,True,True,FT-964,True,True,AGREE,FT-142C,"{'FT-437': ['7seg', 103, 90, None], 'FT-689B': ['dial', 59, 90, 150], 'FT-408': ['7seg', 81, 90, None], 'FT-692': ['7seg"
+hmi_gauge-s42-00203,hmi_gauge,headroom,17,True,True,True,25,True,True,AGREE,19,"{'kind': 'dial', 'v': 101, 'hi': 120, 'max': 150}"
+hmi_gauge-s42-00210,hmi_gauge,alarm_count,3,True,True,True,4,True,True,AGREE,3,"{'TT-193': ['7seg', 110, 135, None], 'TT-111': ['dial', 92, 105, 150], 'TT-884': ['bar', 146, 135, 150], 'PI-462': ['dia"
+hmi_gauge-s42-00217,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,layout 0
+hmi_gauge-s42-00224,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'PT-992': ['7seg', 173, 200, None], 'TI-756': ['dial', 12, 70, 100], 'PT-113C': ['7seg', 188, 150, None]}"
+hmi_gauge-s42-00231,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,label-unread 1.00
+hmi_gauge-s42-00238,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'LT-125A': ['dial', 7, 30, 50], 'LT-694': ['7seg', 43, 30, None], 'TT-498': ['7seg', 50, 80, None], 'TT-946': ['dial', "
+hmi_gauge-s42-00245,hmi_gauge,read_value,18,True,True,True,29,True,True,AGREE,18,"{'kind': 'bar', 'v': 18, 'hi': 120, 'max': 200}"
+hmi_gauge-s42-00252,hmi_gauge,headroom,103,True,True,True,111,True,True,AGREE,103,"{'kind': 'dial', 'v': 32, 'hi': 135, 'max': 150}"
+hmi_gauge-s42-00259,hmi_gauge,headroom,-16,True,True,True,-15,True,True,AGREE,-16,"{'kind': '7seg', 'v': 216, 'hi': 200, 'max': None}"
+hmi_gauge-s42-00266,hmi_gauge,headroom,25,True,True,True,36,True,True,AGREE,25,"{'kind': 'bar', 'v': 95, 'hi': 120, 'max': 200}"
+hmi_gauge-s42-00273,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,"kind ['7seg'] [2, 3]"
+hmi_gauge-s42-00280,hmi_gauge,headroom,28,True,True,True,29,True,True,AGREE,28,"{'kind': '7seg', 'v': 42, 'hi': 70, 'max': None}"
+hmi_gauge-s42-00287,hmi_gauge,read_value,172,True,True,True,183,True,True,AGREE,172,"{'kind': 'bar', 'v': 172, 'hi': 160, 'max': 200}"
+hmi_gauge-s42-00294,hmi_gauge,highest_of_type,TT-426B,True,True,True,TT-750C,True,True,AGREE,TT-426B,"{'TT-800': ['dial', 31, 70, 100], 'TT-281': ['bar', 9, 80, 100], 'TT-426B': ['7seg', 82, 90, None], 'TT-750C': ['7seg', "
+hmi_gauge-s42-00301,hmi_gauge,highest_of_type,LT-576,True,True,True,LT-487,True,True,AGREE,LT-576,"{'TT-459': ['bar', 13, 35, 50], 'LT-220C': ['bar', 22, 40, 50], 'LT-576': ['dial', 42, 35, 50], 'LT-209': ['dial', 33, 4"
+hmi_gauge-s42-00308,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,label-unread 1.00
+hmi_gauge-s42-00315,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00322,hmi_gauge,headroom,8,True,True,True,14,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-00329,hmi_gauge,type_alarm_count,4,True,True,True,5,True,True,ABSTAIN,,"kind ['7seg'] [2, 3]"
+hmi_gauge-s42-00336,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'PT-333': ['dial', 41, 90, 150], 'TI-137': ['7seg', 88, 80, None], 'PT-869A': ['dial', 41, 105, 150]}"
+hmi_gauge-s42-00343,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'FT-586': ['bar', 9, 60, 100], 'TT-237': ['dial', 126, 105, 150], 'FT-747A': ['dial', 26, 70, 100]}"
+hmi_gauge-s42-00350,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'FT-257': ['7seg', 38, 35, None], 'TT-534': ['bar', 145, 225, 250], 'TT-309': ['bar', 26, 225, 250], 'FT-642': ['bar', "
+hmi_gauge-s42-00357,hmi_gauge,read_value,87,True,True,True,93,True,True,AGREE,87,"{'kind': 'bar', 'v': 87, 'hi': 60, 'max': 100}"
+hmi_gauge-s42-00364,hmi_gauge,read_value,68,True,True,True,69,True,True,AGREE,68,"{'kind': '7seg', 'v': 68, 'hi': 120, 'max': None}"
+hmi_gauge-s42-00371,hmi_gauge,alarm_count,3,True,True,True,4,True,True,AGREE,3,"{'FT-409': ['7seg', 37, 30, None], 'TI-571': ['7seg', 28, 35, None], 'TI-238C': ['bar', 42, 35, 50], 'TI-609': ['dial', "
+hmi_gauge-s42-00378,hmi_gauge,headroom,-16,True,True,True,-15,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00385,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00392,hmi_gauge,read_value,32,True,True,True,33,True,True,AGREE,32,"{'kind': '7seg', 'v': 32, 'hi': 90, 'max': None}"
+hmi_gauge-s42-00399,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'TI-679': ['bar', 22, 80, 100], 'TI-639': ['dial', 10, 70, 100], 'TI-655B': ['7seg', 73, 80, None], 'TI-384A': ['dial',"
+hmi_gauge-s42-00406,hmi_gauge,headroom,141,True,True,True,152,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-00413,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'FT-367': ['dial', 7, 30, 50], 'FT-753A': ['dial', 41, 30, 50], 'FT-650': ['dial', 40, 45, 50], 'FT-883': ['dial', 14, "
+hmi_gauge-s42-00420,hmi_gauge,headroom,10,True,True,True,16,True,True,AGREE,10,"{'kind': 'dial', 'v': 80, 'hi': 90, 'max': 100}"
+hmi_gauge-s42-00427,hmi_gauge,headroom,27,True,True,True,38,True,True,AGREE,27,"{'kind': 'bar', 'v': 153, 'hi': 180, 'max': 200}"
+hmi_gauge-s42-00434,hmi_gauge,hi_of_highest,105,True,True,True,106,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00441,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,"kind ['7seg'] [2, 3]"
+hmi_gauge-s42-00448,hmi_gauge,read_value,44,True,True,True,45,True,True,AGREE,44,"{'kind': '7seg', 'v': 44, 'hi': 60, 'max': None}"
+hmi_gauge-s42-00455,hmi_gauge,headroom,111,True,True,True,122,True,True,AGREE,110,"{'kind': 'bar', 'v': 10, 'hi': 120, 'max': 200}"
+hmi_gauge-s42-00462,hmi_gauge,headroom,61,True,True,True,62,True,True,AGREE,61,"{'kind': '7seg', 'v': 29, 'hi': 90, 'max': None}"
+hmi_gauge-s42-00469,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00476,hmi_gauge,headroom,28,True,True,True,31,True,True,AGREE,28,"{'kind': 'dial', 'v': 17, 'hi': 45, 'max': 50}"
+hmi_gauge-s42-00483,hmi_gauge,headroom,-8,True,True,True,-5,True,True,AGREE,-8,"{'kind': 'bar', 'v': 48, 'hi': 40, 'max': 50}"
+hmi_gauge-s42-00490,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00497,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,label-unread 0.88
+hmi_gauge-s42-00504,hmi_gauge,highest_of_type,FT-277,True,True,True,FT-699,True,True,AGREE,FT-277,"{'FT-699': ['dial', 20, 30, 50], 'FT-277': ['dial', 46, 40, 50]}"
+hmi_gauge-s42-00511,hmi_gauge,headroom,48,True,True,True,49,True,True,AGREE,48,"{'kind': '7seg', 'v': 132, 'hi': 180, 'max': None}"
+hmi_gauge-s42-00518,hmi_gauge,highest_of_type,TT-947B,True,True,True,TT-515B,True,True,AGREE,TT-947B,"{'TT-947B': ['dial', 121, 105, 150], 'TT-664A': ['bar', 69, 120, 150], 'TT-495': ['dial', 39, 120, 150], 'TT-523': ['7se"
+hmi_gauge-s42-00525,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,"kind ['7seg', 'dial'] [3]"
+hmi_gauge-s42-00532,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,label-unread 0.99
+hmi_gauge-s42-00539,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00546,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,label-unread 0.81
+hmi_gauge-s42-00553,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,layout 0
+hmi_gauge-s42-00560,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'LT-828B': ['dial', 32, 90, 150], 'LT-524': ['dial', 23, 90, 150]}"
+hmi_gauge-s42-00567,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'PT-236C': ['dial', 74, 140, 200], 'PT-979': ['7seg', 177, 160, None], 'FT-835': ['bar', 38, 105, 150]}"
+hmi_gauge-s42-00574,hmi_gauge,read_value,41,True,True,True,49,True,True,AGREE,41,"{'kind': 'bar', 'v': 41, 'hi': 120, 'max': 150}"
+hmi_gauge-s42-00581,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'TI-726B': ['dial', 113, 140, 200], 'TI-879': ['bar', 29, 180, 200], 'TI-775A': ['dial', 10, 160, 200], 'TI-305A': ['ba"
+hmi_gauge-s42-00588,hmi_gauge,read_value,147,True,True,True,148,True,True,AGREE,147,"{'kind': '7seg', 'v': 147, 'hi': 175, 'max': None}"
+hmi_gauge-s42-00595,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00602,hmi_gauge,headroom,-9,True,True,True,-8,True,True,AGREE,-9,"{'kind': '7seg', 'v': 79, 'hi': 70, 'max': None}"
+hmi_gauge-s42-00609,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00616,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'PI-443': ['dial', 45, 140, 200], 'PI-802': ['7seg', 154, 180, None], 'PI-564': ['dial', 113, 140, 200]}"
+hmi_gauge-s42-00623,hmi_gauge,headroom,5,True,True,True,6,True,True,AGREE,5,"{'kind': '7seg', 'v': 65, 'hi': 70, 'max': None}"
+hmi_gauge-s42-00630,hmi_gauge,highest_of_type,FT-412C,True,True,True,FT-630,True,True,AGREE,FT-412C,"{'FT-412C': ['7seg', 160, 140, None], 'PI-998': ['bar', 87, 160, 200], 'FT-630': ['bar', 51, 180, 200], 'FT-957B': ['bar"
+hmi_gauge-s42-00637,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00644,hmi_gauge,headroom,65,True,True,True,66,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-00651,hmi_gauge,headroom,213,True,True,True,214,True,True,AGREE,213,"{'kind': '7seg', 'v': 12, 'hi': 225, 'max': None}"
+hmi_gauge-s42-00658,hmi_gauge,headroom,31,True,True,True,32,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00665,hmi_gauge,least_headroom,PI-774,True,True,True,PI-218,True,True,ABSTAIN,,label-unread 1.00
+hmi_gauge-s42-00672,hmi_gauge,highest_of_type,PT-844,True,True,True,PT-774A,True,True,AGREE,PT-844,"{'FT-513': ['7seg', 185, 140, None], 'PT-774A': ['7seg', 74, 120, None], 'PT-844': ['7seg', 161, 140, None]}"
+hmi_gauge-s42-00679,hmi_gauge,highest_of_type,PT-482C,True,True,True,PT-206B,True,True,AGREE,PT-482C,"{'PT-482C': ['7seg', 46, 30, None], 'PT-639C': ['7seg', 4, 30, None], 'PT-648C': ['bar', 26, 35, 50], 'PT-206B': ['bar',"
+hmi_gauge-s42-00686,hmi_gauge,headroom,23,True,True,True,29,True,True,AGREE,23,"{'kind': 'bar', 'v': 67, 'hi': 90, 'max': 100}"
+hmi_gauge-s42-00693,hmi_gauge,read_value,17,True,True,True,25,True,True,AGREE,18,"{'kind': 'dial', 'v': 18, 'hi': 105, 'max': 150}"
+hmi_gauge-s42-00700,hmi_gauge,read_value,111,True,True,True,124,True,True,AGREE,110,"{'kind': 'bar', 'v': 110, 'hi': 225, 'max': 250}"
+hmi_gauge-s42-00707,hmi_gauge,headroom,-25,True,True,True,-17,True,True,AGREE,-24,"{'kind': 'dial', 'v': 129, 'hi': 105, 'max': 150}"
+hmi_gauge-s42-00714,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00721,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,"kind ['7seg'] [2, 3]"
+hmi_gauge-s42-00728,hmi_gauge,headroom,62,True,True,True,63,True,True,AGREE,62,"{'kind': '7seg', 'v': 18, 'hi': 80, 'max': None}"
+hmi_gauge-s42-00735,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'LT-834': ['7seg', 15, 90, None], 'TT-140C': ['7seg', 8, 35, None], 'TT-630': ['dial', 5, 35, 50]}"
+hmi_gauge-s42-00742,hmi_gauge,read_value,112,True,True,True,120,True,True,AGREE,112,"{'kind': 'bar', 'v': 112, 'hi': 135, 'max': 150}"
+hmi_gauge-s42-00749,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'PI-103': ['bar', 11, 40, 50], 'FT-552': ['dial', 10, 40, 50], 'FT-583': ['7seg', 4, 40, None], 'FT-236': ['7seg', 23, "
+hmi_gauge-s42-00756,hmi_gauge,headroom,-25,True,True,True,-24,True,True,AGREE,-25,"{'kind': '7seg', 'v': 200, 'hi': 175, 'max': None}"
+hmi_gauge-s42-00763,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00770,hmi_gauge,alarm_count,3,True,True,True,4,True,True,AGREE,3,"{'LT-342': ['7seg', 159, 140, None], 'FT-603': ['7seg', 64, 80, None], 'LT-400': ['7seg', 8, 160, None], 'FT-771': ['dia"
+hmi_gauge-s42-00777,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00784,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'TT-754': ['dial', 91, 140, 200], 'TT-279': ['dial', 39, 180, 200]}"
+hmi_gauge-s42-00791,hmi_gauge,read_value,9,True,True,True,10,True,True,AGREE,9,"{'kind': '7seg', 'v': 9, 'hi': 90, 'max': None}"
+hmi_gauge-s42-00798,hmi_gauge,read_value,49,True,True,True,55,True,True,AGREE,49,"{'kind': 'bar', 'v': 49, 'hi': 60, 'max': 100}"
+hmi_gauge-s42-00805,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00812,hmi_gauge,read_value,43,True,True,True,44,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00819,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,label-unread 1.00
+hmi_gauge-s42-00826,hmi_gauge,least_headroom,FT-177,True,True,True,FT-682A,True,True,ABSTAIN,,label-unread 0.79
+hmi_gauge-s42-00833,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00840,hmi_gauge,headroom,22,True,True,True,23,True,True,AGREE,22,"{'kind': '7seg', 'v': 113, 'hi': 135, 'max': None}"
+hmi_gauge-s42-00847,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'FT-309': ['7seg', 125, 160, None], 'FT-852': ['7seg', 123, 180, None], 'TI-804': ['7seg', 39, 35, None], 'FT-223': ['b"
+hmi_gauge-s42-00854,hmi_gauge,headroom,75,True,True,True,88,True,True,AGREE,77,"{'kind': 'dial', 'v': 148, 'hi': 225, 'max': 250}"
+hmi_gauge-s42-00861,hmi_gauge,read_value,17,True,True,True,18,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-00868,hmi_gauge,highest_of_type,TI-111A,True,True,True,TI-689A,True,True,AGREE,TI-111A,"{'TI-111A': ['dial', 91, 60, 100], 'FT-363': ['7seg', 4, 90, None], 'FT-127C': ['7seg', 50, 60, None], 'TI-113': ['dial'"
+hmi_gauge-s42-00875,hmi_gauge,highest_of_type,TT-238,True,True,True,TT-737,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00882,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00889,hmi_gauge,least_headroom,TI-496,True,True,True,TI-501B,True,True,ABSTAIN,,label-unread 0.77
+hmi_gauge-s42-00896,hmi_gauge,highest_of_type,PT-643C,True,True,True,PT-773,True,True,AGREE,PT-643C,"{'PT-773': ['7seg', 36, 80, None], 'PT-643C': ['dial', 59, 70, 100]}"
+hmi_gauge-s42-00903,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'TT-624': ['dial', 108, 120, 200], 'LT-537A': ['dial', 109, 200, 250], 'TT-902': ['7seg', 47, 180, None]}"
+hmi_gauge-s42-00910,hmi_gauge,highest_of_type,LT-507,True,True,True,LT-348,True,True,AGREE,LT-507,"{'TI-843C': ['bar', 134, 120, 150], 'TI-607': ['bar', 41, 105, 150], 'LT-507': ['bar', 75, 90, 100], 'LT-348': ['7seg', "
+hmi_gauge-s42-00917,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'LT-922': ['7seg', 136, 120, None], 'TI-162C': ['7seg', 158, 180, None], 'TI-866': ['7seg', 99, 120, None], 'LT-212': ["
+hmi_gauge-s42-00924,hmi_gauge,read_value,4,True,True,True,10,True,True,AGREE,4,"{'kind': 'dial', 'v': 4, 'hi': 60, 'max': 100}"
+hmi_gauge-s42-00931,hmi_gauge,highest_of_type,PI-881A,True,True,True,PI-751A,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00938,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-00945,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,label-unread 0.82
+hmi_gauge-s42-00952,hmi_gauge,headroom,101,True,True,True,102,True,True,AGREE,101,"{'kind': '7seg', 'v': 79, 'hi': 180, 'max': None}"
+hmi_gauge-s42-00959,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'TI-143A': ['dial', 55, 150, 250], 'LT-475A': ['7seg', 24, 80, None], 'TI-510C': ['7seg', 96, 200, None], 'LT-676B': ['"
+hmi_gauge-s42-00966,hmi_gauge,headroom,36,True,True,True,47,True,True,AGREE,39,"{'kind': 'dial', 'v': 121, 'hi': 160, 'max': 200}"
+hmi_gauge-s42-00973,hmi_gauge,headroom,38,True,True,True,39,True,True,AGREE,38,"{'kind': '7seg', 'v': 162, 'hi': 200, 'max': None}"
+hmi_gauge-s42-00980,hmi_gauge,headroom,46,True,True,True,57,True,True,AGREE,46,"{'kind': 'bar', 'v': 114, 'hi': 160, 'max': 200}"
+hmi_gauge-s42-00987,hmi_gauge,highest_of_type,PT-469,True,True,True,PT-718C,True,True,ABSTAIN,,label-unread 0.86
+hmi_gauge-s42-00994,hmi_gauge,alarm_count,4,True,True,True,5,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01001,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01008,hmi_gauge,read_value,59,True,True,True,67,True,True,AGREE,59,"{'kind': 'dial', 'v': 59, 'hi': 120, 'max': 150}"
+hmi_gauge-s42-01015,hmi_gauge,read_value,12,True,True,True,15,True,True,AGREE,12,"{'kind': 'bar', 'v': 12, 'hi': 45, 'max': 50}"
+hmi_gauge-s42-01022,hmi_gauge,highest_of_type,PT-539C,True,True,True,PT-569A,True,True,AGREE,PT-539C,"{'PT-429C': ['7seg', 31, 120, None], 'PT-539C': ['bar', 94, 160, 200], 'LT-258A': ['7seg', 10, 90, None], 'PT-569A': ['b"
+hmi_gauge-s42-01029,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,label-unread 0.86
 hmi_gauge-s42-01036,hmi_gauge,read_value,95,True,True,True,103,True,True,ABSTAIN,,label-unread 0.78
-hmi_gauge-s42-01043,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
-hmi_gauge-s42-01050,hmi_gauge,headroom,-18,True,True,True,-10,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01057,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,template
-hmi_gauge-s42-01064,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-01071,hmi_gauge,highest_of_type,FT-124,True,True,True,FT-966,True,True,ABSTAIN,,template
-hmi_gauge-s42-01078,hmi_gauge,read_value,10,True,True,True,13,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01085,hmi_gauge,read_value,43,True,True,True,51,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01092,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-01099,hmi_gauge,headroom,4,True,True,True,7,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01106,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-01113,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,template
-hmi_gauge-s42-01120,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-01127,hmi_gauge,headroom,-59,True,True,True,-48,True,True,AGREE,-59,"{'angle': 107.0, 'R': 80, 'max': 200}"
-hmi_gauge-s42-01134,hmi_gauge,read_value,41,True,True,True,49,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01141,hmi_gauge,headroom,27,True,True,True,35,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01148,hmi_gauge,headroom,6,True,True,True,7,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01155,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
-hmi_gauge-s42-01162,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-01169,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-01176,hmi_gauge,headroom,7,True,True,True,10,True,True,ABSTAIN,,no-rim
-hmi_gauge-s42-01183,hmi_gauge,headroom,69,True,True,True,70,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01190,hmi_gauge,read_value,33,True,True,True,34,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01197,hmi_gauge,read_value,79,True,True,True,80,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01204,hmi_gauge,headroom,-3,True,True,True,0,True,True,AGREE,-3,"{'angle': 96.9, 'R': 80, 'max': 50}"
-hmi_gauge-s42-01211,hmi_gauge,highest_of_type,TT-325,True,True,True,TT-107A,True,True,ABSTAIN,,template
-hmi_gauge-s42-01218,hmi_gauge,headroom,-7,True,True,True,-4,True,True,AGREE,-7,"{'angle': 92.2, 'R': 80, 'max': 50}"
-hmi_gauge-s42-01225,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-01232,hmi_gauge,headroom,19,True,True,True,20,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01239,hmi_gauge,headroom,-9,True,True,True,-1,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01246,hmi_gauge,read_value,34,True,True,True,47,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01253,hmi_gauge,read_value,52,True,True,True,65,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01260,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-01267,hmi_gauge,headroom,-10,True,True,True,-9,True,True,ABSTAIN,,no-rim
-hmi_gauge-s42-01274,hmi_gauge,headroom,8,True,True,True,11,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01281,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-01288,hmi_gauge,read_value,129,True,True,True,130,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01295,hmi_gauge,highest_of_type,PT-521,True,True,True,PT-311,True,True,ABSTAIN,,template
-hmi_gauge-s42-01302,hmi_gauge,headroom,-21,True,True,True,-10,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01309,hmi_gauge,read_value,75,True,True,True,76,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01316,hmi_gauge,highest_of_type,TT-351,True,True,True,TT-369,True,True,ABSTAIN,,template
-hmi_gauge-s42-01323,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-01330,hmi_gauge,headroom,-9,True,True,True,-8,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01337,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,template
-hmi_gauge-s42-01344,hmi_gauge,highest_of_type,TI-825,True,True,True,TI-916,True,True,ABSTAIN,,template
-hmi_gauge-s42-01351,hmi_gauge,headroom,117,True,True,True,118,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01358,hmi_gauge,read_value,135,True,True,True,146,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01365,hmi_gauge,headroom,25,True,True,True,26,True,True,ABSTAIN,,not-a-dial
-hmi_gauge-s42-01372,hmi_gauge,read_value,109,True,True,True,110,True,True,ABSTAIN,,no-hub
-hmi_gauge-s42-01379,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,template
-hmi_gauge-s42-01386,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,template
-hmi_gauge-s42-01393,hmi_gauge,type_alarm_count,0,True,True,True,1,True,True,ABSTAIN,,template
+hmi_gauge-s42-01043,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,label-unread 0.80
+hmi_gauge-s42-01050,hmi_gauge,headroom,-18,True,True,True,-10,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-01057,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,"kind ['7seg'] [2, 3]"
+hmi_gauge-s42-01064,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'LT-996': ['7seg', 17, 45, None], 'PI-406': ['dial', 79, 180, 200], 'LT-466': ['7seg', 39, 45, None]}"
+hmi_gauge-s42-01071,hmi_gauge,highest_of_type,FT-124,True,True,True,FT-966,True,True,ABSTAIN,,"kind ['7seg', 'dial'] [3]"
+hmi_gauge-s42-01078,hmi_gauge,read_value,10,True,True,True,13,True,True,AGREE,10,"{'kind': 'bar', 'v': 10, 'hi': 30, 'max': 50}"
+hmi_gauge-s42-01085,hmi_gauge,read_value,43,True,True,True,51,True,True,AGREE,43,"{'kind': 'bar', 'v': 43, 'hi': 105, 'max': 150}"
+hmi_gauge-s42-01092,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01099,hmi_gauge,headroom,4,True,True,True,7,True,True,AGREE,4,"{'kind': 'bar', 'v': 31, 'hi': 35, 'max': 50}"
+hmi_gauge-s42-01106,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01113,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,label-unread 0.87
+hmi_gauge-s42-01120,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'FT-787': ['7seg', 28, 35, None], 'FT-882': ['7seg', 22, 35, None], 'FT-602': ['7seg', 35, 40, None]}"
+hmi_gauge-s42-01127,hmi_gauge,headroom,-59,True,True,True,-48,True,True,AGREE,-59,"{'kind': 'dial', 'v': 179, 'hi': 120, 'max': 200}"
+hmi_gauge-s42-01134,hmi_gauge,read_value,41,True,True,True,49,True,True,AGREE,41,"{'kind': 'bar', 'v': 41, 'hi': 120, 'max': 150}"
+hmi_gauge-s42-01141,hmi_gauge,headroom,27,True,True,True,35,True,True,AGREE,27,"{'kind': 'bar', 'v': 108, 'hi': 135, 'max': 150}"
+hmi_gauge-s42-01148,hmi_gauge,headroom,6,True,True,True,7,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01155,hmi_gauge,alarm_count,0,True,True,True,1,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01162,hmi_gauge,alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'LT-672': ['7seg', 8, 45, None], 'LT-702A': ['dial', 41, 45, 50], 'LT-620': ['dial', 37, 45, 50], 'PI-872': ['dial', 12"
+hmi_gauge-s42-01169,hmi_gauge,alarm_count,1,True,True,True,2,True,True,ABSTAIN,,label-unread 0.83
+hmi_gauge-s42-01176,hmi_gauge,headroom,7,True,True,True,10,True,True,AGREE,7,"{'kind': 'dial', 'v': 33, 'hi': 40, 'max': 50}"
+hmi_gauge-s42-01183,hmi_gauge,headroom,69,True,True,True,70,True,True,AGREE,69,"{'kind': '7seg', 'v': 71, 'hi': 140, 'max': None}"
+hmi_gauge-s42-01190,hmi_gauge,read_value,33,True,True,True,34,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-01197,hmi_gauge,read_value,79,True,True,True,80,True,True,AGREE,79,"{'kind': '7seg', 'v': 79, 'hi': 150, 'max': None}"
+hmi_gauge-s42-01204,hmi_gauge,headroom,-3,True,True,True,0,True,True,AGREE,-3,"{'kind': 'dial', 'v': 43, 'hi': 40, 'max': 50}"
+hmi_gauge-s42-01211,hmi_gauge,highest_of_type,TT-325,True,True,True,TT-107A,True,True,ABSTAIN,,label-unread 0.99
+hmi_gauge-s42-01218,hmi_gauge,headroom,-7,True,True,True,-4,True,True,AGREE,-7,"{'kind': 'dial', 'v': 42, 'hi': 35, 'max': 50}"
+hmi_gauge-s42-01225,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01232,hmi_gauge,headroom,19,True,True,True,20,True,True,AGREE,19,"{'kind': '7seg', 'v': 101, 'hi': 120, 'max': None}"
+hmi_gauge-s42-01239,hmi_gauge,headroom,-9,True,True,True,-1,True,True,AGREE,-9,"{'kind': 'bar', 'v': 129, 'hi': 120, 'max': 150}"
+hmi_gauge-s42-01246,hmi_gauge,read_value,34,True,True,True,47,True,True,ABSTAIN,,tag-not-on-screen
+hmi_gauge-s42-01253,hmi_gauge,read_value,52,True,True,True,65,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01260,hmi_gauge,alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'TT-317': ['dial', 118, 90, 150], 'PT-343': ['7seg', 45, 105, None], 'TT-787B': ['7seg', 39, 90, None], 'PT-619': ['7se"
+hmi_gauge-s42-01267,hmi_gauge,headroom,-10,True,True,True,-9,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01274,hmi_gauge,headroom,8,True,True,True,11,True,True,AGREE,8,"{'kind': 'bar', 'v': 37, 'hi': 45, 'max': 50}"
+hmi_gauge-s42-01281,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,label-unread 0.99
+hmi_gauge-s42-01288,hmi_gauge,read_value,129,True,True,True,130,True,True,AGREE,129,"{'kind': '7seg', 'v': 129, 'hi': 140, 'max': None}"
+hmi_gauge-s42-01295,hmi_gauge,highest_of_type,PT-521,True,True,True,PT-311,True,True,ABSTAIN,,label-unread 1.00
+hmi_gauge-s42-01302,hmi_gauge,headroom,-21,True,True,True,-10,True,True,AGREE,-21,"{'kind': 'bar', 'v': 181, 'hi': 160, 'max': 200}"
+hmi_gauge-s42-01309,hmi_gauge,read_value,75,True,True,True,76,True,True,AGREE,75,"{'kind': '7seg', 'v': 75, 'hi': 60, 'max': None}"
+hmi_gauge-s42-01316,hmi_gauge,highest_of_type,TT-351,True,True,True,TT-369,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01323,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01330,hmi_gauge,headroom,-9,True,True,True,-8,True,True,AGREE,-9,"{'kind': '7seg', 'v': 39, 'hi': 30, 'max': None}"
+hmi_gauge-s42-01337,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01344,hmi_gauge,highest_of_type,TI-825,True,True,True,TI-916,True,True,AGREE,TI-825,"{'TI-825': ['dial', 72, 60, 100], 'PT-497B': ['7seg', 75, 70, None], 'TI-916': ['7seg', 50, 80, None]}"
+hmi_gauge-s42-01351,hmi_gauge,headroom,117,True,True,True,118,True,True,AGREE,117,"{'kind': '7seg', 'v': 33, 'hi': 150, 'max': None}"
+hmi_gauge-s42-01358,hmi_gauge,read_value,135,True,True,True,146,True,True,AGREE,135,"{'kind': 'bar', 'v': 135, 'hi': 160, 'max': 200}"
+hmi_gauge-s42-01365,hmi_gauge,headroom,25,True,True,True,26,True,True,AGREE,25,"{'kind': '7seg', 'v': 15, 'hi': 40, 'max': None}"
+hmi_gauge-s42-01372,hmi_gauge,read_value,109,True,True,True,110,True,True,AGREE,109,"{'kind': '7seg', 'v': 109, 'hi': 135, 'max': None}"
+hmi_gauge-s42-01379,hmi_gauge,alarm_count,2,True,True,True,3,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01386,hmi_gauge,alarm_count,3,True,True,True,4,True,True,ABSTAIN,,kind [] []
+hmi_gauge-s42-01393,hmi_gauge,type_alarm_count,0,True,True,True,1,True,True,ABSTAIN,,"kind ['7seg'] [2, 3]"
 hmi_lcd-s42-00004,hmi_lcd,manual_output,86,True,True,True,87,True,True,AGREE,86,{'loops': 2}
 hmi_lcd-s42-00011,hmi_lcd,read_pv,794,True,True,True,795,True,True,AGREE,794,{'loops': 3}
 hmi_lcd-s42-00018,hmi_lcd,manual_output,23,True,True,True,24,True,True,AGREE,23,{'loops': 4}
