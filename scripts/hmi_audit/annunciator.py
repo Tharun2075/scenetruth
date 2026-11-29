@@ -66,6 +66,8 @@ def tiles(a: np.ndarray, deep: bool = False):
         raise core.Abstain("no-tiles")
     if deep:
         found = _deep_found(a, found, pal, raw)
+        if len(found) < 3:  # the border split left no whole tile
+            raise core.Abstain("no-tiles")
     # a tile split by noise or text is a fragment: geometry comes from full-size tiles only
     W = np.median([t["x1"] - t["x0"] for t in found if t["state"] != "NORMAL"] or [max(t["x1"] - t["x0"] for t in found)])
     H = np.median([t["y1"] - t["y0"] for t in found if t["state"] != "NORMAL"] or [max(t["y1"] - t["y0"] for t in found)])

@@ -29,9 +29,10 @@ def _tag(g, x, y, size=TXT):
             best = (txt, sc)
     if best[0] is None or best[1] < 0.5:
         raise core.Abstain(f"tag-unread at {x},{y}")
-    # a trailing A/B/C must have ink; a 6-char tag must have none after it
-    tail = core.ink_bbox(g, (x + 6 * p + 1, y + 2, x + 7 * p - 1, y + core.line_h(size) - 2))
-    if (tail is None) != (len(best[0]) == 6):
+    # a trailing A/B/C must have ink; a 6-char tag must have none after it. Judged on the whole-tag ink box:
+    # a tail-only box rescales its ink threshold to the local contrast and takes scan-line stripes for ink.
+    tail = bb is not None and bb[2] > x + 6 * p
+    if tail != (len(best[0]) == 7):
         raise core.Abstain(f"tag-length {best[0]}")
     return best[0]
 
@@ -190,8 +191,11 @@ def solve(q, R, ro_fn, choices):
 
     def ro_of(tag):
         ro = ro_fn()
-        if tag not in ro:
-            raise core.Abstain(f"tag-not-in-live {tag}")
+        if tag not in ro:  # a suffix letter is the weakest glyph: match on the AA-999 stem when it is unique
+            stem = [k for k in ro if k[:6] == tag[:6]]
+            if len(stem) != 1 or sum(r[1][:6] == tag[:6] for r in R) != 1:
+                raise core.Abstain(f"tag-not-in-live {tag}")
+            tag = stem[0]
         return ro[tag]
 
     if q.startswith("Which tag raised the most recent alarm"):
