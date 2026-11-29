@@ -63,6 +63,10 @@ def test_registry_lists_new_checkers():
 
 
 DEEP = {"hmi_shift_diff": (6, 7, 8), "hmi_alarm_log": (5, 7, 9), "hmi_annunciator": (6, 7, 8)}  # B19 deep readers: (family, difficulties) each run on its own
+# B20 paths at the difficulties that reach them: gauge degraded faces + joint scale labels, trend slot legend,
+# lcd well shift search, annunciator deep-row split/refill, alarm_log light-theme tag length + stem lookup
+DEEP.update({"hmi_gauge": (7, 8, 9), "hmi_trend": (6, 8, 9), "hmi_lcd": (7, 8, 9), "hmi_annunciator": (6, 8, 9),
+             "hmi_alarm_log": (5, 8, 9)})
 
 
 @pytest.mark.parametrize("fam", sorted(DEEP))
