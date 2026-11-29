@@ -208,12 +208,13 @@ class VertexAdapter:
 
     def _genai(self):
         tok = self._token()
-        if self._client is None:
-            from google import genai
-            from google.oauth2.credentials import Credentials
-            self._client = genai.Client(vertexai=True, project=self.project, location="global",
-                                        credentials=Credentials(tok))
-        return self._client
+        with self._lock:  # one shared client; a second one racing in gets closed under the first
+            if self._client is None:
+                from google import genai
+                from google.oauth2.credentials import Credentials
+                self._client = genai.Client(vertexai=True, project=self.project, location="global",
+                                            credentials=Credentials(tok))
+            return self._client
 
     # ---- calls --------------------------------------------------------------------
     def _ask_gemini(self, task: Task) -> tuple[str, int, int]:
