@@ -49,11 +49,11 @@ def _mutants(qa, inst):
     return sorted(set(wrong[:max(1, len(qa.choices or []) - 1)]))
 
 
-def test_levels_cover_1_to_8():
-    assert sorted(F.get(FAM).LEVELS) == list(range(1, 9))
+def test_levels_cover_1_to_10():
+    assert sorted(F.get(FAM).LEVELS) == list(range(1, 11))
 
 
-@pytest.mark.parametrize("d", [6, 7, 8])
+@pytest.mark.parametrize("d", [6, 7, 8, 9, 10])
 def test_rederive_score_and_mutations(d):
     mod, inst, got = _verified(FAM, 101, d)
     assert len(inst.qas) >= 2 and len({qa.template for qa in inst.qas}) == len(inst.qas)
@@ -84,7 +84,16 @@ def test_deep_templates_appear():
     assert {"min_valves_to_open", "vessels_lost_if_closed", "reachable_count", "restore_flow"} <= seen, seen
 
 
-@pytest.mark.parametrize("d", [6, 8])
+def test_d9_d10_templates_appear():
+    seen = set()
+    for d in (9, 10):
+        for s in range(4):
+            _, inst, _ = _verified(FAM, 300 + s, d)
+            seen |= {qa.template for qa in inst.qas}
+    assert {"vessels_lost_if_two_closed", "open_valves_cut_off", "fed_despite_blocked_line"} <= seen, seen
+
+
+@pytest.mark.parametrize("d", [6, 8, 10])
 def test_build_is_deterministic(d):
     a, b = build(FAM, 7, 2, d), build(FAM, 7, 2, d)
     assert a.png == b.png and a.task == b.task
