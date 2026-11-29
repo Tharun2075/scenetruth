@@ -54,10 +54,13 @@ def plot_breakpoints(rows: list[dict], path: str | Path) -> None:
     fig, axes = plt.subplots(nr, cols, figsize=(4.2 * cols, 3.2 * nr), squeeze=False)
     for ax in axes.flat[len(fams):]:
         ax.axis("off")
+    all_models = sorted({m for f in t.values() for m in f})
+    color = {m: f"C{i % 10}" for i, m in enumerate(all_models)}  # same colour in every panel
     for ax, fam in zip(axes.flat, fams):
         for model, bd in sorted(t[fam].items()):
             ds = sorted(bd)
-            ax.plot(ds, [bd[d][0] / bd[d][1] for d in ds], marker="o", label=model)
+            ax.plot(ds, [bd[d][0] / bd[d][1] for d in ds], marker="o", label=model,
+                    color=color[model])
             bp = first_below(bd)
             if bp is not None:
                 ax.axvline(bp, ls=":", lw=0.8, alpha=0.5)
