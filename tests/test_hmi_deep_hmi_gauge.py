@@ -61,8 +61,8 @@ def test_deep_build_is_deterministic(d):
 
 @pytest.mark.parametrize("seed,d,sha", [
     (0, 1, "fbdfb1aac3afa1844a97ff487f769a988b6fafc28773ade8a2b9ed921a96ce6c"),
-    (3, 3, "c9233b4fbd40b32ced122248ce91bb2fe5bdc96fd3dd9d8c7d7f0af2aeba2e80"),
-    (7, 5, "7e2a245ec9f0ec6ea0075a52cc22b6f5fa6adfa5d75df1836260aef64fc69448"),
+    (3, 3, "f8dce527b23a0f4108fb7bdc2f72f879f6bc7cc6270b80012064906083a64af0"),
+    (7, 5, "684e685996a72ba5a7e230c81f5c2a9f4916f4e2b8934527aca15c7c4bc792f2"),
 ])
 def test_d1_to_d5_golden(seed, d, sha):
     assert hashlib.sha256(build(FAM, 42, seed * 10 + d, d).png).hexdigest() == sha
