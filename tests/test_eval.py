@@ -153,3 +153,43 @@ def test_demo_with_oracle_and_random(run_dir, tmp_path):
     lines = []
     res = run_demo(run_dir, tmp_path / "c", adapter=ad, out=lines.append)
     assert len(res) == 5 and any("WRONG" in x for x in lines)
+
+
+class _Fixed:
+    name, kind, cacheable, version = "fixed", "fixed", False, "v1"
+
+    def __init__(self, reply):
+        self.reply = reply
+
+    def ask(self, task):
+        return self.reply
+
+
+def test_runner_honours_gauge_tolerance(tmp_path):
+    """The runner scores through scenetruth.scoring.score, so meta.tolerance counts."""
+    from scenetruth.factory import build
+    t = None
+    for i in range(40):
+        cand = build("gauge", 7, i, 3).task
+        if float(cand.meta.get("tolerance") or 0) > 0:
+            t = cand
+            break
+    assert t is not None, "no gauge task with tolerance found"
+    d = {k: getattr(t, k) for k in ("difficulty", "question", "answer", "answer_type",
+                                    "choices", "meta")}
+    img = tmp_path / "g.png"
+    img.write_bytes(b"x")
+    task = Task(task_id="g1", family="gauge", difficulty=d["difficulty"], question=d["question"],
+                answer=str(d["answer"]), answer_type=d["answer_type"], image_path=str(img),
+                choices=d.get("choices"), meta=d["meta"])
+    tol = float(task.meta["tolerance"])
+    if task.answer_type == "int":
+        near, far = str(int(float(task.answer) + tol)), str(int(float(task.answer) + tol + 5))
+    else:  # H:MM with minute tolerance
+        h, m = map(int, task.answer.split(":"))
+        def hm(dm):
+            tot = (h % 12) * 60 + m + dm
+            return f"{(tot // 60) % 12 or 12}:{tot % 60:02d}"
+        near, far = hm(int(tol)), hm(int(tol) + 10)
+    assert evaluate_one(_Fixed(f"ANSWER: {near}"), task, None)["correct"]
+    assert not evaluate_one(_Fixed(f"ANSWER: {far}"), task, None)["correct"]

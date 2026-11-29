@@ -23,6 +23,11 @@ def _img_b64(path: str) -> tuple[str, str]:
         return mt, base64.b64encode(f.read()).decode()
 
 
+# USD per million tokens (input, output); spend is counted from response.usage
+PRICES = {"claude-haiku-5-5": (0.10, 0.50), "claude-sonnet-5-5": (2.0, 10.0),
+          "claude-opus-5-5": (4.0, 20.0)}
+
+
 class ClaudeAdapter:
     name = "claude"
     cacheable = True
@@ -31,6 +36,16 @@ class ClaudeAdapter:
         self.version = model or os.environ.get("SCENETRUTH_CLAUDE_MODEL", "claude-haiku-5-5")
         self.max_retries = max_retries
         self._client = None
+        # per-process hard stop; thinking is always on for 5.5 models, so effort low keeps it short
+        self.cap = float(os.environ.get("SCENETRUTH_SPEND_CAP", "20"))
+        self.effort = os.environ.get("SCENETRUTH_CLAUDE_EFFORT", "low")
+        self.tokens_in = self.tokens_out = 0
+        self._ulock = threading.Lock()
+
+    @property
+    def spend(self) -> float:
+        pi, po = PRICES.get(self.version, (4.0, 20.0))
+        return (self.tokens_in * pi + self.tokens_out * po) / 1e6
 
     def _c(self):
         if self._client is None:
@@ -42,10 +57,12 @@ class ClaudeAdapter:
         return self._client
 
     def ask(self, task: Task) -> str:
+        if self.spend >= self.cap:
+            raise ModelSkipped(f"claude spend cap {self.cap} USD reached")
         mt, data = _img_b64(task.image_path)
         try:
             r = self._c().messages.create(
-                model=self.version, max_tokens=512, temperature=0,
+                model=self.version, max_tokens=4096, output_config={"effort": self.effort},
                 messages=[{"role": "user", "content": [
                     {"type": "image", "source": {"type": "base64", "media_type": mt, "data": data}},
                     {"type": "text", "text": build_prompt(task)}]}])
@@ -55,6 +72,9 @@ class ClaudeAdapter:
             if "rate" in str(e).lower() or "429" in str(e) or "auth" in str(e).lower():
                 raise ModelSkipped(f"claude: {type(e).__name__}") from e
             raise
+        with self._ulock:
+            self.tokens_in += r.usage.input_tokens
+            self.tokens_out += r.usage.output_tokens
         return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
 
 
@@ -182,5 +202,15 @@ REGISTRY = {"claude": ClaudeAdapter, "gemini": GeminiAdapter,
             "local": LocalVLMAdapter, "random": RandomBaseline}
 
 
-def make_adapters(names: list[str]) -> list:
-    return [REGISTRY[n]() for n in names]
+def make_adapters(specs: list[str]) -> list:
+    """Spec is `kind` or `kind:version`, e.g. claude:claude-sonnet-5-5 or
+    local:mlx-community/gemma-4-31b-it-4bit. A versioned spec gets its own result label."""
+    out = []
+    for spec in specs:
+        kind, _, version = spec.partition(":")
+        ad = REGISTRY[kind](version) if version and kind != "random" else REGISTRY[kind]()
+        ad.kind = kind
+        if version:
+            ad.name = version.rsplit("/", 1)[-1]
+        out.append(ad)
+    return out

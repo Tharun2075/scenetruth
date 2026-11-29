@@ -66,14 +66,3 @@ def parse_answer(text: str, task: Task) -> str | None:
         found = [c for c in task.choices if re.search(rf"\b{re.escape(c.lower())}\b", low)]
         return found[0] if len(found) == 1 else None
     return raw
-
-
-def is_correct(pred: str | None, task: Task) -> bool:
-    if pred is None:
-        return False
-    if task.answer_type == "int":
-        try:
-            return int(pred) == int(task.answer)
-        except ValueError:
-            return False
-    return pred.strip().lower() == str(task.answer).strip().lower()

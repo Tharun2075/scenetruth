@@ -11,7 +11,8 @@ from pathlib import Path
 
 from .adapters import ModelSkipped
 from .cache import DiskCache, cache_key, file_sha256
-from .prompt import build_prompt, is_correct, parse_answer, prompt_hash
+from ..scoring import score
+from .prompt import build_prompt, parse_answer, prompt_hash
 from .types import Task
 
 # per-model (workers, min seconds between requests)
@@ -68,7 +69,7 @@ def evaluate_one(adapter, task: Task, cache: DiskCache | None, limiter=None,
     use_cache = cache is not None and getattr(adapter, "cacheable", True)
     key = None
     if use_cache:
-        key = cache_key(adapter.name, row["version"], prompt_hash(prompt),
+        key = cache_key(getattr(adapter, "kind", adapter.name), row["version"], prompt_hash(prompt),
                         file_sha256(task.image_path))
         hit = cache.get(key)
         if hit is not None:
@@ -92,7 +93,7 @@ def evaluate_one(adapter, task: Task, cache: DiskCache | None, limiter=None,
             cache.put(key, resp, model=adapter.name, version=row["version"])
     row["response"] = resp
     row["pred"] = parse_answer(resp, task)
-    row["correct"] = is_correct(row["pred"], task)
+    row["correct"] = bool(score(task, resp))  # one scorer for all: honours meta.tolerance
     if row["pred"] is None:
         row["status"] = "unparsed"
     return row
@@ -105,7 +106,7 @@ def run_eval(tasks: list[Task], adapters: list, out_dir: str | Path,
     cache = DiskCache(cache_dir or out.parent / "cache")
     rows: list[dict] = []
     for ad in adapters:
-        workers, gap = LIMITS.get(ad.name, _DEFAULT)
+        workers, gap = LIMITS.get(getattr(ad, "kind", ad.name), _DEFAULT)
         lim = _Limiter(gap)
         with ThreadPoolExecutor(workers) as ex:
             rows += list(ex.map(lambda t: evaluate_one(ad, t, cache, lim, offline), tasks))

@@ -21,6 +21,9 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--cache", default=None)
     e.add_argument("--reports", default=None, help="default <run>/reports")
     e.add_argument("--offline", action="store_true", help="only answer from cache")
+    e.add_argument("--sample", type=int, default=None,
+                   help="stratified sample of N tasks (equal per family x difficulty cell)")
+    e.add_argument("--out", default=None, help="results dir (default <run>/eval)")
     d = sub.add_parser("demo")
     d.add_argument("--run", required=True)
     d.add_argument("--cache", default=None)
@@ -29,9 +32,12 @@ def main(argv: list[str] | None = None) -> int:
         run_demo(a.run, a.cache)
         return 0
     tasks = load_tasks(a.run)
+    if a.sample:
+        tasks = stratified(tasks, a.sample)
     if a.limit:
         tasks = tasks[: a.limit]
-    rows = run_eval(tasks, make_adapters(a.models.split(",")), Path(a.run) / "eval",
+    ads = make_adapters(a.models.split(","))
+    rows = run_eval(tasks, ads, a.out or Path(a.run) / "eval",
                     a.cache or Path(a.run).parent / "cache", offline=a.offline)
     write_reports(rows, a.reports or Path(a.run) / "reports")
     by = {}
@@ -40,7 +46,23 @@ def main(argv: list[str] | None = None) -> int:
         by[(r["model"], r["status"])] += 1
     for (m, s), n in sorted(by.items()):
         print(f"{m:8s} {s:9s} {n}")
+    for ad in ads:
+        if hasattr(ad, "spend"):
+            print(f"spend {ad.name} {ad.version} in={ad.tokens_in} out={ad.tokens_out} "
+                  f"usd={ad.spend:.4f}")
     return 0
+
+
+def stratified(tasks, n: int):
+    """Deterministic: round-robin over (family, difficulty) cells in task order."""
+    cells: dict = {}
+    for t in tasks:
+        cells.setdefault((t.family, t.difficulty), []).append(t)
+    keys, out, i = sorted(cells), [], 0
+    while len(out) < n and any(i < len(cells[k]) for k in keys):
+        out += [cells[k][i] for k in keys if i < len(cells[k])][: n - len(out)]
+        i += 1
+    return out
 
 
 if __name__ == "__main__":
