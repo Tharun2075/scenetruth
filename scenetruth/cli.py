@@ -52,6 +52,19 @@ def verify(run: str = typer.Argument(..., help="run directory")):
         raise typer.Exit(1)
 
 
+@app.command()
+def validate(run: str = typer.Option(..., "--run", help="run directory"),
+             out: str = typer.Option("validation", "--out", help="where validation.md/.csv go")):
+    """Re-derive every task from pixels, run the independent checker and mutation tests, write validation.md."""
+    from .validate import validate_run
+
+    r = validate_run(run, out)
+    typer.echo(f"validated {r['ok']}/{r['tasks']} re-derived, checker disagreements {r['disagree']}, "
+               f"tasks.jsonl {r['tasks_jsonl']} -> {out}/validation.md")
+    if r["bad"] or r["disagree"] or r["tasks_jsonl"] != "ok":
+        raise typer.Exit(1)
+
+
 @report_app.command("variation")
 def report_variation(run: str = typer.Argument(..., help="run directory")):
     """Coverage, duplicate rate and perceptual spread, plus a plot."""

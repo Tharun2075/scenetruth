@@ -1,11 +1,17 @@
 PY ?= $(shell [ -x .venv/bin/python ] && echo .venv/bin/python || echo python)
 IMAGE ?= scenetruth:latest
-.PHONY: install test demo-data demo hashes docker-build docker-demo docker-t4 clean
+.PHONY: install test validate determinism demo-data demo hashes docker-build docker-demo docker-t4 clean
 install:
 	uv venv --python 3.11 .venv || true
 	uv pip install --python $(PY) -e '.[dev]'
 test:
 	$(PY) -m pytest -q
+VRUN ?= out/b8-seed42
+validate:
+	test -f $(VRUN)/run.json || $(PY) -m scenetruth.cli make --seed 42 --n 1400 --families hmi --out $(dir $(VRUN)) --run $(notdir $(VRUN))
+	$(PY) -m scenetruth.cli validate --run $(VRUN) --out validation
+determinism:
+	$(PY) scripts/determinism.py --seed 42 --n 1400 --log validation/determinism.log
 demo-data:
 	$(PY) -m scenetruth.cli make --seed 42 --n 80 --out out --run demo
 # keyless demo: 20 fresh tasks, 5 shown, answered by the seeded random baseline
