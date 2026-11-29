@@ -1,0 +1,182 @@
+[
+ {
+  "i": 0,
+  "d": 1,
+  "q": "At what time (HH:MM) did AT-446 alarm?",
+  "a": "15:55",
+  "choices": null,
+  "template": "alarm_time"
+ },
+ {
+  "i": 1,
+  "d": 2,
+  "q": "How many HIGH priority alarms are still unacknowledged (UNACK)?",
+  "a": 2,
+  "choices": null,
+  "template": "unacked_high"
+ },
+ {
+  "i": 2,
+  "d": 3,
+  "q": "Which tag raised the most recent alarm in the list?",
+  "a": "PT-898",
+  "choices": [
+   "PT-898",
+   "FT-696",
+   "AT-914A",
+   "AT-685A"
+  ],
+  "template": "latest_alarm"
+ },
+ {
+  "i": 3,
+  "d": 4,
+  "q": "What live value is shown for the tag of the oldest unacknowledged alarm?",
+  "a": 8533,
+  "choices": null,
+  "template": "oldest_unack_value"
+ },
+ {
+  "i": 4,
+  "d": 5,
+  "q": "Which tag raised the most recent alarm in the list?",
+  "a": "PT-917A",
+  "choices": [
+   "FT-532",
+   "LT-661C",
+   "PT-917A",
+   "PT-898"
+  ],
+  "template": "latest_alarm"
+ },
+ {
+  "i": 5,
+  "d": 1,
+  "q": "How many HIGH priority alarms are still unacknowledged (UNACK)?",
+  "a": 0,
+  "choices": null,
+  "template": "unacked_high"
+ },
+ {
+  "i": 6,
+  "d": 2,
+  "q": "At what time (HH:MM) did PT-422A alarm?",
+  "a": "17:12",
+  "choices": null,
+  "template": "alarm_time"
+ },
+ {
+  "i": 7,
+  "d": 3,
+  "q": "Which tag raised the most recent alarm in the list?",
+  "a": "PT-820",
+  "choices": [
+   "AT-776",
+   "TT-217B",
+   "LT-840",
+   "PT-820"
+  ],
+  "template": "latest_alarm"
+ },
+ {
+  "i": 8,
+  "d": 4,
+  "q": "What live value is shown for the tag of the oldest unacknowledged alarm?",
+  "a": 1006,
+  "choices": null,
+  "template": "oldest_unack_value"
+ },
+ {
+  "i": 9,
+  "d": 5,
+  "q": "How many HIGH priority alarms are still unacknowledged (UNACK)?",
+  "a": 1,
+  "choices": null,
+  "template": "unacked_high"
+ },
+ {
+  "i": 10,
+  "d": 1,
+  "q": "Which tag raised the most recent alarm in the list?",
+  "a": "LT-134",
+  "choices": [
+   "LT-341",
+   "LT-134",
+   "AT-844C",
+   "PT-860"
+  ],
+  "template": "latest_alarm"
+ },
+ {
+  "i": 11,
+  "d": 2,
+  "q": "What live value is shown for the tag of the oldest unacknowledged alarm?",
+  "a": 123,
+  "choices": null,
+  "template": "oldest_unack_value"
+ },
+ {
+  "i": 12,
+  "d": 3,
+  "q": "What live value is shown for the tag of the oldest unacknowledged alarm?",
+  "a": 102,
+  "choices": null,
+  "template": "oldest_unack_value"
+ },
+ {
+  "i": 13,
+  "d": 4,
+  "q": "What live value is shown for the tag of the oldest unacknowledged alarm?",
+  "a": 5719,
+  "choices": null,
+  "template": "oldest_unack_value"
+ },
+ {
+  "i": 14,
+  "d": 5,
+  "q": "At what time (HH:MM) did TT-664B alarm?",
+  "a": "16:27",
+  "choices": null,
+  "template": "alarm_time"
+ },
+ {
+  "i": 15,
+  "d": 1,
+  "q": "How many HIGH priority alarms are still unacknowledged (UNACK)?",
+  "a": 0,
+  "choices": null,
+  "template": "unacked_high"
+ },
+ {
+  "i": 16,
+  "d": 2,
+  "q": "How many HIGH priority alarms are still unacknowledged (UNACK)?",
+  "a": 1,
+  "choices": null,
+  "template": "unacked_high"
+ },
+ {
+  "i": 17,
+  "d": 3,
+  "q": "At what time (HH:MM) did AT-208C alarm?",
+  "a": "15:59",
+  "choices": null,
+  "template": "alarm_time"
+ },
+ {
+  "i": 18,
+  "d": 4,
+  "q": "What live value is shown for the tag of the oldest unacknowledged alarm?",
+  "a": 2571,
+  "choices": null,
+  "template": "oldest_unack_value"
+ },
+ {
+  "i": 19,
+  "d": 5,
+  "q": "At what time (HH:MM) did AT-303 alarm?",
+  "a": "20:49",
+  "choices": null,
+  "template": "alarm_time"
+ }
+]

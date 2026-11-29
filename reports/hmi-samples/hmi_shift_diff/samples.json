@@ -1,0 +1,219 @@
+[
+ {
+  "i": 0,
+  "d": 1,
+  "q": "In SHIFT B, is breaker CB-175B OPEN or CLOSED?",
+  "a": "OPEN",
+  "choices": [
+   "OPEN",
+   "CLOSED"
+  ],
+  "template": "state_in_b"
+ },
+ {
+  "i": 1,
+  "d": 2,
+  "q": "Which breaker changed state between SHIFT A and SHIFT B?",
+  "a": "CB-181",
+  "choices": [
+   "CB-149A",
+   "CB-866B",
+   "CB-181",
+   "CB-772"
+  ],
+  "template": "changed_breaker"
+ },
+ {
+  "i": 2,
+  "d": 3,
+  "q": "How many breakers are in a different state in SHIFT B than in SHIFT A?",
+  "a": 2,
+  "choices": null,
+  "template": "count_changed"
+ },
+ {
+  "i": 3,
+  "d": 4,
+  "q": "How many breakers are in a different state in SHIFT B than in SHIFT A?",
+  "a": 1,
+  "choices": null,
+  "template": "count_changed"
+ },
+ {
+  "i": 4,
+  "d": 5,
+  "q": "How many breakers are in a different state in SHIFT B than in SHIFT A?",
+  "a": 2,
+  "choices": null,
+  "template": "count_changed"
+ },
+ {
+  "i": 5,
+  "d": 1,
+  "q": "How many breakers are in a different state in SHIFT B than in SHIFT A?",
+  "a": 1,
+  "choices": null,
+  "template": "count_changed"
+ },
+ {
+  "i": 6,
+  "d": 2,
+  "q": "How many breakers are in a different state in SHIFT B than in SHIFT A?",
+  "a": 1,
+  "choices": null,
+  "template": "count_changed"
+ },
+ {
+  "i": 7,
+  "d": 3,
+  "q": "In SHIFT B, is breaker CB-246B OPEN or CLOSED?",
+  "a": "OPEN",
+  "choices": [
+   "OPEN",
+   "CLOSED"
+  ],
+  "template": "state_in_b"
+ },
+ {
+  "i": 8,
+  "d": 4,
+  "q": "In SHIFT B, is breaker CB-432A OPEN or CLOSED?",
+  "a": "OPEN",
+  "choices": [
+   "OPEN",
+   "CLOSED"
+  ],
+  "template": "state_in_b"
+ },
+ {
+  "i": 9,
+  "d": 5,
+  "q": "Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?",
+  "a": "CB-425",
+  "choices": [
+   "CB-425",
+   "CB-246A",
+   "CB-227B",
+   "CB-778"
+  ],
+  "template": "opened_breaker"
+ },
+ {
+  "i": 10,
+  "d": 1,
+  "q": "Which breaker changed state between SHIFT A and SHIFT B?",
+  "a": "CB-611",
+  "choices": [
+   "CB-114B",
+   "CB-611",
+   "CB-989B",
+   "CB-744"
+  ],
+  "template": "changed_breaker"
+ },
+ {
+  "i": 11,
+  "d": 2,
+  "q": "Which breaker changed state between SHIFT A and SHIFT B?",
+  "a": "CB-738",
+  "choices": [
+   "CB-442",
+   "CB-738",
+   "CB-688",
+   "CB-469"
+  ],
+  "template": "changed_breaker"
+ },
+ {
+  "i": 12,
+  "d": 3,
+  "q": "Which breaker changed state between SHIFT A and SHIFT B?",
+  "a": "CB-586A",
+  "choices": [
+   "CB-675B",
+   "CB-827",
+   "CB-568",
+   "CB-586A"
+  ],
+  "template": "changed_breaker"
+ },
+ {
+  "i": 13,
+  "d": 4,
+  "q": "Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?",
+  "a": "CB-305",
+  "choices": [
+   "CB-600",
+   "CB-291",
+   "CB-727",
+   "CB-305"
+  ],
+  "template": "opened_breaker"
+ },
+ {
+  "i": 14,
+  "d": 5,
+  "q": "Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?",
+  "a": "CB-787A",
+  "choices": [
+   "CB-232",
+   "CB-787A",
+   "CB-359",
+   "CB-784"
+  ],
+  "template": "opened_breaker"
+ },
+ {
+  "i": 15,
+  "d": 1,
+  "q": "Which breaker changed state between SHIFT A and SHIFT B?",
+  "a": "CB-618",
+  "choices": [
+   "CB-618",
+   "CB-564B",
+   "CB-243B",
+   "CB-327"
+  ],
+  "template": "changed_breaker"
+ },
+ {
+  "i": 16,
+  "d": 2,
+  "q": "How many breakers are in a different state in SHIFT B than in SHIFT A?",
+  "a": 1,
+  "choices": null,
+  "template": "count_changed"
+ },
+ {
+  "i": 17,
+  "d": 3,
+  "q": "Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?",
+  "a": "CB-481B",
+  "choices": [
+   "CB-120",
+   "CB-674",
+   "CB-481B",
+   "CB-515C"
+  ],
+  "template": "opened_breaker"
+ },
+ {
+  "i": 18,
+  "d": 4,
+  "q": "How many breakers are in a different state in SHIFT B than in SHIFT A?",
+  "a": 1,
+  "choices": null,
+  "template": "count_changed"
+ },
+ {
+  "i": 19,
+  "d": 5,
+  "q": "In SHIFT B, is breaker CB-724B OPEN or CLOSED?",
+  "a": "OPEN",
+  "choices": [
+   "OPEN",
+   "CLOSED"
+  ],
+  "template": "state_in_b"
+ }
+]

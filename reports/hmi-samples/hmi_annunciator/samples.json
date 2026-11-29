@@ -1,0 +1,220 @@
+[
+ {
+  "i": 0,
+  "d": 1,
+  "q": "What state is the tile directly to the right of ST-182A?",
+  "a": "NORMAL",
+  "choices": [
+   "ALARM",
+   "WARN",
+   "NORMAL"
+  ],
+  "template": "right_neighbour"
+ },
+ {
+  "i": 1,
+  "d": 2,
+  "q": "How many annunciator tiles on the panel are in WARN (amber)?",
+  "a": 6,
+  "choices": null,
+  "template": "count_state"
+ },
+ {
+  "i": 2,
+  "d": 3,
+  "q": "In row 2 of ANNUNCIATOR A, which tile is in ALARM?",
+  "a": "FT-983",
+  "choices": [
+   "PT-569",
+   "PT-940B",
+   "FT-983"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 3,
+  "d": 4,
+  "q": "What state is the tile directly to the right of PT-486?",
+  "a": "WARN",
+  "choices": [
+   "ALARM",
+   "WARN",
+   "NORMAL"
+  ],
+  "template": "right_neighbour"
+ },
+ {
+  "i": 4,
+  "d": 5,
+  "q": "How many annunciator tiles on both panels are in WARN (amber)?",
+  "a": 12,
+  "choices": null,
+  "template": "count_state"
+ },
+ {
+  "i": 5,
+  "d": 1,
+  "q": "How many annunciator tiles on the panel are in ALARM (red)?",
+  "a": 3,
+  "choices": null,
+  "template": "count_state"
+ },
+ {
+  "i": 6,
+  "d": 2,
+  "q": "How many annunciator tiles on the panel are in WARN (amber)?",
+  "a": 3,
+  "choices": null,
+  "template": "count_state"
+ },
+ {
+  "i": 7,
+  "d": 3,
+  "q": "In row 2 of ANNUNCIATOR B, which tile is in ALARM?",
+  "a": "TT-155",
+  "choices": [
+   "TT-607",
+   "TT-155",
+   "TT-850"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 8,
+  "d": 4,
+  "q": "In row 3 of ANNUNCIATOR A, which tile is in ALARM?",
+  "a": "FT-771A",
+  "choices": [
+   "AT-689",
+   "LT-894C",
+   "FT-988",
+   "FT-771A"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 9,
+  "d": 5,
+  "q": "In row 3 of ANNUNCIATOR A, which tile is in ALARM?",
+  "a": "LT-727A",
+  "choices": [
+   "TT-236",
+   "PT-307A",
+   "LT-727A",
+   "AT-319A"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 10,
+  "d": 1,
+  "q": "Which row number has the most lit tiles (ALARM or WARN)?",
+  "a": 2,
+  "choices": null,
+  "template": "busiest_row"
+ },
+ {
+  "i": 11,
+  "d": 2,
+  "q": "In row 1, which tile is in WARN?",
+  "a": "PT-390C",
+  "choices": [
+   "AT-879",
+   "ST-280",
+   "TT-139B",
+   "PT-390C"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 12,
+  "d": 3,
+  "q": "In row 4 of ANNUNCIATOR B, which tile is in ALARM?",
+  "a": "PT-965",
+  "choices": [
+   "FT-213",
+   "FT-940",
+   "PT-965"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 13,
+  "d": 4,
+  "q": "In row 1 of ANNUNCIATOR B, which tile is in ALARM?",
+  "a": "ST-638",
+  "choices": [
+   "FT-258",
+   "ST-638",
+   "PT-830",
+   "PT-177B"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 14,
+  "d": 5,
+  "q": "What state is the tile directly to the right of ST-353C?",
+  "a": "NORMAL",
+  "choices": [
+   "ALARM",
+   "WARN",
+   "NORMAL"
+  ],
+  "template": "right_neighbour"
+ },
+ {
+  "i": 15,
+  "d": 1,
+  "q": "In row 1, which tile is in WARN?",
+  "a": "LT-774",
+  "choices": [
+   "LT-774",
+   "PT-141",
+   "PT-249",
+   "FT-763"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 16,
+  "d": 2,
+  "q": "In row 1, which tile is in ALARM?",
+  "a": "LT-621",
+  "choices": [
+   "LT-621",
+   "PT-609B",
+   "ST-460",
+   "FT-800"
+  ],
+  "template": "row_state_tag"
+ },
+ {
+  "i": 17,
+  "d": 3,
+  "q": "How many annunciator tiles on both panels are in WARN (amber)?",
+  "a": 5,
+  "choices": null,
+  "template": "count_state"
+ },
+ {
+  "i": 18,
+  "d": 4,
+  "q": "Which row number of ANNUNCIATOR A has the most lit tiles (ALARM or WARN)?",
+  "a": 1,
+  "choices": null,
+  "template": "busiest_row"
+ },
+ {
+  "i": 19,
+  "d": 5,
+  "q": "What state is the tile directly to the right of ST-213?",
+  "a": "WARN",
+  "choices": [
+   "ALARM",
+   "WARN",
+   "NORMAL"
+  ],
+  "template": "right_neighbour"
+ }
+]

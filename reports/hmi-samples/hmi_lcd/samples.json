@@ -1,0 +1,174 @@
+[
+ {
+  "i": 0,
+  "d": 1,
+  "q": "One loop is in MAN mode. What output (OUT %) is it driving?",
+  "a": 25,
+  "choices": null,
+  "template": "manual_output"
+ },
+ {
+  "i": 1,
+  "d": 2,
+  "q": "One loop is in MAN mode. What output (OUT %) is it driving?",
+  "a": 44,
+  "choices": null,
+  "template": "manual_output"
+ },
+ {
+  "i": 2,
+  "d": 3,
+  "q": "What is the process value (PV) shown on the PC-222A faceplate?",
+  "a": 70,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 3,
+  "d": 4,
+  "q": "One loop is in MAN mode. What output (OUT %) is it driving?",
+  "a": 77,
+  "choices": null,
+  "template": "manual_output"
+ },
+ {
+  "i": 4,
+  "d": 5,
+  "q": "What is the process value (PV) shown on the TC-670 faceplate?",
+  "a": 1008,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 5,
+  "d": 1,
+  "q": "What is the process value (PV) shown on the FC-601 faceplate?",
+  "a": 118,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 6,
+  "d": 2,
+  "q": "What is the process value (PV) shown on the LC-162 faceplate?",
+  "a": 190,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 7,
+  "d": 3,
+  "q": "What is the process value (PV) shown on the TC-108 faceplate?",
+  "a": 57,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 8,
+  "d": 4,
+  "q": "What is the process value (PV) shown on the TC-489 faceplate?",
+  "a": 18,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 9,
+  "d": 5,
+  "q": "What is the process value (PV) shown on the FC-593 faceplate?",
+  "a": 86,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 10,
+  "d": 1,
+  "q": "Which loop's PV is furthest from its setpoint (largest |PV - SP|)?",
+  "a": "LC-738",
+  "choices": [
+   "FC-800C",
+   "LC-738"
+  ],
+  "template": "furthest_loop"
+ },
+ {
+  "i": 11,
+  "d": 2,
+  "q": "What is the process value (PV) shown on the FC-588 faceplate?",
+  "a": 68,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 12,
+  "d": 3,
+  "q": "What is the process value (PV) shown on the TC-853B faceplate?",
+  "a": 153,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 13,
+  "d": 4,
+  "q": "What is the process value (PV) shown on the TC-843A faceplate?",
+  "a": 985,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 14,
+  "d": 5,
+  "q": "What is the process value (PV) shown on the LC-413A faceplate?",
+  "a": 25,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 15,
+  "d": 1,
+  "q": "What is PV minus SP for LC-687C? (Negative when PV is below setpoint.)",
+  "a": 31,
+  "choices": null,
+  "template": "pv_minus_sp"
+ },
+ {
+  "i": 16,
+  "d": 2,
+  "q": "Which loop's PV is furthest from its setpoint (largest |PV - SP|)?",
+  "a": "FC-848A",
+  "choices": [
+   "TC-887",
+   "FC-106C",
+   "FC-848A"
+  ],
+  "template": "furthest_loop"
+ },
+ {
+  "i": 17,
+  "d": 3,
+  "q": "What is the process value (PV) shown on the LC-784B faceplate?",
+  "a": 39,
+  "choices": null,
+  "template": "read_pv"
+ },
+ {
+  "i": 18,
+  "d": 4,
+  "q": "What is PV minus SP for TC-894? (Negative when PV is below setpoint.)",
+  "a": 6,
+  "choices": null,
+  "template": "pv_minus_sp"
+ },
+ {
+  "i": 19,
+  "d": 5,
+  "q": "Which loop's PV is furthest from its setpoint (largest |PV - SP|)?",
+  "a": "TC-647",
+  "choices": [
+   "TC-630",
+   "TC-647",
+   "PC-375B",
+   "TC-263C"
+  ],
+  "template": "furthest_loop"
+ }
+]
