@@ -602,203 +602,203 @@ hmi_gauge-s42-01393,hmi_gauge,type_alarm_count,8,0,,ABSTAIN,"kind ['7seg'] [2, 3
 hmi_lcd-s42-00004,hmi_lcd,manual_output,1,86,86,AGREE,{'loops': 2},One loop is in MAN mode. What output (OUT %) is it driving?
 hmi_lcd-s42-00011,hmi_lcd,read_pv,2,794,794,AGREE,{'loops': 3},What is the process value (PV) shown on the LC-622 faceplate?
 hmi_lcd-s42-00018,hmi_lcd,manual_output,3,23,23,AGREE,{'loops': 4},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00025,hmi_lcd,manual_output,4,35,,ABSTAIN,incomplete-plate,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00032,hmi_lcd,pv_minus_sp,5,220,,ABSTAIN,incomplete-plate,What is PV minus SP for LC-662? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00039,hmi_lcd,cas_below,6,0,,ABSTAIN,"tag-ocr (None, -1.0)",How many loops in CAS mode have PV below SP?
-hmi_lcd-s42-00046,hmi_lcd,count_mode,7,1,,ABSTAIN,incomplete-plate,Count the loops in CAS mode whose PV is below SP by more than 13. How many?
-hmi_lcd-s42-00053,hmi_lcd,mode_maxout_dev,8,-4,,ABSTAIN,no-loops,"Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-00060,hmi_lcd,sum_not,9,-64,,ABSTAIN,no-loops,Work out PV minus SP for every loop NOT in CAS mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00067,hmi_lcd,spread,10,33,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00074,hmi_lcd,read_pv,1,38,,ABSTAIN,missed-plate 3 bars,What is the process value (PV) shown on the TC-926 faceplate?
+hmi_lcd-s42-00025,hmi_lcd,manual_output,4,35,35,AGREE,{'loops': 5},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00032,hmi_lcd,pv_minus_sp,5,220,220,AGREE,{'loops': 6},What is PV minus SP for LC-662? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00039,hmi_lcd,cas_below,6,0,0,AGREE,{'loops': 7},How many loops in CAS mode have PV below SP?
+hmi_lcd-s42-00046,hmi_lcd,count_mode,7,1,1,AGREE,{'loops': 8},Count the loops in CAS mode whose PV is below SP by more than 13. How many?
+hmi_lcd-s42-00053,hmi_lcd,mode_maxout_dev,8,-4,,ABSTAIN,seg-fit 0.34,"Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-00060,hmi_lcd,sum_not,9,-64,,ABSTAIN,seg-fit 0.46,Work out PV minus SP for every loop NOT in CAS mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00067,hmi_lcd,spread,10,33,33,AGREE,{'loops': 9},Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00074,hmi_lcd,read_pv,1,38,38,AGREE,{'loops': 2},What is the process value (PV) shown on the TC-926 faceplate?
 hmi_lcd-s42-00081,hmi_lcd,manual_output,2,40,40,AGREE,{'loops': 3},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00088,hmi_lcd,read_pv,3,64,,ABSTAIN,no-lit-mode,What is the process value (PV) shown on the LC-996 faceplate?
-hmi_lcd-s42-00095,hmi_lcd,manual_output,4,4,,ABSTAIN,missed-plate 0 bars,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00102,hmi_lcd,manual_output,5,22,,ABSTAIN,incomplete-plate,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00109,hmi_lcd,man_dev,6,10,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00116,hmi_lcd,count_mode,7,1,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops in AUT mode whose PV is below SP by more than 79. How many?
-hmi_lcd-s42-00123,hmi_lcd,sum_mode,8,-100,,ABSTAIN,incomplete-plate,Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00130,hmi_lcd,below_dev,9,-19,,ABSTAIN,"tag-ocr (None, -1.0)",Look at the faceplate directly below FC-874 in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00137,hmi_lcd,sum_all,10,-107,,ABSTAIN,no-loops,Work out PV minus SP for every loop on the screen (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00144,hmi_lcd,read_pv,1,56,,ABSTAIN,missed-plate 3 bars,What is the process value (PV) shown on the PC-981 faceplate?
+hmi_lcd-s42-00088,hmi_lcd,read_pv,3,64,64,AGREE,{'loops': 4},What is the process value (PV) shown on the LC-996 faceplate?
+hmi_lcd-s42-00095,hmi_lcd,manual_output,4,4,4,AGREE,{'loops': 5},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00102,hmi_lcd,manual_output,5,22,,ABSTAIN,seg-fit 0.40,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00109,hmi_lcd,man_dev,6,10,10,AGREE,{'loops': 7},One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00116,hmi_lcd,count_mode,7,1,1,AGREE,{'loops': 8},Count the loops in AUT mode whose PV is below SP by more than 79. How many?
+hmi_lcd-s42-00123,hmi_lcd,sum_mode,8,-100,,ABSTAIN,empty-well,Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00130,hmi_lcd,below_dev,9,-19,-19,AGREE,{'loops': 9},Look at the faceplate directly below FC-874 in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00137,hmi_lcd,sum_all,10,-107,,ABSTAIN,empty-well,Work out PV minus SP for every loop on the screen (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00144,hmi_lcd,read_pv,1,56,56,AGREE,{'loops': 2},What is the process value (PV) shown on the PC-981 faceplate?
 hmi_lcd-s42-00151,hmi_lcd,pv_minus_sp,2,-56,-56,AGREE,{'loops': 3},What is PV minus SP for TC-714? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00158,hmi_lcd,furthest_loop,3,FC-528C,,ABSTAIN,missed-plate 2 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00165,hmi_lcd,pv_minus_sp,4,8,,ABSTAIN,incomplete-plate,What is PV minus SP for PC-125? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00172,hmi_lcd,manual_output,5,85,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00179,hmi_lcd,count_above,6,1,,ABSTAIN,"tag-ocr (None, -1.0)",How many loops have PV above SP by more than 30?
-hmi_lcd-s42-00186,hmi_lcd,mode_maxout_dev,7,14,,ABSTAIN,"tag-ocr (None, -1.0)","Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-00193,hmi_lcd,sum_mode,8,-56,,ABSTAIN,incomplete-plate,Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00200,hmi_lcd,sum_not,9,-73,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00207,hmi_lcd,spread,10,36,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00214,hmi_lcd,furthest_loop,1,PC-774,,ABSTAIN,missed-plate 3 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00158,hmi_lcd,furthest_loop,3,FC-528C,FC-528C,AGREE,{'loops': 4},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00165,hmi_lcd,pv_minus_sp,4,8,8,AGREE,{'loops': 5},What is PV minus SP for PC-125? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00172,hmi_lcd,manual_output,5,85,85,AGREE,{'loops': 6},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00179,hmi_lcd,count_above,6,1,1,AGREE,{'loops': 7},How many loops have PV above SP by more than 30?
+hmi_lcd-s42-00186,hmi_lcd,mode_maxout_dev,7,14,14,AGREE,{'loops': 8},"Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-00193,hmi_lcd,sum_mode,8,-56,,ABSTAIN,empty-well,Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00200,hmi_lcd,sum_not,9,-73,-73,AGREE,{'loops': 9},Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00207,hmi_lcd,spread,10,36,36,AGREE,{'loops': 9},Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00214,hmi_lcd,furthest_loop,1,PC-774,PC-774,AGREE,{'loops': 2},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-00221,hmi_lcd,manual_output,2,24,24,AGREE,{'loops': 3},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00228,hmi_lcd,furthest_loop,3,LC-873A,,ABSTAIN,missed-plate 4 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00235,hmi_lcd,manual_output,4,33,,ABSTAIN,incomplete-plate,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00242,hmi_lcd,pv_minus_sp,5,-28,,ABSTAIN,"tag-ocr (None, -1.0)",What is PV minus SP for TC-174? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00249,hmi_lcd,furthest_loop,6,FC-379B,,ABSTAIN,"tag-ocr (None, -1.0)",Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00256,hmi_lcd,rank2_loop,7,TC-283A,,ABSTAIN,"tag-ocr (None, -1.0)","Rank the loops by |PV - SP|, largest first. Which loop is second?"
-hmi_lcd-s42-00263,hmi_lcd,mode_maxout_dev,8,-47,,ABSTAIN,no-loops,"Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-00270,hmi_lcd,count_not,9,1,,ABSTAIN,no-loops,Count the loops NOT in AUT mode whose PV is below SP by more than 1. How many?
-hmi_lcd-s42-00277,hmi_lcd,sum_not,10,82,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00284,hmi_lcd,pv_minus_sp,1,-162,,ABSTAIN,missed-plate 3 bars,What is PV minus SP for FC-708A? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00228,hmi_lcd,furthest_loop,3,LC-873A,LC-873A,AGREE,{'loops': 4},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00235,hmi_lcd,manual_output,4,33,33,AGREE,{'loops': 5},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00242,hmi_lcd,pv_minus_sp,5,-28,,ABSTAIN,well-role sp at out,What is PV minus SP for TC-174? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00249,hmi_lcd,furthest_loop,6,FC-379B,FC-379B,AGREE,{'loops': 7},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00256,hmi_lcd,rank2_loop,7,TC-283A,TC-283A,AGREE,{'loops': 8},"Rank the loops by |PV - SP|, largest first. Which loop is second?"
+hmi_lcd-s42-00263,hmi_lcd,mode_maxout_dev,8,-47,,ABSTAIN,seg-fit 0.59,"Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-00270,hmi_lcd,count_not,9,1,,ABSTAIN,"bad-digit ['e', 'f']",Count the loops NOT in AUT mode whose PV is below SP by more than 1. How many?
+hmi_lcd-s42-00277,hmi_lcd,sum_not,10,82,82,AGREE,{'loops': 9},Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00284,hmi_lcd,pv_minus_sp,1,-162,-162,AGREE,{'loops': 2},What is PV minus SP for FC-708A? (Negative when PV is below setpoint.)
 hmi_lcd-s42-00291,hmi_lcd,manual_output,2,66,66,AGREE,{'loops': 3},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00298,hmi_lcd,furthest_loop,3,LC-884,,ABSTAIN,missed-plate 4 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00305,hmi_lcd,furthest_loop,4,FC-232,,ABSTAIN,incomplete-plate,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00312,hmi_lcd,pv_minus_sp,5,-6,,ABSTAIN,"tag-ocr (None, -1.0)",What is PV minus SP for TC-716C? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00319,hmi_lcd,count_above,6,3,,ABSTAIN,"tag-ocr (None, -1.0)",How many loops have PV above SP by more than 26?
-hmi_lcd-s42-00326,hmi_lcd,man_dev,7,-3,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00333,hmi_lcd,mode_maxout_dev,8,-39,,ABSTAIN,"tag-ocr (None, -1.0)","Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-00340,hmi_lcd,count_not,9,1,,ABSTAIN,"bad-digit ['a', 'b', 'c', 'f', 'g']",Count the loops NOT in CAS mode whose PV is below SP by more than 5. How many?
-hmi_lcd-s42-00347,hmi_lcd,spread,10,89,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00354,hmi_lcd,pv_minus_sp,1,-6,,ABSTAIN,missed-plate 3 bars,What is PV minus SP for LC-723B? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00298,hmi_lcd,furthest_loop,3,LC-884,LC-884,AGREE,{'loops': 4},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00305,hmi_lcd,furthest_loop,4,FC-232,FC-232,AGREE,{'loops': 5},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00312,hmi_lcd,pv_minus_sp,5,-6,-6,AGREE,{'loops': 6},What is PV minus SP for TC-716C? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00319,hmi_lcd,count_above,6,3,3,AGREE,{'loops': 7},How many loops have PV above SP by more than 26?
+hmi_lcd-s42-00326,hmi_lcd,man_dev,7,-3,-3,AGREE,{'loops': 8},One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00333,hmi_lcd,mode_maxout_dev,8,-39,-39,AGREE,{'loops': 9},"Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-00340,hmi_lcd,count_not,9,1,,ABSTAIN,empty-well,Count the loops NOT in CAS mode whose PV is below SP by more than 5. How many?
+hmi_lcd-s42-00347,hmi_lcd,spread,10,89,,ABSTAIN,well-role sp at out,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00354,hmi_lcd,pv_minus_sp,1,-6,-6,AGREE,{'loops': 2},What is PV minus SP for LC-723B? (Negative when PV is below setpoint.)
 hmi_lcd-s42-00361,hmi_lcd,read_pv,2,34,34,AGREE,{'loops': 3},What is the process value (PV) shown on the FC-111B faceplate?
 hmi_lcd-s42-00368,hmi_lcd,pv_minus_sp,3,37,37,AGREE,{'loops': 4},What is PV minus SP for LC-972? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00375,hmi_lcd,manual_output,4,15,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00382,hmi_lcd,pv_minus_sp,5,-4,,ABSTAIN,"tag-ocr (None, -1.0)",What is PV minus SP for FC-829? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00389,hmi_lcd,count_above,6,1,,ABSTAIN,no-loops,How many loops have PV above SP by more than 20?
-hmi_lcd-s42-00396,hmi_lcd,man_dev,7,6,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00403,hmi_lcd,count_not,8,1,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops NOT in CAS mode whose PV is below SP by more than 55. How many?
-hmi_lcd-s42-00410,hmi_lcd,spread,9,104,,ABSTAIN,incomplete-plate,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00417,hmi_lcd,sum_not,10,-19,,ABSTAIN,no-loops,Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00424,hmi_lcd,furthest_loop,1,TC-116,,ABSTAIN,incomplete-plate,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00375,hmi_lcd,manual_output,4,15,,ABSTAIN,well-role sp at out,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00382,hmi_lcd,pv_minus_sp,5,-4,-4,AGREE,{'loops': 6},What is PV minus SP for FC-829? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00389,hmi_lcd,count_above,6,1,,ABSTAIN,seg-fit 0.58,How many loops have PV above SP by more than 20?
+hmi_lcd-s42-00396,hmi_lcd,man_dev,7,6,6,AGREE,{'loops': 8},One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00403,hmi_lcd,count_not,8,1,1,AGREE,{'loops': 9},Count the loops NOT in CAS mode whose PV is below SP by more than 55. How many?
+hmi_lcd-s42-00410,hmi_lcd,spread,9,104,104,AGREE,{'loops': 9},Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00417,hmi_lcd,sum_not,10,-19,,ABSTAIN,empty-well,Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00424,hmi_lcd,furthest_loop,1,TC-116,,ABSTAIN,well-role sp at out,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-00431,hmi_lcd,manual_output,2,44,44,AGREE,{'loops': 3},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00438,hmi_lcd,read_pv,3,509,,ABSTAIN,missed-plate 0 bars,What is the process value (PV) shown on the FC-663C faceplate?
-hmi_lcd-s42-00445,hmi_lcd,pv_minus_sp,4,-12,,ABSTAIN,"bad-digit ['a', 'b', 'c', 'f', 'g']",What is PV minus SP for PC-656? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00452,hmi_lcd,manual_output,5,39,,ABSTAIN,incomplete-plate,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00459,hmi_lcd,furthest_loop,6,TC-170,,ABSTAIN,"tag-ocr (None, -1.0)",Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00466,hmi_lcd,rank2_loop,7,LC-244,,ABSTAIN,"tag-ocr (None, -1.0)","Rank the loops by |PV - SP|, largest first. Which loop is second?"
-hmi_lcd-s42-00473,hmi_lcd,mode_maxout_dev,8,2,,ABSTAIN,bad-digit ['c'],"Among the loops in CAS mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-00480,hmi_lcd,spread,9,52,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00487,hmi_lcd,sum_not,10,53,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00494,hmi_lcd,furthest_loop,1,TC-292,,ABSTAIN,missed-plate 3 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00501,hmi_lcd,manual_output,2,70,70,AGREE,{'loops': 3},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00508,hmi_lcd,furthest_loop,3,PC-462,PC-462,AGREE,{'loops': 4},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00515,hmi_lcd,furthest_loop,4,TC-843C,,ABSTAIN,incomplete-plate,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00522,hmi_lcd,pv_minus_sp,5,80,,ABSTAIN,"tag-ocr (None, -1.0)",What is PV minus SP for TC-248A? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00529,hmi_lcd,furthest_loop,6,TC-343,,ABSTAIN,"tag-ocr (None, -1.0)",Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00536,hmi_lcd,rank2_loop,7,PC-420,,ABSTAIN,no-loops,"Rank the loops by |PV - SP|, largest first. Which loop is second?"
-hmi_lcd-s42-00543,hmi_lcd,below_dev,8,-35,,ABSTAIN,"tag-ocr (None, -1.0)",Look at the faceplate directly below LC-801 in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00550,hmi_lcd,spread,9,84,,ABSTAIN,no-loops,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00557,hmi_lcd,sum_all,10,21,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop on the screen (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00564,hmi_lcd,manual_output,1,90,,ABSTAIN,missed-plate 3 bars,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00571,hmi_lcd,furthest_loop,2,FC-815,FC-815,AGREE,{'loops': 3},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00578,hmi_lcd,read_pv,3,1195,,ABSTAIN,incomplete-plate,What is the process value (PV) shown on the PC-831 faceplate?
-hmi_lcd-s42-00585,hmi_lcd,manual_output,4,42,,ABSTAIN,missed-plate 0 bars,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00592,hmi_lcd,furthest_loop,5,FC-739,,ABSTAIN,incomplete-plate,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00599,hmi_lcd,cas_below,6,2,,ABSTAIN,"tag-ocr (None, -1.0)",How many loops in CAS mode have PV below SP?
-hmi_lcd-s42-00606,hmi_lcd,count_mode,7,1,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops in CAS mode whose PV is below SP by more than 10. How many?
-hmi_lcd-s42-00613,hmi_lcd,mode_maxout_dev,8,28,,ABSTAIN,incomplete-plate,"Among the loops in CAS mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-00620,hmi_lcd,below_dev,9,-3,,ABSTAIN,"tag-ocr (None, -1.0)",Look at the faceplate directly below LC-668 in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00627,hmi_lcd,sum_not,10,-9,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00438,hmi_lcd,read_pv,3,509,509,AGREE,{'loops': 4},What is the process value (PV) shown on the FC-663C faceplate?
+hmi_lcd-s42-00445,hmi_lcd,pv_minus_sp,4,-12,,ABSTAIN,layout cols 0.24 vs 0.23,What is PV minus SP for PC-656? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00452,hmi_lcd,manual_output,5,39,,ABSTAIN,empty-well,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00459,hmi_lcd,furthest_loop,6,TC-170,TC-170,AGREE,{'loops': 7},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00466,hmi_lcd,rank2_loop,7,LC-244,LC-244,AGREE,{'loops': 8},"Rank the loops by |PV - SP|, largest first. Which loop is second?"
+hmi_lcd-s42-00473,hmi_lcd,mode_maxout_dev,8,2,2,AGREE,{'loops': 9},"Among the loops in CAS mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-00480,hmi_lcd,spread,9,52,52,AGREE,{'loops': 9},Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00487,hmi_lcd,sum_not,10,53,53,AGREE,{'loops': 9},Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00494,hmi_lcd,furthest_loop,1,TC-292,TC-292,AGREE,{'loops': 2},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00501,hmi_lcd,manual_output,2,70,,ABSTAIN,well-role sp at out,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00508,hmi_lcd,furthest_loop,3,PC-462,,ABSTAIN,well-role sp at out,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00515,hmi_lcd,furthest_loop,4,TC-843C,,ABSTAIN,seg-fit 0.65,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00522,hmi_lcd,pv_minus_sp,5,80,80,AGREE,{'loops': 6},What is PV minus SP for TC-248A? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00529,hmi_lcd,furthest_loop,6,TC-343,TC-343,AGREE,{'loops': 7},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00536,hmi_lcd,rank2_loop,7,PC-420,,ABSTAIN,seg-fit 0.68,"Rank the loops by |PV - SP|, largest first. Which loop is second?"
+hmi_lcd-s42-00543,hmi_lcd,below_dev,8,-35,-35,AGREE,{'loops': 9},Look at the faceplate directly below LC-801 in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00550,hmi_lcd,spread,9,84,,ABSTAIN,empty-well,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00557,hmi_lcd,sum_all,10,21,21,AGREE,{'loops': 9},Work out PV minus SP for every loop on the screen (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00564,hmi_lcd,manual_output,1,90,90,AGREE,{'loops': 2},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00571,hmi_lcd,furthest_loop,2,FC-815,,ABSTAIN,well-role sp at out,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00578,hmi_lcd,read_pv,3,1195,1195,AGREE,{'loops': 4},What is the process value (PV) shown on the PC-831 faceplate?
+hmi_lcd-s42-00585,hmi_lcd,manual_output,4,42,42,AGREE,{'loops': 5},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00592,hmi_lcd,furthest_loop,5,FC-739,,ABSTAIN,seg-fit 0.44,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00599,hmi_lcd,cas_below,6,2,2,AGREE,{'loops': 7},How many loops in CAS mode have PV below SP?
+hmi_lcd-s42-00606,hmi_lcd,count_mode,7,1,1,AGREE,{'loops': 8},Count the loops in CAS mode whose PV is below SP by more than 10. How many?
+hmi_lcd-s42-00613,hmi_lcd,mode_maxout_dev,8,28,28,AGREE,{'loops': 9},"Among the loops in CAS mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-00620,hmi_lcd,below_dev,9,-3,-3,AGREE,{'loops': 9},Look at the faceplate directly below LC-668 in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00627,hmi_lcd,sum_not,10,-9,-9,AGREE,{'loops': 9},Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
 hmi_lcd-s42-00634,hmi_lcd,furthest_loop,1,FC-153,FC-153,AGREE,{'loops': 2},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-00641,hmi_lcd,furthest_loop,2,LC-799,LC-799,AGREE,{'loops': 3},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-00648,hmi_lcd,manual_output,3,72,72,AGREE,{'loops': 4},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00655,hmi_lcd,furthest_loop,4,PC-649,,ABSTAIN,incomplete-plate,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00662,hmi_lcd,pv_minus_sp,5,46,,ABSTAIN,"tag-ocr (None, -1.0)",What is PV minus SP for LC-291? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00669,hmi_lcd,cas_below,6,0,,ABSTAIN,incomplete-plate,How many loops in CAS mode have PV below SP?
-hmi_lcd-s42-00676,hmi_lcd,man_dev,7,-44,,ABSTAIN,no-loops,One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00683,hmi_lcd,count_not,8,2,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops NOT in CAS mode whose PV is below SP by more than 25. How many?
-hmi_lcd-s42-00690,hmi_lcd,spread,9,72,,ABSTAIN,incomplete-plate,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00697,hmi_lcd,spread,10,52,,ABSTAIN,incomplete-plate,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00704,hmi_lcd,manual_output,1,43,,ABSTAIN,missed-plate 3 bars,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00655,hmi_lcd,furthest_loop,4,PC-649,,ABSTAIN,empty-well,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00662,hmi_lcd,pv_minus_sp,5,46,46,AGREE,{'loops': 6},What is PV minus SP for LC-291? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00669,hmi_lcd,cas_below,6,0,,ABSTAIN,empty-well,How many loops in CAS mode have PV below SP?
+hmi_lcd-s42-00676,hmi_lcd,man_dev,7,-44,,ABSTAIN,seg-fit 0.55,One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00683,hmi_lcd,count_not,8,2,,ABSTAIN,well-role sp at out,Count the loops NOT in CAS mode whose PV is below SP by more than 25. How many?
+hmi_lcd-s42-00690,hmi_lcd,spread,9,72,,ABSTAIN,empty-well,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00697,hmi_lcd,spread,10,52,52,AGREE,{'loops': 9},Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00704,hmi_lcd,manual_output,1,43,43,AGREE,{'loops': 2},One loop is in MAN mode. What output (OUT %) is it driving?
 hmi_lcd-s42-00711,hmi_lcd,read_pv,2,82,82,AGREE,{'loops': 3},What is the process value (PV) shown on the TC-897C faceplate?
-hmi_lcd-s42-00718,hmi_lcd,read_pv,3,877,,ABSTAIN,missed-plate 4 bars,What is the process value (PV) shown on the LC-396 faceplate?
-hmi_lcd-s42-00725,hmi_lcd,read_pv,4,836,,ABSTAIN,incomplete-plate,What is the process value (PV) shown on the FC-630 faceplate?
-hmi_lcd-s42-00732,hmi_lcd,manual_output,5,51,,ABSTAIN,incomplete-plate,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00739,hmi_lcd,furthest_loop,6,PC-482,,ABSTAIN,no-loops,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00746,hmi_lcd,count_mode,7,1,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops in AUT mode whose PV is below SP by more than 53. How many?
-hmi_lcd-s42-00753,hmi_lcd,mode_maxout_dev,8,12,,ABSTAIN,"tag-ocr (None, -1.0)","Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-00760,hmi_lcd,spread,9,74,,ABSTAIN,incomplete-plate,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00767,hmi_lcd,rank3_loop,10,LC-377,,ABSTAIN,"tag-ocr (None, -1.0)","Rank the loops by |PV - SP|, largest first. Which loop is third?"
-hmi_lcd-s42-00774,hmi_lcd,read_pv,1,78,,ABSTAIN,missed-plate 3 bars,What is the process value (PV) shown on the FC-447A faceplate?
+hmi_lcd-s42-00718,hmi_lcd,read_pv,3,877,877,AGREE,{'loops': 4},What is the process value (PV) shown on the LC-396 faceplate?
+hmi_lcd-s42-00725,hmi_lcd,read_pv,4,836,836,AGREE,{'loops': 5},What is the process value (PV) shown on the FC-630 faceplate?
+hmi_lcd-s42-00732,hmi_lcd,manual_output,5,51,51,AGREE,{'loops': 6},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00739,hmi_lcd,furthest_loop,6,PC-482,PC-482,AGREE,{'loops': 7},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00746,hmi_lcd,count_mode,7,1,1,AGREE,{'loops': 8},Count the loops in AUT mode whose PV is below SP by more than 53. How many?
+hmi_lcd-s42-00753,hmi_lcd,mode_maxout_dev,8,12,12,AGREE,{'loops': 9},"Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-00760,hmi_lcd,spread,9,74,74,AGREE,{'loops': 9},Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00767,hmi_lcd,rank3_loop,10,LC-377,LC-377,AGREE,{'loops': 9},"Rank the loops by |PV - SP|, largest first. Which loop is third?"
+hmi_lcd-s42-00774,hmi_lcd,read_pv,1,78,78,AGREE,{'loops': 2},What is the process value (PV) shown on the FC-447A faceplate?
 hmi_lcd-s42-00781,hmi_lcd,furthest_loop,2,LC-109,LC-109,AGREE,{'loops': 3},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-00788,hmi_lcd,furthest_loop,3,LC-295,LC-295,AGREE,{'loops': 4},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00795,hmi_lcd,furthest_loop,4,PC-877,,ABSTAIN,missed-plate 0 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00802,hmi_lcd,manual_output,5,84,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00809,hmi_lcd,count_above,6,1,,ABSTAIN,"tag-ocr (None, -1.0)",How many loops have PV above SP by more than 50?
-hmi_lcd-s42-00816,hmi_lcd,count_mode,7,1,,ABSTAIN,no-loops,Count the loops in AUT mode whose PV is below SP by more than 2. How many?
-hmi_lcd-s42-00823,hmi_lcd,count_not,8,1,,ABSTAIN,no-loops,Count the loops NOT in AUT mode whose PV is below SP by more than 44. How many?
-hmi_lcd-s42-00830,hmi_lcd,count_not,9,1,,ABSTAIN,incomplete-plate,Count the loops NOT in AUT mode whose PV is below SP by more than 6. How many?
-hmi_lcd-s42-00837,hmi_lcd,spread,10,25,,ABSTAIN,no-loops,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-00844,hmi_lcd,furthest_loop,1,FC-527B,,ABSTAIN,missed-plate 3 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00795,hmi_lcd,furthest_loop,4,PC-877,PC-877,AGREE,{'loops': 5},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00802,hmi_lcd,manual_output,5,84,,ABSTAIN,empty-well,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00809,hmi_lcd,count_above,6,1,1,AGREE,{'loops': 7},How many loops have PV above SP by more than 50?
+hmi_lcd-s42-00816,hmi_lcd,count_mode,7,1,,ABSTAIN,empty-well,Count the loops in AUT mode whose PV is below SP by more than 2. How many?
+hmi_lcd-s42-00823,hmi_lcd,count_not,8,1,,ABSTAIN,seg-fit 0.66,Count the loops NOT in AUT mode whose PV is below SP by more than 44. How many?
+hmi_lcd-s42-00830,hmi_lcd,count_not,9,1,,ABSTAIN,seg-fit 0.49,Count the loops NOT in AUT mode whose PV is below SP by more than 6. How many?
+hmi_lcd-s42-00837,hmi_lcd,spread,10,25,,ABSTAIN,seg-fit 0.38,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-00844,hmi_lcd,furthest_loop,1,FC-527B,FC-527B,AGREE,{'loops': 2},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-00851,hmi_lcd,manual_output,2,40,40,AGREE,{'loops': 3},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00858,hmi_lcd,pv_minus_sp,3,9,,ABSTAIN,incomplete-plate,What is PV minus SP for FC-780A? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00865,hmi_lcd,furthest_loop,4,LC-176A,,ABSTAIN,incomplete-plate,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00872,hmi_lcd,furthest_loop,5,TC-289,,ABSTAIN,missed-plate 0 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-00879,hmi_lcd,count_above,6,2,,ABSTAIN,"tag-ocr (None, -1.0)",How many loops have PV above SP by more than 42?
-hmi_lcd-s42-00886,hmi_lcd,mode_maxout_dev,7,-16,,ABSTAIN,incomplete-plate,"Among the loops in CAS mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-00893,hmi_lcd,sum_mode,8,-37,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00900,hmi_lcd,sum_not,9,-33,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00907,hmi_lcd,sum_not,10,19,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00914,hmi_lcd,manual_output,1,55,,ABSTAIN,missed-plate 3 bars,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00858,hmi_lcd,pv_minus_sp,3,9,9,AGREE,{'loops': 4},What is PV minus SP for FC-780A? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00865,hmi_lcd,furthest_loop,4,LC-176A,LC-176A,AGREE,{'loops': 5},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00872,hmi_lcd,furthest_loop,5,TC-289,,ABSTAIN,layout cols 0.15 vs 0.01,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00879,hmi_lcd,count_above,6,2,,ABSTAIN,"bad-digit ['a', 'b', 'c', 'g']",How many loops have PV above SP by more than 42?
+hmi_lcd-s42-00886,hmi_lcd,mode_maxout_dev,7,-16,-16,AGREE,{'loops': 8},"Among the loops in CAS mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-00893,hmi_lcd,sum_mode,8,-37,-37,AGREE,{'loops': 9},Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00900,hmi_lcd,sum_not,9,-33,-33,AGREE,{'loops': 9},Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00907,hmi_lcd,sum_not,10,19,19,AGREE,{'loops': 9},Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00914,hmi_lcd,manual_output,1,55,55,AGREE,{'loops': 2},One loop is in MAN mode. What output (OUT %) is it driving?
 hmi_lcd-s42-00921,hmi_lcd,manual_output,2,60,60,AGREE,{'loops': 3},One loop is in MAN mode. What output (OUT %) is it driving?
 hmi_lcd-s42-00928,hmi_lcd,pv_minus_sp,3,16,16,AGREE,{'loops': 4},What is PV minus SP for LC-689? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00935,hmi_lcd,manual_output,4,26,,ABSTAIN,incomplete-plate,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00942,hmi_lcd,pv_minus_sp,5,76,,ABSTAIN,"tag-ocr (None, -1.0)",What is PV minus SP for PC-934C? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00949,hmi_lcd,count_above,6,3,,ABSTAIN,"tag-ocr (None, -1.0)",How many loops have PV above SP by more than 1?
-hmi_lcd-s42-00956,hmi_lcd,man_dev,7,50,,ABSTAIN,no-loops,One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00963,hmi_lcd,count_not,8,3,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops NOT in CAS mode whose PV is below SP by more than 15. How many?
-hmi_lcd-s42-00970,hmi_lcd,below_dev,9,-2,,ABSTAIN,no-loops,Look at the faceplate directly below PC-901B in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-00977,hmi_lcd,sum_all,10,75,,ABSTAIN,incomplete-plate,Work out PV minus SP for every loop on the screen (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-00984,hmi_lcd,pv_minus_sp,1,10,,ABSTAIN,missed-plate 3 bars,What is PV minus SP for FC-990? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00935,hmi_lcd,manual_output,4,26,,ABSTAIN,layout cols 0.41 vs 0.32,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-00942,hmi_lcd,pv_minus_sp,5,76,76,AGREE,{'loops': 6},What is PV minus SP for PC-934C? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00949,hmi_lcd,count_above,6,3,3,AGREE,{'loops': 7},How many loops have PV above SP by more than 1?
+hmi_lcd-s42-00956,hmi_lcd,man_dev,7,50,,ABSTAIN,seg-fit 0.61,One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00963,hmi_lcd,count_not,8,3,3,AGREE,{'loops': 9},Count the loops NOT in CAS mode whose PV is below SP by more than 15. How many?
+hmi_lcd-s42-00970,hmi_lcd,below_dev,9,-2,-2,AGREE,{'loops': 9},Look at the faceplate directly below PC-901B in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-00977,hmi_lcd,sum_all,10,75,,ABSTAIN,seg-fit 0.58,Work out PV minus SP for every loop on the screen (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-00984,hmi_lcd,pv_minus_sp,1,10,10,AGREE,{'loops': 2},What is PV minus SP for FC-990? (Negative when PV is below setpoint.)
 hmi_lcd-s42-00991,hmi_lcd,manual_output,2,5,5,AGREE,{'loops': 3},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-00998,hmi_lcd,pv_minus_sp,3,212,,ABSTAIN,incomplete-plate,What is PV minus SP for TC-375? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01005,hmi_lcd,read_pv,4,138,,ABSTAIN,incomplete-plate,What is the process value (PV) shown on the FC-663 faceplate?
-hmi_lcd-s42-01012,hmi_lcd,manual_output,5,61,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-01019,hmi_lcd,cas_below,6,0,,ABSTAIN,no-loops,How many loops in CAS mode have PV below SP?
-hmi_lcd-s42-01026,hmi_lcd,count_mode,7,1,,ABSTAIN,incomplete-plate,Count the loops in AUT mode whose PV is below SP by more than 51. How many?
-hmi_lcd-s42-01033,hmi_lcd,sum_mode,8,1,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-01040,hmi_lcd,below_dev,9,38,,ABSTAIN,"tag-ocr (None, -1.0)",Look at the faceplate directly below PC-215A in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01047,hmi_lcd,sum_not,10,0,,ABSTAIN,no-loops,Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-01054,hmi_lcd,furthest_loop,1,LC-295B,,ABSTAIN,missed-plate 3 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-00998,hmi_lcd,pv_minus_sp,3,212,212,AGREE,{'loops': 4},What is PV minus SP for TC-375? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01005,hmi_lcd,read_pv,4,138,138,AGREE,{'loops': 5},What is the process value (PV) shown on the FC-663 faceplate?
+hmi_lcd-s42-01012,hmi_lcd,manual_output,5,61,,ABSTAIN,layout cols 0.19 vs 0.14,One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-01019,hmi_lcd,cas_below,6,0,,ABSTAIN,empty-well,How many loops in CAS mode have PV below SP?
+hmi_lcd-s42-01026,hmi_lcd,count_mode,7,1,1,AGREE,{'loops': 8},Count the loops in AUT mode whose PV is below SP by more than 51. How many?
+hmi_lcd-s42-01033,hmi_lcd,sum_mode,8,1,1,AGREE,{'loops': 9},Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-01040,hmi_lcd,below_dev,9,38,38,AGREE,{'loops': 9},Look at the faceplate directly below PC-215A in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01047,hmi_lcd,sum_not,10,0,,ABSTAIN,empty-well,Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-01054,hmi_lcd,furthest_loop,1,LC-295B,LC-295B,AGREE,{'loops': 2},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-01061,hmi_lcd,furthest_loop,2,LC-454,LC-454,AGREE,{'loops': 3},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-01068,hmi_lcd,manual_output,3,85,85,AGREE,{'loops': 4},One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-01075,hmi_lcd,furthest_loop,4,LC-757,,ABSTAIN,"bad-digit ['a', 'b', 'c', 'd']",Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-01082,hmi_lcd,pv_minus_sp,5,64,,ABSTAIN,incomplete-plate,What is PV minus SP for PC-728? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01089,hmi_lcd,man_dev,6,14,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01096,hmi_lcd,rank2_loop,7,FC-878,,ABSTAIN,"tag-ocr (None, -1.0)","Rank the loops by |PV - SP|, largest first. Which loop is second?"
-hmi_lcd-s42-01103,hmi_lcd,mode_maxout_dev,8,5,,ABSTAIN,"tag-ocr (None, -1.0)","Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
-hmi_lcd-s42-01110,hmi_lcd,spread,9,34,,ABSTAIN,incomplete-plate,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-01117,hmi_lcd,sum_not,10,-5,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-01124,hmi_lcd,furthest_loop,1,FC-814A,,ABSTAIN,missed-plate 3 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-01075,hmi_lcd,furthest_loop,4,LC-757,,ABSTAIN,layout cols 0.27 vs 0.21,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-01082,hmi_lcd,pv_minus_sp,5,64,,ABSTAIN,layout cols 0.12 vs 0.05,What is PV minus SP for PC-728? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01089,hmi_lcd,man_dev,6,14,,ABSTAIN,"bad-digit ['a', 'b', 'c', 'g']",One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01096,hmi_lcd,rank2_loop,7,FC-878,FC-878,AGREE,{'loops': 8},"Rank the loops by |PV - SP|, largest first. Which loop is second?"
+hmi_lcd-s42-01103,hmi_lcd,mode_maxout_dev,8,5,5,AGREE,{'loops': 9},"Among the loops in AUT mode, find the one with the highest OUT %. What is its PV minus SP? (Negative when PV is below setpoint.)"
+hmi_lcd-s42-01110,hmi_lcd,spread,9,34,34,AGREE,{'loops': 9},Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-01117,hmi_lcd,sum_not,10,-5,,ABSTAIN,seg-fit 0.69,Work out PV minus SP for every loop NOT in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-01124,hmi_lcd,furthest_loop,1,FC-814A,FC-814A,AGREE,{'loops': 2},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-01131,hmi_lcd,furthest_loop,2,PC-650B,PC-650B,AGREE,{'loops': 3},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-01138,hmi_lcd,read_pv,3,29,,ABSTAIN,missed-plate 0 bars,What is the process value (PV) shown on the PC-960 faceplate?
-hmi_lcd-s42-01145,hmi_lcd,read_pv,4,50,,ABSTAIN,"tag-ocr (None, -1.0)",What is the process value (PV) shown on the TC-950 faceplate?
-hmi_lcd-s42-01152,hmi_lcd,read_pv,5,37,,ABSTAIN,"tag-ocr (None, -1.0)",What is the process value (PV) shown on the PC-787 faceplate?
-hmi_lcd-s42-01159,hmi_lcd,count_above,6,2,,ABSTAIN,"tag-ocr (None, -1.0)",How many loops have PV above SP by more than 16?
-hmi_lcd-s42-01166,hmi_lcd,count_mode,7,1,,ABSTAIN,incomplete-plate,Count the loops in CAS mode whose PV is below SP by more than 3. How many?
-hmi_lcd-s42-01173,hmi_lcd,below_dev,8,4,,ABSTAIN,"tag-ocr (None, -1.0)",Look at the faceplate directly below LC-370 in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01180,hmi_lcd,rank3_loop,9,TC-382,,ABSTAIN,incomplete-plate,"Rank the loops by |PV - SP|, largest first. Which loop is third?"
-hmi_lcd-s42-01187,hmi_lcd,spread,10,70,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-01138,hmi_lcd,read_pv,3,29,29,AGREE,{'loops': 4},What is the process value (PV) shown on the PC-960 faceplate?
+hmi_lcd-s42-01145,hmi_lcd,read_pv,4,50,50,AGREE,{'loops': 5},What is the process value (PV) shown on the TC-950 faceplate?
+hmi_lcd-s42-01152,hmi_lcd,read_pv,5,37,,ABSTAIN,empty-well,What is the process value (PV) shown on the PC-787 faceplate?
+hmi_lcd-s42-01159,hmi_lcd,count_above,6,2,2,AGREE,{'loops': 7},How many loops have PV above SP by more than 16?
+hmi_lcd-s42-01166,hmi_lcd,count_mode,7,1,1,AGREE,{'loops': 8},Count the loops in CAS mode whose PV is below SP by more than 3. How many?
+hmi_lcd-s42-01173,hmi_lcd,below_dev,8,4,4,AGREE,{'loops': 9},Look at the faceplate directly below LC-370 in the lower row. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01180,hmi_lcd,rank3_loop,9,TC-382,TC-382,AGREE,{'loops': 9},"Rank the loops by |PV - SP|, largest first. Which loop is third?"
+hmi_lcd-s42-01187,hmi_lcd,spread,10,70,70,AGREE,{'loops': 9},Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
 hmi_lcd-s42-01194,hmi_lcd,pv_minus_sp,1,73,73,AGREE,{'loops': 2},What is PV minus SP for LC-604? (Negative when PV is below setpoint.)
 hmi_lcd-s42-01201,hmi_lcd,furthest_loop,2,PC-106,PC-106,AGREE,{'loops': 3},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-01208,hmi_lcd,pv_minus_sp,3,-26,,ABSTAIN,missed-plate 0 bars,What is PV minus SP for TC-649? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01208,hmi_lcd,pv_minus_sp,3,-26,-26,AGREE,{'loops': 4},What is PV minus SP for TC-649? (Negative when PV is below setpoint.)
 hmi_lcd-s42-01215,hmi_lcd,furthest_loop,4,PC-151,,ABSTAIN,empty-well,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-01222,hmi_lcd,furthest_loop,5,TC-374A,,ABSTAIN,"tag-ocr (None, -1.0)",Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-01229,hmi_lcd,max_out_pv,6,78,,ABSTAIN,"tag-ocr (None, -1.0)",Find the loop with the highest output (OUT %). What is its PV?
-hmi_lcd-s42-01236,hmi_lcd,man_dev,7,-12,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01243,hmi_lcd,count_not,8,3,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops NOT in CAS mode whose PV is below SP by more than 1. How many?
-hmi_lcd-s42-01250,hmi_lcd,count_not,9,1,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops NOT in AUT mode whose PV is below SP by more than 48. How many?
-hmi_lcd-s42-01257,hmi_lcd,spread,10,114,,ABSTAIN,no-loops,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-01264,hmi_lcd,read_pv,1,111,,ABSTAIN,missed-plate 3 bars,What is the process value (PV) shown on the LC-727 faceplate?
-hmi_lcd-s42-01271,hmi_lcd,read_pv,2,571,,ABSTAIN,tag-not-read 'PC-253C',What is the process value (PV) shown on the PC-253C faceplate?
-hmi_lcd-s42-01278,hmi_lcd,manual_output,3,54,,ABSTAIN,missed-plate 0 bars,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-01285,hmi_lcd,read_pv,4,88,,ABSTAIN,no-loops,What is the process value (PV) shown on the LC-702B faceplate?
-hmi_lcd-s42-01292,hmi_lcd,pv_minus_sp,5,-47,,ABSTAIN,no-loops,What is PV minus SP for LC-843C? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01299,hmi_lcd,count_above,6,1,,ABSTAIN,no-loops,How many loops have PV above SP by more than 146?
-hmi_lcd-s42-01306,hmi_lcd,man_dev,7,34,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01313,hmi_lcd,sum_mode,8,26,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
-hmi_lcd-s42-01320,hmi_lcd,rank3_loop,9,TC-676,,ABSTAIN,no-loops,"Rank the loops by |PV - SP|, largest first. Which loop is third?"
-hmi_lcd-s42-01327,hmi_lcd,spread,10,90,,ABSTAIN,no-loops,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
-hmi_lcd-s42-01334,hmi_lcd,furthest_loop,1,LC-715B,,ABSTAIN,missed-plate 3 bars,Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-01222,hmi_lcd,furthest_loop,5,TC-374A,TC-374A,AGREE,{'loops': 6},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-01229,hmi_lcd,max_out_pv,6,78,78,AGREE,{'loops': 7},Find the loop with the highest output (OUT %). What is its PV?
+hmi_lcd-s42-01236,hmi_lcd,man_dev,7,-12,-12,AGREE,{'loops': 8},One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01243,hmi_lcd,count_not,8,3,3,AGREE,{'loops': 9},Count the loops NOT in CAS mode whose PV is below SP by more than 1. How many?
+hmi_lcd-s42-01250,hmi_lcd,count_not,9,1,1,AGREE,{'loops': 9},Count the loops NOT in AUT mode whose PV is below SP by more than 48. How many?
+hmi_lcd-s42-01257,hmi_lcd,spread,10,114,,ABSTAIN,empty-well,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-01264,hmi_lcd,read_pv,1,111,111,AGREE,{'loops': 2},What is the process value (PV) shown on the LC-727 faceplate?
+hmi_lcd-s42-01271,hmi_lcd,read_pv,2,571,571,AGREE,{'loops': 3},What is the process value (PV) shown on the PC-253C faceplate?
+hmi_lcd-s42-01278,hmi_lcd,manual_output,3,54,54,AGREE,{'loops': 4},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-01285,hmi_lcd,read_pv,4,88,,ABSTAIN,seg-fit 0.55,What is the process value (PV) shown on the LC-702B faceplate?
+hmi_lcd-s42-01292,hmi_lcd,pv_minus_sp,5,-47,,ABSTAIN,seg-fit 0.58,What is PV minus SP for LC-843C? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01299,hmi_lcd,count_above,6,1,,ABSTAIN,empty-well,How many loops have PV above SP by more than 146?
+hmi_lcd-s42-01306,hmi_lcd,man_dev,7,34,34,AGREE,{'loops': 8},One loop is in MAN mode. What is its PV minus SP? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01313,hmi_lcd,sum_mode,8,26,26,AGREE,{'loops': 9},Work out PV minus SP for every loop in AUT mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-01320,hmi_lcd,rank3_loop,9,TC-676,,ABSTAIN,seg-fit 0.58,"Rank the loops by |PV - SP|, largest first. Which loop is third?"
+hmi_lcd-s42-01327,hmi_lcd,spread,10,90,,ABSTAIN,empty-well,Work out PV minus SP for every loop (each value negative when PV is below SP). What is the largest of these values minus the smallest?
+hmi_lcd-s42-01334,hmi_lcd,furthest_loop,1,LC-715B,LC-715B,AGREE,{'loops': 2},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
 hmi_lcd-s42-01341,hmi_lcd,furthest_loop,2,LC-495,LC-495,AGREE,{'loops': 3},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-01348,hmi_lcd,manual_output,3,20,,ABSTAIN,incomplete-plate,One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-01355,hmi_lcd,manual_output,4,36,,ABSTAIN,"tag-ocr (None, -1.0)",One loop is in MAN mode. What output (OUT %) is it driving?
-hmi_lcd-s42-01362,hmi_lcd,pv_minus_sp,5,269,,ABSTAIN,"tag-ocr (None, -1.0)",What is PV minus SP for FC-226? (Negative when PV is below setpoint.)
-hmi_lcd-s42-01369,hmi_lcd,furthest_loop,6,FC-442A,,ABSTAIN,"tag-ocr (None, -1.0)",Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
-hmi_lcd-s42-01376,hmi_lcd,rank2_loop,7,FC-303,,ABSTAIN,"tag-ocr (None, -1.0)","Rank the loops by |PV - SP|, largest first. Which loop is second?"
-hmi_lcd-s42-01383,hmi_lcd,count_not,8,1,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops NOT in AUT mode whose PV is below SP by more than 28. How many?
-hmi_lcd-s42-01390,hmi_lcd,count_not,9,1,,ABSTAIN,"tag-ocr (None, -1.0)",Count the loops NOT in CAS mode whose PV is below SP by more than 30. How many?
-hmi_lcd-s42-01397,hmi_lcd,sum_not,10,-20,,ABSTAIN,"tag-ocr (None, -1.0)",Work out PV minus SP for every loop NOT in CAS mode (each value negative when PV is below SP). What is their sum?
+hmi_lcd-s42-01348,hmi_lcd,manual_output,3,20,20,AGREE,{'loops': 4},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-01355,hmi_lcd,manual_output,4,36,36,AGREE,{'loops': 5},One loop is in MAN mode. What output (OUT %) is it driving?
+hmi_lcd-s42-01362,hmi_lcd,pv_minus_sp,5,269,,ABSTAIN,layout cols 0.14 vs 0.02,What is PV minus SP for FC-226? (Negative when PV is below setpoint.)
+hmi_lcd-s42-01369,hmi_lcd,furthest_loop,6,FC-442A,FC-442A,AGREE,{'loops': 7},Which loop's PV is furthest from its setpoint (largest |PV - SP|)?
+hmi_lcd-s42-01376,hmi_lcd,rank2_loop,7,FC-303,FC-303,AGREE,{'loops': 8},"Rank the loops by |PV - SP|, largest first. Which loop is second?"
+hmi_lcd-s42-01383,hmi_lcd,count_not,8,1,1,AGREE,{'loops': 9},Count the loops NOT in AUT mode whose PV is below SP by more than 28. How many?
+hmi_lcd-s42-01390,hmi_lcd,count_not,9,1,1,AGREE,{'loops': 9},Count the loops NOT in CAS mode whose PV is below SP by more than 30. How many?
+hmi_lcd-s42-01397,hmi_lcd,sum_not,10,-20,-20,AGREE,{'loops': 9},Work out PV minus SP for every loop NOT in CAS mode (each value negative when PV is below SP). What is their sum?
 hmi_pid_count-s42-00002,hmi_pid_count,restore_flow,1,XV-330,XV-330,AGREE,lines=2 valves=4 cross=0 deep=0,"RX-820 receives no flow. Which ONE closed valve, if opened, would let flow from P-198 reach it?"
 hmi_pid_count-s42-00009,hmi_pid_count,valve_state,2,CLOSED,CLOSED,AGREE,lines=3 valves=8 cross=1 deep=0,What state does valve XV-703C show (see the legend)?
 hmi_pid_count-s42-00016,hmi_pid_count,not_open_on_line,3,2,2,AGREE,lines=4 valves=13 cross=2 deep=0,How many valves on the horizontal line that feeds TK-864 are closed? (do not count crossover valves)

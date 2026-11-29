@@ -1,7 +1,7 @@
 # HMI pixel truth audit
 
-run: out/b8-seed42  tasks: 1400  checker time: 78s
-AGREE 711  DISAGREE 0  ABSTAIN 689
+run: out/b8-seed42  tasks: 1400  checker time: 96s
+AGREE 827  DISAGREE 0  ABSTAIN 573
 
 ## Per module
 
@@ -10,7 +10,7 @@ AGREE 711  DISAGREE 0  ABSTAIN 689
 | hmi_alarm_log | 200 | 98 | 0 | 102 | 51 |
 | hmi_annunciator | 200 | 38 | 0 | 162 | 81 |
 | hmi_gauge | 200 | 117 | 0 | 83 | 42 |
-| hmi_lcd | 200 | 29 | 0 | 171 | 86 |
+| hmi_lcd | 200 | 145 | 0 | 55 | 28 |
 | hmi_pid_count | 200 | 196 | 0 | 4 | 2 |
 | hmi_shift_diff | 200 | 90 | 0 | 110 | 55 |
 | hmi_trend | 200 | 143 | 0 | 57 | 28 |
@@ -46,24 +46,24 @@ AGREE 711  DISAGREE 0  ABSTAIN 689
 | hmi_gauge:least_headroom | 3 | 0 | 0 | 3 | 100 |
 | hmi_gauge:read_value | 34 | 27 | 0 | 7 | 21 |
 | hmi_gauge:type_alarm_count | 11 | 0 | 0 | 11 | 100 |
-| hmi_lcd:below_dev | 6 | 0 | 0 | 6 | 100 |
-| hmi_lcd:cas_below | 4 | 0 | 0 | 4 | 100 |
-| hmi_lcd:count_above | 8 | 0 | 0 | 8 | 100 |
-| hmi_lcd:count_mode | 7 | 0 | 0 | 7 | 100 |
-| hmi_lcd:count_not | 11 | 0 | 0 | 11 | 100 |
-| hmi_lcd:furthest_loop | 35 | 10 | 0 | 25 | 71 |
-| hmi_lcd:man_dev | 8 | 0 | 0 | 8 | 100 |
-| hmi_lcd:manual_output | 30 | 12 | 0 | 18 | 60 |
-| hmi_lcd:max_out_pv | 1 | 0 | 0 | 1 | 100 |
-| hmi_lcd:mode_maxout_dev | 9 | 0 | 0 | 9 | 100 |
-| hmi_lcd:pv_minus_sp | 22 | 4 | 0 | 18 | 82 |
-| hmi_lcd:rank2_loop | 5 | 0 | 0 | 5 | 100 |
-| hmi_lcd:rank3_loop | 3 | 0 | 0 | 3 | 100 |
-| hmi_lcd:read_pv | 18 | 3 | 0 | 15 | 83 |
-| hmi_lcd:spread | 14 | 0 | 0 | 14 | 100 |
-| hmi_lcd:sum_all | 3 | 0 | 0 | 3 | 100 |
-| hmi_lcd:sum_mode | 5 | 0 | 0 | 5 | 100 |
-| hmi_lcd:sum_not | 11 | 0 | 0 | 11 | 100 |
+| hmi_lcd:below_dev | 6 | 6 | 0 | 0 | 0 |
+| hmi_lcd:cas_below | 4 | 2 | 0 | 2 | 50 |
+| hmi_lcd:count_above | 8 | 5 | 0 | 3 | 38 |
+| hmi_lcd:count_mode | 7 | 6 | 0 | 1 | 14 |
+| hmi_lcd:count_not | 11 | 6 | 0 | 5 | 45 |
+| hmi_lcd:furthest_loop | 35 | 26 | 0 | 9 | 26 |
+| hmi_lcd:man_dev | 8 | 5 | 0 | 3 | 38 |
+| hmi_lcd:manual_output | 30 | 23 | 0 | 7 | 23 |
+| hmi_lcd:max_out_pv | 1 | 1 | 0 | 0 | 0 |
+| hmi_lcd:mode_maxout_dev | 9 | 7 | 0 | 2 | 22 |
+| hmi_lcd:pv_minus_sp | 22 | 17 | 0 | 5 | 23 |
+| hmi_lcd:rank2_loop | 5 | 4 | 0 | 1 | 20 |
+| hmi_lcd:rank3_loop | 3 | 2 | 0 | 1 | 33 |
+| hmi_lcd:read_pv | 18 | 16 | 0 | 2 | 11 |
+| hmi_lcd:spread | 14 | 8 | 0 | 6 | 43 |
+| hmi_lcd:sum_all | 3 | 1 | 0 | 2 | 67 |
+| hmi_lcd:sum_mode | 5 | 3 | 0 | 2 | 40 |
+| hmi_lcd:sum_not | 11 | 7 | 0 | 4 | 36 |
 | hmi_pid_count:fed_despite_blocked_line | 9 | 9 | 0 | 0 | 0 |
 | hmi_pid_count:min_valves_to_open | 15 | 15 | 0 | 0 | 0 |
 | hmi_pid_count:not_open_on_line | 24 | 24 | 0 | 0 | 0 |
@@ -131,16 +131,16 @@ AGREE 711  DISAGREE 0  ABSTAIN 689
 | hmi_gauge:d6 | 25 | 9 | 0 | 16 | 64 |
 | hmi_gauge:d7 | 25 | 11 | 0 | 14 | 56 |
 | hmi_gauge:d8 | 25 | 0 | 0 | 25 | 100 |
-| hmi_lcd:d1 | 20 | 3 | 0 | 17 | 85 |
-| hmi_lcd:d10 | 20 | 0 | 0 | 20 | 100 |
-| hmi_lcd:d2 | 20 | 19 | 0 | 1 | 5 |
-| hmi_lcd:d3 | 20 | 7 | 0 | 13 | 65 |
-| hmi_lcd:d4 | 20 | 0 | 0 | 20 | 100 |
-| hmi_lcd:d5 | 20 | 0 | 0 | 20 | 100 |
-| hmi_lcd:d6 | 20 | 0 | 0 | 20 | 100 |
-| hmi_lcd:d7 | 20 | 0 | 0 | 20 | 100 |
-| hmi_lcd:d8 | 20 | 0 | 0 | 20 | 100 |
-| hmi_lcd:d9 | 20 | 0 | 0 | 20 | 100 |
+| hmi_lcd:d1 | 20 | 19 | 0 | 1 | 5 |
+| hmi_lcd:d10 | 20 | 11 | 0 | 9 | 45 |
+| hmi_lcd:d2 | 20 | 18 | 0 | 2 | 10 |
+| hmi_lcd:d3 | 20 | 19 | 0 | 1 | 5 |
+| hmi_lcd:d4 | 20 | 12 | 0 | 8 | 40 |
+| hmi_lcd:d5 | 20 | 9 | 0 | 11 | 55 |
+| hmi_lcd:d6 | 20 | 14 | 0 | 6 | 30 |
+| hmi_lcd:d7 | 20 | 16 | 0 | 4 | 20 |
+| hmi_lcd:d8 | 20 | 14 | 0 | 6 | 30 |
+| hmi_lcd:d9 | 20 | 13 | 0 | 7 | 35 |
 | hmi_pid_count:d1 | 20 | 20 | 0 | 0 | 0 |
 | hmi_pid_count:d10 | 20 | 19 | 0 | 1 | 5 |
 | hmi_pid_count:d2 | 20 | 20 | 0 | 0 | 0 |

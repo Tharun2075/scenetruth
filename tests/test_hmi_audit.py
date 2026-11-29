@@ -11,14 +11,14 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import audit_hmi  # noqa: E402
 from hmi_audit import core  # noqa: E402
 
-FAMS = ["hmi_trend", "hmi_alarm_log", "hmi_shift_diff", "hmi_pid_count", "hmi_gauge"]
+FAMS = ["hmi_trend", "hmi_alarm_log", "hmi_shift_diff", "hmi_pid_count", "hmi_gauge", "hmi_lcd"]
 
 
 @pytest.fixture(scope="module")
 def verdicts(tmp_path_factory):
     from scenetruth.factory import make_run
     run = tmp_path_factory.mktemp("hmiaudit") / "t"
-    make_run(run, 7, 90, FAMS, log=lambda *a, **k: None)
+    make_run(run, 7, 120, FAMS, log=lambda *a, **k: None)
     rows = []
     for line in open(run / "tasks.jsonl"):
         t = json.loads(line)
