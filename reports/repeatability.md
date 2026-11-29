@@ -23,8 +23,8 @@ Both sides use the same locked libraries (uv.lock): Pillow 13.0.0, numpy 2.4.6, 
    a pixel edge in the anti-aliased line raster.
 3. Fixed during this wave: the slim image lacked libfribidi, so Pillow's raqm text layout was
    off and text, gauge and grid images were drawn with a different layout engine. The
-   Dockerfile now installs `libfribidi0`; before the fix about 300 images differed in pixels,
-   after it 1 does.
+   Dockerfile now installs `libfribidi0`; before the fix many text, gauge and grid images
+   differed in pixels, after it 1 image does.
 
 Verdict: same machine, byte-identical; across Mac/Linux, ground truth identical 1000/1000 and
 pixels identical 999/1000; the one residual pixel diff is documented above.
