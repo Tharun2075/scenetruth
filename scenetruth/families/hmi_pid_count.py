@@ -49,6 +49,15 @@ def _seg(cols, x):
     return sum(c < x for c in cols)
 
 
+def _min3(pool, all_tags, correct):
+    """Distractor pool with at least 2 entries (>= 3 options): a lone closed valve would make a 1-option
+    question, so other valves on the drawing (open ones are wrong answers too) fill the gap."""
+    others = [x for x in dict.fromkeys(pool) if x != correct]
+    if len(others) >= 2:
+        return pool
+    return others + [x for x in all_tags if x != correct and x not in others][:2 - len(others)]
+
+
 def _edges(facts):
     """(node_a, node_b, valve_tag or None): header taps, line valves, crossover valves."""
     out = []
@@ -393,7 +402,7 @@ def generate(rng, d):
         fx = _fixes(facts, target)[0]
         closed = [x for x in all_tags if state[x] == "CLOSED"]
         qas.append(QA("restore_flow", f"{target} receives no flow. Which ONE closed valve, if opened, would let "
-                      f"flow from {pump_tag} reach it?", "choice", fx, choices=options(rng, fx, closed),
+                      f"flow from {pump_tag} reach it?", "choice", fx, choices=options(rng, fx, _min3(closed, all_tags, fx)),
                       params={"q": "fix", "dest": target, "axes": K.axes("topology", 3, nv_all, bool(cross), False, deg)}))
     if not qas:
         raise Reject("no questions")
@@ -431,7 +440,7 @@ def _deep_qas(rng, L, facts, target, pump, all_tags, deg):
             k = L["fix_k"]
             pool = near if len(near) >= k - 1 else near + [x for x in closed if x not in near]
             qas.append(QA("restore_flow", f"{target} receives no flow. Which ONE closed valve, if opened, would let "
-                          f"flow from {pump} reach it? {rule}", "choice", fx, choices=options(rng, fx, pool, k),
+                          f"flow from {pump} reach it? {rule}", "choice", fx, choices=options(rng, fx, _min3(pool, all_tags, fx), k),
                           params={"q": "fix", "dest": target, "axes": topo(3)}))
         elif q == "min_open":
             mo = {ln["dest"]: _min_open(facts, ln["dest"]) for ln in lines}

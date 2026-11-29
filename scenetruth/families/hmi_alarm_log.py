@@ -209,13 +209,14 @@ def _generate_deep(rng, d):
     used: set = set()
     newest = int(rng.integers(240, 1440))
     gap = {6: 9, 7: 6}.get(d, 4)
-    big = int(rng.integers(2, n - 2)) if d >= 8 else -1  # one clearly longest quiet period
+    # d10 only: one quiet period a little longer than the rest (near-equal gaps, not a glaring one)
+    big = int(rng.integers(2, n - 2)) if d == 10 else -1
     t, rows = newest, []
     for k in range(n):
         tg = K.tag(rng, pick(rng, list(DESC)), used)
         pri = pick(rng, ["HIGH", "MED", "MED", "LOW"])
         rows.append([_hhmm(t), tg, pri, "UNACK" if rng.random() < 0.45 else "ACK"])
-        t -= int(rng.integers(1, gap + 1)) + (gap + 2 if k == big else 0)
+        t -= int(rng.integers(1, gap + 1)) + (3 if k == big else 0)
     # guide: 3+ HIGH alarms (span / 2nd-newest questions), some UNACK, newest HIGH shown in LIVE VALUES
     for i in rng.permutation(n)[:3]:
         if sum(r[2] == "HIGH" for r in rows) < 3:
@@ -226,10 +227,10 @@ def _generate_deep(rng, d):
     if all(r[3] == "UNACK" for r in rows):
         rows[int(rng.integers(n))][3] = "ACK"
     rows = [tuple(r) for r in rows]
-    # LIVE VALUES must hold every tag a hop question lands on: 2 newest UNACK, oldest ACK, newest HIGH
+    # LIVE VALUES must hold every tag a hop question lands on: 2 (d9+: 3) newest UNACK, oldest ACK, newest HIGH
     un = sorted((r for r in rows if r[3] == "UNACK"), reverse=True)
-    must = list(dict.fromkeys([un[0][1], un[1][1], min(r for r in rows if r[3] == "ACK")[1],
-                               max(r for r in rows if r[2] == "HIGH")[1]]))
+    must = list(dict.fromkeys(([un[2][1]] if d >= 9 else []) + [un[0][1], un[1][1],
+                               min(r for r in rows if r[3] == "ACK")[1], max(r for r in rows if r[2] == "HIGH")[1]]))
     others = [r[1] for r in rows if r[1] not in must]
     ro_tags = must + [others[int(i)] for i in rng.permutation(len(others))[:nro - len(must)]]
     ro_tags = [ro_tags[int(i)] for i in rng.permutation(len(ro_tags))]
@@ -284,18 +285,19 @@ def _generate_deep(rng, d):
         qas.append(QA(tpl, text, atype, a, choices=options(rng, a, tags) if choices else None,
                       params=params, **kw))
 
-    if d in (6, 9):  # UNACK rows ranked by time -> 2nd newest -> its tag in the other panel
-        add("unack_nth_value", "Among the alarms that are still unacknowledged (UNACK), take the SECOND most "
-            "recent one. What live value is shown for its tag?", "int",
-            {"q": "unack_nth_value", "n": 2, "axes": ax("text+digits", 4, True)})
-    if d in (6, 8) and len(cuts) >= 6:  # window bounded by two times x priority filter
+    if d in (6, 9, 10):  # UNACK rows ranked by time -> 2nd (3rd at d9+) newest -> its tag in the other panel
+        nth = 2 if d == 6 else 3
+        add("unack_nth_value", f"Among the alarms that are still unacknowledged (UNACK), take the "
+            f"{'SECOND' if nth == 2 else 'THIRD'} most recent one. What live value is shown for its tag?", "int",
+            {"q": "unack_nth_value", "n": nth, "axes": ax("text+digits", 2 + nth, True)})
+    if d in (6, 7) and len(cuts) >= 6:  # window bounded by two times x priority filter
         i = int(rng.integers(0, len(cuts) // 2))
         j = int(rng.integers(i + 3, len(cuts)))
         t1, t2 = _hhmm(cuts[i]), _hhmm(cuts[j])
         add("count_pri_between", f"How many MED or LOW priority alarms were raised between {t1} and {t2}?", "int",
             {"q": "count_pri_between", "t1": t1, "t2": t2, "pris": ["MED", "LOW"],
              "axes": ax("colour+text", 3, False)})
-    if d in (6, 7, 10):  # LIVE VALUES tag -> its ACK state in the list -> compare values of the UNACK ones
+    if d in (6, 7, 9, 10):  # LIVE VALUES tag -> its ACK state in the list -> compare values of the UNACK ones
         st = {r[1]: r[3] for r in rows}
         c = sorted((v, t) for t, v in readouts if st[t] == "UNACK")
         if len(c) >= 2 and c[-1][0] - c[-2][0] >= 50:
@@ -313,7 +315,7 @@ def _generate_deep(rng, d):
             add("count_before_high", f"How many {what} were raised in the {win} minutes before the most recent "
                 "HIGH priority alarm (not counting that alarm itself)?", "int",
                 {"q": "count_before_high", "win": win, "st": st, "axes": ax("colour+text", 4, False)})
-    if d in (7, 8, 10):  # two hops into the LIVE VALUES panel, then arithmetic
+    if d in (7, 8, 9, 10):  # two hops into the LIVE VALUES panel, then arithmetic
         add("value_diff", "Take the tag of the most recent UNACK alarm and the tag of the oldest ACK alarm. "
             "What is the difference between their live values (larger minus smaller)?", "int",
             {"q": "value_diff", "axes": ax("text+digits", 6, True)})
@@ -322,12 +324,13 @@ def _generate_deep(rng, d):
         add("nth_high_after", f"Which tag raised the SECOND HIGH priority alarm after {after} (counting forward "
             "in time)?", "choice", {"q": "nth_high_after", "after": after, "n": 2,
                                      "axes": ax("colour+text", 4, False)}, choices=True)
-    if d >= 8:  # sort all rows by time, then a positional or gap question
-        k = int(rng.integers(4, 8))
-        add("kth_oldest", f"Counting from the oldest alarm (the oldest is number 1), which tag raised alarm "
-            f"number {k}?", "choice", {"q": "kth_oldest", "k": k, "axes": ax("text", k + n, False)}, choices=True)
+    if d >= 8:  # sort all rows by time, then a positional (mid-list, d8) or gap (near-equal, d10) question
+        k = int(rng.integers(n // 2 - 2, n // 2 + 3))
+        if d == 8:
+            add("kth_oldest", f"Counting from the oldest alarm (the oldest is number 1), which tag raised alarm "
+                f"number {k}?", "choice", {"q": "kth_oldest", "k": k, "axes": ax("text", k + n, False)}, choices=True)
         g = sorted(_mins(b[0]) - _mins(a[0]) for a, b in zip(bydate, bydate[1:]))
-        if len(g) >= 2 and g[-1] - g[-2] >= 2:
+        if d == 10 and len(g) >= 2 and g[-1] - g[-2] >= 2:
             add("largest_gap", "Which alarm came after the longest quiet period, i.e. the largest time gap since "
                 "the alarm just before it? Give its tag.", "choice",
                 {"q": "largest_gap", "axes": ax("text", 2 * n, False)}, choices=True)
