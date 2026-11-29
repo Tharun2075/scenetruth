@@ -1002,21 +1002,21 @@ hmi_pid_count-s42-01395,hmi_pid_count,vessels_lost_if_two_closed,3,True,True,Tru
 hmi_shift_diff-s42-00005,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00012,hmi_shift_diff,changed_breaker,CB-808C,True,True,True,CB-515B,True,True,AGREE,CB-808C,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00019,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 6, 'changed': 1}"
-hmi_shift_diff-s42-00026,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00026,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 8, 'changed': 2}"
 hmi_shift_diff-s42-00033,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread LM-416
 hmi_shift_diff-s42-00040,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00047,hmi_shift_diff,load_change_over_abs,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00054,hmi_shift_diff,switched_on_load,1753,True,True,True,1754,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00061,hmi_shift_diff,changed_breaker,CB-490,True,True,True,CB-642B,True,True,AGREE,CB-490,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00068,hmi_shift_diff,changed_breaker,CB-472,True,True,True,CB-682,True,True,AGREE,CB-472,"{'breakers': 5, 'changed': 1}"
-hmi_shift_diff-s42-00075,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00075,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 6, 'changed': 1}"
 hmi_shift_diff-s42-00082,hmi_shift_diff,changed_breaker,CB-848B,True,True,True,CB-486B,True,True,ABSTAIN,,panel-split
-hmi_shift_diff-s42-00089,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-twice CB-184
+hmi_shift_diff-s42-00089,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 10, 'changed': 2}"
 hmi_shift_diff-s42-00096,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00103,hmi_shift_diff,switched_on_load,891,True,True,True,892,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00110,hmi_shift_diff,load_change_over_abs,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00117,hmi_shift_diff,changed_breaker,CB-390,True,True,True,CB-788,True,True,AGREE,CB-390,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00124,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00124,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00131,hmi_shift_diff,changed_breaker,CB-426,True,True,True,CB-674,True,True,AGREE,CB-426,"{'breakers': 6, 'changed': 1}"
 hmi_shift_diff-s42-00138,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 8, 'changed': 1}"
 hmi_shift_diff-s42-00145,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread LM-491
@@ -1032,8 +1032,8 @@ hmi_shift_diff-s42-00208,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,
 hmi_shift_diff-s42-00215,hmi_shift_diff,largest_load_change,CB-430C,True,True,True,CB-197,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00222,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00229,hmi_shift_diff,opened_breaker,CB-530B,True,True,True,CB-714C,True,True,AGREE,CB-530B,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00236,hmi_shift_diff,opened_breaker,CB-472B,True,True,True,CB-436,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-00243,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00236,hmi_shift_diff,opened_breaker,CB-472B,True,True,True,CB-436,True,True,AGREE,CB-472B,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00243,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 6, 'changed': 2}"
 hmi_shift_diff-s42-00250,hmi_shift_diff,opened_breaker,CB-620A,True,True,True,CB-985,True,True,AGREE,CB-620A,"{'breakers': 8, 'changed': 1}"
 hmi_shift_diff-s42-00257,hmi_shift_diff,opened_breaker,CB-107C,True,True,True,CB-312B,True,True,ABSTAIN,,tag-unread LM-419A
 hmi_shift_diff-s42-00264,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
@@ -1051,15 +1051,15 @@ hmi_shift_diff-s42-00341,hmi_shift_diff,changed_breaker,CB-533B,True,True,True,C
 hmi_shift_diff-s42-00348,hmi_shift_diff,opened_breaker,CB-750,True,True,True,CB-965,True,True,AGREE,CB-750,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00355,hmi_shift_diff,opened_breaker,CB-779C,True,True,True,CB-803,True,True,ABSTAIN,,no-breakers
 hmi_shift_diff-s42-00362,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread LM-961
-hmi_shift_diff-s42-00369,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00369,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 10, 'changed': 3}"
 hmi_shift_diff-s42-00376,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00383,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00390,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00397,hmi_shift_diff,opened_breaker,CB-285C,True,True,True,CB-842,True,True,AGREE,CB-285C,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00404,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 5, 'changed': 1}"
-hmi_shift_diff-s42-00411,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00411,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 6, 'changed': 1}"
 hmi_shift_diff-s42-00418,hmi_shift_diff,opened_breaker,CB-998,True,True,True,CB-721,True,True,AGREE,CB-998,"{'breakers': 8, 'changed': 1}"
-hmi_shift_diff-s42-00425,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LM-666
+hmi_shift_diff-s42-00425,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LM-666A
 hmi_shift_diff-s42-00432,hmi_shift_diff,not_changed_state,CB-273,True,True,True,CB-456,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00439,hmi_shift_diff,added_feeder,CB-944B,True,True,True,CB-351A,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00446,hmi_shift_diff,largest_load_change,CB-493A,True,True,True,CB-869A,True,True,ABSTAIN,,deep-screen
@@ -1067,7 +1067,7 @@ hmi_shift_diff-s42-00453,hmi_shift_diff,count_changed,1,True,True,True,2,True,Tr
 hmi_shift_diff-s42-00460,hmi_shift_diff,changed_breaker,CB-889,True,True,True,CB-588,True,True,AGREE,CB-889,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00467,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-00474,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread LM-614A
-hmi_shift_diff-s42-00481,hmi_shift_diff,opened_breaker,CB-781,True,True,True,CB-946,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00481,hmi_shift_diff,opened_breaker,CB-781,True,True,True,CB-946,True,True,AGREE,CB-781,"{'breakers': 10, 'changed': 3}"
 hmi_shift_diff-s42-00488,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00495,hmi_shift_diff,not_changed_state,CB-455A,True,True,True,CB-409,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00502,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
@@ -1088,9 +1088,9 @@ hmi_shift_diff-s42-00600,hmi_shift_diff,largest_load_change,CB-831,True,True,Tru
 hmi_shift_diff-s42-00607,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00614,hmi_shift_diff,largest_load_change,CB-918,True,True,True,CB-933C,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00621,hmi_shift_diff,changed_breaker,CB-426A,True,True,True,CB-466,True,True,AGREE,CB-426A,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00628,hmi_shift_diff,opened_breaker,CB-824,True,True,True,CB-216,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-00635,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-00642,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00628,hmi_shift_diff,opened_breaker,CB-824,True,True,True,CB-216,True,True,AGREE,CB-824,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00635,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 6, 'changed': 2}"
+hmi_shift_diff-s42-00642,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 8, 'changed': 1}"
 hmi_shift_diff-s42-00649,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-00656,hmi_shift_diff,largest_load_change,CB-920,True,True,True,CB-822,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00663,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
@@ -1113,15 +1113,15 @@ hmi_shift_diff-s42-00775,hmi_shift_diff,switched_on_load,702,True,True,True,703,
 hmi_shift_diff-s42-00782,hmi_shift_diff,net_load_total,144,True,True,True,145,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00789,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00796,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 5, 'changed': 1}"
-hmi_shift_diff-s42-00803,hmi_shift_diff,opened_breaker,CB-229,True,True,True,CB-105,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00803,hmi_shift_diff,opened_breaker,CB-229,True,True,True,CB-105,True,True,AGREE,CB-229,"{'breakers': 6, 'changed': 2}"
 hmi_shift_diff-s42-00810,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 8, 'changed': 2}"
 hmi_shift_diff-s42-00817,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 10, 'changed': 2}"
 hmi_shift_diff-s42-00824,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00831,hmi_shift_diff,largest_load_change,CB-676B,True,True,True,CB-685C,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00838,hmi_shift_diff,largest_load_change,CB-450,True,True,True,CB-118,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00845,hmi_shift_diff,changed_breaker,CB-860C,True,True,True,CB-617C,True,True,AGREE,CB-860C,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00852,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-00859,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00852,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00859,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 6, 'changed': 2}"
 hmi_shift_diff-s42-00866,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread LM-961
 hmi_shift_diff-s42-00873,hmi_shift_diff,opened_breaker,CB-559A,True,True,True,CB-814,True,True,ABSTAIN,,no-breakers
 hmi_shift_diff-s42-00880,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
@@ -1130,15 +1130,15 @@ hmi_shift_diff-s42-00894,hmi_shift_diff,load_change_over_abs,3,True,True,True,4,
 hmi_shift_diff-s42-00901,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00908,hmi_shift_diff,changed_breaker,CB-711,True,True,True,CB-621C,True,True,AGREE,CB-711,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00915,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 6, 'changed': 2}"
-hmi_shift_diff-s42-00922,hmi_shift_diff,opened_breaker,CB-200C,True,True,True,CB-430C,True,True,ABSTAIN,,tag-unread LM-966
+hmi_shift_diff-s42-00922,hmi_shift_diff,opened_breaker,CB-200C,True,True,True,CB-430C,True,True,ABSTAIN,,tag-unread LM-966A
 hmi_shift_diff-s42-00929,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread LM-409A
 hmi_shift_diff-s42-00936,hmi_shift_diff,largest_load_change,CB-694,True,True,True,CB-724,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00943,hmi_shift_diff,largest_load_change,CB-861A,True,True,True,CB-341,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00950,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00957,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00964,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00964,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00971,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 6, 'changed': 2}"
-hmi_shift_diff-s42-00978,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00978,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 8, 'changed': 1}"
 hmi_shift_diff-s42-00985,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 10, 'changed': 2}"
 hmi_shift_diff-s42-00992,hmi_shift_diff,largest_load_change,CB-462,True,True,True,CB-139C,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00999,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
@@ -1155,14 +1155,14 @@ hmi_shift_diff-s42-01069,hmi_shift_diff,opened_breaker,CB-390C,True,True,True,CB
 hmi_shift_diff-s42-01076,hmi_shift_diff,opened_breaker,CB-859,True,True,True,CB-917,True,True,AGREE,CB-859,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-01083,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 6, 'changed': 2}"
 hmi_shift_diff-s42-01090,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 8, 'changed': 1}"
-hmi_shift_diff-s42-01097,hmi_shift_diff,opened_breaker,CB-808,True,True,True,CB-705C,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01097,hmi_shift_diff,opened_breaker,CB-808,True,True,True,CB-705C,True,True,AGREE,CB-808,"{'breakers': 10, 'changed': 3}"
 hmi_shift_diff-s42-01104,hmi_shift_diff,largest_load_change,CB-483C,True,True,True,CB-662,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01111,hmi_shift_diff,switched_on_load,646,True,True,True,647,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01118,hmi_shift_diff,load_change_over_abs,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01125,hmi_shift_diff,opened_breaker,CB-955A,True,True,True,CB-285,True,True,AGREE,CB-955A,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-01132,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-01139,hmi_shift_diff,opened_breaker,CB-150,True,True,True,CB-179,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-01146,hmi_shift_diff,opened_breaker,CB-477,True,True,True,CB-576A,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01132,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-01139,hmi_shift_diff,opened_breaker,CB-150,True,True,True,CB-179,True,True,AGREE,CB-150,"{'breakers': 6, 'changed': 1}"
+hmi_shift_diff-s42-01146,hmi_shift_diff,opened_breaker,CB-477,True,True,True,CB-576A,True,True,AGREE,CB-477,"{'breakers': 8, 'changed': 1}"
 hmi_shift_diff-s42-01153,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread LM-441A
 hmi_shift_diff-s42-01160,hmi_shift_diff,largest_load_change,CB-283C,True,True,True,CB-368A,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01167,hmi_shift_diff,largest_load_change,CB-343,True,True,True,CB-196,True,True,ABSTAIN,,deep-screen
@@ -1177,7 +1177,7 @@ hmi_shift_diff-s42-01223,hmi_shift_diff,added_feeder,CB-470A,True,True,True,CB-4
 hmi_shift_diff-s42-01230,hmi_shift_diff,largest_load_rise,CB-504,True,True,True,CB-741,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01237,hmi_shift_diff,opened_breaker,CB-791A,True,True,True,CB-516,True,True,AGREE,CB-791A,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-01244,hmi_shift_diff,changed_breaker,CB-211C,True,True,True,CB-771,True,True,AGREE,CB-211C,"{'breakers': 5, 'changed': 1}"
-hmi_shift_diff-s42-01251,hmi_shift_diff,opened_breaker,CB-529,True,True,True,CB-482C,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01251,hmi_shift_diff,opened_breaker,CB-529,True,True,True,CB-482C,True,True,AGREE,CB-529,"{'breakers': 6, 'changed': 2}"
 hmi_shift_diff-s42-01258,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread LM-616
 hmi_shift_diff-s42-01265,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 10, 'changed': 3}"
 hmi_shift_diff-s42-01272,hmi_shift_diff,load_fell_count,0,True,True,True,1,True,True,ABSTAIN,,deep-screen
@@ -1185,17 +1185,17 @@ hmi_shift_diff-s42-01279,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,
 hmi_shift_diff-s42-01286,hmi_shift_diff,net_load_total,-1266,True,True,True,-1265,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01293,hmi_shift_diff,changed_breaker,CB-700B,True,True,True,CB-878B,True,True,AGREE,CB-700B,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-01300,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 5, 'changed': 1}"
-hmi_shift_diff-s42-01307,hmi_shift_diff,opened_breaker,CB-757,True,True,True,CB-904A,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-01314,hmi_shift_diff,opened_breaker,CB-256,True,True,True,CB-271,True,True,ABSTAIN,,tag-unread LM-641
+hmi_shift_diff-s42-01307,hmi_shift_diff,opened_breaker,CB-757,True,True,True,CB-904A,True,True,AGREE,CB-757,"{'breakers': 6, 'changed': 2}"
+hmi_shift_diff-s42-01314,hmi_shift_diff,opened_breaker,CB-256,True,True,True,CB-271,True,True,ABSTAIN,,tag-unread LM-641A
 hmi_shift_diff-s42-01321,hmi_shift_diff,opened_breaker,CB-648C,True,True,True,CB-411,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-01328,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01335,hmi_shift_diff,added_feeder,CB-247,True,True,True,CB-432,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01342,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01349,hmi_shift_diff,opened_breaker,CB-223,True,True,True,CB-548,True,True,AGREE,CB-223,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-01356,hmi_shift_diff,changed_breaker,CB-475,True,True,True,CB-418,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01356,hmi_shift_diff,changed_breaker,CB-475,True,True,True,CB-418,True,True,AGREE,CB-475,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-01363,hmi_shift_diff,opened_breaker,CB-191,True,True,True,CB-755C,True,True,ABSTAIN,,panel-split
-hmi_shift_diff-s42-01370,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-01377,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-01370,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 8, 'changed': 1}"
+hmi_shift_diff-s42-01377,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 10, 'changed': 3}"
 hmi_shift_diff-s42-01384,hmi_shift_diff,not_changed_state,CB-248,True,True,True,CB-109C,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01391,hmi_shift_diff,added_feeder,CB-708A,True,True,True,CB-553,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01398,hmi_shift_diff,largest_load_change,CB-504,True,True,True,CB-417B,True,True,ABSTAIN,,deep-screen

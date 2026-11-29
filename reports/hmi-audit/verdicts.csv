@@ -1002,21 +1002,21 @@ hmi_pid_count-s42-01395,hmi_pid_count,vessels_lost_if_two_closed,10,3,3,AGREE,li
 hmi_shift_diff-s42-00005,hmi_shift_diff,count_changed,1,1,1,AGREE,"{'breakers': 4, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00012,hmi_shift_diff,changed_breaker,2,CB-808C,CB-808C,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
 hmi_shift_diff-s42-00019,hmi_shift_diff,count_changed,3,1,1,AGREE,"{'breakers': 6, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
-hmi_shift_diff-s42-00026,hmi_shift_diff,state_in_b,4,CLOSED,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-222 OPEN or CLOSED?"
+hmi_shift_diff-s42-00026,hmi_shift_diff,state_in_b,4,CLOSED,CLOSED,AGREE,"{'breakers': 8, 'changed': 2}","In SHIFT B, is breaker CB-222 OPEN or CLOSED?"
 hmi_shift_diff-s42-00033,hmi_shift_diff,count_changed,5,3,,ABSTAIN,tag-unread LM-416,How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00040,hmi_shift_diff,load_rose_over,6,1,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry MORE THAN 75A of extra load in SHIFT B compared with SHIFT A?
 hmi_shift_diff-s42-00047,hmi_shift_diff,load_change_over_abs,7,4,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them changed load by MORE THAN 50A between the two shifts, counting increases and decreases alike?"
 hmi_shift_diff-s42-00054,hmi_shift_diff,switched_on_load,8,1753,,ABSTAIN,deep-screen,"Among breaker tags shown in BOTH shifts, find every breaker that is OPEN in SHIFT A and CLOSED in SHIFT B. What is the total of their SHIFT B loads in amps?"
 hmi_shift_diff-s42-00061,hmi_shift_diff,changed_breaker,1,CB-490,CB-490,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
 hmi_shift_diff-s42-00068,hmi_shift_diff,changed_breaker,2,CB-472,CB-472,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
-hmi_shift_diff-s42-00075,hmi_shift_diff,count_changed,3,1,,ABSTAIN,tag-sets-differ,How many breakers are in a different state in SHIFT B than in SHIFT A?
+hmi_shift_diff-s42-00075,hmi_shift_diff,count_changed,3,1,1,AGREE,"{'breakers': 6, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00082,hmi_shift_diff,changed_breaker,4,CB-848B,,ABSTAIN,panel-split,Which breaker changed state between SHIFT A and SHIFT B?
-hmi_shift_diff-s42-00089,hmi_shift_diff,state_in_b,5,OPEN,,ABSTAIN,tag-twice CB-184,"In SHIFT B, is breaker CB-341 OPEN or CLOSED?"
+hmi_shift_diff-s42-00089,hmi_shift_diff,state_in_b,5,OPEN,OPEN,AGREE,"{'breakers': 10, 'changed': 2}","In SHIFT B, is breaker CB-341 OPEN or CLOSED?"
 hmi_shift_diff-s42-00096,hmi_shift_diff,load_fell_count,6,1,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00103,hmi_shift_diff,switched_on_load,7,891,,ABSTAIN,deep-screen,"Among breaker tags shown in BOTH shifts, find every breaker that is OPEN in SHIFT A and CLOSED in SHIFT B. What is the total of their SHIFT B loads in amps?"
 hmi_shift_diff-s42-00110,hmi_shift_diff,load_change_over_abs,8,3,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them changed load by MORE THAN 100A between the two shifts, counting increases and decreases alike?"
 hmi_shift_diff-s42-00117,hmi_shift_diff,changed_breaker,1,CB-390,CB-390,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
-hmi_shift_diff-s42-00124,hmi_shift_diff,count_changed,2,1,,ABSTAIN,tag-sets-differ,How many breakers are in a different state in SHIFT B than in SHIFT A?
+hmi_shift_diff-s42-00124,hmi_shift_diff,count_changed,2,1,1,AGREE,"{'breakers': 5, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00131,hmi_shift_diff,changed_breaker,3,CB-426,CB-426,AGREE,"{'breakers': 6, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
 hmi_shift_diff-s42-00138,hmi_shift_diff,count_changed,4,1,1,AGREE,"{'breakers': 8, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00145,hmi_shift_diff,state_in_b,5,CLOSED,,ABSTAIN,tag-unread LM-491,"In SHIFT B, is breaker CB-646 OPEN or CLOSED?"
@@ -1032,8 +1032,8 @@ hmi_shift_diff-s42-00208,hmi_shift_diff,load_fell_count,6,2,,ABSTAIN,deep-screen
 hmi_shift_diff-s42-00215,hmi_shift_diff,largest_load_change,7,CB-430C,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-00222,hmi_shift_diff,load_rose_over,8,1,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry MORE THAN 80A of extra load in SHIFT B compared with SHIFT A?
 hmi_shift_diff-s42-00229,hmi_shift_diff,opened_breaker,1,CB-530B,CB-530B,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-00236,hmi_shift_diff,opened_breaker,2,CB-472B,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-00243,hmi_shift_diff,count_changed,3,2,,ABSTAIN,tag-sets-differ,How many breakers are in a different state in SHIFT B than in SHIFT A?
+hmi_shift_diff-s42-00236,hmi_shift_diff,opened_breaker,2,CB-472B,CB-472B,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-00243,hmi_shift_diff,count_changed,3,2,2,AGREE,"{'breakers': 6, 'changed': 2}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00250,hmi_shift_diff,opened_breaker,4,CB-620A,CB-620A,AGREE,"{'breakers': 8, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00257,hmi_shift_diff,opened_breaker,5,CB-107C,,ABSTAIN,tag-unread LM-419A,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00264,hmi_shift_diff,load_fell_count,6,2,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?
@@ -1051,15 +1051,15 @@ hmi_shift_diff-s42-00341,hmi_shift_diff,changed_breaker,1,CB-533B,CB-533B,AGREE,
 hmi_shift_diff-s42-00348,hmi_shift_diff,opened_breaker,2,CB-750,CB-750,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00355,hmi_shift_diff,opened_breaker,3,CB-779C,,ABSTAIN,no-breakers,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00362,hmi_shift_diff,state_in_b,4,CLOSED,,ABSTAIN,tag-unread LM-961,"In SHIFT B, is breaker CB-261 OPEN or CLOSED?"
-hmi_shift_diff-s42-00369,hmi_shift_diff,state_in_b,5,CLOSED,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-296 OPEN or CLOSED?"
+hmi_shift_diff-s42-00369,hmi_shift_diff,state_in_b,5,CLOSED,CLOSED,AGREE,"{'breakers': 10, 'changed': 3}","In SHIFT B, is breaker CB-296 OPEN or CLOSED?"
 hmi_shift_diff-s42-00376,hmi_shift_diff,load_rose_over,6,3,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry MORE THAN 60A of extra load in SHIFT B compared with SHIFT A?
 hmi_shift_diff-s42-00383,hmi_shift_diff,load_fell_count,7,3,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00390,hmi_shift_diff,changed_state_both,8,5,,ABSTAIN,deep-screen,"Counting only breaker tags that are shown in BOTH shifts, how many are in a different OPEN/CLOSED state in SHIFT B than in SHIFT A?"
 hmi_shift_diff-s42-00397,hmi_shift_diff,opened_breaker,1,CB-285C,CB-285C,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00404,hmi_shift_diff,count_changed,2,1,1,AGREE,"{'breakers': 5, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
-hmi_shift_diff-s42-00411,hmi_shift_diff,state_in_b,3,OPEN,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-536B OPEN or CLOSED?"
+hmi_shift_diff-s42-00411,hmi_shift_diff,state_in_b,3,OPEN,OPEN,AGREE,"{'breakers': 6, 'changed': 1}","In SHIFT B, is breaker CB-536B OPEN or CLOSED?"
 hmi_shift_diff-s42-00418,hmi_shift_diff,opened_breaker,4,CB-998,CB-998,AGREE,"{'breakers': 8, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-00425,hmi_shift_diff,count_changed,5,2,,ABSTAIN,tag-unread LM-666,How many breakers are in a different state in SHIFT B than in SHIFT A?
+hmi_shift_diff-s42-00425,hmi_shift_diff,count_changed,5,2,,ABSTAIN,tag-unread LM-666A,How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00432,hmi_shift_diff,not_changed_state,6,CB-273,,ABSTAIN,deep-screen,All but one of these breakers switched between OPEN and CLOSED from SHIFT A to SHIFT B. Which one is in the SAME state in both shifts?
 hmi_shift_diff-s42-00439,hmi_shift_diff,added_feeder,7,CB-944B,,ABSTAIN,deep-screen,Exactly one breaker tag is shown in SHIFT B but does not appear anywhere in SHIFT A. Which tag is it?
 hmi_shift_diff-s42-00446,hmi_shift_diff,largest_load_change,8,CB-493A,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
@@ -1067,7 +1067,7 @@ hmi_shift_diff-s42-00453,hmi_shift_diff,count_changed,1,1,1,AGREE,"{'breakers': 
 hmi_shift_diff-s42-00460,hmi_shift_diff,changed_breaker,2,CB-889,CB-889,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
 hmi_shift_diff-s42-00467,hmi_shift_diff,count_changed,3,1,,ABSTAIN,panel-split,How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00474,hmi_shift_diff,state_in_b,4,OPEN,,ABSTAIN,tag-unread LM-614A,"In SHIFT B, is breaker CB-178B OPEN or CLOSED?"
-hmi_shift_diff-s42-00481,hmi_shift_diff,opened_breaker,5,CB-781,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-00481,hmi_shift_diff,opened_breaker,5,CB-781,CB-781,AGREE,"{'breakers': 10, 'changed': 3}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00488,hmi_shift_diff,load_fell_count,6,2,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00495,hmi_shift_diff,not_changed_state,7,CB-455A,,ABSTAIN,deep-screen,All but one of these breakers switched between OPEN and CLOSED from SHIFT A to SHIFT B. Which one is in the SAME state in both shifts?
 hmi_shift_diff-s42-00502,hmi_shift_diff,load_rose_over,8,2,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry MORE THAN 100A of extra load in SHIFT B compared with SHIFT A?
@@ -1088,9 +1088,9 @@ hmi_shift_diff-s42-00600,hmi_shift_diff,largest_load_change,6,CB-831,,ABSTAIN,de
 hmi_shift_diff-s42-00607,hmi_shift_diff,load_fell_count,7,2,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00614,hmi_shift_diff,largest_load_change,8,CB-918,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-00621,hmi_shift_diff,changed_breaker,1,CB-426A,CB-426A,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
-hmi_shift_diff-s42-00628,hmi_shift_diff,opened_breaker,2,CB-824,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-00635,hmi_shift_diff,count_changed,3,2,,ABSTAIN,tag-sets-differ,How many breakers are in a different state in SHIFT B than in SHIFT A?
-hmi_shift_diff-s42-00642,hmi_shift_diff,state_in_b,4,OPEN,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-228 OPEN or CLOSED?"
+hmi_shift_diff-s42-00628,hmi_shift_diff,opened_breaker,2,CB-824,CB-824,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-00635,hmi_shift_diff,count_changed,3,2,2,AGREE,"{'breakers': 6, 'changed': 2}",How many breakers are in a different state in SHIFT B than in SHIFT A?
+hmi_shift_diff-s42-00642,hmi_shift_diff,state_in_b,4,OPEN,OPEN,AGREE,"{'breakers': 8, 'changed': 1}","In SHIFT B, is breaker CB-228 OPEN or CLOSED?"
 hmi_shift_diff-s42-00649,hmi_shift_diff,state_in_b,5,CLOSED,,ABSTAIN,panel-split,"In SHIFT B, is breaker CB-139 OPEN or CLOSED?"
 hmi_shift_diff-s42-00656,hmi_shift_diff,largest_load_change,6,CB-920,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-00663,hmi_shift_diff,load_rose_over,7,2,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry MORE THAN 150A of extra load in SHIFT B compared with SHIFT A?
@@ -1113,15 +1113,15 @@ hmi_shift_diff-s42-00775,hmi_shift_diff,switched_on_load,7,702,,ABSTAIN,deep-scr
 hmi_shift_diff-s42-00782,hmi_shift_diff,net_load_total,8,144,,ABSTAIN,deep-screen,"Add up the amps shown under every breaker in SHIFT B, then do the same for SHIFT A. What is the SHIFT B total minus the SHIFT A total (negative if SHIFT B is lower)?"
 hmi_shift_diff-s42-00789,hmi_shift_diff,count_changed,1,1,1,AGREE,"{'breakers': 4, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00796,hmi_shift_diff,state_in_b,2,OPEN,OPEN,AGREE,"{'breakers': 5, 'changed': 1}","In SHIFT B, is breaker CB-814 OPEN or CLOSED?"
-hmi_shift_diff-s42-00803,hmi_shift_diff,opened_breaker,3,CB-229,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-00803,hmi_shift_diff,opened_breaker,3,CB-229,CB-229,AGREE,"{'breakers': 6, 'changed': 2}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00810,hmi_shift_diff,state_in_b,4,OPEN,OPEN,AGREE,"{'breakers': 8, 'changed': 2}","In SHIFT B, is breaker CB-892B OPEN or CLOSED?"
 hmi_shift_diff-s42-00817,hmi_shift_diff,count_changed,5,2,2,AGREE,"{'breakers': 10, 'changed': 2}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00824,hmi_shift_diff,load_fell_count,6,1,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00831,hmi_shift_diff,largest_load_change,7,CB-676B,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-00838,hmi_shift_diff,largest_load_change,8,CB-450,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-00845,hmi_shift_diff,changed_breaker,1,CB-860C,CB-860C,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
-hmi_shift_diff-s42-00852,hmi_shift_diff,count_changed,2,1,,ABSTAIN,tag-sets-differ,How many breakers are in a different state in SHIFT B than in SHIFT A?
-hmi_shift_diff-s42-00859,hmi_shift_diff,state_in_b,3,CLOSED,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-886B OPEN or CLOSED?"
+hmi_shift_diff-s42-00852,hmi_shift_diff,count_changed,2,1,1,AGREE,"{'breakers': 5, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
+hmi_shift_diff-s42-00859,hmi_shift_diff,state_in_b,3,CLOSED,CLOSED,AGREE,"{'breakers': 6, 'changed': 2}","In SHIFT B, is breaker CB-886B OPEN or CLOSED?"
 hmi_shift_diff-s42-00866,hmi_shift_diff,count_changed,4,1,,ABSTAIN,tag-unread LM-961,How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00873,hmi_shift_diff,opened_breaker,5,CB-559A,,ABSTAIN,no-breakers,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00880,hmi_shift_diff,load_rose_over,6,3,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry MORE THAN 100A of extra load in SHIFT B compared with SHIFT A?
@@ -1130,15 +1130,15 @@ hmi_shift_diff-s42-00894,hmi_shift_diff,load_change_over_abs,8,3,,ABSTAIN,deep-s
 hmi_shift_diff-s42-00901,hmi_shift_diff,count_changed,1,1,1,AGREE,"{'breakers': 4, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00908,hmi_shift_diff,changed_breaker,2,CB-711,CB-711,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
 hmi_shift_diff-s42-00915,hmi_shift_diff,count_changed,3,2,2,AGREE,"{'breakers': 6, 'changed': 2}",How many breakers are in a different state in SHIFT B than in SHIFT A?
-hmi_shift_diff-s42-00922,hmi_shift_diff,opened_breaker,4,CB-200C,,ABSTAIN,tag-unread LM-966,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-00922,hmi_shift_diff,opened_breaker,4,CB-200C,,ABSTAIN,tag-unread LM-966A,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-00929,hmi_shift_diff,count_changed,5,3,,ABSTAIN,tag-unread LM-409A,How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00936,hmi_shift_diff,largest_load_change,6,CB-694,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-00943,hmi_shift_diff,largest_load_change,7,CB-861A,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-00950,hmi_shift_diff,changed_state_both,8,5,,ABSTAIN,deep-screen,"Counting only breaker tags that are shown in BOTH shifts, how many are in a different OPEN/CLOSED state in SHIFT B than in SHIFT A?"
 hmi_shift_diff-s42-00957,hmi_shift_diff,state_in_b,1,OPEN,OPEN,AGREE,"{'breakers': 4, 'changed': 1}","In SHIFT B, is breaker CB-915C OPEN or CLOSED?"
-hmi_shift_diff-s42-00964,hmi_shift_diff,state_in_b,2,OPEN,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-279C OPEN or CLOSED?"
+hmi_shift_diff-s42-00964,hmi_shift_diff,state_in_b,2,OPEN,OPEN,AGREE,"{'breakers': 5, 'changed': 1}","In SHIFT B, is breaker CB-279C OPEN or CLOSED?"
 hmi_shift_diff-s42-00971,hmi_shift_diff,state_in_b,3,OPEN,OPEN,AGREE,"{'breakers': 6, 'changed': 2}","In SHIFT B, is breaker CB-125 OPEN or CLOSED?"
-hmi_shift_diff-s42-00978,hmi_shift_diff,state_in_b,4,CLOSED,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-452 OPEN or CLOSED?"
+hmi_shift_diff-s42-00978,hmi_shift_diff,state_in_b,4,CLOSED,CLOSED,AGREE,"{'breakers': 8, 'changed': 1}","In SHIFT B, is breaker CB-452 OPEN or CLOSED?"
 hmi_shift_diff-s42-00985,hmi_shift_diff,count_changed,5,2,2,AGREE,"{'breakers': 10, 'changed': 2}",How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-00992,hmi_shift_diff,largest_load_change,6,CB-462,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-00999,hmi_shift_diff,load_rose_over,7,3,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry MORE THAN 50A of extra load in SHIFT B compared with SHIFT A?
@@ -1155,14 +1155,14 @@ hmi_shift_diff-s42-01069,hmi_shift_diff,opened_breaker,1,CB-390C,CB-390C,AGREE,"
 hmi_shift_diff-s42-01076,hmi_shift_diff,opened_breaker,2,CB-859,CB-859,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-01083,hmi_shift_diff,state_in_b,3,CLOSED,CLOSED,AGREE,"{'breakers': 6, 'changed': 2}","In SHIFT B, is breaker CB-377C OPEN or CLOSED?"
 hmi_shift_diff-s42-01090,hmi_shift_diff,state_in_b,4,OPEN,OPEN,AGREE,"{'breakers': 8, 'changed': 1}","In SHIFT B, is breaker CB-978B OPEN or CLOSED?"
-hmi_shift_diff-s42-01097,hmi_shift_diff,opened_breaker,5,CB-808,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-01097,hmi_shift_diff,opened_breaker,5,CB-808,CB-808,AGREE,"{'breakers': 10, 'changed': 3}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-01104,hmi_shift_diff,largest_load_change,6,CB-483C,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-01111,hmi_shift_diff,switched_on_load,7,646,,ABSTAIN,deep-screen,"Among breaker tags shown in BOTH shifts, find every breaker that is OPEN in SHIFT A and CLOSED in SHIFT B. What is the total of their SHIFT B loads in amps?"
 hmi_shift_diff-s42-01118,hmi_shift_diff,load_change_over_abs,8,4,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them changed load by MORE THAN 50A between the two shifts, counting increases and decreases alike?"
 hmi_shift_diff-s42-01125,hmi_shift_diff,opened_breaker,1,CB-955A,CB-955A,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-01132,hmi_shift_diff,count_changed,2,1,,ABSTAIN,tag-sets-differ,How many breakers are in a different state in SHIFT B than in SHIFT A?
-hmi_shift_diff-s42-01139,hmi_shift_diff,opened_breaker,3,CB-150,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-01146,hmi_shift_diff,opened_breaker,4,CB-477,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-01132,hmi_shift_diff,count_changed,2,1,1,AGREE,"{'breakers': 5, 'changed': 1}",How many breakers are in a different state in SHIFT B than in SHIFT A?
+hmi_shift_diff-s42-01139,hmi_shift_diff,opened_breaker,3,CB-150,CB-150,AGREE,"{'breakers': 6, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-01146,hmi_shift_diff,opened_breaker,4,CB-477,CB-477,AGREE,"{'breakers': 8, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-01153,hmi_shift_diff,count_changed,5,3,,ABSTAIN,tag-unread LM-441A,How many breakers are in a different state in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-01160,hmi_shift_diff,largest_load_change,6,CB-283C,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
 hmi_shift_diff-s42-01167,hmi_shift_diff,largest_load_change,7,CB-343,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"
@@ -1177,7 +1177,7 @@ hmi_shift_diff-s42-01223,hmi_shift_diff,added_feeder,7,CB-470A,,ABSTAIN,deep-scr
 hmi_shift_diff-s42-01230,hmi_shift_diff,largest_load_rise,8,CB-504,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one shows the largest load INCREASE (in amps) from SHIFT A to SHIFT B?
 hmi_shift_diff-s42-01237,hmi_shift_diff,opened_breaker,1,CB-791A,CB-791A,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-01244,hmi_shift_diff,changed_breaker,2,CB-211C,CB-211C,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
-hmi_shift_diff-s42-01251,hmi_shift_diff,opened_breaker,3,CB-529,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-01251,hmi_shift_diff,opened_breaker,3,CB-529,CB-529,AGREE,"{'breakers': 6, 'changed': 2}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-01258,hmi_shift_diff,state_in_b,4,OPEN,,ABSTAIN,tag-unread LM-616,"In SHIFT B, is breaker CB-398 OPEN or CLOSED?"
 hmi_shift_diff-s42-01265,hmi_shift_diff,state_in_b,5,CLOSED,CLOSED,AGREE,"{'breakers': 10, 'changed': 3}","In SHIFT B, is breaker CB-440 OPEN or CLOSED?"
 hmi_shift_diff-s42-01272,hmi_shift_diff,load_fell_count,6,0,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?
@@ -1185,17 +1185,17 @@ hmi_shift_diff-s42-01279,hmi_shift_diff,load_fell_count,7,2,,ABSTAIN,deep-screen
 hmi_shift_diff-s42-01286,hmi_shift_diff,net_load_total,8,-1266,,ABSTAIN,deep-screen,"Add up the amps shown under every breaker in SHIFT B, then do the same for SHIFT A. What is the SHIFT B total minus the SHIFT A total (negative if SHIFT B is lower)?"
 hmi_shift_diff-s42-01293,hmi_shift_diff,changed_breaker,1,CB-700B,CB-700B,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
 hmi_shift_diff-s42-01300,hmi_shift_diff,state_in_b,2,OPEN,OPEN,AGREE,"{'breakers': 5, 'changed': 1}","In SHIFT B, is breaker CB-969 OPEN or CLOSED?"
-hmi_shift_diff-s42-01307,hmi_shift_diff,opened_breaker,3,CB-757,,ABSTAIN,tag-sets-differ,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-01314,hmi_shift_diff,opened_breaker,4,CB-256,,ABSTAIN,tag-unread LM-641,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-01307,hmi_shift_diff,opened_breaker,3,CB-757,CB-757,AGREE,"{'breakers': 6, 'changed': 2}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
+hmi_shift_diff-s42-01314,hmi_shift_diff,opened_breaker,4,CB-256,,ABSTAIN,tag-unread LM-641A,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-01321,hmi_shift_diff,opened_breaker,5,CB-648C,,ABSTAIN,panel-split,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
 hmi_shift_diff-s42-01328,hmi_shift_diff,load_fell_count,6,3,,ABSTAIN,deep-screen,Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. How many of them carry LESS load (amps) in SHIFT B than in SHIFT A?
 hmi_shift_diff-s42-01335,hmi_shift_diff,added_feeder,7,CB-247,,ABSTAIN,deep-screen,Exactly one breaker tag is shown in SHIFT B but does not appear anywhere in SHIFT A. Which tag is it?
 hmi_shift_diff-s42-01342,hmi_shift_diff,changed_state_both,8,5,,ABSTAIN,deep-screen,"Counting only breaker tags that are shown in BOTH shifts, how many are in a different OPEN/CLOSED state in SHIFT B than in SHIFT A?"
 hmi_shift_diff-s42-01349,hmi_shift_diff,opened_breaker,1,CB-223,CB-223,AGREE,"{'breakers': 4, 'changed': 1}",Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-01356,hmi_shift_diff,changed_breaker,2,CB-475,,ABSTAIN,tag-sets-differ,Which breaker changed state between SHIFT A and SHIFT B?
+hmi_shift_diff-s42-01356,hmi_shift_diff,changed_breaker,2,CB-475,CB-475,AGREE,"{'breakers': 5, 'changed': 1}",Which breaker changed state between SHIFT A and SHIFT B?
 hmi_shift_diff-s42-01363,hmi_shift_diff,opened_breaker,3,CB-191,,ABSTAIN,panel-split,Which breaker was CLOSED in SHIFT A but is OPEN in SHIFT B?
-hmi_shift_diff-s42-01370,hmi_shift_diff,state_in_b,4,OPEN,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-386 OPEN or CLOSED?"
-hmi_shift_diff-s42-01377,hmi_shift_diff,state_in_b,5,CLOSED,,ABSTAIN,tag-sets-differ,"In SHIFT B, is breaker CB-263 OPEN or CLOSED?"
+hmi_shift_diff-s42-01370,hmi_shift_diff,state_in_b,4,OPEN,OPEN,AGREE,"{'breakers': 8, 'changed': 1}","In SHIFT B, is breaker CB-386 OPEN or CLOSED?"
+hmi_shift_diff-s42-01377,hmi_shift_diff,state_in_b,5,CLOSED,CLOSED,AGREE,"{'breakers': 10, 'changed': 3}","In SHIFT B, is breaker CB-263 OPEN or CLOSED?"
 hmi_shift_diff-s42-01384,hmi_shift_diff,not_changed_state,6,CB-248,,ABSTAIN,deep-screen,All but one of these breakers switched between OPEN and CLOSED from SHIFT A to SHIFT B. Which one is in the SAME state in both shifts?
 hmi_shift_diff-s42-01391,hmi_shift_diff,added_feeder,7,CB-708A,,ABSTAIN,deep-screen,Exactly one breaker tag is shown in SHIFT B but does not appear anywhere in SHIFT A. Which tag is it?
 hmi_shift_diff-s42-01398,hmi_shift_diff,largest_load_change,8,CB-504,,ABSTAIN,deep-screen,"Consider only the breakers that are CLOSED in both SHIFT A and SHIFT B. Which one has the largest change in load between the two shifts (an increase or a decrease, whichever is bigger in amps)?"

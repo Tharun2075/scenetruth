@@ -27,12 +27,14 @@ def verdicts(tmp_path_factory):
     return rows
 
 
-def wrong(t):
+def wrong(t, mine=None):
+    """A key outside the tolerance of both the true answer and the checker's own (agreeing) reading."""
     ans, tol = t["answer"], t["meta"].get("tolerance") or 0
     if isinstance(ans, bool):
         return None
     if isinstance(ans, int):
-        return ans + int(tol) + 1
+        top = max(ans, mine) if isinstance(mine, (int, float)) and not isinstance(mine, bool) else ans
+        return int(top + tol) + 1
     others = [c for c in (t.get("choices") or []) if str(c).lower() != str(ans).lower()]
     return others[0] if others else None
 
@@ -47,7 +49,7 @@ def test_checker_answers_and_never_disagrees(verdicts, fam):
 def test_checker_rejects_corrupted_answers(verdicts):
     n = 0
     for t, m, v, _ in verdicts:
-        w = wrong(t) if v == "AGREE" else None
+        w = wrong(t, m) if v == "AGREE" else None
         if w is None:
             continue
         n += 1

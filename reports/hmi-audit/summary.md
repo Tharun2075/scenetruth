@@ -1,7 +1,7 @@
 # HMI pixel truth audit
 
-run: out/b8-seed42  tasks: 1400  checker time: 238s
-AGREE 685  DISAGREE 0  ABSTAIN 715
+run: out/b8-seed42  tasks: 1400  checker time: 237s
+AGREE 711  DISAGREE 0  ABSTAIN 689
 
 ## Per module
 
@@ -12,7 +12,7 @@ AGREE 685  DISAGREE 0  ABSTAIN 715
 | hmi_gauge | 200 | 117 | 0 | 83 | 42 |
 | hmi_lcd | 200 | 29 | 0 | 171 | 86 |
 | hmi_pid_count | 200 | 196 | 0 | 4 | 2 |
-| hmi_shift_diff | 200 | 64 | 0 | 136 | 68 |
+| hmi_shift_diff | 200 | 90 | 0 | 110 | 55 |
 | hmi_trend | 200 | 143 | 0 | 57 | 28 |
 
 ## Per module x template
@@ -74,9 +74,9 @@ AGREE 685  DISAGREE 0  ABSTAIN 715
 | hmi_pid_count:vessels_lost_if_closed | 17 | 17 | 0 | 0 | 0 |
 | hmi_pid_count:vessels_lost_if_two_closed | 9 | 9 | 0 | 0 | 0 |
 | hmi_shift_diff:added_feeder | 4 | 0 | 0 | 4 | 100 |
-| hmi_shift_diff:changed_breaker | 20 | 17 | 0 | 3 | 15 |
+| hmi_shift_diff:changed_breaker | 20 | 18 | 0 | 2 | 10 |
 | hmi_shift_diff:changed_state_both | 5 | 0 | 0 | 5 | 100 |
-| hmi_shift_diff:count_changed | 35 | 14 | 0 | 21 | 60 |
+| hmi_shift_diff:count_changed | 35 | 20 | 0 | 15 | 43 |
 | hmi_shift_diff:largest_load_change | 17 | 0 | 0 | 17 | 100 |
 | hmi_shift_diff:largest_load_rise | 4 | 0 | 0 | 4 | 100 |
 | hmi_shift_diff:load_change_over_abs | 4 | 0 | 0 | 4 | 100 |
@@ -84,9 +84,9 @@ AGREE 685  DISAGREE 0  ABSTAIN 715
 | hmi_shift_diff:load_rose_over | 13 | 0 | 0 | 13 | 100 |
 | hmi_shift_diff:net_load_total | 4 | 0 | 0 | 4 | 100 |
 | hmi_shift_diff:not_changed_state | 4 | 0 | 0 | 4 | 100 |
-| hmi_shift_diff:opened_breaker | 41 | 22 | 0 | 19 | 46 |
+| hmi_shift_diff:opened_breaker | 41 | 31 | 0 | 10 | 24 |
 | hmi_shift_diff:removed_feeder | 1 | 0 | 0 | 1 | 100 |
-| hmi_shift_diff:state_in_b | 29 | 11 | 0 | 18 | 62 |
+| hmi_shift_diff:state_in_b | 29 | 21 | 0 | 8 | 28 |
 | hmi_shift_diff:switched_on_load | 4 | 0 | 0 | 4 | 100 |
 | hmi_trend:count_above_at | 17 | 9 | 0 | 8 | 47 |
 | hmi_trend:count_above_at_peak | 7 | 2 | 0 | 5 | 71 |
@@ -152,10 +152,10 @@ AGREE 685  DISAGREE 0  ABSTAIN 715
 | hmi_pid_count:d8 | 20 | 19 | 0 | 1 | 5 |
 | hmi_pid_count:d9 | 20 | 18 | 0 | 2 | 10 |
 | hmi_shift_diff:d1 | 25 | 25 | 0 | 0 | 0 |
-| hmi_shift_diff:d2 | 25 | 18 | 0 | 7 | 28 |
-| hmi_shift_diff:d3 | 25 | 11 | 0 | 14 | 56 |
-| hmi_shift_diff:d4 | 25 | 6 | 0 | 19 | 76 |
-| hmi_shift_diff:d5 | 25 | 4 | 0 | 21 | 84 |
+| hmi_shift_diff:d2 | 25 | 25 | 0 | 0 | 0 |
+| hmi_shift_diff:d3 | 25 | 20 | 0 | 5 | 20 |
+| hmi_shift_diff:d4 | 25 | 11 | 0 | 14 | 56 |
+| hmi_shift_diff:d5 | 25 | 9 | 0 | 16 | 64 |
 | hmi_shift_diff:d6 | 25 | 0 | 0 | 25 | 100 |
 | hmi_shift_diff:d7 | 25 | 0 | 0 | 25 | 100 |
 | hmi_shift_diff:d8 | 25 | 0 | 0 | 25 | 100 |

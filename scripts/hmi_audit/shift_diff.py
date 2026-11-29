@@ -44,7 +44,14 @@ def read_tags(g: np.ndarray, row):
     for c in row:
         cx = (c["x0"] + c["x1"]) // 2
         box = (cx - 4 * p, c["y1"] + 9, cx + 4 * p, c["y1"] + 10 + core.line_h(12))
-        txt, sc, _ = core.ocr_box(g, box, TAG_FONT, TAG_PATTERNS)
+        bb = core.ink_bbox(g, box, 0.45)
+        if bb is None:
+            raise core.Abstain("tag-no-ink")
+        n = round((bb[2] - bb[0] + 2) / p)  # pick the pattern by ink width: "CB-735C" scores near "CB-735"
+        pats = [q for q in TAG_PATTERNS if len(q) == n]
+        if not pats:
+            raise core.Abstain(f"tag-width {n}")
+        txt, sc, _ = core.ocr_box(g, box, TAG_FONT, pats)
         if txt is None or sc < 0.6 or not txt.startswith("CB-"):
             raise core.Abstain(f"tag-unread {txt}")
         if txt in out:
