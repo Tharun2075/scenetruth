@@ -14,7 +14,7 @@ NORMAL = {"dark": (58, 64, 72), "light": (206, 210, 215)}  # COPIED unlit tile f
 TAG_FONT = [(12, True)]
 
 
-def _deep_found(a, found, pal):
+def _deep_found(a, found, pal, raw=None):
     """Tall d>=6 tiles: the tag text splits each fill into pieces, so rows come from a strip down each column's
     left margin (no text, and a pop-up starts 12 px into the left tile of its pair), cut by the dark tile gaps."""
     W = float(np.median([t["x1"] - t["x0"] for t in found if 40 <= t["x1"] - t["x0"] <= 120]))
@@ -25,6 +25,8 @@ def _deep_found(a, found, pal):
     runs = []
     for x in xs:
         prof = fill[:, x + 1:x + 7].sum(1) >= 4
+        if raw is not None:   # the 1 px dark tile borders split rows the light-theme panel face would join
+            prof &= ~((core.lum(raw[:, x + 1:x + 7]) < 70).sum(1) >= 4)
         y = 50
         while y < len(prof):
             if prof[y]:
@@ -48,6 +50,7 @@ def _deep_found(a, found, pal):
 
 def tiles(a: np.ndarray, deep: bool = False):
     theme = core.theme_of(a)
+    raw = a
     a = ndimage.median_filter(a, size=(3, 1, 1))  # scan lines split the fill into strips
     pal = {"ALARM": (core.ALARM, 40), "WARN": (core.WARN, 40), "NORMAL": (NORMAL[theme], 22)}
     found = []
@@ -62,7 +65,7 @@ def tiles(a: np.ndarray, deep: bool = False):
     if len(found) < 3:
         raise core.Abstain("no-tiles")
     if deep:
-        found = _deep_found(a, found, pal)
+        found = _deep_found(a, found, pal, raw)
     # a tile split by noise or text is a fragment: geometry comes from full-size tiles only
     W = np.median([t["x1"] - t["x0"] for t in found if t["state"] != "NORMAL"] or [max(t["x1"] - t["x0"] for t in found)])
     H = np.median([t["y1"] - t["y0"] for t in found if t["state"] != "NORMAL"] or [max(t["y1"] - t["y0"] for t in found)])
@@ -90,6 +93,7 @@ def tiles(a: np.ndarray, deep: bool = False):
     rys = [(int(np.median([t["y0"] for t in found if r[0] - 4 <= t["y0"] <= r[-1] + 4])),
             int(np.median([t["y1"] for t in found if r[0] - 4 <= t["y0"] <= r[-1] + 4])))
            for r in _clusters(sorted(t["y0"] for t in found), 4)]
+    rys = _fill_rows(core.lum(raw), rys, H, min(xs) if xs else 0)
     if any(abs(d - (H + 6)) > 4 for d in np.diff([y for y, _ in rys])):
         raise core.Abstain("gap-in-grid")
     out = []
@@ -131,6 +135,28 @@ def tiles(a: np.ndarray, deep: bool = False):
         t = grid[0][0]
         if core.ink_bbox(g, (t["x0"] - 24, t["y0"], t["x0"] - 3, t["y1"])) is None:
             raise core.Abstain("left-column-missing")
+    return out
+
+
+def _fill_rows(g, rys, H, lx):
+    """Rows sit at one fixed pitch: a row whose tiles all went unfound (every tile washed out or split) is put
+    back where an interior gap is a whole number of pitches, and above/below the found rows while the row-label
+    column still has ink there; the row labels are checked against 1..n afterwards."""
+    if not rys:
+        return rys
+    ds = [d for d in np.diff([y for y, _ in rys]) if abs(d - (H + 6)) <= 4]
+    P = float(np.median(ds)) if ds else H + 6
+    out = [rys[0]]
+    for y0, y1 in rys[1:]:
+        k = int(round((y0 - out[-1][0]) / P))
+        if k >= 2 and abs(y0 - out[-1][0] - k * P) <= 3:
+            out += [(int(round(out[-1][0] + i * P)), int(round(out[-1][1] + i * P))) for i in range(1, k)]
+        out.append((y0, y1))
+    lab = lambda y0, y1: core.ink_bbox(g, (lx - 24, y0, lx - 3, y1)) is not None
+    while out[0][0] - P >= 60 and lab(int(out[0][0] - P), int(out[0][1] - P)):
+        out.insert(0, (int(round(out[0][0] - P)), int(round(out[0][1] - P))))
+    while out[-1][1] + P < g.shape[0] - 14 and lab(int(out[-1][0] + P), int(out[-1][1] + P)):
+        out.append((int(round(out[-1][0] + P)), int(round(out[-1][1] + P))))
     return out
 
 
