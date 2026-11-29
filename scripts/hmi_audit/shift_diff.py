@@ -83,6 +83,8 @@ def check(rgb: np.ndarray, task: dict):
         raise core.Abstain("deep-screen")
     a = rgb.astype(np.float64)
     g = core.lum(a)
+    if core.theme_of(a) == "light":  # glyph bank is light-on-dark
+        g = 255.0 - g
     ra, rb = breakers(a)
     sa, sb = read_tags(g, ra), read_tags(g, rb)
     return solve(sa, sb, task), {"breakers": len(ra), "changed": sum(sa[t] != sb.get(t) for t in sa)}
