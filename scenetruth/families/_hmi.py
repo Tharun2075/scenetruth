@@ -260,7 +260,7 @@ def draw_7seg(draw: ImageDraw.ImageDraw, xy, text: str, h: int, colour: str, wel
     """Right-aligned digits are the caller's job; text uses 0-9, '-', ' ' and '.' after a digit.
     Unlit segments are drawn dim. Returns the window box."""
     on = SEG_COLOURS[colour]
-    off = tuple(int(0.16 * c + 0.84 * w) for c, w in zip(on, well))
+    off = tuple(int(0.11 * c + 0.89 * w) for c, w in zip(on, well))
     x, y = xy
     cells = _cells(text)
     t = 0.13 * h
