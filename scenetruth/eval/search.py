@@ -79,10 +79,11 @@ def run_search(adapters: list, families: list[str], out_dir: str | Path,
 
 def search_md(res: list[dict]) -> str:
     """Break-point (first dial with accuracy < 50%) plus every probed bin as c/n."""
-    lines = [f"# Break-point search (binary search over each family's difficulty dial, top {MAX_DIFFICULTY} for HMI; fresh probe tasks)", "",
+    lines = [f"# Break-point search (binary search over each family's difficulty dial, top = max(LEVELS) per family; fresh probe tasks)", "",
              "| model | family | break-point | probed bins (correct/n) |", "|---|---|---|---|"]
     for r in res:
         bins = ", ".join(f"d{d}: {c}/{n}" for d, (c, n) in sorted(r["probes"].items()))
-        bp = r["breakpoint"] if r["breakpoint"] is not None else f">{MAX_DIFFICULTY}"
+        from ..families import max_difficulty
+        bp = r["breakpoint"] if r["breakpoint"] is not None else f">{max_difficulty(r['family'])}"
         lines.append(f"| {r['model']} | {r['family']} | {bp} | {bins} |")
     return "\n".join(lines) + "\n"

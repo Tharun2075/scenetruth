@@ -28,7 +28,7 @@ HMI_FAMILIES = ["hmi_gauge", "hmi_trend", "hmi_pid_count", "hmi_annunciator", "h
 # Order is part of the seed derivation (rng_for): append only, never reorder.
 ALL_FAMILIES = LEGACY_FAMILIES + HMI_FAMILIES
 FAMILIES = list(HMI_FAMILIES)
-MAX_DIFFICULTY = 8  # difficulty dial 1..MAX_DIFFICULTY (HMI modules define every level)
+MAX_DIFFICULTY = 10  # global dial cap; each family's own top is max(LEVELS) (families.max_difficulty)
 FAMILY_SETS = {"legacy": LEGACY_FAMILIES, "hmi": HMI_FAMILIES, "all": ALL_FAMILIES}
 
 
