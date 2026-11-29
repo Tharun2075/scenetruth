@@ -9,6 +9,8 @@ from .adapters import make_adapters
 from .breakpoints import write_reports
 from .demo import run_demo
 from .runner import load_tasks, run_eval
+from .search import run_search
+from ..core import FAMILIES
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -27,9 +29,29 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("demo")
     d.add_argument("--run", required=True)
     d.add_argument("--cache", default=None)
+    d.add_argument("--model", default="local", choices=["local", "random"],
+                   help="local = cached/local VLM; random = keyless baseline (Docker)")
+    b = sub.add_parser("breaksearch", help="binary-search the difficulty break-point")
+    b.add_argument("--models", default="random")
+    b.add_argument("--families", default=",".join(FAMILIES))
+    b.add_argument("--k", type=int, default=20, help="fresh tasks per probe")
+    b.add_argument("--out", default="out/breaksearch")
+    b.add_argument("--cache", default="out/cache")
+    b.add_argument("--offline", action="store_true")
     a = p.parse_args(argv)
+    if a.cmd == "breaksearch":
+        ads = make_adapters(a.models.split(","))
+        res = run_search(ads, a.families.split(","), a.out, a.cache, k=a.k, offline=a.offline)
+        for r in res:
+            print(f"{r['model']:24s} {r['family']:9s} bp={r['breakpoint']} {r['probes']}")
+        for ad in ads:
+            if hasattr(ad, "spend"):
+                print(f"spend {ad.name} {ad.version} in={ad.tokens_in} out={ad.tokens_out} "
+                      f"usd={ad.spend:.4f}")
+        return 0
     if a.cmd == "demo":
-        run_demo(a.run, a.cache)
+        ad = make_adapters(["random"])[0] if a.model == "random" else None
+        run_demo(a.run, a.cache, adapter=ad)
         return 0
     tasks = load_tasks(a.run)
     if a.sample:
