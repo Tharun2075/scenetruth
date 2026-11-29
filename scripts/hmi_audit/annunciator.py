@@ -1,6 +1,6 @@
 """Independent annunciator checker: finds every tile by its fill colour (red ALARM, amber WARN, unlit
 NORMAL), groups tiles into panels and numbered rows, locates asked tags by glyph matching, and answers
-from that reading alone.  d>=6 screens (three panels with pop-ups) abstain.  No scenetruth imports."""
+from that reading alone.  d>=6 screens (three panels, pop-ups over tag tops) are read from each tile's bottom colour strip.  No scenetruth imports."""
 from __future__ import annotations
 
 import re
@@ -14,7 +14,39 @@ NORMAL = {"dark": (58, 64, 72), "light": (206, 210, 215)}  # COPIED unlit tile f
 TAG_FONT = [(12, True)]
 
 
-def tiles(a: np.ndarray):
+def _deep_found(a, found, pal):
+    """Tall d>=6 tiles: the tag text splits each fill into pieces, so rows come from a strip down each column's
+    left margin (no text, and a pop-up starts 12 px into the left tile of its pair), cut by the dark tile gaps."""
+    W = float(np.median([t["x1"] - t["x0"] for t in found if 40 <= t["x1"] - t["x0"] <= 120]))
+    xs = [int(np.median(c)) for c in _clusters(sorted(t["x0"] for t in found if abs(t["x1"] - t["x0"] - W) <= 3), 4)]
+    fill = np.zeros(a.shape[:2], bool)
+    for rgb, tol in pal.values():
+        fill |= core.cdist(a, rgb) < tol
+    runs = []
+    for x in xs:
+        prof = fill[:, x + 1:x + 7].sum(1) >= 4
+        y = 50
+        while y < len(prof):
+            if prof[y]:
+                y2 = y
+                while y2 + 1 < len(prof) and prof[y2 + 1]:
+                    y2 += 1
+                if y2 - y >= 20:
+                    runs.append((y, y2))
+                y = y2 + 1
+            y += 1
+    if not runs:
+        raise core.Abstain("deep-no-rows")
+    rows = [c for c in _clusters(sorted(r[1] for r in runs), 3) if len(c) >= max(2, 0.3 * len(xs))]
+    hs = [r[1] - r[0] for r in runs if any(c[0] <= r[1] <= c[-1] for c in rows)]
+    H = float(np.median(hs))
+    if sum(abs(h - H) <= 3 for h in hs) < 0.6 * len(hs):
+        raise core.Abstain("deep-row-height")
+    return [dict(state="ALARM", x0=x, x1=int(round(x + W)), y0=int(round(np.median(c) - H)), y1=int(np.median(c)))
+            for x in xs for c in rows]
+
+
+def tiles(a: np.ndarray, deep: bool = False):
     theme = core.theme_of(a)
     a = ndimage.median_filter(a, size=(3, 1, 1))  # scan lines split the fill into strips
     pal = {"ALARM": (core.ALARM, 40), "WARN": (core.WARN, 40), "NORMAL": (NORMAL[theme], 22)}
@@ -29,6 +61,8 @@ def tiles(a: np.ndarray):
                                   cx=(c["x0"] + c["x1"]) / 2, cy=(c["y0"] + c["y1"]) / 2))
     if len(found) < 3:
         raise core.Abstain("no-tiles")
+    if deep:
+        found = _deep_found(a, found, pal)
     # a tile split by noise or text is a fragment: geometry comes from full-size tiles only
     W = np.median([t["x1"] - t["x0"] for t in found if t["state"] != "NORMAL"] or [max(t["x1"] - t["x0"] for t in found)])
     H = np.median([t["y1"] - t["y0"] for t in found if t["state"] != "NORMAL"] or [max(t["y1"] - t["y0"] for t in found)])
@@ -142,8 +176,40 @@ def locate(g, panels, tag):
     raise core.Abstain(f"tag-off-tile {tag}")
 
 
+def _lit(t):
+    return t["state"] != "NORMAL"
+
+
+def solve_deep(g, panels, task):
+    """d>=6: three panels side by side (same rows x columns); pop-ups hide tag tops, never the colour strip."""
+    q = task["question"]
+    if len(panels) != 3 or len({(len(p), len(p[0])) for p in panels}) != 1:
+        raise core.Abstain("deep-panels")
+    m = re.match(r"How many tiles on ANNUNCIATOR ([ABC]) are in (ALARM|WARN) and sit at the same row and column "
+                 r"position as a lit tile \(ALARM or WARN\) on ANNUNCIATOR ([ABC])\?", q)
+    if m:
+        gq, gp = panels["ABC".index(m.group(1))], panels["ABC".index(m.group(3))]
+        return sum(_lit(a) and b["state"] == m.group(2) for ra, rb in zip(gp, gq) for a, b in zip(ra, rb))
+    if q.startswith("Line the three annunciator panels up"):
+        return sum(sum(_lit(p[r][c]) for p in panels) == 1 for r in range(len(panels[0])) for c in range(len(panels[0][0])))
+    m = re.match(r"On the annunciator panel with the most lit tiles \(ALARM or WARN\), how many tiles are in (ALARM|WARN)\?", q)
+    if m:
+        lit = [sum(_lit(t) for row in p for t in row) for p in panels]
+        if lit.count(max(lit)) != 1:
+            raise core.Abstain("busiest-tie")
+        return sum(t["state"] == m.group(1) for row in panels[lit.index(max(lit))] for t in row)
+    m = re.match(r"Find tile (\S+)\. On the OTHER two annunciator panels", q)
+    if m:
+        p2, r2, _ = locate(g, panels, m.group(1))
+        check_row_labels(g, panels[p2])
+        return sum(_lit(t) for pi, p in enumerate(panels) if pi != p2 for t in p[r2])
+    raise core.Abstain("unknown-template")
+
+
 def solve(g, panels, task):
     q = task["question"]
+    if (task.get("difficulty") or 0) >= 6:
+        return solve_deep(g, panels, task)
     pm = re.search(r"of ANNUNCIATOR ([AB])", q)
     pi = "AB".index(pm.group(1)) if pm else 0
     if pi >= len(panels):
@@ -184,8 +250,6 @@ def solve(g, panels, task):
 
 
 def check(rgb: np.ndarray, task: dict):
-    if (task.get("difficulty") or 0) >= 6:
-        raise core.Abstain("deep-screen")
     a = rgb.astype(np.float64)
-    panels = tiles(a)
+    panels = tiles(a, deep=(task.get("difficulty") or 0) >= 6)
     return solve(core.lum(a), panels, task), {"panels": len(panels), "tiles": sum(len(r) for p in panels for r in p)}

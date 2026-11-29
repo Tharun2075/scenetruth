@@ -62,7 +62,7 @@ def test_registry_lists_new_checkers():
     assert set(FAMS) <= set(CHECKERS)
 
 
-DEEP = {"hmi_shift_diff": (6, 7, 8), "hmi_alarm_log": (5, 7, 9)}  # B19 deep readers: (family, difficulties) each run on its own
+DEEP = {"hmi_shift_diff": (6, 7, 8), "hmi_alarm_log": (5, 7, 9), "hmi_annunciator": (6, 7, 8)}  # B19 deep readers: (family, difficulties) each run on its own
 
 
 @pytest.mark.parametrize("fam", sorted(DEEP))
