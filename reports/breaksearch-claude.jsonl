@@ -1,0 +1,16 @@
+{"family": "counting", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "spatial", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "chart", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "gauge", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "text", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "binding", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "spotdiff", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [16, 20]}}
+{"family": "grid", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "counting", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "spatial", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "chart", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "gauge", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "text", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "binding", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "spotdiff", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [17, 20]}}
+{"family": "grid", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}

@@ -1,0 +1,8 @@
+{"family": "counting", "model": "random", "version": "seed0", "breakpoint": 1, "probes": {"1": [0, 20], "2": [2, 20], "3": [1, 20], "5": [0, 20]}}
+{"family": "spatial", "model": "random", "version": "seed0", "breakpoint": 1, "probes": {"1": [8, 20], "2": [4, 20], "3": [9, 20], "5": [9, 20]}}
+{"family": "chart", "model": "random", "version": "seed0", "breakpoint": 1, "probes": {"1": [2, 20], "2": [1, 20], "3": [4, 20], "5": [2, 20]}}
+{"family": "gauge", "model": "random", "version": "seed0", "breakpoint": 1, "probes": {"1": [0, 20], "2": [3, 20], "3": [2, 20], "5": [2, 20]}}
+{"family": "text", "model": "random", "version": "seed0", "breakpoint": 1, "probes": {"1": [4, 20], "2": [2, 20], "3": [2, 20], "5": [1, 20]}}
+{"family": "binding", "model": "random", "version": "seed0", "breakpoint": 1, "probes": {"1": [2, 20], "2": [1, 20], "3": [6, 20], "5": [6, 20]}}
+{"family": "spotdiff", "model": "random", "version": "seed0", "breakpoint": 1, "probes": {"1": [7, 20], "2": [7, 20], "3": [9, 20], "5": [6, 20]}}
+{"family": "grid", "model": "random", "version": "seed0", "breakpoint": 1, "probes": {"1": [0, 20], "2": [0, 20], "3": [2, 20], "5": [1, 20]}}
