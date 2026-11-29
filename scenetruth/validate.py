@@ -154,7 +154,7 @@ def _report(run, per, rows, meta, jsonl) -> str:
       f"**{tot['mut_pixels']}/{tot['tasks']}** tasks, so answers are read from pixels, not copied from the scene.")
     p()
     p("## Model audit (independent of the generator)")
-    p("- B5 classic families (seed 7, n 400): pixel checker 0 disagreements; claude-opus-5-5 blind + judge on 200 "
+    p("- Classic families (seed 7, n 400): pixel checker 0 disagreements; claude-opus-5-5 blind + judge on 200 "
       "tasks, every miss ruled by hand: no wrong answer key ([reports/truth-audit.md](../reports/truth-audit.md)).")
     p("- HMI modules v1 (seed 42, n 1400): claude-opus-5-5 on 140 tasks (20/module), blind agree 136/140, judge yes "
       "139/140, every miss opened and ruled by hand: **140/140 keys correct**, no generator fix.")
