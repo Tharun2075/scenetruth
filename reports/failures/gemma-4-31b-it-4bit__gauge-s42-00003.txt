@@ -1,0 +1,14 @@
+model: mlx-community/gemma-4-31b-it-4bit
+task: gauge-s42-00003 family=gauge difficulty=1
+question: What time does the clock show? Answer as H:MM.
+choices: None
+truth: 5:00
+parsed answer: 4:00
+raw response:
+To determine the time shown on the clock:
+1.  **Hour Hand (Red):** The red hand is pointing between the 4 and the 5. This indicates that the hour is 4.
+2.  **Minute Hand (Blue):** The blue hand is pointing exactly at the 12. This indicates that 0 minutes have passed in the hour.
+
+Combining these, the time is 4:00.
+
+ANSWER: 4:00

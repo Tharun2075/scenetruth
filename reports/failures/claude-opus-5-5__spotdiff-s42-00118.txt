@@ -1,0 +1,10 @@
+model: claude-opus-5-5
+task: spotdiff-s42-00118 family=spotdiff difficulty=5
+question: Does the right picture contain an object that is missing from the left picture? Answer yes or no.
+choices: ['yes', 'no']
+truth: no
+parsed answer: yes
+raw response:
+The right picture has a yellow square at the bottom right, where the left picture has a yellow diamond instead. The left picture does have a yellow square, but at the bottom left, so the bottom-right square counts as missing from the left. This depends on reading the swap as a new object rather than a repeat of an existing type.
+
+ANSWER: yes

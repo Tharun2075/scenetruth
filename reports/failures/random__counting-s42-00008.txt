@@ -1,0 +1,8 @@
+model: seed0
+task: counting-s42-00008 family=counting difficulty=2
+question: How many orange shapes are in the image?
+choices: None
+truth: 1
+parsed answer: 7
+raw response:
+ANSWER: 7

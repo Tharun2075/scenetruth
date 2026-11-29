@@ -1,0 +1,8 @@
+model: mlx-community/Qwen2.5-VL-3B-Instruct-4bit
+task: grid-s42-00007 family=grid difficulty=1
+question: Moving one cell at a time up, down, left or right, and never entering a black cell, what is the fewest number of moves from the green cell to the red cell?
+choices: None
+truth: 3
+parsed answer: 1
+raw response:
+1

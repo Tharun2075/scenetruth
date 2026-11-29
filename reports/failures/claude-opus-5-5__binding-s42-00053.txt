@@ -1,0 +1,10 @@
+model: claude-opus-5-5
+task: binding-s42-00053 family=binding difficulty=2
+question: How many small blue objects are there?
+choices: None
+truth: 0
+parsed answer: 3
+raw response:
+The image contains three small cyan (blue) objects: the square, the small circle and the triangle. The large circle is not small, so it is not counted.
+
+ANSWER: 3
