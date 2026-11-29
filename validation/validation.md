@@ -6,22 +6,31 @@ Per-task rows: [validation.csv](validation.csv). Code: `scenetruth/validate.py`.
 ## Every task, re-derived
 | module | tasks | re-derived ok | rejected at build | checker agree | checker disagree | checker abstain | wrong key rejected | flat pixels rejected |
 |---|---|---|---|---|---|---|---|---|
-| hmi_alarm_log | 200 | 200 | 44 | 0 | 0 | 200 | 200 | 200 |
+| hmi_alarm_log | 200 | 200 | 44 | 98 | 0 | 102 | 200 | 200 |
 | hmi_annunciator | 200 | 200 | 30 | 38 | 0 | 162 | 200 | 200 |
 | hmi_gauge | 200 | 200 | 3 | 15 | 0 | 185 | 200 | 200 |
 | hmi_lcd | 200 | 200 | 15 | 29 | 0 | 171 | 200 | 200 |
 | hmi_pid_count | 200 | 200 | 35 | 0 | 0 | 200 | 200 | 200 |
-| hmi_shift_diff | 200 | 200 | 118 | 29 | 0 | 171 | 200 | 200 |
-| hmi_trend | 200 | 200 | 86 | 0 | 0 | 200 | 200 | 200 |
-| TOTAL | 1400 | 1400 | 331 | 111 | 0 | 1289 | 1400 | 1400 |
+| hmi_shift_diff | 200 | 200 | 118 | 64 | 0 | 136 | 200 | 200 |
+| hmi_trend | 200 | 200 | 86 | 143 | 0 | 57 | 200 | 200 |
+| TOTAL | 1400 | 1400 | 331 | 387 | 0 | 1013 | 1400 | 1400 |
 
 - re-derived ok = PNG SHA-256 matches the manifest, `measure()` re-reads the answer from the decoded pixels, and the scorer accepts the key. **1400/1400**.
 - rejected at build = candidate scenes the factory threw away because their pixels did not re-derive the answer (sum of `meta.attempt`; run.json says 331).
 - tasks.jsonl matches the manifest: ok.
 
 ## Independent pixel checker
-`scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 0/200, annunciator 38/200, gauge 15/200, lcd 29/200, pid_count 0/200, shift_diff 29/200, trend 0/200.
+`scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 98/200, annunciator 38/200, gauge 15/200, lcd 29/200, pid_count 0/200, shift_diff 64/200, trend 143/200.
 Disagreements: **0**.
+
+What each checker cannot read yet (it abstains there, never guesses):
+- alarm_log: LIVE VALUES readout tags and 7-segment wells under degradation (tag-length, well-unread, no-wells), lists with a missed row (gap-in-list); value templates abstain most
+- annunciator: d>=6 screens with three panels and pop-ups (deep-screen, 75); a tile row clipped below the grid; panel-count mismatch
+- gauge: templates other than the single needle reading (template, 109); non-dial faces; hub or rim not found
+- lcd: tag OCR on the plates (tag-ocr, 75); plates cut off or missed
+- pid_count: no checker yet: symbol counting on P&ID sheets abstains on every task
+- shift_diff: d>=6 screens (deep-screen, 75); the two shift panels read different tag sets or a tag is unread
+- trend: a pen hidden under another at the asked minute (hidden, 25); legend swatch count or tag unreadable after degradation
 
 ## Mutation tests (the checks are not lenient)
 - Wrong key (int + tolerance + 1, another choice, altered string): rejected by re-derivation and scorer in **1400/1400** tasks.

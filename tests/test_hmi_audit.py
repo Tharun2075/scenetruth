@@ -1,0 +1,60 @@
+"""The independent HMI pixel checkers (scripts/hmi_audit) agree with the generator on a fresh run, never
+disagree, and reject a corrupted answer."""
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import audit_hmi  # noqa: E402
+from hmi_audit import core  # noqa: E402
+
+FAMS = ["hmi_trend", "hmi_alarm_log", "hmi_shift_diff"]
+
+
+@pytest.fixture(scope="module")
+def verdicts(tmp_path_factory):
+    from scenetruth.factory import make_run
+    run = tmp_path_factory.mktemp("hmiaudit") / "t"
+    make_run(run, 7, 90, FAMS, log=lambda *a, **k: None)
+    rows = []
+    for line in open(run / "tasks.jsonl"):
+        t = json.loads(line)
+        mine, v, info = audit_hmi.check_task(run, t)
+        rows.append((t, mine, v, info))
+    return rows
+
+
+def wrong(t):
+    ans, tol = t["answer"], t["meta"].get("tolerance") or 0
+    if isinstance(ans, bool):
+        return None
+    if isinstance(ans, int):
+        return ans + int(tol) + 1
+    others = [c for c in (t.get("choices") or []) if str(c).lower() != str(ans).lower()]
+    return others[0] if others else None
+
+
+@pytest.mark.parametrize("fam", FAMS)
+def test_checker_answers_and_never_disagrees(verdicts, fam):
+    mine = [(t, v) for t, _, v, _ in verdicts if t["family"] == fam]
+    assert not [t["task_id"] for t, v in mine if v == "DISAGREE"]
+    assert sum(v == "AGREE" for _, v in mine) >= 6, fam
+
+
+def test_checker_rejects_corrupted_answers(verdicts):
+    n = 0
+    for t, m, v, _ in verdicts:
+        w = wrong(t) if v == "AGREE" else None
+        if w is None:
+            continue
+        n += 1
+        assert not core.agrees(dict(t, answer=w), m), (t["task_id"], w, m)
+    assert n >= 20
+
+
+def test_registry_lists_new_checkers():
+    from hmi_audit import CHECKERS
+    assert set(FAMS) <= set(CHECKERS)

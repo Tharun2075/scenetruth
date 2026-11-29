@@ -28,6 +28,21 @@ from .store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
 
+CANNOT_READ = {  # top abstain reasons per checker on the seed-42 run (scripts/audit_hmi.py verdicts.csv)
+    "alarm_log": "LIVE VALUES readout tags and 7-segment wells under degradation (tag-length, well-unread, "
+                 "no-wells), lists with a missed row (gap-in-list); value templates abstain most",
+    "annunciator": "d>=6 screens with three panels and pop-ups (deep-screen, 75); a tile row clipped below "
+                   "the grid; panel-count mismatch",
+    "gauge": "templates other than the single needle reading (template, 109); non-dial faces; hub or rim "
+             "not found",
+    "lcd": "tag OCR on the plates (tag-ocr, 75); plates cut off or missed",
+    "pid_count": "no checker yet: symbol counting on P&ID sheets abstains on every task",
+    "shift_diff": "d>=6 screens (deep-screen, 75); the two shift panels read different tag sets or a tag "
+                  "is unread",
+    "trend": "a pen hidden under another at the asked minute (hidden, 25); legend swatch count or tag "
+             "unreadable after degradation",
+}
+
 
 def _checkers():
     """The independent checker lives outside the package on purpose; None when it is not shipped."""
@@ -146,6 +161,10 @@ def _report(run, per, rows, meta, jsonl) -> str:
     p(f"Disagreements: **{len(dis)}**" + ("." if not dis else ":"))
     for r in dis:
         p(f"- {r['task_id']} key={r['answer']} checker={r['checker_answer']} ({r['checker_info']})")
+    p()
+    p("What each checker cannot read yet (it abstains there, never guesses):")
+    for f, why in CANNOT_READ.items():
+        p(f"- {f}: {why}")
     p()
     p("## Mutation tests (the checks are not lenient)")
     p(f"- Wrong key (int + tolerance + 1, another choice, altered string): rejected by re-derivation and "

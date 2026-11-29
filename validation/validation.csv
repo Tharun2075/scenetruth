@@ -1,204 +1,204 @@
 task_id,module,template,answer,png_hash_ok,rederived_ok,scorer_ok,wrong_key,wrong_key_rejected,flat_pixels_rejected,checker,checker_answer,checker_info
-hmi_alarm_log-s42-00006,hmi_alarm_log,latest_alarm,FT-635B,True,True,True,AT-357,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00013,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00020,hmi_alarm_log,alarm_time,09:07,True,True,True,10:07,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00027,hmi_alarm_log,latest_alarm,TT-553,True,True,True,LT-540B,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00034,hmi_alarm_log,oldest_unack_value,666,True,True,True,667,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00041,hmi_alarm_log,unack_nth_value,6400,True,True,True,6401,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00048,hmi_alarm_log,value_diff,2914,True,True,True,2915,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00055,hmi_alarm_log,value_diff,2609,True,True,True,2610,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00062,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00069,hmi_alarm_log,count_before_high,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00076,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00083,hmi_alarm_log,latest_alarm,TT-109,True,True,True,AT-207,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00090,hmi_alarm_log,unacked_high,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00097,hmi_alarm_log,alarm_time,03:02,True,True,True,04:02,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00104,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00111,hmi_alarm_log,count_pri_between,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00118,hmi_alarm_log,count_pri_between,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00125,hmi_alarm_log,kth_oldest,TT-917,True,True,True,LT-739C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00132,hmi_alarm_log,unack_nth_value,87,True,True,True,88,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00139,hmi_alarm_log,count_before_high,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00146,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00153,hmi_alarm_log,alarm_time,11:19,True,True,True,12:19,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00160,hmi_alarm_log,alarm_time,18:57,True,True,True,19:57,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00167,hmi_alarm_log,latest_alarm,PT-680,True,True,True,TT-235C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00174,hmi_alarm_log,unacked_high,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00181,hmi_alarm_log,max_value_unack,PT-255,True,True,True,PT-158,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00188,hmi_alarm_log,value_diff,4286,True,True,True,4287,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00195,hmi_alarm_log,kth_oldest,PT-498B,True,True,True,FT-837,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00202,hmi_alarm_log,count_before_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00209,hmi_alarm_log,largest_gap,FT-317B,True,True,True,FT-107,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00216,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00223,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00230,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00237,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00244,hmi_alarm_log,unacked_high,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00251,hmi_alarm_log,count_pri_between,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00258,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00265,hmi_alarm_log,kth_oldest,LT-235B,True,True,True,TT-776,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00272,hmi_alarm_log,value_diff,3415,True,True,True,3416,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00279,hmi_alarm_log,value_diff,2459,True,True,True,2460,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00286,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00293,hmi_alarm_log,oldest_unack_value,91,True,True,True,92,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00300,hmi_alarm_log,unacked_high,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00307,hmi_alarm_log,alarm_time,23:41,True,True,True,00:41,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00314,hmi_alarm_log,latest_alarm,PT-674A,True,True,True,LT-572,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00321,hmi_alarm_log,max_value_unack,LT-720,True,True,True,AT-147,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00328,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00335,hmi_alarm_log,kth_oldest,TT-641,True,True,True,PT-524,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00342,hmi_alarm_log,unack_nth_value,1328,True,True,True,1329,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00349,hmi_alarm_log,largest_gap,LT-325,True,True,True,TT-235,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00356,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00363,hmi_alarm_log,latest_alarm,LT-276,True,True,True,AT-668A,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00370,hmi_alarm_log,alarm_time,16:05,True,True,True,17:05,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00377,hmi_alarm_log,alarm_time,19:38,True,True,True,20:38,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00384,hmi_alarm_log,latest_alarm,TT-897C,True,True,True,PT-134,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00391,hmi_alarm_log,count_pri_between,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00398,hmi_alarm_log,max_value_unack,PT-851,True,True,True,PT-398C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00405,hmi_alarm_log,value_diff,291,True,True,True,292,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00412,hmi_alarm_log,max_value_unack,TT-701,True,True,True,FT-420,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00419,hmi_alarm_log,largest_gap,PT-383,True,True,True,AT-633,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00426,hmi_alarm_log,alarm_time,21:31,True,True,True,22:31,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00433,hmi_alarm_log,alarm_time,14:39,True,True,True,15:39,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00440,hmi_alarm_log,oldest_unack_value,1789,True,True,True,1790,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00447,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00454,hmi_alarm_log,alarm_time,02:35,True,True,True,03:35,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00461,hmi_alarm_log,unack_nth_value,9885,True,True,True,9886,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00468,hmi_alarm_log,nth_high_after,AT-624,True,True,True,TT-622C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00475,hmi_alarm_log,value_diff,787,True,True,True,788,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00482,hmi_alarm_log,nth_high_after,PT-389B,True,True,True,PT-702A,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00489,hmi_alarm_log,unack_nth_value,1051,True,True,True,1052,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00496,hmi_alarm_log,alarm_time,20:35,True,True,True,21:35,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00503,hmi_alarm_log,alarm_time,22:42,True,True,True,23:42,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00510,hmi_alarm_log,latest_alarm,TT-813,True,True,True,PT-216C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00517,hmi_alarm_log,oldest_unack_value,7434,True,True,True,7435,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00524,hmi_alarm_log,alarm_time,06:24,True,True,True,07:24,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00531,hmi_alarm_log,unack_nth_value,6276,True,True,True,6277,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00538,hmi_alarm_log,nth_high_after,TT-322,True,True,True,LT-874,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00545,hmi_alarm_log,value_diff,2935,True,True,True,2936,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00552,hmi_alarm_log,unack_nth_value,8207,True,True,True,8208,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00559,hmi_alarm_log,unack_nth_value,4663,True,True,True,4664,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00566,hmi_alarm_log,alarm_time,13:30,True,True,True,14:30,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00573,hmi_alarm_log,alarm_time,18:59,True,True,True,19:59,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00580,hmi_alarm_log,latest_alarm,PT-302,True,True,True,TT-800,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00587,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00594,hmi_alarm_log,oldest_unack_value,4117,True,True,True,4118,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00601,hmi_alarm_log,unack_nth_value,7959,True,True,True,7960,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00608,hmi_alarm_log,nth_high_after,PT-102,True,True,True,FT-818,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00615,hmi_alarm_log,count_before_high,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00622,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00629,hmi_alarm_log,max_value_unack,PT-123B,True,True,True,TT-791,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00636,hmi_alarm_log,latest_alarm,FT-672,True,True,True,TT-878,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00643,hmi_alarm_log,alarm_time,03:16,True,True,True,04:16,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00650,hmi_alarm_log,latest_alarm,AT-311,True,True,True,LT-281,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00657,hmi_alarm_log,latest_alarm,LT-311C,True,True,True,FT-735,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00664,hmi_alarm_log,oldest_unack_value,7622,True,True,True,7623,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00671,hmi_alarm_log,unack_nth_value,9130,True,True,True,9131,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00678,hmi_alarm_log,max_value_unack,AT-845,True,True,True,AT-185C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00685,hmi_alarm_log,kth_oldest,TT-155,True,True,True,FT-133,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00692,hmi_alarm_log,max_value_unack,FT-754A,True,True,True,FT-339,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00699,hmi_alarm_log,value_diff,2272,True,True,True,2273,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00706,hmi_alarm_log,latest_alarm,FT-923,True,True,True,TT-612A,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00713,hmi_alarm_log,alarm_time,22:42,True,True,True,23:42,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00720,hmi_alarm_log,oldest_unack_value,2304,True,True,True,2305,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00727,hmi_alarm_log,latest_alarm,PT-632B,True,True,True,PT-909,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00734,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00741,hmi_alarm_log,count_pri_between,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00748,hmi_alarm_log,count_pri_between,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00755,hmi_alarm_log,kth_oldest,FT-871B,True,True,True,LT-898,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00762,hmi_alarm_log,nth_high_after,LT-515B,True,True,True,LT-487,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00769,hmi_alarm_log,unack_nth_value,4164,True,True,True,4165,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00776,hmi_alarm_log,latest_alarm,FT-995A,True,True,True,AT-386,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00783,hmi_alarm_log,oldest_unack_value,530,True,True,True,531,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00790,hmi_alarm_log,alarm_time,11:29,True,True,True,12:29,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00797,hmi_alarm_log,latest_alarm,AT-652,True,True,True,FT-523B,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00804,hmi_alarm_log,unacked_high,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00811,hmi_alarm_log,max_value_unack,AT-955,True,True,True,AT-620,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00818,hmi_alarm_log,count_pri_between,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00825,hmi_alarm_log,count_before_high,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00832,hmi_alarm_log,count_before_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00839,hmi_alarm_log,value_diff,2270,True,True,True,2271,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00846,hmi_alarm_log,unacked_high,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00853,hmi_alarm_log,latest_alarm,LT-576,True,True,True,LT-522B,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00860,hmi_alarm_log,oldest_unack_value,525,True,True,True,526,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00867,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00874,hmi_alarm_log,alarm_time,17:41,True,True,True,18:41,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00881,hmi_alarm_log,max_value_unack,FT-188,True,True,True,FT-772,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00888,hmi_alarm_log,value_diff,7143,True,True,True,7144,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00895,hmi_alarm_log,value_diff,4588,True,True,True,4589,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00902,hmi_alarm_log,max_value_unack,TT-262A,True,True,True,FT-516,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00909,hmi_alarm_log,value_diff,7799,True,True,True,7800,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00916,hmi_alarm_log,oldest_unack_value,173,True,True,True,174,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00923,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00930,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00937,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00944,hmi_alarm_log,oldest_unack_value,7971,True,True,True,7972,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00951,hmi_alarm_log,max_value_unack,AT-733A,True,True,True,PT-254,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00958,hmi_alarm_log,count_pri_between,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00965,hmi_alarm_log,count_before_high,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00972,hmi_alarm_log,value_diff,977,True,True,True,978,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00979,hmi_alarm_log,max_value_unack,FT-466,True,True,True,LT-285C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00986,hmi_alarm_log,oldest_unack_value,819,True,True,True,820,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-00993,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01000,hmi_alarm_log,alarm_time,17:14,True,True,True,18:14,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01007,hmi_alarm_log,latest_alarm,FT-773C,True,True,True,LT-701A,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01014,hmi_alarm_log,latest_alarm,LT-483,True,True,True,TT-618A,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01021,hmi_alarm_log,count_pri_between,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01028,hmi_alarm_log,value_diff,9866,True,True,True,9867,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01035,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01042,hmi_alarm_log,value_diff,2722,True,True,True,2723,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01049,hmi_alarm_log,unack_nth_value,5923,True,True,True,5924,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01056,hmi_alarm_log,oldest_unack_value,491,True,True,True,492,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01063,hmi_alarm_log,oldest_unack_value,60,True,True,True,61,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01070,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01077,hmi_alarm_log,latest_alarm,AT-998,True,True,True,AT-349B,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01084,hmi_alarm_log,oldest_unack_value,7317,True,True,True,7318,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01091,hmi_alarm_log,max_value_unack,AT-434,True,True,True,TT-689,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01098,hmi_alarm_log,count_pri_between,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01105,hmi_alarm_log,count_before_high,5,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01112,hmi_alarm_log,unack_nth_value,6404,True,True,True,6405,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01119,hmi_alarm_log,value_diff,3629,True,True,True,3630,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01126,hmi_alarm_log,oldest_unack_value,572,True,True,True,573,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01133,hmi_alarm_log,alarm_time,03:13,True,True,True,04:13,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01140,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01147,hmi_alarm_log,oldest_unack_value,7244,True,True,True,7245,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01154,hmi_alarm_log,oldest_unack_value,8767,True,True,True,8768,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01161,hmi_alarm_log,count_pri_between,6,True,True,True,7,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01168,hmi_alarm_log,max_value_unack,TT-667,True,True,True,FT-310C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01175,hmi_alarm_log,value_diff,1054,True,True,True,1055,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01182,hmi_alarm_log,nth_high_after,PT-161,True,True,True,FT-534A,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01189,hmi_alarm_log,max_value_unack,TT-119,True,True,True,PT-404B,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01196,hmi_alarm_log,latest_alarm,AT-709,True,True,True,TT-330,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01203,hmi_alarm_log,oldest_unack_value,622,True,True,True,623,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01210,hmi_alarm_log,oldest_unack_value,3295,True,True,True,3296,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01217,hmi_alarm_log,oldest_unack_value,6715,True,True,True,6716,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01224,hmi_alarm_log,oldest_unack_value,322,True,True,True,323,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01231,hmi_alarm_log,max_value_unack,AT-756,True,True,True,LT-781,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01238,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01245,hmi_alarm_log,kth_oldest,LT-655,True,True,True,FT-527C,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01252,hmi_alarm_log,max_value_unack,AT-872C,True,True,True,TT-449,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01259,hmi_alarm_log,unack_nth_value,8586,True,True,True,8587,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01266,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01273,hmi_alarm_log,alarm_time,13:21,True,True,True,14:21,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01280,hmi_alarm_log,latest_alarm,PT-110A,True,True,True,AT-778,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01287,hmi_alarm_log,alarm_time,14:29,True,True,True,15:29,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01294,hmi_alarm_log,latest_alarm,AT-993,True,True,True,FT-447A,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01301,hmi_alarm_log,count_pri_between,7,True,True,True,8,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01308,hmi_alarm_log,value_diff,3336,True,True,True,3337,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01315,hmi_alarm_log,value_diff,3906,True,True,True,3907,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01322,hmi_alarm_log,nth_high_after,TT-971,True,True,True,LT-433,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01329,hmi_alarm_log,unack_nth_value,4203,True,True,True,4204,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01336,hmi_alarm_log,alarm_time,03:24,True,True,True,04:24,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01343,hmi_alarm_log,alarm_time,11:53,True,True,True,12:53,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01350,hmi_alarm_log,alarm_time,22:25,True,True,True,23:25,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01357,hmi_alarm_log,alarm_time,02:33,True,True,True,03:33,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01364,hmi_alarm_log,alarm_time,03:35,True,True,True,04:35,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01371,hmi_alarm_log,unack_nth_value,8031,True,True,True,8032,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01378,hmi_alarm_log,count_pri_between,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01385,hmi_alarm_log,value_diff,1046,True,True,True,1047,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01392,hmi_alarm_log,max_value_unack,AT-250,True,True,True,TT-955B,True,True,ABSTAIN,,no checker for family
-hmi_alarm_log-s42-01399,hmi_alarm_log,unack_nth_value,664,True,True,True,665,True,True,ABSTAIN,,no checker for family
+hmi_alarm_log-s42-00006,hmi_alarm_log,latest_alarm,FT-635B,True,True,True,AT-357,True,True,AGREE,FT-635B,"{'rows': 5, 'unack': 4}"
+hmi_alarm_log-s42-00013,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,AGREE,0,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-00020,hmi_alarm_log,alarm_time,09:07,True,True,True,10:07,True,True,AGREE,09:07,"{'rows': 9, 'unack': 2}"
+hmi_alarm_log-s42-00027,hmi_alarm_log,latest_alarm,TT-553,True,True,True,LT-540B,True,True,AGREE,TT-553,"{'rows': 11, 'unack': 5}"
+hmi_alarm_log-s42-00034,hmi_alarm_log,oldest_unack_value,666,True,True,True,667,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00041,hmi_alarm_log,unack_nth_value,6400,True,True,True,6401,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00048,hmi_alarm_log,value_diff,2914,True,True,True,2915,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00055,hmi_alarm_log,value_diff,2609,True,True,True,2610,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00062,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,AGREE,2,"{'rows': 19, 'unack': 9}"
+hmi_alarm_log-s42-00069,hmi_alarm_log,count_before_high,4,True,True,True,5,True,True,AGREE,4,"{'rows': 19, 'unack': 9}"
+hmi_alarm_log-s42-00076,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 5, 'unack': 3}"
+hmi_alarm_log-s42-00083,hmi_alarm_log,latest_alarm,TT-109,True,True,True,AT-207,True,True,AGREE,TT-109,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-00090,hmi_alarm_log,unacked_high,3,True,True,True,4,True,True,AGREE,3,"{'rows': 9, 'unack': 5}"
+hmi_alarm_log-s42-00097,hmi_alarm_log,alarm_time,03:02,True,True,True,04:02,True,True,AGREE,03:02,"{'rows': 11, 'unack': 3}"
+hmi_alarm_log-s42-00104,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 13, 'unack': 5}"
+hmi_alarm_log-s42-00111,hmi_alarm_log,count_pri_between,5,True,True,True,6,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-00118,hmi_alarm_log,count_pri_between,3,True,True,True,4,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-00125,hmi_alarm_log,kth_oldest,TT-917,True,True,True,LT-739C,True,True,AGREE,TT-917,"{'rows': 19, 'unack': 11}"
+hmi_alarm_log-s42-00132,hmi_alarm_log,unack_nth_value,87,True,True,True,88,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00139,hmi_alarm_log,count_before_high,3,True,True,True,4,True,True,AGREE,3,"{'rows': 19, 'unack': 4}"
+hmi_alarm_log-s42-00146,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 5, 'unack': 4}"
+hmi_alarm_log-s42-00153,hmi_alarm_log,alarm_time,11:19,True,True,True,12:19,True,True,AGREE,11:19,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-00160,hmi_alarm_log,alarm_time,18:57,True,True,True,19:57,True,True,ABSTAIN,,tag-not-in-list
+hmi_alarm_log-s42-00167,hmi_alarm_log,latest_alarm,PT-680,True,True,True,TT-235C,True,True,AGREE,PT-680,"{'rows': 11, 'unack': 3}"
+hmi_alarm_log-s42-00174,hmi_alarm_log,unacked_high,4,True,True,True,5,True,True,AGREE,4,"{'rows': 13, 'unack': 8}"
+hmi_alarm_log-s42-00181,hmi_alarm_log,max_value_unack,PT-255,True,True,True,PT-158,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00188,hmi_alarm_log,value_diff,4286,True,True,True,4287,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00195,hmi_alarm_log,kth_oldest,PT-498B,True,True,True,FT-837,True,True,AGREE,PT-498B,"{'rows': 19, 'unack': 10}"
+hmi_alarm_log-s42-00202,hmi_alarm_log,count_before_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 19, 'unack': 6}"
+hmi_alarm_log-s42-00209,hmi_alarm_log,largest_gap,FT-317B,True,True,True,FT-107,True,True,AGREE,FT-317B,"{'rows': 19, 'unack': 6}"
+hmi_alarm_log-s42-00216,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,AGREE,0,"{'rows': 5, 'unack': 1}"
+hmi_alarm_log-s42-00223,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,AGREE,0,"{'rows': 7, 'unack': 5}"
+hmi_alarm_log-s42-00230,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,AGREE,0,"{'rows': 9, 'unack': 4}"
+hmi_alarm_log-s42-00237,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 11, 'unack': 5}"
+hmi_alarm_log-s42-00244,hmi_alarm_log,unacked_high,4,True,True,True,5,True,True,AGREE,4,"{'rows': 13, 'unack': 8}"
+hmi_alarm_log-s42-00251,hmi_alarm_log,count_pri_between,6,True,True,True,7,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-00258,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,AGREE,2,"{'rows': 17, 'unack': 10}"
+hmi_alarm_log-s42-00265,hmi_alarm_log,kth_oldest,LT-235B,True,True,True,TT-776,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00272,hmi_alarm_log,value_diff,3415,True,True,True,3416,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00279,hmi_alarm_log,value_diff,2459,True,True,True,2460,True,True,ABSTAIN,,tag-length FT-160
+hmi_alarm_log-s42-00286,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,AGREE,0,"{'rows': 5, 'unack': 2}"
+hmi_alarm_log-s42-00293,hmi_alarm_log,oldest_unack_value,91,True,True,True,92,True,True,ABSTAIN,,tag-length FT-936
+hmi_alarm_log-s42-00300,hmi_alarm_log,unacked_high,2,True,True,True,3,True,True,AGREE,2,"{'rows': 9, 'unack': 2}"
+hmi_alarm_log-s42-00307,hmi_alarm_log,alarm_time,23:41,True,True,True,00:41,True,True,AGREE,23:41,"{'rows': 11, 'unack': 5}"
+hmi_alarm_log-s42-00314,hmi_alarm_log,latest_alarm,PT-674A,True,True,True,LT-572,True,True,ABSTAIN,,first-row-missed
+hmi_alarm_log-s42-00321,hmi_alarm_log,max_value_unack,LT-720,True,True,True,AT-147,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00328,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,AGREE,2,"{'rows': 17, 'unack': 4}"
+hmi_alarm_log-s42-00335,hmi_alarm_log,kth_oldest,TT-641,True,True,True,PT-524,True,True,AGREE,TT-641,"{'rows': 19, 'unack': 9}"
+hmi_alarm_log-s42-00342,hmi_alarm_log,unack_nth_value,1328,True,True,True,1329,True,True,ABSTAIN,,tag-length LT-502
+hmi_alarm_log-s42-00349,hmi_alarm_log,largest_gap,LT-325,True,True,True,TT-235,True,True,AGREE,LT-325,"{'rows': 19, 'unack': 11}"
+hmi_alarm_log-s42-00356,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 5, 'unack': 2}"
+hmi_alarm_log-s42-00363,hmi_alarm_log,latest_alarm,LT-276,True,True,True,AT-668A,True,True,AGREE,LT-276,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-00370,hmi_alarm_log,alarm_time,16:05,True,True,True,17:05,True,True,AGREE,16:05,"{'rows': 9, 'unack': 4}"
+hmi_alarm_log-s42-00377,hmi_alarm_log,alarm_time,19:38,True,True,True,20:38,True,True,AGREE,19:38,"{'rows': 11, 'unack': 3}"
+hmi_alarm_log-s42-00384,hmi_alarm_log,latest_alarm,TT-897C,True,True,True,PT-134,True,True,ABSTAIN,,not-a-choice TT-897
+hmi_alarm_log-s42-00391,hmi_alarm_log,count_pri_between,4,True,True,True,5,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-00398,hmi_alarm_log,max_value_unack,PT-851,True,True,True,PT-398C,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00405,hmi_alarm_log,value_diff,291,True,True,True,292,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00412,hmi_alarm_log,max_value_unack,TT-701,True,True,True,FT-420,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00419,hmi_alarm_log,largest_gap,PT-383,True,True,True,AT-633,True,True,AGREE,PT-383,"{'rows': 19, 'unack': 6}"
+hmi_alarm_log-s42-00426,hmi_alarm_log,alarm_time,21:31,True,True,True,22:31,True,True,AGREE,21:31,"{'rows': 5, 'unack': 3}"
+hmi_alarm_log-s42-00433,hmi_alarm_log,alarm_time,14:39,True,True,True,15:39,True,True,AGREE,14:39,"{'rows': 7, 'unack': 4}"
+hmi_alarm_log-s42-00440,hmi_alarm_log,oldest_unack_value,1789,True,True,True,1790,True,True,ABSTAIN,,tag-length TT-170
+hmi_alarm_log-s42-00447,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 11, 'unack': 3}"
+hmi_alarm_log-s42-00454,hmi_alarm_log,alarm_time,02:35,True,True,True,03:35,True,True,AGREE,02:35,"{'rows': 13, 'unack': 8}"
+hmi_alarm_log-s42-00461,hmi_alarm_log,unack_nth_value,9885,True,True,True,9886,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00468,hmi_alarm_log,nth_high_after,AT-624,True,True,True,TT-622C,True,True,AGREE,AT-624,"{'rows': 17, 'unack': 6}"
+hmi_alarm_log-s42-00475,hmi_alarm_log,value_diff,787,True,True,True,788,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00482,hmi_alarm_log,nth_high_after,PT-389B,True,True,True,PT-702A,True,True,ABSTAIN,,no-pri-cells
+hmi_alarm_log-s42-00489,hmi_alarm_log,unack_nth_value,1051,True,True,True,1052,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00496,hmi_alarm_log,alarm_time,20:35,True,True,True,21:35,True,True,AGREE,20:35,"{'rows': 5, 'unack': 2}"
+hmi_alarm_log-s42-00503,hmi_alarm_log,alarm_time,22:42,True,True,True,23:42,True,True,AGREE,22:42,"{'rows': 7, 'unack': 1}"
+hmi_alarm_log-s42-00510,hmi_alarm_log,latest_alarm,TT-813,True,True,True,PT-216C,True,True,AGREE,TT-813,"{'rows': 9, 'unack': 5}"
+hmi_alarm_log-s42-00517,hmi_alarm_log,oldest_unack_value,7434,True,True,True,7435,True,True,ABSTAIN,,tag-not-in-live PT-247
+hmi_alarm_log-s42-00524,hmi_alarm_log,alarm_time,06:24,True,True,True,07:24,True,True,ABSTAIN,,no-pri-cells
+hmi_alarm_log-s42-00531,hmi_alarm_log,unack_nth_value,6276,True,True,True,6277,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00538,hmi_alarm_log,nth_high_after,TT-322,True,True,True,LT-874,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00545,hmi_alarm_log,value_diff,2935,True,True,True,2936,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00552,hmi_alarm_log,unack_nth_value,8207,True,True,True,8208,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00559,hmi_alarm_log,unack_nth_value,4663,True,True,True,4664,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00566,hmi_alarm_log,alarm_time,13:30,True,True,True,14:30,True,True,AGREE,13:30,"{'rows': 5, 'unack': 5}"
+hmi_alarm_log-s42-00573,hmi_alarm_log,alarm_time,18:59,True,True,True,19:59,True,True,AGREE,18:59,"{'rows': 7, 'unack': 6}"
+hmi_alarm_log-s42-00580,hmi_alarm_log,latest_alarm,PT-302,True,True,True,TT-800,True,True,AGREE,PT-302,"{'rows': 9, 'unack': 3}"
+hmi_alarm_log-s42-00587,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 11, 'unack': 6}"
+hmi_alarm_log-s42-00594,hmi_alarm_log,oldest_unack_value,4117,True,True,True,4118,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00601,hmi_alarm_log,unack_nth_value,7959,True,True,True,7960,True,True,ABSTAIN,,tag-length PT-988
+hmi_alarm_log-s42-00608,hmi_alarm_log,nth_high_after,PT-102,True,True,True,FT-818,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00615,hmi_alarm_log,count_before_high,6,True,True,True,7,True,True,AGREE,6,"{'rows': 19, 'unack': 13}"
+hmi_alarm_log-s42-00622,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,AGREE,2,"{'rows': 19, 'unack': 10}"
+hmi_alarm_log-s42-00629,hmi_alarm_log,max_value_unack,PT-123B,True,True,True,TT-791,True,True,ABSTAIN,,tag-length TT-520
+hmi_alarm_log-s42-00636,hmi_alarm_log,latest_alarm,FT-672,True,True,True,TT-878,True,True,AGREE,FT-672,"{'rows': 5, 'unack': 2}"
+hmi_alarm_log-s42-00643,hmi_alarm_log,alarm_time,03:16,True,True,True,04:16,True,True,AGREE,03:16,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-00650,hmi_alarm_log,latest_alarm,AT-311,True,True,True,LT-281,True,True,AGREE,AT-311,"{'rows': 9, 'unack': 4}"
+hmi_alarm_log-s42-00657,hmi_alarm_log,latest_alarm,LT-311C,True,True,True,FT-735,True,True,AGREE,LT-311C,"{'rows': 11, 'unack': 6}"
+hmi_alarm_log-s42-00664,hmi_alarm_log,oldest_unack_value,7622,True,True,True,7623,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00671,hmi_alarm_log,unack_nth_value,9130,True,True,True,9131,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00678,hmi_alarm_log,max_value_unack,AT-845,True,True,True,AT-185C,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00685,hmi_alarm_log,kth_oldest,TT-155,True,True,True,FT-133,True,True,AGREE,TT-155,"{'rows': 19, 'unack': 11}"
+hmi_alarm_log-s42-00692,hmi_alarm_log,max_value_unack,FT-754A,True,True,True,FT-339,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00699,hmi_alarm_log,value_diff,2272,True,True,True,2273,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00706,hmi_alarm_log,latest_alarm,FT-923,True,True,True,TT-612A,True,True,AGREE,FT-923,"{'rows': 5, 'unack': 4}"
+hmi_alarm_log-s42-00713,hmi_alarm_log,alarm_time,22:42,True,True,True,23:42,True,True,AGREE,22:42,"{'rows': 7, 'unack': 4}"
+hmi_alarm_log-s42-00720,hmi_alarm_log,oldest_unack_value,2304,True,True,True,2305,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00727,hmi_alarm_log,latest_alarm,PT-632B,True,True,True,PT-909,True,True,AGREE,PT-632B,"{'rows': 11, 'unack': 5}"
+hmi_alarm_log-s42-00734,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,AGREE,0,"{'rows': 13, 'unack': 5}"
+hmi_alarm_log-s42-00741,hmi_alarm_log,count_pri_between,3,True,True,True,4,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-00748,hmi_alarm_log,count_pri_between,4,True,True,True,5,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-00755,hmi_alarm_log,kth_oldest,FT-871B,True,True,True,LT-898,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00762,hmi_alarm_log,nth_high_after,LT-515B,True,True,True,LT-487,True,True,AGREE,LT-515B,"{'rows': 19, 'unack': 10}"
+hmi_alarm_log-s42-00769,hmi_alarm_log,unack_nth_value,4164,True,True,True,4165,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00776,hmi_alarm_log,latest_alarm,FT-995A,True,True,True,AT-386,True,True,AGREE,FT-995A,"{'rows': 5, 'unack': 1}"
+hmi_alarm_log-s42-00783,hmi_alarm_log,oldest_unack_value,530,True,True,True,531,True,True,ABSTAIN,,tag-length LT-910
+hmi_alarm_log-s42-00790,hmi_alarm_log,alarm_time,11:29,True,True,True,12:29,True,True,AGREE,11:29,"{'rows': 9, 'unack': 4}"
+hmi_alarm_log-s42-00797,hmi_alarm_log,latest_alarm,AT-652,True,True,True,FT-523B,True,True,AGREE,AT-652,"{'rows': 11, 'unack': 7}"
+hmi_alarm_log-s42-00804,hmi_alarm_log,unacked_high,3,True,True,True,4,True,True,AGREE,3,"{'rows': 13, 'unack': 6}"
+hmi_alarm_log-s42-00811,hmi_alarm_log,max_value_unack,AT-955,True,True,True,AT-620,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00818,hmi_alarm_log,count_pri_between,2,True,True,True,3,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-00825,hmi_alarm_log,count_before_high,4,True,True,True,5,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00832,hmi_alarm_log,count_before_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 19, 'unack': 8}"
+hmi_alarm_log-s42-00839,hmi_alarm_log,value_diff,2270,True,True,True,2271,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00846,hmi_alarm_log,unacked_high,3,True,True,True,4,True,True,AGREE,3,"{'rows': 5, 'unack': 3}"
+hmi_alarm_log-s42-00853,hmi_alarm_log,latest_alarm,LT-576,True,True,True,LT-522B,True,True,AGREE,LT-576,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-00860,hmi_alarm_log,oldest_unack_value,525,True,True,True,526,True,True,ABSTAIN,,tag-length LT-102
+hmi_alarm_log-s42-00867,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,AGREE,0,"{'rows': 11, 'unack': 1}"
+hmi_alarm_log-s42-00874,hmi_alarm_log,alarm_time,17:41,True,True,True,18:41,True,True,AGREE,17:41,"{'rows': 13, 'unack': 6}"
+hmi_alarm_log-s42-00881,hmi_alarm_log,max_value_unack,FT-188,True,True,True,FT-772,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00888,hmi_alarm_log,value_diff,7143,True,True,True,7144,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00895,hmi_alarm_log,value_diff,4588,True,True,True,4589,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00902,hmi_alarm_log,max_value_unack,TT-262A,True,True,True,FT-516,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00909,hmi_alarm_log,value_diff,7799,True,True,True,7800,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00916,hmi_alarm_log,oldest_unack_value,173,True,True,True,174,True,True,ABSTAIN,,tag-length LT-869
+hmi_alarm_log-s42-00923,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-00930,hmi_alarm_log,unacked_high,0,True,True,True,1,True,True,AGREE,0,"{'rows': 9, 'unack': 2}"
+hmi_alarm_log-s42-00937,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 11, 'unack': 7}"
+hmi_alarm_log-s42-00944,hmi_alarm_log,oldest_unack_value,7971,True,True,True,7972,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-00951,hmi_alarm_log,max_value_unack,AT-733A,True,True,True,PT-254,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00958,hmi_alarm_log,count_pri_between,6,True,True,True,7,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-00965,hmi_alarm_log,count_before_high,4,True,True,True,5,True,True,AGREE,4,"{'rows': 19, 'unack': 12}"
+hmi_alarm_log-s42-00972,hmi_alarm_log,value_diff,977,True,True,True,978,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00979,hmi_alarm_log,max_value_unack,FT-466,True,True,True,LT-285C,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-00986,hmi_alarm_log,oldest_unack_value,819,True,True,True,820,True,True,ABSTAIN,,tag-length FT-944
+hmi_alarm_log-s42-00993,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-01000,hmi_alarm_log,alarm_time,17:14,True,True,True,18:14,True,True,AGREE,17:14,"{'rows': 9, 'unack': 3}"
+hmi_alarm_log-s42-01007,hmi_alarm_log,latest_alarm,FT-773C,True,True,True,LT-701A,True,True,ABSTAIN,,not-a-choice FT-773
+hmi_alarm_log-s42-01014,hmi_alarm_log,latest_alarm,LT-483,True,True,True,TT-618A,True,True,AGREE,LT-483,"{'rows': 13, 'unack': 3}"
+hmi_alarm_log-s42-01021,hmi_alarm_log,count_pri_between,3,True,True,True,4,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-01028,hmi_alarm_log,value_diff,9866,True,True,True,9867,True,True,ABSTAIN,,tag-length PT-225
+hmi_alarm_log-s42-01035,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,AGREE,2,"{'rows': 19, 'unack': 11}"
+hmi_alarm_log-s42-01042,hmi_alarm_log,value_diff,2722,True,True,True,2723,True,True,ABSTAIN,,tag-length AT-277
+hmi_alarm_log-s42-01049,hmi_alarm_log,unack_nth_value,5923,True,True,True,5924,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-01056,hmi_alarm_log,oldest_unack_value,491,True,True,True,492,True,True,ABSTAIN,,tag-length PT-323
+hmi_alarm_log-s42-01063,hmi_alarm_log,oldest_unack_value,60,True,True,True,61,True,True,ABSTAIN,,tag-length AT-503
+hmi_alarm_log-s42-01070,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 9, 'unack': 4}"
+hmi_alarm_log-s42-01077,hmi_alarm_log,latest_alarm,AT-998,True,True,True,AT-349B,True,True,AGREE,AT-998,"{'rows': 11, 'unack': 7}"
+hmi_alarm_log-s42-01084,hmi_alarm_log,oldest_unack_value,7317,True,True,True,7318,True,True,ABSTAIN,,tag-length AT-908
+hmi_alarm_log-s42-01091,hmi_alarm_log,max_value_unack,AT-434,True,True,True,TT-689,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-01098,hmi_alarm_log,count_pri_between,5,True,True,True,6,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-01105,hmi_alarm_log,count_before_high,5,True,True,True,6,True,True,AGREE,5,"{'rows': 19, 'unack': 11}"
+hmi_alarm_log-s42-01112,hmi_alarm_log,unack_nth_value,6404,True,True,True,6405,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-01119,hmi_alarm_log,value_diff,3629,True,True,True,3630,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-01126,hmi_alarm_log,oldest_unack_value,572,True,True,True,573,True,True,ABSTAIN,,tag-length FT-567
+hmi_alarm_log-s42-01133,hmi_alarm_log,alarm_time,03:13,True,True,True,04:13,True,True,AGREE,03:13,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-01140,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 9, 'unack': 3}"
+hmi_alarm_log-s42-01147,hmi_alarm_log,oldest_unack_value,7244,True,True,True,7245,True,True,ABSTAIN,,tag-length AT-943
+hmi_alarm_log-s42-01154,hmi_alarm_log,oldest_unack_value,8767,True,True,True,8768,True,True,ABSTAIN,,tag-length TT-405
+hmi_alarm_log-s42-01161,hmi_alarm_log,count_pri_between,6,True,True,True,7,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-01168,hmi_alarm_log,max_value_unack,TT-667,True,True,True,FT-310C,True,True,ABSTAIN,,tag-length FT-310
+hmi_alarm_log-s42-01175,hmi_alarm_log,value_diff,1054,True,True,True,1055,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-01182,hmi_alarm_log,nth_high_after,PT-161,True,True,True,FT-534A,True,True,AGREE,PT-161,"{'rows': 19, 'unack': 5}"
+hmi_alarm_log-s42-01189,hmi_alarm_log,max_value_unack,TT-119,True,True,True,PT-404B,True,True,ABSTAIN,,"tag-unread at 673,141"
+hmi_alarm_log-s42-01196,hmi_alarm_log,latest_alarm,AT-709,True,True,True,TT-330,True,True,AGREE,AT-709,"{'rows': 5, 'unack': 2}"
+hmi_alarm_log-s42-01203,hmi_alarm_log,oldest_unack_value,622,True,True,True,623,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-01210,hmi_alarm_log,oldest_unack_value,3295,True,True,True,3296,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-01217,hmi_alarm_log,oldest_unack_value,6715,True,True,True,6716,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-01224,hmi_alarm_log,oldest_unack_value,322,True,True,True,323,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-01231,hmi_alarm_log,max_value_unack,AT-756,True,True,True,LT-781,True,True,ABSTAIN,,tag-length AT-252
+hmi_alarm_log-s42-01238,hmi_alarm_log,count_before_high,2,True,True,True,3,True,True,AGREE,2,"{'rows': 17, 'unack': 7}"
+hmi_alarm_log-s42-01245,hmi_alarm_log,kth_oldest,LT-655,True,True,True,FT-527C,True,True,AGREE,LT-655,"{'rows': 19, 'unack': 8}"
+hmi_alarm_log-s42-01252,hmi_alarm_log,max_value_unack,AT-872C,True,True,True,TT-449,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-01259,hmi_alarm_log,unack_nth_value,8586,True,True,True,8587,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-01266,hmi_alarm_log,unacked_high,1,True,True,True,2,True,True,AGREE,1,"{'rows': 5, 'unack': 1}"
+hmi_alarm_log-s42-01273,hmi_alarm_log,alarm_time,13:21,True,True,True,14:21,True,True,AGREE,13:21,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-01280,hmi_alarm_log,latest_alarm,PT-110A,True,True,True,AT-778,True,True,AGREE,PT-110A,"{'rows': 9, 'unack': 4}"
+hmi_alarm_log-s42-01287,hmi_alarm_log,alarm_time,14:29,True,True,True,15:29,True,True,AGREE,14:29,"{'rows': 11, 'unack': 4}"
+hmi_alarm_log-s42-01294,hmi_alarm_log,latest_alarm,AT-993,True,True,True,FT-447A,True,True,AGREE,AT-993,"{'rows': 13, 'unack': 7}"
+hmi_alarm_log-s42-01301,hmi_alarm_log,count_pri_between,7,True,True,True,8,True,True,ABSTAIN,,unknown-template
+hmi_alarm_log-s42-01308,hmi_alarm_log,value_diff,3336,True,True,True,3337,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-01315,hmi_alarm_log,value_diff,3906,True,True,True,3907,True,True,ABSTAIN,,gap-in-list
+hmi_alarm_log-s42-01322,hmi_alarm_log,nth_high_after,TT-971,True,True,True,LT-433,True,True,AGREE,TT-971,"{'rows': 19, 'unack': 10}"
+hmi_alarm_log-s42-01329,hmi_alarm_log,unack_nth_value,4203,True,True,True,4204,True,True,ABSTAIN,,well-unread None
+hmi_alarm_log-s42-01336,hmi_alarm_log,alarm_time,03:24,True,True,True,04:24,True,True,AGREE,03:24,"{'rows': 5, 'unack': 1}"
+hmi_alarm_log-s42-01343,hmi_alarm_log,alarm_time,11:53,True,True,True,12:53,True,True,AGREE,11:53,"{'rows': 7, 'unack': 3}"
+hmi_alarm_log-s42-01350,hmi_alarm_log,alarm_time,22:25,True,True,True,23:25,True,True,AGREE,22:25,"{'rows': 9, 'unack': 6}"
+hmi_alarm_log-s42-01357,hmi_alarm_log,alarm_time,02:33,True,True,True,03:33,True,True,AGREE,02:33,"{'rows': 11, 'unack': 4}"
+hmi_alarm_log-s42-01364,hmi_alarm_log,alarm_time,03:35,True,True,True,04:35,True,True,AGREE,03:35,"{'rows': 13, 'unack': 7}"
+hmi_alarm_log-s42-01371,hmi_alarm_log,unack_nth_value,8031,True,True,True,8032,True,True,ABSTAIN,,tag-length TT-700
+hmi_alarm_log-s42-01378,hmi_alarm_log,count_pri_between,2,True,True,True,3,True,True,ABSTAIN,,uneven-cells
+hmi_alarm_log-s42-01385,hmi_alarm_log,value_diff,1046,True,True,True,1047,True,True,ABSTAIN,,no-wells
+hmi_alarm_log-s42-01392,hmi_alarm_log,max_value_unack,AT-250,True,True,True,TT-955B,True,True,ABSTAIN,,tag-length TT-955
+hmi_alarm_log-s42-01399,hmi_alarm_log,unack_nth_value,664,True,True,True,665,True,True,ABSTAIN,,tag-length FT-324
 hmi_annunciator-s42-00003,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00010,hmi_annunciator,row_state_tag,ST-411A,True,True,True,AT-420,True,True,AGREE,ST-411A,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-00017,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,ABSTAIN,,panel-count
@@ -999,16 +999,16 @@ hmi_pid_count-s42-01374,hmi_pid_count,reachable_count,1,True,True,True,2,True,Tr
 hmi_pid_count-s42-01381,hmi_pid_count,restore_flow,XV-474A,True,True,True,XV-102,True,True,ABSTAIN,,no checker for family
 hmi_pid_count-s42-01388,hmi_pid_count,fed_despite_blocked_line,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
 hmi_pid_count-s42-01395,hmi_pid_count,vessels_lost_if_two_closed,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_shift_diff-s42-00005,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread AU-223
-hmi_shift_diff-s42-00012,hmi_shift_diff,changed_breaker,CB-808C,True,True,True,CB-515B,True,True,ABSTAIN,,tag-unread LL-641B
+hmi_shift_diff-s42-00005,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00012,hmi_shift_diff,changed_breaker,CB-808C,True,True,True,CB-515B,True,True,AGREE,CB-808C,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00019,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 6, 'changed': 1}"
 hmi_shift_diff-s42-00026,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-00033,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread LM-416
 hmi_shift_diff-s42-00040,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00047,hmi_shift_diff,load_change_over_abs,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00054,hmi_shift_diff,switched_on_load,1753,True,True,True,1754,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-00061,hmi_shift_diff,changed_breaker,CB-490,True,True,True,CB-642B,True,True,ABSTAIN,,tag-unread AU-252
-hmi_shift_diff-s42-00068,hmi_shift_diff,changed_breaker,CB-472,True,True,True,CB-682,True,True,ABSTAIN,,tag-unread LL-621
+hmi_shift_diff-s42-00061,hmi_shift_diff,changed_breaker,CB-490,True,True,True,CB-642B,True,True,AGREE,CB-490,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00068,hmi_shift_diff,changed_breaker,CB-472,True,True,True,CB-682,True,True,AGREE,CB-472,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00075,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-00082,hmi_shift_diff,changed_breaker,CB-848B,True,True,True,CB-486B,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-00089,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-twice CB-184
@@ -1026,40 +1026,40 @@ hmi_shift_diff-s42-00166,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,T
 hmi_shift_diff-s42-00173,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00180,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00187,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,panel-split
-hmi_shift_diff-s42-00194,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LJ-212
+hmi_shift_diff-s42-00194,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LM-496
 hmi_shift_diff-s42-00201,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-00208,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00215,hmi_shift_diff,largest_load_change,CB-430C,True,True,True,CB-197,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00222,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-00229,hmi_shift_diff,opened_breaker,CB-530B,True,True,True,CB-714C,True,True,ABSTAIN,,tag-unread AU-450
-hmi_shift_diff-s42-00236,hmi_shift_diff,opened_breaker,CB-472B,True,True,True,CB-436,True,True,ABSTAIN,,tag-unread LL-604
+hmi_shift_diff-s42-00229,hmi_shift_diff,opened_breaker,CB-530B,True,True,True,CB-714C,True,True,AGREE,CB-530B,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00236,hmi_shift_diff,opened_breaker,CB-472B,True,True,True,CB-436,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-00243,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-00250,hmi_shift_diff,opened_breaker,CB-620A,True,True,True,CB-985,True,True,ABSTAIN,,tag-unread AU-202
-hmi_shift_diff-s42-00257,hmi_shift_diff,opened_breaker,CB-107C,True,True,True,CB-312B,True,True,ABSTAIN,,tag-unread LL-161A
+hmi_shift_diff-s42-00250,hmi_shift_diff,opened_breaker,CB-620A,True,True,True,CB-985,True,True,AGREE,CB-620A,"{'breakers': 8, 'changed': 1}"
+hmi_shift_diff-s42-00257,hmi_shift_diff,opened_breaker,CB-107C,True,True,True,CB-312B,True,True,ABSTAIN,,tag-unread LM-419A
 hmi_shift_diff-s42-00264,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00271,hmi_shift_diff,changed_state_both,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00278,hmi_shift_diff,largest_load_rise,CB-876B,True,True,True,CB-807,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00285,hmi_shift_diff,opened_breaker,CB-220C,True,True,True,CB-980C,True,True,AGREE,CB-220C,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00292,hmi_shift_diff,changed_breaker,CB-174,True,True,True,CB-778B,True,True,AGREE,CB-174,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00299,hmi_shift_diff,changed_breaker,CB-922,True,True,True,CB-746C,True,True,AGREE,CB-922,"{'breakers': 6, 'changed': 1}"
-hmi_shift_diff-s42-00306,hmi_shift_diff,opened_breaker,CB-134,True,True,True,CB-433,True,True,ABSTAIN,,tag-unread NN-444
-hmi_shift_diff-s42-00313,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread AU-932
+hmi_shift_diff-s42-00306,hmi_shift_diff,opened_breaker,CB-134,True,True,True,CB-433,True,True,ABSTAIN,,tag-unread LM-646A
+hmi_shift_diff-s42-00313,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,AGREE,3,"{'breakers': 10, 'changed': 3}"
 hmi_shift_diff-s42-00320,hmi_shift_diff,load_rose_over,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00327,hmi_shift_diff,largest_load_change,CB-194A,True,True,True,CB-610B,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00334,hmi_shift_diff,net_load_total,-257,True,True,True,-256,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00341,hmi_shift_diff,changed_breaker,CB-533B,True,True,True,CB-778,True,True,AGREE,CB-533B,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00348,hmi_shift_diff,opened_breaker,CB-750,True,True,True,CB-965,True,True,ABSTAIN,,tag-unread AU-592
+hmi_shift_diff-s42-00348,hmi_shift_diff,opened_breaker,CB-750,True,True,True,CB-965,True,True,AGREE,CB-750,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00355,hmi_shift_diff,opened_breaker,CB-779C,True,True,True,CB-803,True,True,ABSTAIN,,no-breakers
-hmi_shift_diff-s42-00362,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread NN-444
+hmi_shift_diff-s42-00362,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread LM-961
 hmi_shift_diff-s42-00369,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-00376,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00383,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00390,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00397,hmi_shift_diff,opened_breaker,CB-285C,True,True,True,CB-842,True,True,AGREE,CB-285C,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00404,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread LL-621B
+hmi_shift_diff-s42-00404,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00411,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-00418,hmi_shift_diff,opened_breaker,CB-998,True,True,True,CB-721,True,True,ABSTAIN,,tag-unread AU-012
-hmi_shift_diff-s42-00425,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread VN-499
+hmi_shift_diff-s42-00418,hmi_shift_diff,opened_breaker,CB-998,True,True,True,CB-721,True,True,AGREE,CB-998,"{'breakers': 8, 'changed': 1}"
+hmi_shift_diff-s42-00425,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LM-666
 hmi_shift_diff-s42-00432,hmi_shift_diff,not_changed_state,CB-273,True,True,True,CB-456,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00439,hmi_shift_diff,added_feeder,CB-944B,True,True,True,CB-351A,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00446,hmi_shift_diff,largest_load_change,CB-493A,True,True,True,CB-869A,True,True,ABSTAIN,,deep-screen
@@ -1080,10 +1080,10 @@ hmi_shift_diff-s42-00544,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,
 hmi_shift_diff-s42-00551,hmi_shift_diff,largest_load_rise,CB-389A,True,True,True,CB-389,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00558,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00565,hmi_shift_diff,opened_breaker,CB-982,True,True,True,CB-167,True,True,AGREE,CB-982,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00572,hmi_shift_diff,changed_breaker,CB-411B,True,True,True,CB-556,True,True,ABSTAIN,,tag-unread AU-923
-hmi_shift_diff-s42-00579,hmi_shift_diff,opened_breaker,CB-124,True,True,True,CB-202,True,True,ABSTAIN,,tag-unread LL-842A
+hmi_shift_diff-s42-00572,hmi_shift_diff,changed_breaker,CB-411B,True,True,True,CB-556,True,True,AGREE,CB-411B,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00579,hmi_shift_diff,opened_breaker,CB-124,True,True,True,CB-202,True,True,AGREE,CB-124,"{'breakers': 6, 'changed': 2}"
 hmi_shift_diff-s42-00586,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread LM-944A
-hmi_shift_diff-s42-00593,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread LL-612A
+hmi_shift_diff-s42-00593,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-00600,hmi_shift_diff,largest_load_change,CB-831,True,True,True,CB-658B,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00607,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00614,hmi_shift_diff,largest_load_change,CB-918,True,True,True,CB-933C,True,True,ABSTAIN,,deep-screen
@@ -1096,25 +1096,25 @@ hmi_shift_diff-s42-00656,hmi_shift_diff,largest_load_change,CB-920,True,True,Tru
 hmi_shift_diff-s42-00663,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00670,hmi_shift_diff,net_load_total,-1710,True,True,True,-1709,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00677,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00684,hmi_shift_diff,opened_breaker,CB-193,True,True,True,CB-755,True,True,ABSTAIN,,tag-unread AU-222
-hmi_shift_diff-s42-00691,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread AU-340
-hmi_shift_diff-s42-00698,hmi_shift_diff,changed_breaker,CB-437B,True,True,True,CB-575C,True,True,ABSTAIN,,tag-unread AU-220
+hmi_shift_diff-s42-00684,hmi_shift_diff,opened_breaker,CB-193,True,True,True,CB-755,True,True,AGREE,CB-193,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00691,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 6, 'changed': 2}"
+hmi_shift_diff-s42-00698,hmi_shift_diff,changed_breaker,CB-437B,True,True,True,CB-575C,True,True,AGREE,CB-437B,"{'breakers': 8, 'changed': 1}"
 hmi_shift_diff-s42-00705,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-00712,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00719,hmi_shift_diff,removed_feeder,CB-722,True,True,True,CB-722B,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00726,hmi_shift_diff,largest_load_rise,CB-716B,True,True,True,CB-617,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-00733,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread AU-454
-hmi_shift_diff-s42-00740,hmi_shift_diff,opened_breaker,CB-426,True,True,True,CB-389,True,True,ABSTAIN,,tag-unread AU-423
-hmi_shift_diff-s42-00747,hmi_shift_diff,opened_breaker,CB-499,True,True,True,CB-301,True,True,ABSTAIN,,tag-unread VJ-743
+hmi_shift_diff-s42-00733,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-00740,hmi_shift_diff,opened_breaker,CB-426,True,True,True,CB-389,True,True,AGREE,CB-426,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-00747,hmi_shift_diff,opened_breaker,CB-499,True,True,True,CB-301,True,True,AGREE,CB-499,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00754,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-00761,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-00768,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00775,hmi_shift_diff,switched_on_load,702,True,True,True,703,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00782,hmi_shift_diff,net_load_total,144,True,True,True,145,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00789,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-00796,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread VH-073
+hmi_shift_diff-s42-00796,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00803,hmi_shift_diff,opened_breaker,CB-229,True,True,True,CB-105,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-00810,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread LL-146A
+hmi_shift_diff-s42-00810,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 8, 'changed': 2}"
 hmi_shift_diff-s42-00817,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 10, 'changed': 2}"
 hmi_shift_diff-s42-00824,hmi_shift_diff,load_fell_count,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00831,hmi_shift_diff,largest_load_change,CB-676B,True,True,True,CB-685C,True,True,ABSTAIN,,deep-screen
@@ -1127,39 +1127,39 @@ hmi_shift_diff-s42-00873,hmi_shift_diff,opened_breaker,CB-559A,True,True,True,CB
 hmi_shift_diff-s42-00880,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00887,hmi_shift_diff,largest_load_change,CB-107A,True,True,True,CB-306,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00894,hmi_shift_diff,load_change_over_abs,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-00901,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-unread AU-522
+hmi_shift_diff-s42-00901,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,AGREE,1,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00908,hmi_shift_diff,changed_breaker,CB-711,True,True,True,CB-621C,True,True,AGREE,CB-711,"{'breakers': 5, 'changed': 1}"
-hmi_shift_diff-s42-00915,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread VJ-370
-hmi_shift_diff-s42-00922,hmi_shift_diff,opened_breaker,CB-200C,True,True,True,CB-430C,True,True,ABSTAIN,,tag-unread LL-111A
+hmi_shift_diff-s42-00915,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 6, 'changed': 2}"
+hmi_shift_diff-s42-00922,hmi_shift_diff,opened_breaker,CB-200C,True,True,True,CB-430C,True,True,ABSTAIN,,tag-unread LM-966
 hmi_shift_diff-s42-00929,hmi_shift_diff,count_changed,3,True,True,True,4,True,True,ABSTAIN,,tag-unread LM-409A
 hmi_shift_diff-s42-00936,hmi_shift_diff,largest_load_change,CB-694,True,True,True,CB-724,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00943,hmi_shift_diff,largest_load_change,CB-861A,True,True,True,CB-341,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00950,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00957,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00964,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
-hmi_shift_diff-s42-00971,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread VJ-743
-hmi_shift_diff-s42-00978,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread IJ-503
-hmi_shift_diff-s42-00985,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,ABSTAIN,,tag-unread AU-223
+hmi_shift_diff-s42-00971,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 6, 'changed': 2}"
+hmi_shift_diff-s42-00978,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
+hmi_shift_diff-s42-00985,hmi_shift_diff,count_changed,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 10, 'changed': 2}"
 hmi_shift_diff-s42-00992,hmi_shift_diff,largest_load_change,CB-462,True,True,True,CB-139C,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-00999,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01006,hmi_shift_diff,load_rose_over,3,True,True,True,4,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-01013,hmi_shift_diff,opened_breaker,CB-504,True,True,True,CB-536,True,True,ABSTAIN,,tag-unread LL-410
-hmi_shift_diff-s42-01020,hmi_shift_diff,changed_breaker,CB-242,True,True,True,CB-974,True,True,ABSTAIN,,tag-unread LL-011
+hmi_shift_diff-s42-01013,hmi_shift_diff,opened_breaker,CB-504,True,True,True,CB-536,True,True,AGREE,CB-504,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-01020,hmi_shift_diff,changed_breaker,CB-242,True,True,True,CB-974,True,True,AGREE,CB-242,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-01027,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-01034,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-01041,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-unread LM-499A
 hmi_shift_diff-s42-01048,hmi_shift_diff,not_changed_state,CB-900,True,True,True,CB-921,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01055,hmi_shift_diff,largest_load_change,CB-410B,True,True,True,CB-282,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01062,hmi_shift_diff,load_rose_over,1,True,True,True,2,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-01069,hmi_shift_diff,opened_breaker,CB-390C,True,True,True,CB-437,True,True,ABSTAIN,,tag-unread LL-861
+hmi_shift_diff-s42-01069,hmi_shift_diff,opened_breaker,CB-390C,True,True,True,CB-437,True,True,AGREE,CB-390C,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-01076,hmi_shift_diff,opened_breaker,CB-859,True,True,True,CB-917,True,True,AGREE,CB-859,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-01083,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 6, 'changed': 2}"
-hmi_shift_diff-s42-01090,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread TW-777
-hmi_shift_diff-s42-01097,hmi_shift_diff,opened_breaker,CB-808,True,True,True,CB-705C,True,True,ABSTAIN,,tag-unread LL-421B
+hmi_shift_diff-s42-01090,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 8, 'changed': 1}"
+hmi_shift_diff-s42-01097,hmi_shift_diff,opened_breaker,CB-808,True,True,True,CB-705C,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-01104,hmi_shift_diff,largest_load_change,CB-483C,True,True,True,CB-662,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01111,hmi_shift_diff,switched_on_load,646,True,True,True,647,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01118,hmi_shift_diff,load_change_over_abs,4,True,True,True,5,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-01125,hmi_shift_diff,opened_breaker,CB-955A,True,True,True,CB-285,True,True,ABSTAIN,,tag-unread LL-604A
+hmi_shift_diff-s42-01125,hmi_shift_diff,opened_breaker,CB-955A,True,True,True,CB-285,True,True,AGREE,CB-955A,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-01132,hmi_shift_diff,count_changed,1,True,True,True,2,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-01139,hmi_shift_diff,opened_breaker,CB-150,True,True,True,CB-179,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-01146,hmi_shift_diff,opened_breaker,CB-477,True,True,True,CB-576A,True,True,ABSTAIN,,tag-sets-differ
@@ -1167,24 +1167,24 @@ hmi_shift_diff-s42-01153,hmi_shift_diff,count_changed,3,True,True,True,4,True,Tr
 hmi_shift_diff-s42-01160,hmi_shift_diff,largest_load_change,CB-283C,True,True,True,CB-368A,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01167,hmi_shift_diff,largest_load_change,CB-343,True,True,True,CB-196,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01174,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-01181,hmi_shift_diff,opened_breaker,CB-391,True,True,True,CB-948,True,True,ABSTAIN,,tag-unread LL-641A
-hmi_shift_diff-s42-01188,hmi_shift_diff,opened_breaker,CB-733,True,True,True,CB-979B,True,True,ABSTAIN,,tag-unread AU-222
-hmi_shift_diff-s42-01195,hmi_shift_diff,opened_breaker,CB-119B,True,True,True,CB-512C,True,True,ABSTAIN,,tag-unread VH-774
+hmi_shift_diff-s42-01181,hmi_shift_diff,opened_breaker,CB-391,True,True,True,CB-948,True,True,AGREE,CB-391,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-01188,hmi_shift_diff,opened_breaker,CB-733,True,True,True,CB-979B,True,True,AGREE,CB-733,"{'breakers': 5, 'changed': 1}"
+hmi_shift_diff-s42-01195,hmi_shift_diff,opened_breaker,CB-119B,True,True,True,CB-512C,True,True,AGREE,CB-119B,"{'breakers': 6, 'changed': 2}"
 hmi_shift_diff-s42-01202,hmi_shift_diff,changed_breaker,CB-390,True,True,True,CB-856,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-01209,hmi_shift_diff,opened_breaker,CB-465,True,True,True,CB-993A,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-01216,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01223,hmi_shift_diff,added_feeder,CB-470A,True,True,True,CB-470C,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01230,hmi_shift_diff,largest_load_rise,CB-504,True,True,True,CB-741,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-01237,hmi_shift_diff,opened_breaker,CB-791A,True,True,True,CB-516,True,True,ABSTAIN,,tag-unread LL-691
+hmi_shift_diff-s42-01237,hmi_shift_diff,opened_breaker,CB-791A,True,True,True,CB-516,True,True,AGREE,CB-791A,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-01244,hmi_shift_diff,changed_breaker,CB-211C,True,True,True,CB-771,True,True,AGREE,CB-211C,"{'breakers': 5, 'changed': 1}"
-hmi_shift_diff-s42-01251,hmi_shift_diff,opened_breaker,CB-529,True,True,True,CB-482C,True,True,ABSTAIN,,tag-unread AU-240
+hmi_shift_diff-s42-01251,hmi_shift_diff,opened_breaker,CB-529,True,True,True,CB-482C,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-01258,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread LM-616
 hmi_shift_diff-s42-01265,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,"{'breakers': 10, 'changed': 3}"
 hmi_shift_diff-s42-01272,hmi_shift_diff,load_fell_count,0,True,True,True,1,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01279,hmi_shift_diff,load_fell_count,2,True,True,True,3,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01286,hmi_shift_diff,net_load_total,-1266,True,True,True,-1265,True,True,ABSTAIN,,deep-screen
-hmi_shift_diff-s42-01293,hmi_shift_diff,changed_breaker,CB-700B,True,True,True,CB-878B,True,True,ABSTAIN,,tag-unread LL-186
-hmi_shift_diff-s42-01300,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-unread TW-773
+hmi_shift_diff-s42-01293,hmi_shift_diff,changed_breaker,CB-700B,True,True,True,CB-878B,True,True,AGREE,CB-700B,"{'breakers': 4, 'changed': 1}"
+hmi_shift_diff-s42-01300,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-01307,hmi_shift_diff,opened_breaker,CB-757,True,True,True,CB-904A,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-01314,hmi_shift_diff,opened_breaker,CB-256,True,True,True,CB-271,True,True,ABSTAIN,,tag-unread LM-641
 hmi_shift_diff-s42-01321,hmi_shift_diff,opened_breaker,CB-648C,True,True,True,CB-411,True,True,ABSTAIN,,panel-split
@@ -1192,210 +1192,210 @@ hmi_shift_diff-s42-01328,hmi_shift_diff,load_fell_count,3,True,True,True,4,True,
 hmi_shift_diff-s42-01335,hmi_shift_diff,added_feeder,CB-247,True,True,True,CB-432,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01342,hmi_shift_diff,changed_state_both,5,True,True,True,6,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01349,hmi_shift_diff,opened_breaker,CB-223,True,True,True,CB-548,True,True,AGREE,CB-223,"{'breakers': 4, 'changed': 1}"
-hmi_shift_diff-s42-01356,hmi_shift_diff,changed_breaker,CB-475,True,True,True,CB-418,True,True,ABSTAIN,,tag-unread AU-222
+hmi_shift_diff-s42-01356,hmi_shift_diff,changed_breaker,CB-475,True,True,True,CB-418,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-01363,hmi_shift_diff,opened_breaker,CB-191,True,True,True,CB-755C,True,True,ABSTAIN,,panel-split
 hmi_shift_diff-s42-01370,hmi_shift_diff,state_in_b,OPEN,True,True,True,CLOSED,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-01377,hmi_shift_diff,state_in_b,CLOSED,True,True,True,OPEN,True,True,ABSTAIN,,tag-sets-differ
 hmi_shift_diff-s42-01384,hmi_shift_diff,not_changed_state,CB-248,True,True,True,CB-109C,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01391,hmi_shift_diff,added_feeder,CB-708A,True,True,True,CB-553,True,True,ABSTAIN,,deep-screen
 hmi_shift_diff-s42-01398,hmi_shift_diff,largest_load_change,CB-504,True,True,True,CB-417B,True,True,ABSTAIN,,deep-screen
-hmi_trend-s42-00001,hmi_trend,highest_at,LT-992,True,True,True,LT-289A,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00008,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00015,hmi_trend,highest_at,LT-123,True,True,True,LT-839,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00022,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00029,hmi_trend,highest_at,TI-592,True,True,True,TI-402C,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00036,hmi_trend,rank_at,PT-116,True,True,True,PT-122B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00043,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00050,hmi_trend,count_above_at_peak,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00057,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00064,hmi_trend,value_at,62,True,True,True,68,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00071,hmi_trend,value_at,64,True,True,True,70,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00078,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00085,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00092,hmi_trend,rank_at,FT-993,True,True,True,FT-396,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00099,hmi_trend,count_above_at,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00106,hmi_trend,count_above_at_peak,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00113,hmi_trend,highest_at,TI-962B,True,True,True,TI-896B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00120,hmi_trend,value_at,80,True,True,True,93,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00127,hmi_trend,value_at,142,True,True,True,150,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00134,hmi_trend,highest_at,TT-220,True,True,True,TT-779C,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00141,hmi_trend,highest_at,PT-423B,True,True,True,PT-448A,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00148,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00155,hmi_trend,rank_at,PT-909,True,True,True,PT-348C,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00162,hmi_trend,rank_at,FT-629,True,True,True,FT-356,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00169,hmi_trend,value_at,14,True,True,True,27,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00176,hmi_trend,peak_time,11:21,True,True,True,12:21,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00183,hmi_trend,value_at,51,True,True,True,62,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00190,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00197,hmi_trend,peak_time,17:15,True,True,True,18:15,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00204,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00211,hmi_trend,minutes_above,15,True,True,True,20,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00218,hmi_trend,most_minutes_above,PT-417A,True,True,True,PT-464,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00225,hmi_trend,peak_time,16:34,True,True,True,17:34,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00232,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00239,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00246,hmi_trend,value_at,18,True,True,True,26,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00253,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00260,hmi_trend,first_to_cross,PI-828B,True,True,True,PI-981,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00267,hmi_trend,rank_at,PI-111,True,True,True,PI-644,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00274,hmi_trend,rank_at,PI-453,True,True,True,PI-936B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00281,hmi_trend,highest_at,PI-510,True,True,True,PI-730,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00288,hmi_trend,value_at,119,True,True,True,127,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00295,hmi_trend,highest_at,FT-679C,True,True,True,FT-289,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00302,hmi_trend,value_at,112,True,True,True,123,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00309,hmi_trend,value_at,238,True,True,True,251,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00316,hmi_trend,first_to_cross,TT-479,True,True,True,TT-232B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00323,hmi_trend,rank_at,PT-581B,True,True,True,PT-513,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00330,hmi_trend,second_to_cross,TI-875,True,True,True,TI-594C,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00337,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00344,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00351,hmi_trend,value_at,142,True,True,True,150,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00358,hmi_trend,peak_time,19:57,True,True,True,20:57,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00365,hmi_trend,value_at,16,True,True,True,22,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00372,hmi_trend,first_to_cross,PI-199,True,True,True,PI-912,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00379,hmi_trend,minutes_above,1,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00386,hmi_trend,rank_at,TI-950A,True,True,True,TI-293B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00393,hmi_trend,value_at,13,True,True,True,26,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00400,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00407,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00414,hmi_trend,value_at,55,True,True,True,68,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00421,hmi_trend,highest_at,LT-490,True,True,True,LT-844B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00428,hmi_trend,first_to_cross,LT-519A,True,True,True,LT-569,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00435,hmi_trend,count_above_at,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00442,hmi_trend,most_minutes_above,FT-598,True,True,True,FT-966,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00449,hmi_trend,peak_time,13:41,True,True,True,14:41,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00456,hmi_trend,value_at,169,True,True,True,182,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00463,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00470,hmi_trend,value_at,211,True,True,True,224,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00477,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00484,hmi_trend,value_at_peak,87,True,True,True,98,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00491,hmi_trend,count_above_at,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00498,hmi_trend,second_to_cross,FT-616,True,True,True,FT-461B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00505,hmi_trend,value_at,116,True,True,True,124,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00512,hmi_trend,value_at,100,True,True,True,113,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00519,hmi_trend,highest_at,PI-606,True,True,True,PI-633,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00526,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00533,hmi_trend,value_at,15,True,True,True,23,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00540,hmi_trend,count_above_at,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00547,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00554,hmi_trend,rank_at,TT-218B,True,True,True,TT-894C,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00561,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00568,hmi_trend,value_at,147,True,True,True,160,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00575,hmi_trend,value_at,150,True,True,True,161,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00582,hmi_trend,hi_excursions,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00589,hmi_trend,peak_time,01:58,True,True,True,02:58,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00596,hmi_trend,count_above_at,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00603,hmi_trend,minutes_above,42,True,True,True,47,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00610,hmi_trend,rank_at,FT-686,True,True,True,FT-874B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00617,hmi_trend,value_at,64,True,True,True,77,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00624,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00631,hmi_trend,highest_at,PT-508A,True,True,True,PT-208,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00638,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00645,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00652,hmi_trend,rank_at,TI-829C,True,True,True,TI-906,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00659,hmi_trend,minutes_above,3,True,True,True,6,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00666,hmi_trend,count_above_at_peak,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00673,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00680,hmi_trend,value_at,63,True,True,True,76,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00687,hmi_trend,value_at,43,True,True,True,51,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00694,hmi_trend,value_at,76,True,True,True,84,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00701,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00708,hmi_trend,count_above_at,4,True,True,True,5,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00715,hmi_trend,rank_at,FT-304C,True,True,True,FT-551,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00722,hmi_trend,rank_at,PI-557C,True,True,True,PI-114,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00729,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00736,hmi_trend,value_at,13,True,True,True,24,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00743,hmi_trend,value_at,49,True,True,True,55,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00750,hmi_trend,value_at,168,True,True,True,179,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00757,hmi_trend,value_at,163,True,True,True,174,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00764,hmi_trend,rank_at,LT-572A,True,True,True,LT-803,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00771,hmi_trend,first_to_cross,TI-886B,True,True,True,TI-654,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00778,hmi_trend,second_to_cross,PT-750B,True,True,True,PT-321,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00785,hmi_trend,peak_time,09:47,True,True,True,10:47,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00792,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00799,hmi_trend,value_at,50,True,True,True,56,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00806,hmi_trend,highest_at,TT-201,True,True,True,TT-843C,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00813,hmi_trend,highest_at,TT-250,True,True,True,TT-400B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00820,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00827,hmi_trend,minutes_above,22,True,True,True,25,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00834,hmi_trend,rank_at,PI-794A,True,True,True,PI-288,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00841,hmi_trend,highest_at,FT-145B,True,True,True,FT-300A,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00848,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00855,hmi_trend,highest_at,FT-288,True,True,True,FT-988,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00862,hmi_trend,highest_at,TT-320B,True,True,True,TT-297,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00869,hmi_trend,value_at,137,True,True,True,145,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00876,hmi_trend,count_above_at,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00883,hmi_trend,rank_at,LT-605B,True,True,True,LT-754,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00890,hmi_trend,rank_at,LT-791,True,True,True,LT-804,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00897,hmi_trend,highest_at,LT-638C,True,True,True,LT-148,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00904,hmi_trend,highest_at,FT-274,True,True,True,FT-222,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00911,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00918,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00925,hmi_trend,peak_time,17:13,True,True,True,18:13,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00932,hmi_trend,first_to_cross,TI-156,True,True,True,TI-407,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00939,hmi_trend,minutes_above,25,True,True,True,30,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00946,hmi_trend,count_above_at_peak,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00953,hmi_trend,peak_time,20:39,True,True,True,21:39,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00960,hmi_trend,peak_time,14:52,True,True,True,15:52,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00967,hmi_trend,value_at,42,True,True,True,55,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00974,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00981,hmi_trend,value_at,72,True,True,True,80,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00988,hmi_trend,first_to_cross,FT-804,True,True,True,FT-739A,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-00995,hmi_trend,rank_at,LT-261B,True,True,True,LT-692A,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01002,hmi_trend,rank_at,TT-703C,True,True,True,TT-901,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01009,hmi_trend,hi_excursions,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01016,hmi_trend,peak_time,03:22,True,True,True,04:22,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01023,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01030,hmi_trend,value_at,77,True,True,True,88,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01037,hmi_trend,value_at,51,True,True,True,59,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01044,hmi_trend,rank_at,TI-756,True,True,True,TI-797B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01051,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01058,hmi_trend,count_above_at_peak,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01065,hmi_trend,highest_at,TT-170,True,True,True,TT-598,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01072,hmi_trend,value_at,142,True,True,True,153,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01079,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01086,hmi_trend,value_at,12,True,True,True,25,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01093,hmi_trend,value_at,77,True,True,True,83,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01100,hmi_trend,rank_at,PI-408,True,True,True,PI-937A,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01107,hmi_trend,minutes_above,11,True,True,True,16,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01114,hmi_trend,most_minutes_above,LT-684,True,True,True,LT-652A,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01121,hmi_trend,value_at,24,True,True,True,32,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01128,hmi_trend,highest_at,FT-134,True,True,True,FT-327,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01135,hmi_trend,highest_at,TI-130,True,True,True,TI-127,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01142,hmi_trend,peak_time,13:10,True,True,True,14:10,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01149,hmi_trend,highest_at,FT-730A,True,True,True,FT-357B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01156,hmi_trend,value_at_peak,89,True,True,True,95,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01163,hmi_trend,rank_at,PT-486,True,True,True,PT-263C,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01170,hmi_trend,count_above_at_peak,2,True,True,True,3,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01177,hmi_trend,hi_excursions,3,True,True,True,4,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01184,hmi_trend,value_at,35,True,True,True,46,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01191,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01198,hmi_trend,value_at,134,True,True,True,142,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01205,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01212,hmi_trend,rank_at,TT-709,True,True,True,TT-943,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01219,hmi_trend,rank_at,PI-237,True,True,True,PI-972B,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01226,hmi_trend,rank_at,TI-837,True,True,True,TI-796,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01233,hmi_trend,highest_at,FT-738,True,True,True,FT-911,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01240,hmi_trend,highest_at,TI-863C,True,True,True,TI-938,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01247,hmi_trend,value_at,59,True,True,True,70,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01254,hmi_trend,value_at,5,True,True,True,11,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01261,hmi_trend,value_at,71,True,True,True,77,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01268,hmi_trend,first_to_cross,PT-114,True,True,True,PT-417A,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01275,hmi_trend,count_above_at,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01282,hmi_trend,rank_at,FT-269B,True,True,True,FT-454,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01289,hmi_trend,highest_at,PT-181,True,True,True,PT-764,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01296,hmi_trend,value_at,190,True,True,True,201,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01303,hmi_trend,value_at,22,True,True,True,35,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01310,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01317,hmi_trend,highest_at,LT-846C,True,True,True,LT-978,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01324,hmi_trend,count_above_at,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01331,hmi_trend,rank_at,FT-733,True,True,True,FT-293,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01338,hmi_trend,most_minutes_above,TI-898,True,True,True,TI-819C,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01345,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01352,hmi_trend,value_at,109,True,True,True,117,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01359,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01366,hmi_trend,value_at,204,True,True,True,217,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01373,hmi_trend,highest_at,TT-129B,True,True,True,TT-168,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01380,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01387,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,no checker for family
-hmi_trend-s42-01394,hmi_trend,count_above_at_peak,0,True,True,True,1,True,True,ABSTAIN,,no checker for family
+hmi_trend-s42-00001,hmi_trend,highest_at,LT-992,True,True,True,LT-289A,True,True,AGREE,LT-992,"{'ymax': 200, 't0': '19:05', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00008,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 100, 't0': '14:25', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00015,hmi_trend,highest_at,LT-123,True,True,True,LT-839,True,True,AGREE,LT-123,"{'ymax': 200, 't0': '07:10', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00022,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 250, 't0': '11:35', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00029,hmi_trend,highest_at,TI-592,True,True,True,TI-402C,True,True,ABSTAIN,,legend-count 2!=4
+hmi_trend-s42-00036,hmi_trend,rank_at,PT-116,True,True,True,PT-122B,True,True,AGREE,PT-116,"{'ymax': 200, 't0': '03:45', 'step': 5, 'pens': 5}"
+hmi_trend-s42-00043,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,legend-tag white
+hmi_trend-s42-00050,hmi_trend,count_above_at_peak,2,True,True,True,3,True,True,ABSTAIN,,legend-count 5!=6
+hmi_trend-s42-00057,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 150, 't0': '12:00', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00064,hmi_trend,value_at,62,True,True,True,68,True,True,AGREE,62,"{'ymax': 100, 't0': '15:25', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00071,hmi_trend,value_at,64,True,True,True,70,True,True,AGREE,64,"{'ymax': 100, 't0': '06:10', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00078,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,hidden PT-139@17
+hmi_trend-s42-00085,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 200, 't0': '08:50', 'step': 10, 'pens': 4}"
+hmi_trend-s42-00092,hmi_trend,rank_at,FT-993,True,True,True,FT-396,True,True,ABSTAIN,,legend
+hmi_trend-s42-00099,hmi_trend,count_above_at,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 150, 't0': '17:25', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00106,hmi_trend,count_above_at_peak,1,True,True,True,2,True,True,ABSTAIN,,hidden TT-200@3
+hmi_trend-s42-00113,hmi_trend,highest_at,TI-962B,True,True,True,TI-896B,True,True,AGREE,TI-962B,"{'ymax': 150, 't0': '22:10', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00120,hmi_trend,value_at,80,True,True,True,93,True,True,AGREE,80,"{'ymax': 250, 't0': '08:35', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00127,hmi_trend,value_at,142,True,True,True,150,True,True,AGREE,142,"{'ymax': 150, 't0': '18:30', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00134,hmi_trend,highest_at,TT-220,True,True,True,TT-779C,True,True,ABSTAIN,,hidden TT-243@25
+hmi_trend-s42-00141,hmi_trend,highest_at,PT-423B,True,True,True,PT-448A,True,True,ABSTAIN,,legend
+hmi_trend-s42-00148,hmi_trend,count_above_at,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 200, 't0': '08:30', 'step': 10, 'pens': 5}"
+hmi_trend-s42-00155,hmi_trend,rank_at,PT-909,True,True,True,PT-348C,True,True,ABSTAIN,,hidden PT-348@18
+hmi_trend-s42-00162,hmi_trend,rank_at,FT-629,True,True,True,FT-356,True,True,AGREE,FT-629,"{'ymax': 250, 't0': '07:20', 'step': 10, 'pens': 6}"
+hmi_trend-s42-00169,hmi_trend,value_at,14,True,True,True,27,True,True,AGREE,14,"{'ymax': 250, 't0': '04:05', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00176,hmi_trend,peak_time,11:21,True,True,True,12:21,True,True,AGREE,11:21,"{'ymax': 250, 't0': '11:15', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00183,hmi_trend,value_at,51,True,True,True,62,True,True,AGREE,51,"{'ymax': 200, 't0': '18:55', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00190,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,legend
+hmi_trend-s42-00197,hmi_trend,peak_time,17:15,True,True,True,18:15,True,True,AGREE,17:15,"{'ymax': 150, 't0': '17:10', 'step': 10, 'pens': 4}"
+hmi_trend-s42-00204,hmi_trend,count_above_at,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 250, 't0': '12:50', 'step': 5, 'pens': 5}"
+hmi_trend-s42-00211,hmi_trend,minutes_above,15,True,True,True,20,True,True,ABSTAIN,,legend-count 5!=6
+hmi_trend-s42-00218,hmi_trend,most_minutes_above,PT-417A,True,True,True,PT-464,True,True,ABSTAIN,,hidden PT-321@3
+hmi_trend-s42-00225,hmi_trend,peak_time,16:34,True,True,True,17:34,True,True,AGREE,16:34,"{'ymax': 250, 't0': '16:15', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00232,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 200, 't0': '16:10', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00239,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 150, 't0': '13:00', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00246,hmi_trend,value_at,18,True,True,True,26,True,True,AGREE,18,"{'ymax': 150, 't0': '14:30', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00253,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,hidden PI-801@29
+hmi_trend-s42-00260,hmi_trend,first_to_cross,PI-828B,True,True,True,PI-981,True,True,AGREE,PI-828B,"{'ymax': 250, 't0': '03:15', 'step': 5, 'pens': 5}"
+hmi_trend-s42-00267,hmi_trend,rank_at,PI-111,True,True,True,PI-644,True,True,ABSTAIN,,legend-count 5!=6
+hmi_trend-s42-00274,hmi_trend,rank_at,PI-453,True,True,True,PI-936B,True,True,AGREE,PI-453,"{'ymax': 100, 't0': '06:50', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00281,hmi_trend,highest_at,PI-510,True,True,True,PI-730,True,True,AGREE,PI-510,"{'ymax': 100, 't0': '22:10', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00288,hmi_trend,value_at,119,True,True,True,127,True,True,AGREE,119,"{'ymax': 150, 't0': '16:35', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00295,hmi_trend,highest_at,FT-679C,True,True,True,FT-289,True,True,AGREE,FT-679C,"{'ymax': 100, 't0': '20:25', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00302,hmi_trend,value_at,112,True,True,True,123,True,True,ABSTAIN,,legend
+hmi_trend-s42-00309,hmi_trend,value_at,238,True,True,True,251,True,True,AGREE,238,"{'ymax': 250, 't0': '12:10', 'step': 10, 'pens': 4}"
+hmi_trend-s42-00316,hmi_trend,first_to_cross,TT-479,True,True,True,TT-232B,True,True,AGREE,TT-479,"{'ymax': 200, 't0': '00:15', 'step': 5, 'pens': 5}"
+hmi_trend-s42-00323,hmi_trend,rank_at,PT-581B,True,True,True,PT-513,True,True,AGREE,PT-581B,"{'ymax': 100, 't0': '15:15', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00330,hmi_trend,second_to_cross,TI-875,True,True,True,TI-594C,True,True,ABSTAIN,,hidden TI-594C@29
+hmi_trend-s42-00337,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 150, 't0': '14:25', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00344,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 100, 't0': '14:30', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00351,hmi_trend,value_at,142,True,True,True,150,True,True,AGREE,142,"{'ymax': 150, 't0': '21:10', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00358,hmi_trend,peak_time,19:57,True,True,True,20:57,True,True,ABSTAIN,,hidden PI-474@25
+hmi_trend-s42-00365,hmi_trend,value_at,16,True,True,True,22,True,True,AGREE,16,"{'ymax': 100, 't0': '05:20', 'step': 10, 'pens': 4}"
+hmi_trend-s42-00372,hmi_trend,first_to_cross,PI-199,True,True,True,PI-912,True,True,ABSTAIN,,hidden PI-199@37
+hmi_trend-s42-00379,hmi_trend,minutes_above,1,True,True,True,4,True,True,ABSTAIN,,legend-count 5!=6
+hmi_trend-s42-00386,hmi_trend,rank_at,TI-950A,True,True,True,TI-293B,True,True,ABSTAIN,,legend-count 4!=6
+hmi_trend-s42-00393,hmi_trend,value_at,13,True,True,True,26,True,True,AGREE,13,"{'ymax': 250, 't0': '07:05', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00400,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,hidden TI-905@19
+hmi_trend-s42-00407,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 200, 't0': '08:10', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00414,hmi_trend,value_at,55,True,True,True,68,True,True,AGREE,55,"{'ymax': 250, 't0': '10:25', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00421,hmi_trend,highest_at,LT-490,True,True,True,LT-844B,True,True,ABSTAIN,,legend
+hmi_trend-s42-00428,hmi_trend,first_to_cross,LT-519A,True,True,True,LT-569,True,True,ABSTAIN,,hidden LT-569@19
+hmi_trend-s42-00435,hmi_trend,count_above_at,3,True,True,True,4,True,True,ABSTAIN,,legend-count 3!=6
+hmi_trend-s42-00442,hmi_trend,most_minutes_above,FT-598,True,True,True,FT-966,True,True,ABSTAIN,,hidden FT-966@22
+hmi_trend-s42-00449,hmi_trend,peak_time,13:41,True,True,True,14:41,True,True,AGREE,13:41,"{'ymax': 250, 't0': '13:30', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00456,hmi_trend,value_at,169,True,True,True,182,True,True,AGREE,169,"{'ymax': 250, 't0': '02:10', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00463,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 200, 't0': '21:50', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00470,hmi_trend,value_at,211,True,True,True,224,True,True,AGREE,211,"{'ymax': 250, 't0': '16:20', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00477,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 100, 't0': '04:50', 'step': 5, 'pens': 4}"
+hmi_trend-s42-00484,hmi_trend,value_at_peak,87,True,True,True,98,True,True,ABSTAIN,,hidden TI-755@2
+hmi_trend-s42-00491,hmi_trend,count_above_at,0,True,True,True,1,True,True,ABSTAIN,,hidden TT-197B@27
+hmi_trend-s42-00498,hmi_trend,second_to_cross,FT-616,True,True,True,FT-461B,True,True,ABSTAIN,,hidden FT-970A@22
+hmi_trend-s42-00505,hmi_trend,value_at,116,True,True,True,124,True,True,AGREE,116,"{'ymax': 150, 't0': '02:40', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00512,hmi_trend,value_at,100,True,True,True,113,True,True,AGREE,101,"{'ymax': 250, 't0': '16:45', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00519,hmi_trend,highest_at,PI-606,True,True,True,PI-633,True,True,AGREE,PI-606,"{'ymax': 150, 't0': '17:25', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00526,hmi_trend,hi_excursions,0,True,True,True,1,True,True,ABSTAIN,,legend
+hmi_trend-s42-00533,hmi_trend,value_at,15,True,True,True,23,True,True,ABSTAIN,,legend
+hmi_trend-s42-00540,hmi_trend,count_above_at,2,True,True,True,3,True,True,ABSTAIN,,legend-count 4!=5
+hmi_trend-s42-00547,hmi_trend,count_above_at,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 200, 't0': '00:35', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00554,hmi_trend,rank_at,TT-218B,True,True,True,TT-894C,True,True,AGREE,TT-218B,"{'ymax': 100, 't0': '14:30', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00561,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 100, 't0': '05:40', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00568,hmi_trend,value_at,147,True,True,True,160,True,True,AGREE,147,"{'ymax': 250, 't0': '17:40', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00575,hmi_trend,value_at,150,True,True,True,161,True,True,AGREE,150,"{'ymax': 200, 't0': '10:40', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00582,hmi_trend,hi_excursions,3,True,True,True,4,True,True,AGREE,3,"{'ymax': 100, 't0': '04:45', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00589,hmi_trend,peak_time,01:58,True,True,True,02:58,True,True,AGREE,01:58,"{'ymax': 150, 't0': '01:35', 'step': 5, 'pens': 4}"
+hmi_trend-s42-00596,hmi_trend,count_above_at,3,True,True,True,4,True,True,AGREE,3,"{'ymax': 250, 't0': '17:40', 'step': 10, 'pens': 5}"
+hmi_trend-s42-00603,hmi_trend,minutes_above,42,True,True,True,47,True,True,AGREE,42,"{'ymax': 150, 't0': '09:00', 'step': 10, 'pens': 6}"
+hmi_trend-s42-00610,hmi_trend,rank_at,FT-686,True,True,True,FT-874B,True,True,AGREE,FT-686,"{'ymax': 200, 't0': '09:30', 'step': 10, 'pens': 6}"
+hmi_trend-s42-00617,hmi_trend,value_at,64,True,True,True,77,True,True,AGREE,64,"{'ymax': 250, 't0': '19:40', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00624,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 150, 't0': '22:45', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00631,hmi_trend,highest_at,PT-508A,True,True,True,PT-208,True,True,AGREE,PT-508A,"{'ymax': 150, 't0': '13:50', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00638,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 100, 't0': '14:20', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00645,hmi_trend,hi_excursions,2,True,True,True,3,True,True,ABSTAIN,,hidden FT-281@5
+hmi_trend-s42-00652,hmi_trend,rank_at,TI-829C,True,True,True,TI-906,True,True,ABSTAIN,,hidden TI-906@24
+hmi_trend-s42-00659,hmi_trend,minutes_above,3,True,True,True,6,True,True,AGREE,3,"{'ymax': 150, 't0': '10:00', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00666,hmi_trend,count_above_at_peak,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 100, 't0': '01:35', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00673,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 100, 't0': '10:50', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00680,hmi_trend,value_at,63,True,True,True,76,True,True,AGREE,63,"{'ymax': 250, 't0': '00:50', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00687,hmi_trend,value_at,43,True,True,True,51,True,True,AGREE,43,"{'ymax': 150, 't0': '13:55', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00694,hmi_trend,value_at,76,True,True,True,84,True,True,AGREE,76,"{'ymax': 150, 't0': '03:40', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00701,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 150, 't0': '18:55', 'step': 5, 'pens': 4}"
+hmi_trend-s42-00708,hmi_trend,count_above_at,4,True,True,True,5,True,True,AGREE,4,"{'ymax': 100, 't0': '15:20', 'step': 10, 'pens': 5}"
+hmi_trend-s42-00715,hmi_trend,rank_at,FT-304C,True,True,True,FT-551,True,True,AGREE,FT-304C,"{'ymax': 200, 't0': '13:40', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00722,hmi_trend,rank_at,PI-557C,True,True,True,PI-114,True,True,ABSTAIN,,not-a-choice PI-557
+hmi_trend-s42-00729,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 100, 't0': '07:05', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00736,hmi_trend,value_at,13,True,True,True,24,True,True,AGREE,13,"{'ymax': 200, 't0': '08:10', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00743,hmi_trend,value_at,49,True,True,True,55,True,True,AGREE,49,"{'ymax': 100, 't0': '04:20', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00750,hmi_trend,value_at,168,True,True,True,179,True,True,AGREE,168,"{'ymax': 200, 't0': '05:00', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00757,hmi_trend,value_at,163,True,True,True,174,True,True,ABSTAIN,,legend
+hmi_trend-s42-00764,hmi_trend,rank_at,LT-572A,True,True,True,LT-803,True,True,AGREE,LT-572A,"{'ymax': 100, 't0': '12:50', 'step': 10, 'pens': 5}"
+hmi_trend-s42-00771,hmi_trend,first_to_cross,TI-886B,True,True,True,TI-654,True,True,AGREE,TI-886B,"{'ymax': 100, 't0': '21:55', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00778,hmi_trend,second_to_cross,PT-750B,True,True,True,PT-321,True,True,ABSTAIN,,legend-count 2!=6
+hmi_trend-s42-00785,hmi_trend,peak_time,09:47,True,True,True,10:47,True,True,AGREE,09:47,"{'ymax': 250, 't0': '09:45', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00792,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 150, 't0': '19:50', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00799,hmi_trend,value_at,50,True,True,True,56,True,True,AGREE,50,"{'ymax': 100, 't0': '05:10', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00806,hmi_trend,highest_at,TT-201,True,True,True,TT-843C,True,True,AGREE,TT-201,"{'ymax': 250, 't0': '18:50', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00813,hmi_trend,highest_at,TT-250,True,True,True,TT-400B,True,True,ABSTAIN,,legend
+hmi_trend-s42-00820,hmi_trend,count_above_at,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 250, 't0': '10:30', 'step': 10, 'pens': 5}"
+hmi_trend-s42-00827,hmi_trend,minutes_above,22,True,True,True,25,True,True,ABSTAIN,,legend-count 5!=6
+hmi_trend-s42-00834,hmi_trend,rank_at,PI-794A,True,True,True,PI-288,True,True,AGREE,PI-794A,"{'ymax': 100, 't0': '05:45', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00841,hmi_trend,highest_at,FT-145B,True,True,True,FT-300A,True,True,AGREE,FT-145B,"{'ymax': 200, 't0': '20:55', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00848,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 200, 't0': '12:35', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00855,hmi_trend,highest_at,FT-288,True,True,True,FT-988,True,True,AGREE,FT-288,"{'ymax': 250, 't0': '22:10', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00862,hmi_trend,highest_at,TT-320B,True,True,True,TT-297,True,True,AGREE,TT-320B,"{'ymax': 250, 't0': '09:40', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00869,hmi_trend,value_at,137,True,True,True,145,True,True,AGREE,137,"{'ymax': 150, 't0': '09:50', 'step': 10, 'pens': 4}"
+hmi_trend-s42-00876,hmi_trend,count_above_at,2,True,True,True,3,True,True,ABSTAIN,,legend-count 4!=5
+hmi_trend-s42-00883,hmi_trend,rank_at,LT-605B,True,True,True,LT-754,True,True,AGREE,LT-605B,"{'ymax': 200, 't0': '20:20', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00890,hmi_trend,rank_at,LT-791,True,True,True,LT-804,True,True,AGREE,LT-791,"{'ymax': 100, 't0': '22:55', 'step': 5, 'pens': 6}"
+hmi_trend-s42-00897,hmi_trend,highest_at,LT-638C,True,True,True,LT-148,True,True,AGREE,LT-638C,"{'ymax': 150, 't0': '09:30', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00904,hmi_trend,highest_at,FT-274,True,True,True,FT-222,True,True,AGREE,FT-274,"{'ymax': 150, 't0': '11:40', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00911,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 200, 't0': '09:30', 'step': 10, 'pens': 3}"
+hmi_trend-s42-00918,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 200, 't0': '18:55', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00925,hmi_trend,peak_time,17:13,True,True,True,18:13,True,True,ABSTAIN,,legend-count 2!=4
+hmi_trend-s42-00932,hmi_trend,first_to_cross,TI-156,True,True,True,TI-407,True,True,ABSTAIN,,hidden TI-308@15
+hmi_trend-s42-00939,hmi_trend,minutes_above,25,True,True,True,30,True,True,ABSTAIN,,legend-count 4!=6
+hmi_trend-s42-00946,hmi_trend,count_above_at_peak,0,True,True,True,1,True,True,ABSTAIN,,legend
+hmi_trend-s42-00953,hmi_trend,peak_time,20:39,True,True,True,21:39,True,True,AGREE,20:39,"{'ymax': 250, 't0': '20:25', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00960,hmi_trend,peak_time,14:52,True,True,True,15:52,True,True,AGREE,14:52,"{'ymax': 250, 't0': '14:45', 'step': 5, 'pens': 2}"
+hmi_trend-s42-00967,hmi_trend,value_at,42,True,True,True,55,True,True,AGREE,42,"{'ymax': 250, 't0': '21:40', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00974,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 200, 't0': '11:45', 'step': 5, 'pens': 3}"
+hmi_trend-s42-00981,hmi_trend,value_at,72,True,True,True,80,True,True,AGREE,72,"{'ymax': 150, 't0': '11:10', 'step': 10, 'pens': 4}"
+hmi_trend-s42-00988,hmi_trend,first_to_cross,FT-804,True,True,True,FT-739A,True,True,AGREE,FT-804,"{'ymax': 200, 't0': '21:25', 'step': 5, 'pens': 5}"
+hmi_trend-s42-00995,hmi_trend,rank_at,LT-261B,True,True,True,LT-692A,True,True,AGREE,LT-261B,"{'ymax': 250, 't0': '09:50', 'step': 10, 'pens': 6}"
+hmi_trend-s42-01002,hmi_trend,rank_at,TT-703C,True,True,True,TT-901,True,True,AGREE,TT-703C,"{'ymax': 250, 't0': '06:10', 'step': 10, 'pens': 6}"
+hmi_trend-s42-01009,hmi_trend,hi_excursions,3,True,True,True,4,True,True,AGREE,3,"{'ymax': 250, 't0': '00:05', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01016,hmi_trend,peak_time,03:22,True,True,True,04:22,True,True,AGREE,03:22,"{'ymax': 100, 't0': '03:00', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01023,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 200, 't0': '04:10', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01030,hmi_trend,value_at,77,True,True,True,88,True,True,AGREE,77,"{'ymax': 200, 't0': '20:20', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01037,hmi_trend,value_at,51,True,True,True,59,True,True,AGREE,51,"{'ymax': 150, 't0': '10:40', 'step': 10, 'pens': 4}"
+hmi_trend-s42-01044,hmi_trend,rank_at,TI-756,True,True,True,TI-797B,True,True,AGREE,TI-756,"{'ymax': 250, 't0': '22:40', 'step': 10, 'pens': 5}"
+hmi_trend-s42-01051,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,legend-count 3!=6
+hmi_trend-s42-01058,hmi_trend,count_above_at_peak,3,True,True,True,4,True,True,ABSTAIN,,hidden PT-273@6
+hmi_trend-s42-01065,hmi_trend,highest_at,TT-170,True,True,True,TT-598,True,True,AGREE,TT-170,"{'ymax': 200, 't0': '12:35', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01072,hmi_trend,value_at,142,True,True,True,153,True,True,AGREE,142,"{'ymax': 200, 't0': '21:45', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01079,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 250, 't0': '02:10', 'step': 5, 'pens': 3}"
+hmi_trend-s42-01086,hmi_trend,value_at,12,True,True,True,25,True,True,AGREE,12,"{'ymax': 250, 't0': '16:50', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01093,hmi_trend,value_at,77,True,True,True,83,True,True,ABSTAIN,,legend
+hmi_trend-s42-01100,hmi_trend,rank_at,PI-408,True,True,True,PI-937A,True,True,AGREE,PI-408,"{'ymax': 250, 't0': '16:10', 'step': 10, 'pens': 5}"
+hmi_trend-s42-01107,hmi_trend,minutes_above,11,True,True,True,16,True,True,AGREE,11,"{'ymax': 150, 't0': '04:30', 'step': 10, 'pens': 6}"
+hmi_trend-s42-01114,hmi_trend,most_minutes_above,LT-684,True,True,True,LT-652A,True,True,ABSTAIN,,hidden LT-151@0
+hmi_trend-s42-01121,hmi_trend,value_at,24,True,True,True,32,True,True,AGREE,24,"{'ymax': 150, 't0': '19:15', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01128,hmi_trend,highest_at,FT-134,True,True,True,FT-327,True,True,AGREE,FT-134,"{'ymax': 200, 't0': '15:35', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01135,hmi_trend,highest_at,TI-130,True,True,True,TI-127,True,True,AGREE,TI-130,"{'ymax': 150, 't0': '08:00', 'step': 5, 'pens': 3}"
+hmi_trend-s42-01142,hmi_trend,peak_time,13:10,True,True,True,14:10,True,True,AGREE,13:10,"{'ymax': 100, 't0': '13:10', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01149,hmi_trend,highest_at,FT-730A,True,True,True,FT-357B,True,True,AGREE,FT-730A,"{'ymax': 200, 't0': '19:35', 'step': 5, 'pens': 4}"
+hmi_trend-s42-01156,hmi_trend,value_at_peak,89,True,True,True,95,True,True,ABSTAIN,,legend
+hmi_trend-s42-01163,hmi_trend,rank_at,PT-486,True,True,True,PT-263C,True,True,ABSTAIN,,legend-tag white
+hmi_trend-s42-01170,hmi_trend,count_above_at_peak,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 100, 't0': '17:10', 'step': 10, 'pens': 6}"
+hmi_trend-s42-01177,hmi_trend,hi_excursions,3,True,True,True,4,True,True,AGREE,3,"{'ymax': 150, 't0': '12:35', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01184,hmi_trend,value_at,35,True,True,True,46,True,True,AGREE,35,"{'ymax': 200, 't0': '16:45', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01191,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 250, 't0': '00:50', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01198,hmi_trend,value_at,134,True,True,True,142,True,True,AGREE,134,"{'ymax': 150, 't0': '20:15', 'step': 5, 'pens': 3}"
+hmi_trend-s42-01205,hmi_trend,hi_excursions,1,True,True,True,2,True,True,ABSTAIN,,hidden TI-511@0
+hmi_trend-s42-01212,hmi_trend,rank_at,TT-709,True,True,True,TT-943,True,True,AGREE,TT-709,"{'ymax': 150, 't0': '11:25', 'step': 5, 'pens': 5}"
+hmi_trend-s42-01219,hmi_trend,rank_at,PI-237,True,True,True,PI-972B,True,True,AGREE,PI-237,"{'ymax': 100, 't0': '11:15', 'step': 5, 'pens': 6}"
+hmi_trend-s42-01226,hmi_trend,rank_at,TI-837,True,True,True,TI-796,True,True,AGREE,TI-837,"{'ymax': 150, 't0': '10:10', 'step': 10, 'pens': 6}"
+hmi_trend-s42-01233,hmi_trend,highest_at,FT-738,True,True,True,FT-911,True,True,AGREE,FT-738,"{'ymax': 100, 't0': '20:55', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01240,hmi_trend,highest_at,TI-863C,True,True,True,TI-938,True,True,AGREE,TI-863C,"{'ymax': 150, 't0': '15:45', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01247,hmi_trend,value_at,59,True,True,True,70,True,True,AGREE,59,"{'ymax': 200, 't0': '14:30', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01254,hmi_trend,value_at,5,True,True,True,11,True,True,AGREE,5,"{'ymax': 100, 't0': '09:55', 'step': 5, 'pens': 3}"
+hmi_trend-s42-01261,hmi_trend,value_at,71,True,True,True,77,True,True,AGREE,71,"{'ymax': 100, 't0': '09:50', 'step': 10, 'pens': 4}"
+hmi_trend-s42-01268,hmi_trend,first_to_cross,PT-114,True,True,True,PT-417A,True,True,ABSTAIN,,legend-count 4!=5
+hmi_trend-s42-01275,hmi_trend,count_above_at,0,True,True,True,1,True,True,ABSTAIN,,hidden TI-344B@2
+hmi_trend-s42-01282,hmi_trend,rank_at,FT-269B,True,True,True,FT-454,True,True,ABSTAIN,,hidden FT-335@26
+hmi_trend-s42-01289,hmi_trend,highest_at,PT-181,True,True,True,PT-764,True,True,AGREE,PT-181,"{'ymax': 200, 't0': '04:35', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01296,hmi_trend,value_at,190,True,True,True,201,True,True,AGREE,190,"{'ymax': 200, 't0': '18:30', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01303,hmi_trend,value_at,22,True,True,True,35,True,True,AGREE,22,"{'ymax': 250, 't0': '20:00', 'step': 5, 'pens': 3}"
+hmi_trend-s42-01310,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 150, 't0': '10:00', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01317,hmi_trend,highest_at,LT-846C,True,True,True,LT-978,True,True,AGREE,LT-846C,"{'ymax': 100, 't0': '15:45', 'step': 5, 'pens': 4}"
+hmi_trend-s42-01324,hmi_trend,count_above_at,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 200, 't0': '07:10', 'step': 10, 'pens': 5}"
+hmi_trend-s42-01331,hmi_trend,rank_at,FT-733,True,True,True,FT-293,True,True,ABSTAIN,,legend
+hmi_trend-s42-01338,hmi_trend,most_minutes_above,TI-898,True,True,True,TI-819C,True,True,ABSTAIN,,hidden TI-284@6
+hmi_trend-s42-01345,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 200, 't0': '02:25', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01352,hmi_trend,value_at,109,True,True,True,117,True,True,AGREE,109,"{'ymax': 150, 't0': '15:40', 'step': 5, 'pens': 2}"
+hmi_trend-s42-01359,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 250, 't0': '02:10', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01366,hmi_trend,value_at,204,True,True,True,217,True,True,AGREE,204,"{'ymax': 250, 't0': '17:30', 'step': 10, 'pens': 3}"
+hmi_trend-s42-01373,hmi_trend,highest_at,TT-129B,True,True,True,TT-168,True,True,AGREE,TT-129B,"{'ymax': 100, 't0': '00:30', 'step': 5, 'pens': 4}"
+hmi_trend-s42-01380,hmi_trend,count_above_at,1,True,True,True,2,True,True,ABSTAIN,,hidden TI-724@17
+hmi_trend-s42-01387,hmi_trend,count_above_at,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 150, 't0': '03:10', 'step': 10, 'pens': 6}"
+hmi_trend-s42-01394,hmi_trend,count_above_at_peak,0,True,True,True,1,True,True,ABSTAIN,,tag-not-in-legend TT-722C
