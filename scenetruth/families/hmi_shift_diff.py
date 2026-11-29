@@ -173,7 +173,9 @@ def measure(arr, scene, mask):
 DEEP = {6: {"r": 0, "look": False, "stagger": False}, 7: {"r": 1, "look": True, "stagger": False},
         8: {"r": 1, "look": True, "stagger": True}}
 DEEP_Q = {"rose_over", "fell_closed", "largest_change", "largest_rise", "not_changed", "changed_both",
-          "added", "removed"}
+          "added", "removed", "abs_over", "switched_on", "net_total"}
+# margins per level: near-threshold offset range, gap of the largest rise, gap of the largest |change|
+MARGIN = {6: ((1, 6), 12, (18, 70)), 7: ((1, 4), 5, (5, 15)), 8: ((1, 3), 2, (2, 6))}
 AMP = 11  # amps field: 4 mono cells, "999A" right-aligned
 
 
@@ -212,6 +214,12 @@ def _answer_deep(facts, params):
         return same[0] if len(same) == 1 else None
     if q == "changed_both":
         return sum(1 for t in a if t in b and a[t][0] != b[t][0])
+    if q == "abs_over":
+        return sum(1 for v in cb.values() if abs(v) > params["x"])
+    if q == "switched_on":
+        return sum(b[t][1] for t in a if t in b and a[t][0] == "OPEN" and b[t][0] == "CLOSED")
+    if q == "net_total":
+        return sum(v[1] for v in b.values()) - sum(v[1] for v in a.values())
     only = [t for t in b if t not in a] if q == "added" else [t for t in a if t not in b]
     return only[0] if len(only) == 1 else None
 
@@ -245,16 +253,20 @@ def _tags_deep(rng, m, look):
 def _deltas(rng, m, x, d):
     """Load changes for the m breakers CLOSED in both shifts: one just over and one just under x, one clear
     argmax of |change| (more often a drop at d8: the trap for 'largest increase'), and a clear largest rise."""
-    vals = [int(rng.integers(x + 3, x + 10)), int(rng.integers(x - 9, x - 2))]
+    (n0, n1), gap, (b0, b1) = MARGIN[d]
+    off = lambda: int(rng.integers(n0, n1))  # noqa: E731
+    vals = [x + off(), x - off()]
+    if d >= 7:  # drops just past -x as well, for the either-direction count
+        vals += [-(x + off()), -(x - off())]
     while len(vals) < m - 1:
         v = int(rng.integers(-240, x + 140))
-        if abs(v - x) >= 3 and abs(v) >= 5:
+        if abs(abs(v) - x) >= n0 and abs(v) >= 5:
             vals.append(v)
     vals = vals[:m - 1]
     pos = sorted(v for v in vals if v > 0)
-    if len(pos) >= 2 and pos[-1] - pos[-2] < 12:
-        vals[vals.index(pos[-1])] = pos[-2] + int(rng.integers(12, 30))
-    big = max(abs(v) for v in vals) + int(rng.integers(18, 70))
+    if len(pos) >= 2 and pos[-1] - pos[-2] < gap:
+        vals[vals.index(pos[-1])] = pos[-2] + int(rng.integers(gap, gap + 8))
+    big = max(abs(v) for v in vals) + int(rng.integers(b0, b1))
     sign = -1 if rng.random() < (0.65 if d >= 8 else 0.45) else 1
     vals.append(sign * big)
     return [vals[int(i)] for i in rng.permutation(len(vals))]
@@ -389,9 +401,28 @@ def _generate_deep(rng, d):
             qas.append(QA(qn, f"Exactly one breaker tag is shown in SHIFT {sh} but does not appear anywhere in "
                           f"SHIFT {other}. Which tag is it?", "choice", _answer_deep(facts, {"q": key}),
                           choices=options(rng, extra, look), params={"q": key, "axes": ax(2)}))
+    if d >= 7:
+        qas.append(QA("load_change_over_abs", pre + f"How many of them changed load by MORE THAN {x}A between the "
+                      "two shifts, counting increases and decreases alike?", "int",
+                      _answer_deep(facts, {"q": "abs_over", "x": x}),
+                      params={"q": "abs_over", "x": x, "axes": ax(5)}))
+        on = [t for t in common if sa[t] == "OPEN" and sb[t] == "CLOSED"]
+        if len(on) >= 2:
+            qas.append(QA("switched_on_load", "Among breaker tags shown in BOTH shifts, find every breaker that is OPEN "
+                          "in SHIFT A and CLOSED in SHIFT B. What is the total of their SHIFT B loads in amps?", "int",
+                          _answer_deep(facts, {"q": "switched_on"}), params={"q": "switched_on", "axes": ax(5)}))
+    if d >= 8:
+        qas.append(QA("net_load_total", "Add up the amps shown under every breaker in SHIFT B, then do the same for "
+                      "SHIFT A. What is the SHIFT B total minus the SHIFT A total (negative if SHIFT B is lower)?",
+                      "int", _answer_deep(facts, {"q": "net_total"}), params={"q": "net_total", "axes": ax(6)}))
+        qas = [qa for qa in qas if qa.template in HARD8]
     if any(qa.answer is None for qa in qas):
         raise Reject("unanswerable question")
     return Instance(image=img, scene=scene, qas=qas)
+
+
+HARD8 = {"load_rose_over", "largest_load_change", "largest_load_rise", "changed_state_both", "load_change_over_abs",
+         "switched_on_load", "net_load_total"}
 
 
 def _measure_deep(arr, scene, bright):
