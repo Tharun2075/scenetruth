@@ -20,7 +20,14 @@ ASSETS = Path(__file__).parent / "assets"
 FONT_PATH = ASSETS / "DejaVuSans.ttf"
 FONT_BOLD_PATH = ASSETS / "DejaVuSans-Bold.ttf"
 
-FAMILIES = ["counting", "spatial", "chart", "gauge", "text", "binding", "spotdiff", "grid"]
+# Generic families (v1). Still importable and tested; no longer in the default set.
+LEGACY_FAMILIES = ["counting", "spatial", "chart", "gauge", "text", "binding", "spotdiff", "grid"]
+# Industrial control-room HMI / SCADA modules: the default set.
+HMI_FAMILIES = ["hmi_gauge", "hmi_trend", "hmi_pid_count", "hmi_annunciator", "hmi_lcd",
+                "hmi_shift_diff", "hmi_alarm_log"]
+# Order is part of the seed derivation (rng_for): append only, never reorder.
+ALL_FAMILIES = LEGACY_FAMILIES + HMI_FAMILIES
+FAMILIES = list(HMI_FAMILIES)
 
 # Flat, well-separated colours (min pairwise RGB distance > 90) so pixel-level
 # re-derivation can classify them even with the difficulty-5 noise (|n| <= 18).
@@ -69,7 +76,7 @@ class Instance:
 
 
 def rng_for(seed: int, family: str, index: int, attempt: int = 0) -> np.random.Generator:
-    ss = np.random.SeedSequence(entropy=int(seed), spawn_key=(FAMILIES.index(family), int(index), int(attempt)))
+    ss = np.random.SeedSequence(entropy=int(seed), spawn_key=(ALL_FAMILIES.index(family), int(index), int(attempt)))
     return np.random.Generator(np.random.PCG64(ss))
 
 

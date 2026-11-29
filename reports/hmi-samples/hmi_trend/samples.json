@@ -1,0 +1,186 @@
+[
+ {
+  "i": 0,
+  "d": 1,
+  "q": "On this trend, what did TI-963 read at 09:40, in DEGC?",
+  "a": 14,
+  "choices": null,
+  "template": "value_at"
+ },
+ {
+  "i": 1,
+  "d": 2,
+  "q": "On this trend, what did FT-865C read at 19:25, in M3/H?",
+  "a": 92,
+  "choices": null,
+  "template": "value_at"
+ },
+ {
+  "i": 2,
+  "d": 3,
+  "q": "On this trend, what did TI-153 read at 02:01, in DEGC?",
+  "a": 10,
+  "choices": null,
+  "template": "value_at"
+ },
+ {
+  "i": 3,
+  "d": 4,
+  "q": "On this trend, what did PI-273C read at 19:45, in BAR?",
+  "a": 71,
+  "choices": null,
+  "template": "value_at"
+ },
+ {
+  "i": 4,
+  "d": 5,
+  "q": "On this trend, what did TT-771A read at 04:05, in DEGC?",
+  "a": 189,
+  "choices": null,
+  "template": "value_at"
+ },
+ {
+  "i": 5,
+  "d": 1,
+  "q": "On this trend, what did TI-493A read at 00:45, in DEGC?",
+  "a": 153,
+  "choices": null,
+  "template": "value_at"
+ },
+ {
+  "i": 6,
+  "d": 2,
+  "q": "How many separate times did TI-370 rise above the dashed HI alarm line in this window?",
+  "a": 1,
+  "choices": null,
+  "template": "hi_excursions"
+ },
+ {
+  "i": 7,
+  "d": 3,
+  "q": "How many separate times did PT-278A rise above the dashed HI alarm line in this window?",
+  "a": 1,
+  "choices": null,
+  "template": "hi_excursions"
+ },
+ {
+  "i": 8,
+  "d": 4,
+  "q": "How many separate times did PI-322C rise above the dashed HI alarm line in this window?",
+  "a": 3,
+  "choices": null,
+  "template": "hi_excursions"
+ },
+ {
+  "i": 9,
+  "d": 5,
+  "q": "Which pen was highest at 22:30?",
+  "a": "FT-764C",
+  "choices": [
+   "FT-764C",
+   "FT-878",
+   "FT-234B",
+   "FT-781"
+  ],
+  "template": "highest_at"
+ },
+ {
+  "i": 10,
+  "d": 1,
+  "q": "Which pen was highest at 04:45?",
+  "a": "LT-919A",
+  "choices": [
+   "LT-919A",
+   "LT-403A"
+  ],
+  "template": "highest_at"
+ },
+ {
+  "i": 11,
+  "d": 2,
+  "q": "Which pen was highest at 11:30?",
+  "a": "PI-318",
+  "choices": [
+   "PI-201B",
+   "PI-318"
+  ],
+  "template": "highest_at"
+ },
+ {
+  "i": 12,
+  "d": 3,
+  "q": "How many separate times did LT-941A rise above the dashed HI alarm line in this window?",
+  "a": 1,
+  "choices": null,
+  "template": "hi_excursions"
+ },
+ {
+  "i": 13,
+  "d": 4,
+  "q": "Which pen was highest at 14:10?",
+  "a": "TI-724",
+  "choices": [
+   "TI-577",
+   "TI-937",
+   "TI-724"
+  ],
+  "template": "highest_at"
+ },
+ {
+  "i": 14,
+  "d": 5,
+  "q": "At what time (HH:MM) did FT-367 reach its highest value in this window?",
+  "a": "01:39",
+  "choices": null,
+  "template": "peak_time"
+ },
+ {
+  "i": 15,
+  "d": 1,
+  "q": "How many separate times did TT-180 rise above the dashed HI alarm line in this window?",
+  "a": 1,
+  "choices": null,
+  "template": "hi_excursions"
+ },
+ {
+  "i": 16,
+  "d": 2,
+  "q": "On this trend, what did TI-573A read at 01:05, in DEGC?",
+  "a": 190,
+  "choices": null,
+  "template": "value_at"
+ },
+ {
+  "i": 17,
+  "d": 3,
+  "q": "On this trend, what did LT-174B read at 01:04, in %?",
+  "a": 89,
+  "choices": null,
+  "template": "value_at"
+ },
+ {
+  "i": 18,
+  "d": 4,
+  "q": "Which pen was highest at 15:50?",
+  "a": "PT-617",
+  "choices": [
+   "PT-624A",
+   "PT-140A",
+   "PT-617"
+  ],
+  "template": "highest_at"
+ },
+ {
+  "i": 19,
+  "d": 5,
+  "q": "Which pen was highest at 12:30?",
+  "a": "PI-619",
+  "choices": [
+   "PI-619",
+   "PI-234",
+   "PI-647B",
+   "PI-808"
+  ],
+  "template": "highest_at"
+ }
+]

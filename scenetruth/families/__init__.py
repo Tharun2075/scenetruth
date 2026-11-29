@@ -11,11 +11,11 @@ from __future__ import annotations
 
 from importlib import import_module
 
-from ..core import FAMILIES
+from ..core import ALL_FAMILIES
 
 def get(name: str):
-    if name not in FAMILIES:
-        raise KeyError(f"unknown family {name!r}; choose from {FAMILIES}")
+    if name not in ALL_FAMILIES:
+        raise KeyError(f"unknown family {name!r}; choose from {ALL_FAMILIES}")
     return import_module(f"{__name__}.{name}")
 
 

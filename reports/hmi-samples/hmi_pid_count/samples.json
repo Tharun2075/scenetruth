@@ -1,0 +1,196 @@
+[
+ {
+  "i": 0,
+  "d": 1,
+  "q": "How many valves on the horizontal line that feeds TK-736 are closed? (do not count crossover valves)",
+  "a": 1,
+  "choices": null,
+  "template": "not_open_on_line"
+ },
+ {
+  "i": 1,
+  "d": 2,
+  "q": "What state does valve XV-695 show (see the legend)?",
+  "a": "OPEN",
+  "choices": [
+   "OPEN",
+   "CLOSED"
+  ],
+  "template": "valve_state"
+ },
+ {
+  "i": 2,
+  "d": 3,
+  "q": "How many valves on the horizontal line that feeds RX-283 are closed? (do not count crossover valves)",
+  "a": 3,
+  "choices": null,
+  "template": "not_open_on_line"
+ },
+ {
+  "i": 3,
+  "d": 4,
+  "q": "With the valves as shown, how many destination vessels can receive flow from pump P-108? Flow passes only OPEN valves; crossover lines count.",
+  "a": 2,
+  "choices": null,
+  "template": "reachable_count"
+ },
+ {
+  "i": 4,
+  "d": 5,
+  "q": "How many valves on the horizontal line that feeds TK-411A are closed or in fault? (do not count crossover valves)",
+  "a": 3,
+  "choices": null,
+  "template": "not_open_on_line"
+ },
+ {
+  "i": 5,
+  "d": 1,
+  "q": "With the valves as shown, how many destination vessels can receive flow from pump P-114? Flow passes only OPEN valves; crossover lines count.",
+  "a": 1,
+  "choices": null,
+  "template": "reachable_count"
+ },
+ {
+  "i": 6,
+  "d": 2,
+  "q": "With the valves as shown, how many destination vessels can receive flow from pump P-376? Flow passes only OPEN valves; crossover lines count.",
+  "a": 1,
+  "choices": null,
+  "template": "reachable_count"
+ },
+ {
+  "i": 7,
+  "d": 3,
+  "q": "HX-227 receives no flow. Which ONE closed valve, if opened, would let flow from P-252 reach it?",
+  "a": "XV-125C",
+  "choices": [
+   "XV-894",
+   "XV-400",
+   "XV-125C",
+   "XV-455"
+  ],
+  "template": "restore_flow"
+ },
+ {
+  "i": 8,
+  "d": 4,
+  "q": "What state does valve XV-833A show (see the legend)?",
+  "a": "OPEN",
+  "choices": [
+   "OPEN",
+   "CLOSED",
+   "FAULT"
+  ],
+  "template": "valve_state"
+ },
+ {
+  "i": 9,
+  "d": 5,
+  "q": "TK-265C receives no flow. Which ONE closed valve, if opened, would let flow from P-115 reach it?",
+  "a": "XV-412C",
+  "choices": [
+   "XV-344",
+   "XV-835C",
+   "XV-412C",
+   "XV-761C"
+  ],
+  "template": "restore_flow"
+ },
+ {
+  "i": 10,
+  "d": 1,
+  "q": "With the valves as shown, how many destination vessels can receive flow from pump P-302? Flow passes only OPEN valves; crossover lines count.",
+  "a": 1,
+  "choices": null,
+  "template": "reachable_count"
+ },
+ {
+  "i": 11,
+  "d": 2,
+  "q": "What state does valve XV-251 show (see the legend)?",
+  "a": "CLOSED",
+  "choices": [
+   "OPEN",
+   "CLOSED"
+  ],
+  "template": "valve_state"
+ },
+ {
+  "i": 12,
+  "d": 3,
+  "q": "With the valves as shown, how many destination vessels can receive flow from pump P-395? Flow passes only OPEN valves; crossover lines count.",
+  "a": 2,
+  "choices": null,
+  "template": "reachable_count"
+ },
+ {
+  "i": 13,
+  "d": 4,
+  "q": "How many valves on the horizontal line that feeds RX-546C are closed or in fault? (do not count crossover valves)",
+  "a": 0,
+  "choices": null,
+  "template": "not_open_on_line"
+ },
+ {
+  "i": 14,
+  "d": 5,
+  "q": "What state does valve XV-899B show (see the legend)?",
+  "a": "CLOSED",
+  "choices": [
+   "OPEN",
+   "CLOSED",
+   "FAULT"
+  ],
+  "template": "valve_state"
+ },
+ {
+  "i": 15,
+  "d": 1,
+  "q": "VS-432 receives no flow. Which ONE closed valve, if opened, would let flow from P-329 reach it?",
+  "a": "XV-788",
+  "choices": [
+   "XV-788"
+  ],
+  "template": "restore_flow"
+ },
+ {
+  "i": 16,
+  "d": 2,
+  "q": "What state does valve XV-150C show (see the legend)?",
+  "a": "OPEN",
+  "choices": [
+   "OPEN",
+   "CLOSED"
+  ],
+  "template": "valve_state"
+ },
+ {
+  "i": 17,
+  "d": 3,
+  "q": "With the valves as shown, how many destination vessels can receive flow from pump P-219? Flow passes only OPEN valves; crossover lines count.",
+  "a": 1,
+  "choices": null,
+  "template": "reachable_count"
+ },
+ {
+  "i": 18,
+  "d": 4,
+  "q": "With the valves as shown, how many destination vessels can receive flow from pump P-130? Flow passes only OPEN valves; crossover lines count.",
+  "a": 1,
+  "choices": null,
+  "template": "reachable_count"
+ },
+ {
+  "i": 19,
+  "d": 5,
+  "q": "RX-844 receives no flow. Which ONE closed valve, if opened, would let flow from P-142 reach it?",
+  "a": "XV-716B",
+  "choices": [
+   "XV-446B",
+   "XV-948",
+   "XV-586A",
+   "XV-716B"
+  ],
+  "template": "restore_flow"
+ }
+]

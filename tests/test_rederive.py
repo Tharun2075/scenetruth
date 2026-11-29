@@ -6,14 +6,14 @@ import pytest
 from PIL import Image
 
 from scenetruth import families as F
-from scenetruth.core import FAMILIES, QA
+from scenetruth.core import ALL_FAMILIES, QA
 from scenetruth.factory import build, decode
 from scenetruth.scoring import score
 
 N = 200
 
 
-@pytest.mark.parametrize("family", FAMILIES)
+@pytest.mark.parametrize("family", ALL_FAMILIES)
 def test_rederivation_agrees(family):
     mod = F.get(family)
     templates, failures = set(), []

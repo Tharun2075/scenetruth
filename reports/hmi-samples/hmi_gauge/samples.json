@@ -1,0 +1,184 @@
+[
+ {
+  "i": 0,
+  "d": 1,
+  "q": "How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?",
+  "a": 1,
+  "choices": null,
+  "template": "alarm_count"
+ },
+ {
+  "i": 1,
+  "d": 2,
+  "q": "Which PT transmitter shows the highest reading?",
+  "a": "PT-835",
+  "choices": [
+   "PT-835",
+   "PT-715",
+   "PT-274"
+  ],
+  "template": "highest_of_type"
+ },
+ {
+  "i": 2,
+  "d": 3,
+  "q": "How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?",
+  "a": 2,
+  "choices": null,
+  "template": "alarm_count"
+ },
+ {
+  "i": 3,
+  "d": 4,
+  "q": "How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?",
+  "a": 1,
+  "choices": null,
+  "template": "alarm_count"
+ },
+ {
+  "i": 4,
+  "d": 5,
+  "q": "Which FT transmitter shows the highest reading?",
+  "a": "FT-308",
+  "choices": [
+   "FT-308",
+   "FT-997"
+  ],
+  "template": "highest_of_type"
+ },
+ {
+  "i": 5,
+  "d": 1,
+  "q": "How far is PI-975B below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)",
+  "a": 26,
+  "choices": null,
+  "template": "headroom"
+ },
+ {
+  "i": 6,
+  "d": 2,
+  "q": "Which LT transmitter shows the highest reading?",
+  "a": "LT-728",
+  "choices": [
+   "LT-536B",
+   "LT-372",
+   "LT-728"
+  ],
+  "template": "highest_of_type"
+ },
+ {
+  "i": 7,
+  "d": 3,
+  "q": "How far is LT-649 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)",
+  "a": -4,
+  "choices": null,
+  "template": "headroom"
+ },
+ {
+  "i": 8,
+  "d": 4,
+  "q": "How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?",
+  "a": 2,
+  "choices": null,
+  "template": "alarm_count"
+ },
+ {
+  "i": 9,
+  "d": 5,
+  "q": "Which PT transmitter shows the highest reading?",
+  "a": "PT-938C",
+  "choices": [
+   "PT-690A",
+   "PT-938C",
+   "PT-848",
+   "PT-116"
+  ],
+  "template": "highest_of_type"
+ },
+ {
+  "i": 10,
+  "d": 1,
+  "q": "How far is FT-106 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)",
+  "a": -22,
+  "choices": null,
+  "template": "headroom"
+ },
+ {
+  "i": 11,
+  "d": 2,
+  "q": "Which FT transmitter shows the highest reading?",
+  "a": "FT-645B",
+  "choices": [
+   "FT-696",
+   "FT-645B"
+  ],
+  "template": "highest_of_type"
+ },
+ {
+  "i": 12,
+  "d": 3,
+  "q": "How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?",
+  "a": 1,
+  "choices": null,
+  "template": "alarm_count"
+ },
+ {
+  "i": 13,
+  "d": 4,
+  "q": "How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?",
+  "a": 0,
+  "choices": null,
+  "template": "alarm_count"
+ },
+ {
+  "i": 14,
+  "d": 5,
+  "q": "How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?",
+  "a": 0,
+  "choices": null,
+  "template": "alarm_count"
+ },
+ {
+  "i": 15,
+  "d": 1,
+  "q": "How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?",
+  "a": 0,
+  "choices": null,
+  "template": "alarm_count"
+ },
+ {
+  "i": 16,
+  "d": 2,
+  "q": "Which LT transmitter shows the highest reading?",
+  "a": "LT-790",
+  "choices": [
+   "LT-790",
+   "LT-588"
+  ],
+  "template": "highest_of_type"
+ },
+ {
+  "i": 17,
+  "d": 3,
+  "q": "How far is PT-758 below its HI alarm limit, in BAR? (HI limit minus reading; negative if it is above)",
+  "a": 15,
+  "choices": null,
+  "template": "headroom"
+ },
+ {
+  "i": 18,
+  "d": 4,
+  "q": "What does FT-943 read, in M3/H?",
+  "a": 24,
+  "choices": null,
+  "template": "read_value"
+ },
+ {
+  "i": 19,
+  "d": 5,
+  "q": "How far is TI-585A below its HI alarm limit, in DEGC? (HI limit minus reading; negative if it is above)",
+  "a": 57,
+  "choices": null,
+  "template": "headroom"
+ }
+]
