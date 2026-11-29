@@ -14,7 +14,8 @@ from __future__ import annotations
 from ..core import QA, Instance, Reject, options, pick
 from . import _hmi as K
 
-LEVELS = {1: (1, 3, 4), 2: (1, 4, 5), 3: (2, 4, 3), 4: (2, 4, 4), 5: (2, 5, 4)}  # panels, rows, cols
+LEVELS = {1: (1, 3, 4), 2: (1, 4, 5), 3: (2, 4, 3), 4: (2, 4, 4), 5: (2, 5, 4),  # panels, rows, cols
+          6: (3, 4, 3), 7: (3, 5, 3), 8: (3, 6, 3)}  # d>=6: three panels, cross-panel reasoning, pop-ups
 NORMAL = {"dark": (58, 64, 72), "light": (206, 210, 215)}
 NORMAL_TEXT = {"dark": (156, 162, 170), "light": (84, 90, 98)}
 FILL = {"ALARM": K.ALARM, "WARN": K.WARN}
@@ -46,6 +47,8 @@ def answer(facts, params):
         row = next((r for r in facts["panels"][params["panel"]]["rows"] if r["n"] == params["row"]), None)
         hits = [t for t, s in (row["tiles"] if row else []) if s == params["state"]]
         return hits[0] if len(hits) == 1 else None
+    if q in DEEP_Q:
+        return _deep_answer(facts, params)
     for p in facts["panels"]:  # q == "right"
         for r in p["rows"]:
             for i, (t, _) in enumerate(r["tiles"][:-1]):
@@ -60,6 +63,8 @@ def _random_states(rng, n, d):
 
 
 def generate(rng, d):
+    if d >= 6:
+        return _generate_deep(rng, d)
     npan, nr, nc = LEVELS[d]
     theme = pick(rng, ["dark", "light"])
     th = K.THEMES[theme]
@@ -191,6 +196,9 @@ def measure(arr, scene, mask):
                 s = K.classify(K.patch(arr, x0 + 5, y1 - 5, 2), pal, 100)
                 if s is None:
                     return None
+                if _covered(tl["box"], scene["render"].get("popups", [])):
+                    tiles.append((None, s))  # tag hidden under a pop-up; its state strip is still read
+                    continue
                 bright = s == "ALARM" or (s == "NORMAL" and theme == "dark")
                 t = K.read_tag(arr, tl["tag_xy"], TAG, bright, bold=True)
                 if t is None or t in seen:
@@ -200,3 +208,165 @@ def measure(arr, scene, mask):
             rows.append({"n": int(n), "tiles": tiles})
         panels.append({"rows": rows})
     return {"panels": panels}
+
+
+# ---------------------------------------------------------------- d>=6: three panels, cross-panel reasoning
+DEEP_Q = {"aligned", "tag_row", "busiest_panel", "exactly_one"}
+PANEL_NAMES = ["A", "B", "C"]
+POPUP_TEXT = [("ACK PENDING", "F9 = SILENCE HORN"), ("SHIFT NOTE", "CHECK LOOP TUNING"),
+              ("COMMS WARN", "RTU-4 POLL SLOW"), ("ACK PENDING", "SUPV CALLED")]
+
+
+def _lit(s):
+    return s != "NORMAL"
+
+
+def _grid(facts, p):
+    return [[s for _, s in r["tiles"]] for r in facts["panels"][p]["rows"]]
+
+
+def _covered(box, popups):
+    return any(box[0] <= q[2] and q[0] <= box[2] and box[1] <= q[3] and q[1] <= box[3] for q in popups)
+
+
+def _deep_answer(facts, params):
+    q = params["q"]
+    if q == "aligned":  # tiles on panel Q in state S whose same-position tile on panel P is lit
+        gp, gq = _grid(facts, params["p"]), _grid(facts, params["qp"])
+        return sum(_lit(a) and b == params["state"] for ra, rb in zip(gp, gq) for a, b in zip(ra, rb))
+    if q == "exactly_one":  # positions lit on exactly one of the three panels
+        grids = [_grid(facts, p) for p in range(len(facts["panels"]))]
+        return sum(sum(_lit(g[r][c]) for g in grids) == 1
+                   for r in range(len(grids[0])) for c in range(len(grids[0][0])))
+    if q == "tag_row":  # find a tag, then count lit tiles in the same row number on the other panels
+        for pi, p in enumerate(facts["panels"]):
+            for r in p["rows"]:
+                if any(t == params["tag"] for t, _ in r["tiles"]):
+                    return sum(_lit(s) for pj, p2 in enumerate(facts["panels"]) if pj != pi
+                               for r2 in p2["rows"] if r2["n"] == r["n"] for _, s in r2["tiles"])
+        return None
+    # q == "busiest_panel": on the panel with the most lit tiles, how many are in state S
+    lit = [sum(_lit(s) for row in _grid(facts, p) for s in row) for p in range(len(facts["panels"]))]
+    best = max(lit)
+    if lit.count(best) != 1:
+        return None
+    return sum(s == params["state"] for row in _grid(facts, lit.index(best)) for s in row)
+
+
+def _generate_deep(rng, d):
+    npan, nr, nc = LEVELS[d]
+    theme = pick(rng, ["dark", "light"])
+    th = K.THEMES[theme]
+    used: set = set()
+    names = PANEL_NAMES[:npan]
+    prefixes = list(DESC)
+    p_alarm, p_warn = rng.uniform(0.2, 0.32), rng.uniform(0.2, 0.32)
+
+    def states(n):
+        return [("ALARM" if r < p_alarm else "WARN" if r < p_alarm + p_warn else "NORMAL") for r in rng.random(n)]
+
+    facts = {"panels": [{"rows": [{"n": r + 1, "tiles": [[K.tag(rng, pick(rng, prefixes), used), "NORMAL"]
+                                                         for _ in range(nc)]} for r in range(nr)]} for _ in names]}
+    for _ in range(40):  # guide: a unique busiest panel, so that template is always asked
+        for p in facts["panels"]:
+            for r in p["rows"]:
+                for cell, s in zip(r["tiles"], states(nc)):
+                    cell[1] = s
+        if _deep_answer(facts, {"q": "busiest_panel", "state": "ALARM"}) is not None:
+            break
+    for p in facts["panels"]:
+        for r in p["rows"]:
+            r["tiles"] = [tuple(c) for c in r["tiles"]]
+
+    # ---- render
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "ANNUNCIATOR")
+    gap = 8
+    pw = (x1 - x0 - gap * (npan - 1)) // npan
+    lx = K.W - 10  # legend in the footer (the caption strips are too narrow for three panels)
+    fy = K.H - K.FOOTER_H
+    for s in ["NORMAL", "WARN", "ALARM"]:
+        lx -= K.mono_w(s, 10)
+        K.draw_mono(dr, (lx, fy + 7), s, 10, th["header_text"])
+        dr.rectangle([lx - 14, fy + 7, lx - 4, fy + 17], fill=_palette(theme)[s], outline=(10, 10, 10))
+        lx -= 22
+    render = {"panels": [], "popups": []}
+    for pi, name in enumerate(names):
+        bx0 = x0 + pi * (pw + gap)
+        inner = K.panel(dr, (bx0, y0, bx0 + pw, y1), th, f"ANNUNCIATOR {name}", cap_size=LBL)
+        gx0, gy0, gx1, gy1 = inner[0] + 26, inner[1] + 8, inner[2] - 6, inner[3] - 6
+        tw, tht = (gx1 - gx0) / nc, (gy1 - gy0) / nr
+        prend = {"rows": []}
+        for ri, row in enumerate(facts["panels"][pi]["rows"]):
+            ty0 = int(gy0 + ri * tht)
+            ty1 = int(gy0 + (ri + 1) * tht) - 5
+            lxy = (inner[0] + 6, (ty0 + ty1) // 2 - K.line_h(LBL) // 2)
+            K.draw_mono(dr, lxy, str(row["n"]), LBL, th["text"], bold=True)
+            tiles = []
+            for ci, (t, s) in enumerate(row["tiles"]):
+                tx0 = int(gx0 + ci * tw)
+                tx1 = int(gx0 + (ci + 1) * tw) - 5
+                fill = FILL.get(s, NORMAL[theme])
+                dr.rectangle([tx0 - 1, ty0 - 1, tx1 + 1, ty1 + 1], fill=(14, 16, 18))
+                dr.rectangle([tx0, ty0, tx1, ty1], fill=fill)
+                dr.line([(tx0, ty0), (tx1, ty0)], fill=tuple(min(255, c + 40) for c in fill))
+                col = TEXT.get(s, NORMAL_TEXT[theme])
+                desc = DESC[t[:2]][int(rng.integers(2))]
+                hh = K.line_h(TAG) + 3 + K.line_h(9)
+                cy = (ty0 + ty1) // 2 - hh // 2
+                txy = ((tx0 + tx1) // 2 - K.mono_w("XX-999X", TAG) // 2, cy)
+                K.draw_mono(dr, txy, t, TAG, col, bold=True)
+                K.draw_mono(dr, ((tx0 + tx1) // 2 - K.mono_w(desc, 9) // 2, cy + K.line_h(TAG) + 3), desc, 9, col)
+                tiles.append({"box": (tx0, ty0, tx1, ty1), "tag_xy": txy})
+            prend["rows"].append({"label_xy": lxy, "tiles": tiles})
+        render["panels"].append(prend)
+    # pop-up notes over the TOP of two tiles in one row: tags hidden, the state colour strip stays visible
+    spots = [(int(p), int(r)) for p, r in zip(rng.permutation(npan), rng.integers(0, nr, npan))][:d - 6]
+    for p, r in spots:
+        c = int(rng.integers(nc - 1))
+        row = render["panels"][p]["rows"][r]["tiles"]
+        a, b = row[c]["box"], row[c + 1]["box"]
+        box = (a[0] + 12, a[1] - 3, b[2] - 8, a[1] + int(0.58 * (a[3] - a[1])))
+        dr.rectangle([box[0] + 3, box[1] + 3, box[2] + 3, box[3] + 3], fill=(8, 8, 10))
+        dr.rectangle(box, fill=th["face"], outline=th["accent"], width=2)
+        dr.rectangle([box[0] + 2, box[1] + 2, box[2] - 2, box[1] + 2 + K.line_h(9)], fill=th["header"])
+        t1, t2 = POPUP_TEXT[int(rng.integers(len(POPUP_TEXT)))]
+        room = max(4, (box[2] - box[0] - 8) // K.pitch(9))
+        K.draw_mono(dr, (box[0] + 5, box[1] + 2), t1[:room], 9, th["header_text"], bold=True)
+        K.draw_mono(dr, (box[0] + 5, box[1] + 5 + K.line_h(9)), t2[:room], 9, th["text"])
+        render["popups"].append(box)
+    img, deg = K.degrade(img, rng, d)
+    scene = {"theme": theme, "panels": facts["panels"], "names": names, "render": render, "degradation": deg}
+
+    n_all = npan * nr * nc
+    qas = []
+    pp, qp = [int(i) for i in rng.permutation(npan)[:2]]
+    s = pick(rng, ["ALARM", "WARN"])
+    prm = {"q": "aligned", "p": pp, "qp": qp, "state": s}
+    qas.append(QA("aligned_count", f"How many tiles on ANNUNCIATOR {names[qp]} are in {s} and sit at the same row "
+                  f"and column position as a lit tile (ALARM or WARN) on ANNUNCIATOR {names[pp]}?", "int",
+                  _deep_answer(facts, prm),
+                  params={**prm, "axes": K.axes("colour", 2 * nr * nc, n_all, True, False, deg)}))
+    visible = [(p, r, c) for p in range(npan) for r in range(nr) for c in range(nc)
+               if not _covered(render["panels"][p]["rows"][r]["tiles"][c]["box"], render["popups"])]
+    p, r, c = visible[int(rng.integers(len(visible)))]
+    t = facts["panels"][p]["rows"][r]["tiles"][c][0]
+    prm = {"q": "tag_row", "tag": t}
+    qas.append(QA("tag_row_cross", f"Find tile {t}. On the OTHER two annunciator panels, how many tiles in the "
+                  f"same row number as {t} are lit (ALARM or WARN)?", "int", _deep_answer(facts, prm),
+                  params={**prm, "axes": K.axes("text+colour", 1 + 2 * nc, n_all, True, False, deg)}))
+    s = pick(rng, ["ALARM", "WARN"])
+    prm = {"q": "busiest_panel", "state": s}
+    bp = _deep_answer(facts, prm)
+    if bp is not None:
+        qas.append(QA("busiest_panel_state", "On the annunciator panel with the most lit tiles (ALARM or WARN), "
+                      f"how many tiles are in {s}?", "int", bp,
+                      params={**prm, "axes": K.axes("colour", n_all, n_all, True, False, deg)}))
+    if d >= 8:
+        prm = {"q": "exactly_one"}
+        qas.append(QA("exactly_one_lit", "Line the three annunciator panels up by row and column position. At how "
+                      "many positions is the tile lit (ALARM or WARN) on exactly one of the three panels?", "int",
+                      _deep_answer(facts, prm),
+                      params={**prm, "axes": K.axes("colour", n_all, n_all, True, False, deg)}))
+    if len(qas) < 3:
+        raise Reject("too few questions")
+    return Instance(image=img, scene=scene, qas=qas)
