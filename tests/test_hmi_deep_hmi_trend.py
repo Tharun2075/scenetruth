@@ -54,9 +54,15 @@ def test_levels_cover_1_to_8():
 def test_deep_build_is_deterministic(d):
     a, b = build(FAM, 7, 2, d), build(FAM, 7, 2, d)
     assert a.png == b.png and a.task == b.task
-    i1 = F.get(FAM).generate(rng_for(5, FAM, d), d)
-    i2 = F.get(FAM).generate(rng_for(5, FAM, d), d)
-    assert png_bytes(i1.image) == png_bytes(i2.image) and i1.qas == i2.qas
+    for attempt in range(30):  # first attempt the generator accepts, generated twice
+        try:
+            i1 = F.get(FAM).generate(rng_for(5, FAM, d, attempt), d)
+        except Reject:
+            continue
+        i2 = F.get(FAM).generate(rng_for(5, FAM, d, attempt), d)
+        assert png_bytes(i1.image) == png_bytes(i2.image) and i1.qas == i2.qas
+        return
+    pytest.fail("no accepted attempt")
 
 
 @pytest.mark.parametrize("seed,d,sha", [

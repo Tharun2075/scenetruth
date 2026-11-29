@@ -16,13 +16,17 @@ from ..core import QA, Instance, Reject, options, pick
 from . import _hmi as K
 
 LEVELS = {1: (5, 4), 2: (7, 4), 3: (9, 5), 4: (11, 6), 5: (13, 6),  # list rows, readouts
-          6: (15, 6), 7: (17, 7), 8: (19, 8)}
+          6: (15, 6), 7: (17, 7), 8: (19, 8), 9: (19, 8), 10: (19, 8)}
 PRI_FILL = {"HIGH": K.ALARM, "MED": K.WARN, "LOW": K.CYAN}
 DESC = {"PT": ["PRESS HI", "PRESS LO", "PRESS HIHI"], "TT": ["TEMP HI", "TEMP LO", "TEMP HIHI"],
         "FT": ["FLOW LO", "FLOW HI", "FLOW LOLO"], "LT": ["LEVEL HI", "LEVEL LO", "LEVEL LOLO"],
         "AT": ["H2S HI", "O2 LO", "CO HI"]}
 TXT, RO = 12, 12
 SORT_RANK = {"HIGH": 0, "MED": 1, "LOW": 2}
+
+
+def _mins(hhmm):
+    return int(hhmm[:2]) * 60 + int(hhmm[3:])
 
 
 def _hhmm(m):
@@ -83,6 +87,37 @@ def answer(facts, params):
     if q == "high_span":
         hs = sorted(int(r[0][:2]) * 60 + int(r[0][3:]) for r in rows if r[2] == "HIGH")
         return hs[-1] - hs[0] if len(hs) >= 2 else None
+    if q == "unack_nth_value":
+        un = sorted((r for r in rows if r[3] == "UNACK"), key=lambda r: r[0], reverse=True)
+        return ro.get(un[params["n"] - 1][1]) if len(un) >= params["n"] else None
+    if q == "count_pri_between":
+        return sum(params["t1"] < r[0] < params["t2"] and r[2] in params["pris"] for r in rows)
+    if q == "max_value_unack":
+        st = {r[1]: r[3] for r in rows}
+        c = [t for t in ro if st.get(t) == "UNACK"]
+        return max(c, key=ro.get) if c else None
+    if q == "count_before_high":
+        hs = [_mins(r[0]) for r in rows if r[2] == "HIGH"]
+        if not hs:
+            return None
+        th = max(hs)
+        return sum(th - params["win"] <= _mins(r[0]) < th and params["st"] in (None, r[3]) for r in rows)
+    if q == "value_diff":
+        un, ak = [r for r in rows if r[3] == "UNACK"], [r for r in rows if r[3] == "ACK"]
+        if not un or not ak:
+            return None
+        a, b = ro.get(max(un)[1]), ro.get(min(ak)[1])
+        return None if a is None or b is None else abs(a - b)
+    if q == "nth_high_after":
+        hs = sorted(r for r in rows if r[2] == "HIGH" and r[0] > params["after"])
+        return hs[params["n"] - 1][1] if len(hs) >= params["n"] else None
+    if q == "kth_oldest":
+        s = sorted(rows)
+        return s[params["k"] - 1][1] if len(s) >= params["k"] else None
+    if q == "largest_gap":
+        s = sorted(rows)
+        g = sorted((_mins(b[0]) - _mins(a[0]), b[1]) for a, b in zip(s, s[1:]))
+        return g[-1][1] if len(g) >= 2 and g[-1][0] > g[-2][0] else None
     hit = [r[0] for r in rows if r[1] == params["tag"]]  # q == "time"
     return hit[0] if len(hit) == 1 else None
 
@@ -173,23 +208,30 @@ def _generate_deep(rng, d):
     th = K.THEMES[theme]
     used: set = set()
     newest = int(rng.integers(240, 1440))
-    gap = {6: 9, 7: 6, 8: 4}[d]
+    gap = {6: 9, 7: 6}.get(d, 4)
+    big = int(rng.integers(2, n - 2)) if d >= 8 else -1  # one clearly longest quiet period
     t, rows = newest, []
-    for _ in range(n):
+    for k in range(n):
         tg = K.tag(rng, pick(rng, list(DESC)), used)
         pri = pick(rng, ["HIGH", "MED", "MED", "LOW"])
         rows.append([_hhmm(t), tg, pri, "UNACK" if rng.random() < 0.45 else "ACK"])
-        t -= int(rng.integers(1, gap + 1))
+        t -= int(rng.integers(1, gap + 1)) + (gap + 2 if k == big else 0)
     # guide: 3+ HIGH alarms (span / 2nd-newest questions), some UNACK, newest HIGH shown in LIVE VALUES
     for i in rng.permutation(n)[:3]:
         if sum(r[2] == "HIGH" for r in rows) < 3:
             rows[int(i)][2] = "HIGH"
-    if not any(r[3] == "UNACK" for r in rows):
-        rows[int(rng.integers(n))][3] = "UNACK"
+    for i in rng.permutation(n)[:3]:
+        if sum(r[3] == "UNACK" for r in rows) < 3:
+            rows[int(i)][3] = "UNACK"
+    if all(r[3] == "UNACK" for r in rows):
+        rows[int(rng.integers(n))][3] = "ACK"
     rows = [tuple(r) for r in rows]
-    lh_tag = max((r for r in rows if r[2] == "HIGH"), key=lambda r: r[0])[1]
-    others = [r[1] for r in rows if r[1] != lh_tag]
-    ro_tags = [lh_tag] + [others[int(i)] for i in rng.permutation(len(others))[:nro - 1]]
+    # LIVE VALUES must hold every tag a hop question lands on: 2 newest UNACK, oldest ACK, newest HIGH
+    un = sorted((r for r in rows if r[3] == "UNACK"), reverse=True)
+    must = list(dict.fromkeys([un[0][1], un[1][1], min(r for r in rows if r[3] == "ACK")[1],
+                               max(r for r in rows if r[2] == "HIGH")[1]]))
+    others = [r[1] for r in rows if r[1] not in must]
+    ro_tags = must + [others[int(i)] for i in rng.permutation(len(others))[:nro - len(must)]]
     ro_tags = [ro_tags[int(i)] for i in rng.permutation(len(ro_tags))]
     readouts = [(tg, int(rng.integers(0, 10000))) for tg in ro_tags]
     if d == 6:
@@ -229,34 +271,68 @@ def _generate_deep(rng, d):
              "degradation": deg}
 
     qas = []
-    qas.append(QA("latest_high_value", "Find the most recent HIGH priority alarm in the list. What live value is "
-                  "shown for its tag?", "int", answer(facts, {"q": "latest_high_value"}),
-                  params={"q": "latest_high_value", "axes": K.axes("colour+text+digits", 3, n + nro, True, True, deg)}))
-    mins = sorted(int(r[0][:2]) * 60 + int(r[0][3:]) for r in rows)
-    cuts = [(a + b) // 2 for a, b in zip(mins, mins[1:]) if b - a >= 2]
-    cuts = cuts[len(cuts) // 4: max(len(cuts) // 4 + 1, 3 * len(cuts) // 4)]
-    if cuts:
-        after = _hhmm(pick(rng, cuts))
-        qas.append(QA("unack_after", f"How many alarms raised after {after} are still unacknowledged (UNACK)?",
-                      "int", answer(facts, {"q": "unack_after", "after": after}),
-                      params={"q": "unack_after", "after": after,
-                              "axes": K.axes("text", 2, n, False, True, deg)}))
-    k, pri = (2, None) if d == 6 else (2, "HIGH") if d == 7 else (3, None)
-    what = "most recent alarm" if pri is None else f"most recent {pri} priority alarm"
-    nth = {2: "second", 3: "third"}[k]
-    qas.append(QA("nth_latest_time", f"At what time (HH:MM) was the {nth} {what} raised?", "str",
-                  answer(facts, {"q": "nth_latest_time", "n": k, "pri": pri}), norm="time",
-                  params={"q": "nth_latest_time", "n": k, "pri": pri,
-                          "axes": K.axes("text" if pri is None else "colour+text", k, n, False, True, deg)}))
-    er = answer(facts, {"q": "earliest_readout"})
-    qas.append(QA("earliest_readout", "Of the tags shown in the LIVE VALUES panel, which one raised its alarm "
-                  "earliest?", "choice", er, choices=options(rng, er, ro_tags, k=len(ro_tags)),
-                  params={"q": "earliest_readout", "axes": K.axes("text", 2 * nro, n + nro, True, True, deg)}))
-    qas.append(QA("high_span", "How many minutes passed between the oldest and the most recent HIGH priority "
-                  "alarm?", "int", answer(facts, {"q": "high_span"}),
-                  params={"q": "high_span", "axes": K.axes("colour+text", 3, n, False, True, deg)}))
-    if any(qa.answer is None for qa in qas):
-        raise Reject("unanswerable question")
+    m = {r[1]: _mins(r[0]) for r in rows}
+    tags = [r[1] for r in rows]
+    bydate = sorted(rows)
+    cuts = [(_mins(a[0]) + _mins(b[0])) // 2 for a, b in zip(bydate, bydate[1:]) if _mins(b[0]) - _mins(a[0]) >= 2]
+    ax = lambda kind, depth, cross: K.axes(kind, depth, n + nro, cross, True, deg)  # noqa: E731
+
+    def add(tpl, text, atype, params, choices=False, **kw):
+        a = answer(facts, params)
+        if a is None:
+            return
+        qas.append(QA(tpl, text, atype, a, choices=options(rng, a, tags) if choices else None,
+                      params=params, **kw))
+
+    if d in (6, 9):  # UNACK rows ranked by time -> 2nd newest -> its tag in the other panel
+        add("unack_nth_value", "Among the alarms that are still unacknowledged (UNACK), take the SECOND most "
+            "recent one. What live value is shown for its tag?", "int",
+            {"q": "unack_nth_value", "n": 2, "axes": ax("text+digits", 4, True)})
+    if d in (6, 8) and len(cuts) >= 6:  # window bounded by two times x priority filter
+        i = int(rng.integers(0, len(cuts) // 2))
+        j = int(rng.integers(i + 3, len(cuts)))
+        t1, t2 = _hhmm(cuts[i]), _hhmm(cuts[j])
+        add("count_pri_between", f"How many MED or LOW priority alarms were raised between {t1} and {t2}?", "int",
+            {"q": "count_pri_between", "t1": t1, "t2": t2, "pris": ["MED", "LOW"],
+             "axes": ax("colour+text", 3, False)})
+    if d in (6, 7, 10):  # LIVE VALUES tag -> its ACK state in the list -> compare values of the UNACK ones
+        st = {r[1]: r[3] for r in rows}
+        c = sorted((v, t) for t, v in readouts if st[t] == "UNACK")
+        if len(c) >= 2 and c[-1][0] - c[-2][0] >= 50:
+            best = c[-1][1]
+            qas.append(QA("max_value_unack", "Of the tags in the LIVE VALUES panel whose alarm is still "
+                          "unacknowledged (UNACK), which one shows the highest live value?", "choice", best,
+                          choices=options(rng, best, ro_tags),
+                          params={"q": "max_value_unack", "axes": ax("text+digits", 2 * nro, True)}))
+    if d in (7, 8, 9, 10):  # newest HIGH -> its time -> a window before it (x UNACK at d8+)
+        thigh = max(_mins(r[0]) for r in rows if r[2] == "HIGH")
+        win = {7: 10, 8: 15, 9: 15, 10: 20}[d]
+        st = None if d == 7 else "UNACK"
+        if all(v != thigh - win for v in m.values()):
+            what = "alarms" if st is None else "still-unacknowledged (UNACK) alarms"
+            add("count_before_high", f"How many {what} were raised in the {win} minutes before the most recent "
+                "HIGH priority alarm (not counting that alarm itself)?", "int",
+                {"q": "count_before_high", "win": win, "st": st, "axes": ax("colour+text", 4, False)})
+    if d in (7, 8, 10):  # two hops into the LIVE VALUES panel, then arithmetic
+        add("value_diff", "Take the tag of the most recent UNACK alarm and the tag of the oldest ACK alarm. "
+            "What is the difference between their live values (larger minus smaller)?", "int",
+            {"q": "value_diff", "axes": ax("text+digits", 6, True)})
+    if d in (7, 9) and cuts:
+        after = _hhmm(pick(rng, cuts[: max(1, len(cuts) // 2)]))
+        add("nth_high_after", f"Which tag raised the SECOND HIGH priority alarm after {after} (counting forward "
+            "in time)?", "choice", {"q": "nth_high_after", "after": after, "n": 2,
+                                     "axes": ax("colour+text", 4, False)}, choices=True)
+    if d >= 8:  # sort all rows by time, then a positional or gap question
+        k = int(rng.integers(4, 8))
+        add("kth_oldest", f"Counting from the oldest alarm (the oldest is number 1), which tag raised alarm "
+            f"number {k}?", "choice", {"q": "kth_oldest", "k": k, "axes": ax("text", k + n, False)}, choices=True)
+        g = sorted(_mins(b[0]) - _mins(a[0]) for a, b in zip(bydate, bydate[1:]))
+        if len(g) >= 2 and g[-1] - g[-2] >= 2:
+            add("largest_gap", "Which alarm came after the longest quiet period, i.e. the largest time gap since "
+                "the alarm just before it? Give its tag.", "choice",
+                {"q": "largest_gap", "axes": ax("text", 2 * n, False)}, choices=True)
+    if len(qas) < 2:
+        raise Reject("too few deep alarm questions")
     return Instance(image=img, scene=scene, qas=qas)
 
 

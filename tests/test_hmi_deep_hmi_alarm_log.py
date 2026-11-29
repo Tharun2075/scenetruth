@@ -1,4 +1,4 @@
-"""hmi_alarm_log deep levels d6..d8: pixel re-derivation, scorer acceptance, mutations, determinism, and
+"""hmi_alarm_log deep levels d6..d10: pixel re-derivation, scorer acceptance, mutations, determinism, and
 d1..d5 output unchanged (golden PNG hashes taken before the deep levels were added)."""
 import dataclasses
 import hashlib
@@ -50,7 +50,7 @@ def _mutants(qa, inst):
     return sorted(set(wrong[:max(1, len(qa.choices or []) - 1)]))
 
 
-@pytest.mark.parametrize("d", [6, 7, 8])
+@pytest.mark.parametrize("d", [6, 7, 8, 9, 10])
 def test_rederive_score_and_mutations(d):
     mod, inst, got = _verified(FAM, 101, d)
     assert len(inst.qas) >= 2 and len({qa.template for qa in inst.qas}) == len(inst.qas)
@@ -71,7 +71,7 @@ def test_rederive_score_and_mutations(d):
             assert not score(t, str(m)), (qa.template, m)
 
 
-@pytest.mark.parametrize("d", [6, 7, 8])
+@pytest.mark.parametrize("d", [6, 7, 8, 9, 10])
 def test_deep_is_deterministic(d):
     a, b = build(FAM, 7, 2, d), build(FAM, 7, 2, d)
     assert a.png == b.png and a.task == b.task
@@ -86,10 +86,23 @@ def test_deep_is_deterministic(d):
     pytest.fail("no accepted attempt")
 
 
-def test_levels_cover_1_to_8():
-    assert set(F.get(FAM).LEVELS) >= set(range(1, 9))
+def test_levels_cover_1_to_10():
+    assert sorted(F.get(FAM).LEVELS) == list(range(1, 11))
 
 
 @pytest.mark.parametrize("index,d,sha", GOLDEN)
 def test_d1_to_d5_unchanged(index, d, sha):
     assert hashlib.sha256(build(FAM, 42, index, d).png).hexdigest() == sha
+
+
+@pytest.mark.parametrize("d", [6, 7, 8, 9, 10])
+def test_deep_builds_never_raise_and_remake_cheap(d):
+    att = [build(FAM, 42, i, d).attempt + 1 for i in range(12)]
+    assert sum(att) / len(att) <= 3
+
+
+def test_every_deep_template_is_reached():
+    want = {"unack_nth_value", "count_pri_between", "max_value_unack", "count_before_high", "value_diff",
+            "nth_high_after", "kth_oldest", "largest_gap"}
+    got = {qa.template for d in range(6, 11) for s in range(4) for qa in _verified(FAM, 500 + s, d)[1].qas}
+    assert want <= got, want - got
