@@ -1,13 +1,27 @@
 """Accuracy by difficulty, break-points, plots and leaderboard."""
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 from pathlib import Path
 
 
-# Fixed colour per model family so every chart and every run uses the same legend colours.
-MODEL_COLOURS = [("random", "#9e9e9e"), ("haiku", "#1f77b4"), ("sonnet", "#ff7f0e"), ("opus", "#d62728"),
-                 ("qwen", "#2ca02c"), ("gemma", "#9467bd"), ("gemini", "#17becf"), ("oracle", "#000000")]
+# Fixed colour per model family, from the brand lock (brand-tokens/chart-palette.json), so every
+# chart and every run uses the same legend colours.
+_TOKENS = Path(__file__).resolve().parents[2] / "brand-tokens"
+
+
+def chart_palette() -> list[str]:
+    return json.loads((_TOKENS / "chart-palette.json").read_text())["chart"]
+
+
+def light_tokens() -> dict[str, str]:
+    return json.loads((_TOKENS / "tokens.json").read_text())["light"]
+
+
+_TEAL, _GREY, _AMBER, _PINK, _VIOLET, _RED = chart_palette()
+MODEL_COLOURS = [("random", _GREY), ("oracle", _GREY), ("haiku", _VIOLET), ("sonnet", _AMBER), ("opus", _TEAL),
+                 ("qwen", _RED), ("local", _RED), ("gemma", _PINK), ("gemini", _RED)]
 
 
 def model_colour(model: str, i: int = 0) -> str:
@@ -15,7 +29,8 @@ def model_colour(model: str, i: int = 0) -> str:
     for key, c in MODEL_COLOURS:
         if key in low:
             return c
-    return f"C{(i + 5) % 10}"
+    pal = chart_palette()
+    return pal[i % len(pal)]
 
 
 def accuracy_table(rows: list[dict]) -> dict:
@@ -76,11 +91,17 @@ def plot_breakpoints(rows: list[dict], path: str | Path) -> None:
                     color=color[model])
             bp = first_below(bd)
             if bp is not None:
-                ax.axvline(bp, ls=":", lw=0.8, alpha=0.5)
-        ax.axhline(0.5, color="grey", lw=0.8, ls="--")
+                ax.axvline(bp, ls=":", lw=0.8, alpha=0.6, color=color[model])
+        ax.axhline(0.5, color=_GREY, lw=0.8, ls="--")
         ax.set(title=fam, xlabel="difficulty", ylabel="accuracy", ylim=(-0.02, 1.02))
-        ax.legend(fontsize=7)
-    fig.tight_layout()
+    handles, labels = axes.flat[0].get_legend_handles_labels()
+    spare = axes.flat[len(fams)] if len(fams) < axes.size else None
+    if spare is not None:  # one shared legend in the empty panel keeps the curves readable
+        spare.legend(handles, labels, loc="center", fontsize=10, frameon=False)
+        fig.tight_layout()
+    else:
+        fig.legend(handles, labels, loc="lower center", ncol=len(labels), fontsize=8, frameon=False)
+        fig.tight_layout(rect=(0, 0.05, 1, 1))
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=130)
     plt.close(fig)

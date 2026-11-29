@@ -55,7 +55,7 @@ PALETTE: dict[str, tuple[int, int, int]] = {
     "cyan": (30, 190, 210),
     "brown": (130, 80, 30),
 }
-BACKGROUND = (236, 236, 232)
+from scenetruth.families._scene import BACKGROUND  # noqa: E402  task-image pixels, not UI colour
 SHAPES = ["circle", "square", "triangle", "diamond"]
 
 

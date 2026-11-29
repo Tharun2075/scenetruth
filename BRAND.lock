@@ -1,0 +1,65 @@
+{
+  "app": "scenetruth",
+  "kind": "SELL",
+  "status": "approved",
+  "version": 1,
+  "approved_by": "chair:5x-2",
+  "method_run": "contests/hack2skill-innodata-ai-hackathon/gather/agy-look/LOOK.md (ISA-101 grey base; accent replaced with own teal, sponsor colours dropped) 2026-11-29",
+  "lane": {
+    "accent": "#087887",
+    "highlight": "#F2B01E"
+  },
+  "light": {
+    "bg": "#F5F5F5",
+    "surface": "#E5E5E5",
+    "ink": "#212121",
+    "muted": "#4B4F58",
+    "line": "#CCCCCC",
+    "accent": "#087887",
+    "tint": "#D3E9EC",
+    "highlight": "#F2B01E",
+    "success": "#2E7D4F",
+    "warn": "#B26A00",
+    "error": "#C62828"
+  },
+  "dark": {
+    "bg": "#1E1E1E",
+    "surface": "#2A2A2A",
+    "ink": "#E0E0E0",
+    "muted": "#9E9E9E",
+    "line": "#3A3A3A",
+    "accent": "#3FB8C8",
+    "tint": "#16373C",
+    "highlight": "#F2B01E",
+    "success": "#5CB77E",
+    "warn": "#FFB300",
+    "error": "#FF6B63"
+  },
+  "chart": [
+    "#087887",
+    "#8A9099",
+    "#F2B01E",
+    "#EE95C6",
+    "#5848D8",
+    "#E5322D"
+  ],
+  "chart_roles": [
+    "process_variable",
+    "setpoint_baseline",
+    "warning_threshold",
+    "vlm_prediction",
+    "ground_truth",
+    "alarm_anomaly"
+  ],
+  "type": {
+    "display": "Inter",
+    "body": "Inter",
+    "mono": "JetBrains Mono",
+    "licence": "SIL OFL 1.1 (both)"
+  },
+  "motion": {},
+  "print": {},
+  "allow_external": [],
+  "tolerance_de00": 1.0,
+  "approved_at": "2026-11-29T15:29Z"
+}

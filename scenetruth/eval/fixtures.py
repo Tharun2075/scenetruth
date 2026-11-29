@@ -13,6 +13,8 @@ def make_fixture_tasks(out_dir: str | Path, n: int = 8, seed: int = 7) -> Path:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
+    from scenetruth.eval.breakpoints import chart_palette
     out = Path(out_dir)
     (out / "images").mkdir(parents=True, exist_ok=True)
     rng = random.Random(seed)
@@ -21,7 +23,7 @@ def make_fixture_tasks(out_dir: str | Path, n: int = 8, seed: int = 7) -> Path:
         k = 3 + i % 5  # 3..7 bars
         vals = rng.sample(range(2, 40), k)
         fig, ax = plt.subplots(figsize=(4, 3))
-        ax.bar(LABELS[:k], vals, color="#4477aa")
+        ax.bar(LABELS[:k], vals, color=chart_palette()[0])
         ax.set_ylim(0, 42)
         fig.tight_layout()
         rel = f"images/bar_{i:03d}.png"

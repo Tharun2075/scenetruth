@@ -9,6 +9,7 @@ RUN uv sync --frozen --extra dev --no-install-project
 COPY scenetruth ./scenetruth
 COPY tests ./tests
 COPY scripts ./scripts
+COPY brand-tokens ./brand-tokens
 COPY Makefile ./
 RUN uv sync --frozen --extra dev
 CMD ["sh", "-c", "make test && make demo"]

@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image
 
 from .core import FAMILIES
+from .eval.breakpoints import light_tokens
 
 
 def _rows(run: Path):
@@ -53,7 +54,10 @@ def variation(run_dir: str | Path, sample: int = 400, seed: int = 0) -> dict:
 
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4), dpi=110)
     grid = np.array([[cov[(f, d)] for d in range(1, 6)] for f in fams])
-    im = a1.imshow(grid, cmap="Greys", aspect="auto")
+    from matplotlib.colors import LinearSegmentedColormap
+    LIGHT = light_tokens()
+    cmap = LinearSegmentedColormap.from_list("brand", [LIGHT["bg"], LIGHT["accent"]])
+    im = a1.imshow(grid, cmap=cmap, aspect="auto")
     a1.set_xticks(range(5), [str(d) for d in range(1, 6)])
     a1.set_yticks(range(len(fams)), fams)
     a1.set_xlabel("difficulty")
@@ -61,9 +65,9 @@ def variation(run_dir: str | Path, sample: int = 400, seed: int = 0) -> dict:
     for i in range(len(fams)):
         for j in range(5):
             a1.text(j, i, str(grid[i, j]), ha="center", va="center",
-                    color="white" if grid[i, j] > grid.max() / 2 else "black", fontsize=8)
+                    color=LIGHT["bg"] if grid[i, j] > grid.max() / 2 else LIGHT["ink"], fontsize=8)
     fig.colorbar(im, ax=a1, fraction=0.04)
-    a2.barh(fams, [per_fam[f] for f in fams], color="#555555")
+    a2.barh(fams, [per_fam[f] for f in fams], color=LIGHT["muted"])
     a2.invert_yaxis()
     a2.set_xlabel("mean pairwise pHash distance (0-64)")
     a2.set_title("visual spread within family")

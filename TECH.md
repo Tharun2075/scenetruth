@@ -74,3 +74,12 @@
 
 Manual changes: none to answers. No answer key was edited by hand; every change to the set came from a
 generator change and a full rebuild.
+
+## Colours (brand lock)
+
+Charts and report figures take every colour from `brand-tokens/` (`chart-palette.json`: one fixed colour
+per model; `tokens.json`: light-theme surface/ink/accent), locked by `BRAND.lock`. `brand-check` runs with
+`--exclude scenetruth/families --exclude scripts/hmi_audit` (plus `out`, `.venv`, `tests`) on purpose:
+those folders draw the simulated plant screens that are the task content (alarm reds, gauge faces, LCD
+greens, shared background in `families/_scene.py`, audit palette in `hmi_audit/shapes_spec.py`). Those
+pixel values are part of the answer keys, so they must not follow the brand palette.
