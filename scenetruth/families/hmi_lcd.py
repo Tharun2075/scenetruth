@@ -14,8 +14,15 @@ from ..core import QA, Instance, Reject, options, pick
 from . import _hmi as K
 
 LEVELS = {1: (2, 999), 2: (3, 999), 3: (4, 1999), 4: (5, 1999), 5: (6, 1999),  # faceplates, PV max
-          6: (7, 1999), 7: (8, 1999), 8: (9, 1999)}
-DEV_DIV = {6: 10, 7: 16, 8: 25}  # d6+: PV within max / DEV_DIV of SP, so the comparisons are close
+          6: (7, 1999), 7: (8, 1999), 8: (9, 1999), 9: (9, 1999), 10: (9, 1999)}
+DEV_DIV = {6: 10, 7: 16, 8: 25, 9: 25, 10: 25}  # d6+: PV within max / DEV_DIV of SP, so comparisons are close
+# d6+ question sets: each level swaps easy lookups for longer chains (filter -> argmax -> second readout,
+# signed sums over many faceplates, negated filters, ranks below the top, a spatial hop on the grid)
+DEEP = {6: ("furthest", "count_above", "max_out_pv", "man_dev", "cas_below"),
+        7: ("rank2", "count_mode", "mode_maxout_dev", "man_dev"),
+        8: ("count_not", "mode_maxout_dev", "sum_mode", "below_dev"),
+        9: ("rank3", "sum_not", "spread", "below_dev", "count_not"),
+        10: ("sum_all", "spread", "rank3", "count_not", "sum_not")}
 PREFIX = {"FC": "M3/H", "TC": "DEGC", "PC": "BAR", "LC": "%"}
 MODES = ["AUT", "MAN", "CAS"]
 LIT = {"AUT": K.OK, "MAN": K.WARN, "CAS": K.CYAN}
@@ -46,6 +53,32 @@ def answer(facts, params):
         return _dev(man[0]) if len(man) == 1 else None
     if q == "cas_below":
         return sum(l["mode"] == "CAS" and _dev(l) < 0 for l in loops)
+    if q in ("rank2", "rank3"):  # k-th largest |PV - SP|, clear of its neighbours by >= 2
+        k = 2 if q == "rank2" else 3
+        devs = sorted(((abs(_dev(l)), l["tag"]) for l in loops), reverse=True)
+        v = [x[0] for x in devs]
+        ok = v[k - 2] - v[k - 1] >= 2 and (k >= len(v) or v[k - 1] - v[k] >= 2)
+        return devs[k - 1][1] if ok else None
+    if q in ("count_mode", "count_not"):  # loops (in / not in a mode) with PV below SP by more than `by`
+        sel = [l for l in loops if (l["mode"] == params["mode"]) != (q == "count_not")]
+        return sum(_dev(l) < -params["by"] for l in sel)
+    if q == "mode_maxout_dev":  # among loops in a mode: highest OUT -> PV - SP on that faceplate
+        sel = sorted(((l["out"], i) for i, l in enumerate(loops) if l["mode"] == params["mode"]), reverse=True)
+        if len(sel) < 2 or sel[0][0] - sel[1][0] < 2:
+            return None
+        return _dev(loops[sel[0][1]])
+    if q in ("sum_mode", "sum_not", "sum_all"):
+        sel = [l for l in loops if q == "sum_all" or (l["mode"] == params["mode"]) != (q == "sum_not")]
+        return sum(_dev(l) for l in sel) if sel else None
+    if q == "spread":
+        devs = [_dev(l) for l in loops]
+        return max(devs) - min(devs)
+    if q == "below_dev":  # faceplate directly below the named one in the 2-row grid
+        ncol = (len(loops) + 1) // 2
+        i = next((i for i, l in enumerate(loops) if l["tag"] == params["tag"]), None)
+        if i is None or i >= ncol or i + ncol >= len(loops):
+            return None
+        return _dev(loops[i + ncol])
     loop = next((l for l in loops if l["tag"] == params["tag"]), None)
     if loop is None:
         return None
@@ -237,31 +270,95 @@ def _generate_deep(rng, d):
     scene = {"theme": theme, "loops": facts["loops"], "render": render, "degradation": deg}
 
     tags = [l["tag"] for l in loops]
-    pos = sorted({_dev(l) for l in loops if _dev(l) > 0})
-    cand = [v for v in range(1, pos[-1]) if v not in pos and 1 <= sum(x > v for x in pos) <= n - 2] if pos else []
     qas = []
-    far = answer(facts, {"q": "furthest"})
-    qas.append(QA("furthest_loop", "Which loop's PV is furthest from its setpoint (largest |PV - SP|)?",
-                  "choice", far, choices=options(rng, far, tags, k=n) if far else None,
-                  params={"q": "furthest", "axes": K.axes("digits", 2 * n, n, False, False, deg)}))
-    if cand:
-        by = int(pick(rng, cand))
-        qas.append(QA("count_above", f"How many loops have PV above SP by more than {by}?", "int",
-                      answer(facts, {"q": "count_above", "by": by}),
-                      params={"q": "count_above", "by": by,
-                              "axes": K.axes("digits", 2 * n, n, False, False, deg)}))
-    qas.append(QA("max_out_pv", "Find the loop with the highest output (OUT %). What is its PV?", "int",
-                  answer(facts, {"q": "max_out_pv"}),
-                  params={"q": "max_out_pv", "axes": K.axes("digits", n + 1, n, False, False, deg)}))
-    qas.append(QA("man_dev", "One loop is in MAN mode. What is its PV minus SP? (Negative when PV is "
-                  "below setpoint.)", "int", answer(facts, {"q": "man_dev"}),
-                  params={"q": "man_dev", "axes": K.axes("colour+digits", 3, n, False, False, deg)}))
-    qas.append(QA("cas_below", "How many loops in CAS mode have PV below SP?", "int",
-                  answer(facts, {"q": "cas_below"}),
-                  params={"q": "cas_below", "axes": K.axes("colour+digits", 3 * n, n, False, False, deg)}))
-    if any(qa.answer is None for qa in qas):
-        raise Reject("unanswerable question")
+    for key in DEEP[d]:
+        qa = _deep_qa(rng, key, facts, loops, tags, n, ncol, deg)
+        if qa is not None and qa.answer is not None:
+            qas.append(qa)
+    if len(qas) < 3:
+        raise Reject("too few answerable questions")
     return Instance(image=img, scene=scene, qas=qas)
+
+
+def _below_by(rng, loops):
+    """A threshold that no deficit equals (no > / >= ambiguity), with at least one loop past it."""
+    neg = sorted({-_dev(l) for l in loops if _dev(l) < 0})
+    cand = [v for v in range(1, neg[-1]) if v not in neg] if neg else []
+    near = [v for v in cand if any(abs(v - x) <= 2 for x in neg)]  # a deficit sits just either side
+    return int(pick(rng, near or cand)) if cand else None
+
+
+def _deep_qa(rng, key, facts, loops, tags, n, ncol, deg):
+    def ax(kind, depth, cross=False):
+        return K.axes(kind, depth, n, cross, False, deg)
+    sign = "(each value negative when PV is below SP)"
+    modes = [m for m in ("AUT", "CAS") if sum(l["mode"] == m for l in loops) >= 2]
+    if key == "furthest":
+        far = answer(facts, {"q": "furthest"})
+        return QA("furthest_loop", "Which loop's PV is furthest from its setpoint (largest |PV - SP|)?",
+                  "choice", far, choices=options(rng, far, tags, k=n) if far else None,
+                  params={"q": "furthest", "axes": ax("digits", 2 * n)})
+    if key == "count_above":
+        pos = sorted({_dev(l) for l in loops if _dev(l) > 0})
+        cand = [v for v in range(1, pos[-1]) if v not in pos and 1 <= sum(x > v for x in pos) <= n - 2] if pos else []
+        if not cand:
+            return None
+        by = int(pick(rng, cand))
+        return QA("count_above", f"How many loops have PV above SP by more than {by}?", "int",
+                  answer(facts, {"q": "count_above", "by": by}),
+                  params={"q": "count_above", "by": by, "axes": ax("digits", 2 * n)})
+    if key == "max_out_pv":
+        return QA("max_out_pv", "Find the loop with the highest output (OUT %). What is its PV?", "int",
+                  answer(facts, {"q": "max_out_pv"}), params={"q": "max_out_pv", "axes": ax("digits", n + 1)})
+    if key == "man_dev":
+        return QA("man_dev", "One loop is in MAN mode. What is its PV minus SP? (Negative when PV is "
+                  "below setpoint.)", "int", answer(facts, {"q": "man_dev"}),
+                  params={"q": "man_dev", "axes": ax("colour+digits", 3)})
+    if key == "cas_below":
+        return QA("cas_below", "How many loops in CAS mode have PV below SP?", "int",
+                  answer(facts, {"q": "cas_below"}), params={"q": "cas_below", "axes": ax("colour+digits", 3 * n)})
+    if key in ("rank2", "rank3"):
+        k = "second" if key == "rank2" else "third"
+        t = answer(facts, {"q": key})
+        return QA(f"{key}_loop", f"Rank the loops by |PV - SP|, largest first. Which loop is {k}?", "choice", t,
+                  choices=options(rng, t, tags, k=n) if t else None,
+                  params={"q": key, "axes": ax("digits", 2 * n + 2)})
+    if key in ("count_mode", "count_not"):
+        m = pick(rng, ["AUT", "CAS"])
+        sel = [l for l in loops if (l["mode"] == m) != (key == "count_not")]
+        by = _below_by(rng, sel)
+        if by is None:
+            return None
+        who = f"in {m} mode" if key == "count_mode" else f"NOT in {m} mode"
+        return QA(key, f"Count the loops {who} whose PV is below SP by more than {by}. How many?", "int",
+                  answer(facts, {"q": key, "mode": m, "by": by}),
+                  params={"q": key, "mode": m, "by": by, "axes": ax("colour+digits", 3 * n)})
+    if key == "mode_maxout_dev":
+        if not modes:
+            return None
+        m = pick(rng, modes)
+        return QA(key, f"Among the loops in {m} mode, find the one with the highest OUT %. What is its PV "
+                  "minus SP? (Negative when PV is below setpoint.)", "int",
+                  answer(facts, {"q": key, "mode": m}),
+                  params={"q": key, "mode": m, "axes": ax("colour+digits", n + 3)})
+    if key in ("sum_mode", "sum_not", "sum_all"):
+        m = pick(rng, modes or ["AUT"])
+        who = {"sum_mode": f"every loop in {m} mode", "sum_not": f"every loop NOT in {m} mode",
+               "sum_all": "every loop on the screen"}[key]
+        return QA(key, f"Work out PV minus SP for {who} {sign}. What is their sum?", "int",
+                  answer(facts, {"q": key, "mode": m}),
+                  params={"q": key, "mode": m, "axes": ax("colour+digits", 3 * n)})
+    if key == "spread":
+        return QA("spread", f"Work out PV minus SP for every loop {sign}. What is the largest of these values "
+                  "minus the smallest?", "int", answer(facts, {"q": "spread"}),
+                  params={"q": "spread", "axes": ax("digits", 3 * n)})
+    if key == "below_dev":
+        top = [tags[i] for i in range(ncol) if i + ncol < n]
+        t = pick(rng, top)
+        return QA("below_dev", f"Look at the faceplate directly below {t} in the lower row. What is its PV minus "
+                  "SP? (Negative when PV is below setpoint.)", "int", answer(facts, {"q": "below_dev", "tag": t}),
+                  params={"q": "below_dev", "tag": t, "axes": ax("digits", 3, True)})
+    raise ValueError(key)
 
 
 def measure(arr, scene, mask):
