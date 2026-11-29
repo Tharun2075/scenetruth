@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,30 +88,10 @@ def nearest(px, palette: dict, max_d: float = 1e9):
 
 
 def label(mask: np.ndarray):
-    """4-connected components (numpy min-propagation with pointer jumping). Returns (labels, n);
+    """4-connected components (scipy.ndimage.label, raster order of first pixel). Returns (labels, n);
     background is -1, components are 0..n-1."""
-    h, w = mask.shape
-    idx = np.arange(h * w).reshape(h, w)
-    big = h * w
-    L = np.where(mask, idx, big)
-    while True:
-        prev = L
-        m = L.copy()
-        m[1:] = np.minimum(m[1:], L[:-1])
-        m[:-1] = np.minimum(m[:-1], L[1:])
-        m[:, 1:] = np.minimum(m[:, 1:], L[:, :-1])
-        m[:, :-1] = np.minimum(m[:, :-1], L[:, 1:])
-        m = np.where(mask, m, big)
-        flat = np.append(m.ravel(), big)
-        for _ in range(4):
-            flat = np.minimum(flat, flat[flat])
-        L = flat[:-1].reshape(h, w)
-        if np.array_equal(L, prev):
-            break
-    roots, inv = np.unique(L[mask], return_inverse=True)
-    out = np.full((h, w), -1, np.int64)
-    out[mask] = inv
-    return out, len(roots)
+    lab, n = ndimage.label(mask)
+    return lab.astype(np.int64) - 1, int(n)
 
 
 def components(mask: np.ndarray, min_px: int = 1):

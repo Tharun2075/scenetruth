@@ -1,6 +1,6 @@
 # HMI pixel truth audit
 
-run: out/b8-seed42  tasks: 1400  checker time: 237s
+run: out/b8-seed42  tasks: 1400  checker time: 78s
 AGREE 711  DISAGREE 0  ABSTAIN 689
 
 ## Per module
