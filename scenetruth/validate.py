@@ -30,20 +30,19 @@ from .store import Store
 ROOT = Path(__file__).resolve().parents[1]
 
 CANNOT_READ = {  # top abstain reasons per checker on the seed-42 run (scripts/audit_hmi.py verdicts.csv)
-    "alarm_log": "LIVE VALUES readout tags cut or not matched to a well under degradation (tag-length 9, "
-                 "tag-not-in-live 6), wells missed after a smear (wells-missed 4); 36 of 200",
-    "annunciator": "d>=6 three-panel screens whose tile rows cannot be spaced (deep-row-height 18, gap-in-grid 17) "
-                   "or whose panel captions are hidden (8); an unclear lamp colour (cell-colour 5)",
-    "gauge": "a panel face not recognised as dial, bar or 7-segment after degradation (no-face, ~40); dial "
-             "or bar scale labels unread (~25); target tag unread; ranking margins under 2 units",
-    "lcd": "7-segment wells left blank or too faint to fit segments (empty-well 19, seg-fit 18); "
-           "well role or plate layout unclear (15)",
+    "alarm_log": "a readout tag whose suffix and stem both miss the LIVE VALUES wells (tag-not-in-live 9), wells "
+                 "missed after a smear (wells-missed 4), an unsure ack marker or blank well (3 each); 27 of 200",
+    "annunciator": "d>=6 three-panel screens whose panel captions are hidden (9), an unclear lamp colour "
+                   "(cell-colour 8), a deep panel whose border split leaves no whole tile (4); 25 of 200",
+    "gauge": "a panel face not recognised as dial, bar or 7-segment after degradation (kind 5), panel layout "
+             "unclear (2), a 7-segment value unread (1); 8 of 200",
+    "lcd": "plate layout unclear (7), digits too faint to fit segments (seg-fit 5), a blank well or a "
+           "digit that fits no glyph (2 each); 16 of 200",
     "pid_count": "deep sheets (d>=8) where a crossover chain has no readable junction dot, or a crossover "
                  "valve tag scores under 0.6 (4 of 200)",
     "shift_diff": "none on seed 42 (200/200); would abstain on a tied largest change, an amps line that "
                   "disagrees with the box colour, or a feeder count other than 10/12/14 on a deep screen",
-    "trend": "a pen hidden under another at the asked minute (hidden, 25); legend swatch count or tag "
-             "unreadable after degradation",
+    "trend": "a pen hidden under another at the asked minute (hidden, 39); a legend tag unread (1); 41 of 200",
 }
 
 
