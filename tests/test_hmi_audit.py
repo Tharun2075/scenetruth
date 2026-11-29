@@ -60,3 +60,25 @@ def test_checker_rejects_corrupted_answers(verdicts):
 def test_registry_lists_new_checkers():
     from hmi_audit import CHECKERS
     assert set(FAMS) <= set(CHECKERS)
+
+
+DEEP = {"hmi_shift_diff": (6, 7, 8)}  # B19 deep readers: (family, difficulties) each run on its own
+
+
+@pytest.mark.parametrize("fam", sorted(DEEP))
+def test_deep_reader_agrees_and_rejects_corrupted(tmp_path, fam):
+    from scenetruth.factory import make_run
+    rows = []
+    for d in DEEP[fam]:
+        run = tmp_path / f"d{d}"
+        make_run(run, 19, 4, [fam], difficulty=d, log=lambda *a, **k: None)
+        for line in open(run / "tasks.jsonl"):
+            t = json.loads(line)
+            mine, v, _ = audit_hmi.check_task(run, t)
+            rows.append((t, mine, v))
+    assert not [t["task_id"] for t, _, v in rows if v == "DISAGREE"]
+    agree = [(t, m) for t, m, v in rows if v == "AGREE"]
+    assert len(agree) >= 6, (fam, len(agree))
+    bad = [(t, wrong(t, m), m) for t, m in agree if wrong(t, m) is not None]
+    assert len(bad) >= 6
+    assert not [t["task_id"] for t, w, m in bad if core.agrees(dict(t, answer=w), m)]
