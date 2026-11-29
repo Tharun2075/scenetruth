@@ -1,5 +1,5 @@
-"""hmi_lcd deep levels d6..d8: pixel re-derivation, scorer acceptance, mutations, determinism, and
-d1..d5 output unchanged (golden PNG hashes taken before the deep levels were added)."""
+"""hmi_lcd deep levels d6..d10: pixel re-derivation, scorer acceptance, mutations, determinism, and
+golden PNG hashes (re-taken after the bold bar-segment digits; d8/d10 pin the reasoning templates)."""
 import dataclasses
 import hashlib
 
@@ -14,10 +14,13 @@ from scenetruth.scoring import parse_time, score
 
 FAM = "hmi_lcd"
 GOLDEN = [  # (index, d, sha256 of build(FAM, 42, index, d).png)
-    (1, 1, "e51d554b130d1ab0cf485da75b92b97d128dbdfc79ebb6790cf5a9af09189b84"),
-    (33, 3, "4309397df29bab9c5e38714beec0411a758d997d69f9df33933d59c952c73d79"),
-    (75, 5, "b8f286b1bfe513da2399cae275e1d6be265b7bd58c0e873e44b02d1c3036e4aa"),
+    (1, 1, "687c672156ef8768fb6d447ce1e7fcb39997f86cef0a18d25f3c76892ea0b4a6"),
+    (33, 3, "a6e22beedefa83cb17920aaecf807440ec7da7b118b3e6500033fe3fa070c9cd"),
+    (75, 5, "174a3299a52ed62d09cb4f8dea07e7e5e5c649ce2c39a1e2c0208394a2ac81bb"),
+    (7, 8, "91751435b01b34d13d9dda6e3009e801a451016b467ead04cbac17066eaceeed"),
+    (9, 10, "bb68ee52741e68b5df23e7e38b669f6c3342a80dfb770bf6b7c8ca0626f46192"),
 ]
+DEEP = [6, 7, 8, 9, 10]
 
 
 def _verified(fam, seed, d):
@@ -50,7 +53,7 @@ def _mutants(qa, inst):
     return sorted(set(wrong[:max(1, len(qa.choices or []) - 1)]))
 
 
-@pytest.mark.parametrize("d", [6, 7, 8])
+@pytest.mark.parametrize("d", DEEP)
 def test_rederive_score_and_mutations(d):
     mod, inst, got = _verified(FAM, 101, d)
     assert len(inst.qas) >= 2 and len({qa.template for qa in inst.qas}) == len(inst.qas)
@@ -71,7 +74,7 @@ def test_rederive_score_and_mutations(d):
             assert not score(t, str(m)), (qa.template, m)
 
 
-@pytest.mark.parametrize("d", [6, 7, 8])
+@pytest.mark.parametrize("d", DEEP)
 def test_deep_is_deterministic(d):
     a, b = build(FAM, 7, 2, d), build(FAM, 7, 2, d)
     assert a.png == b.png and a.task == b.task
@@ -86,10 +89,10 @@ def test_deep_is_deterministic(d):
     pytest.fail("no accepted attempt")
 
 
-def test_levels_cover_1_to_8():
-    assert set(F.get(FAM).LEVELS) >= set(range(1, 9))
+def test_levels_cover_1_to_10():
+    assert set(F.get(FAM).LEVELS) >= set(range(1, 11))
 
 
 @pytest.mark.parametrize("index,d,sha", GOLDEN)
-def test_d1_to_d5_unchanged(index, d, sha):
+def test_golden_png(index, d, sha):
     assert hashlib.sha256(build(FAM, 42, index, d).png).hexdigest() == sha
