@@ -34,25 +34,31 @@ def _ray(m: np.ndarray, cx: float, cy: float, ang: float, r0: float, r1: float) 
     return float(m[ys[ok], xs[ok]].mean()) if ok.any() else 0.0
 
 
-def _label(g, cx, cy, R, ang, texts):
+def _label_region(cx, cy, R, ang):
     size = 11 if R > 60 else 10
     lx, ly = cx + 0.6 * R * math.sin(math.radians(ang)), cy - 0.6 * R * math.cos(math.radians(ang))
     p, lh = core.pitch(size), core.line_h(size)
-    return _best_text(g, texts, size, (lx - 1.5 * p - 5, ly - lh / 2 - 5, lx + 1.5 * p + 6, ly + lh / 2 + 6))
+    return size, (lx - 1.5 * p - 5, ly - lh / 2 - 5, lx + 1.5 * p + 6, ly + lh / 2 + 6)
 
 
-def _best_text(g, texts, size, region):
+def _scores(g, texts, size, region):
     sc = {}
     for t in texts:
         hits = core.find_text(g, t, [(size, False)], region=region, min_score=0.0)
         sc[t] = hits[0][0] if hits else 0.0
-    best = sorted(sc, key=lambda t: (sc[t], len(t.strip())), reverse=True)
-    # "25" also matches inside "125": a full-score longer label that contains the runner-up wins
-    if sc[best[1]] > sc[best[0]] - 0.08 and best[1].strip() in best[0] and len(best[0].strip()) > len(best[1].strip()):
-        best[1], sc[best[1]] = "", 0.0
-    if sc[best[0]] < 0.7 or sc[best[0]] - sc[best[1]] < 0.08:
-        raise core.Abstain(f"label-unread {sc[best[0]]:.2f}")
-    return best[0]
+    return sc
+
+
+def _joint_scale(g, a_texts, a_reg, b_texts, b_reg, size, tag):
+    """Full scale from two printed labels at once: each candidate max is scored by BOTH of its labels
+    (e.g. end '250' and first '50'), so one blurred or nested label ('25' inside '125') cannot decide alone."""
+    sa, sb = _scores(g, a_texts, size, a_reg), _scores(g, b_texts, size, b_reg)
+    j = {mx: (sa[ta] + sb[tb], min(sa[ta], sb[tb])) for mx, ta, tb in zip(MAXES, a_texts, b_texts)}
+    best = sorted(MAXES, key=lambda m: j[m][0], reverse=True)
+    m0, m1 = best[0], best[1]
+    if j[m0][1] < 0.6 or j[m0][0] < 1.45 or j[m0][0] - j[m1][0] < 0.08:
+        raise core.Abstain(f"{tag} {m0}:{j[m0][0]:.2f}/{j[m0][1]:.2f} {m1}:{j[m1][0]:.2f} sz{size}")
+    return m0
 
 
 def _ticks_ok(ink: np.ndarray, cx, cy, R) -> bool:
@@ -78,11 +84,10 @@ def _needle(ink: np.ndarray, cx, cy, R) -> float:
 
 def _full_scale(g: np.ndarray, cx, cy, R) -> int:
     """Full scale is read twice: the 135 deg end label and the first major label (mx/5); both must agree."""
-    end = int(_label(g, cx, cy, R, 135, [str(mx).rjust(3) for mx in MAXES]))
-    first = int(_label(g, cx, cy, R, -81, [str(mx // 5) for mx in MAXES]))
-    if first * 5 != end:
-        raise core.Abstain(f"scale-mismatch {end} {first}")
-    return end
+    size, ra = _label_region(cx, cy, R, 135)
+    _, rb = _label_region(cx, cy, R, -81)
+    return _joint_scale(g, [str(mx).rjust(3) for mx in MAXES], ra, [str(mx // 5) for mx in MAXES], rb, size,
+                        "label-unread")
 
 
 def _dial_hi(a: np.ndarray, cx, cy, R, mx) -> int:
@@ -114,6 +119,27 @@ def _cap(g, box):
     if txt is None or sc < 0.6 or not core.TAG_RE.fullmatch(txt):
         return None
     return txt
+
+
+def _suffix_cap(g, layout, tag):
+    """Caption OCR can drop a faint suffix letter ('FT-110A' read as 'FT-110'): when the bare tag is on
+    screen, match the full question tag in that caption strip and require it to beat the other suffixes."""
+    if not tag[-1].isalpha():
+        return None
+    boxes = [b for t, b in layout if t == tag[:-1]]
+    if len(boxes) != 1:
+        return None
+    x0, y0, x1, _ = boxes[0]
+    p = core.pitch(CAP)
+    strip = (x0 + 3, y0 + 2, min(x1 - 38, x0 + 11 + 8 * p), y0 + 8 + core.line_h(CAP))
+    hits = core.find_text(g, tag, [(CAP, False)], region=strip, min_score=0.6)
+    if not hits:
+        return None
+    _, x, y, _, _ = hits[0]
+    lh = core.line_h(CAP)
+    sc = _scores(g, list("ABC"), CAP, (x + 6 * p - 2, y - 2, x + 7 * p + 3, y + lh + 2))
+    others = max(v for c, v in sc.items() if c != tag[-1])
+    return tag[:-1] if sc[tag[-1]] >= 0.7 and sc[tag[-1]] - others >= 0.1 else None
 
 
 def _layout(g):
@@ -169,10 +195,8 @@ def _bar(a, g, inner):
     lx = bx0 - 20 - 3 * core.pitch(11)
     lh = core.line_h(11)
     reg = lambda yy: (lx - 6, yy - lh // 2 - 6, lx + 3 * core.pitch(11) + 6, yy - lh // 2 + lh + 6)
-    mx = int(_best_text(g, [str(m).rjust(3) for m in MAXES], 11, reg(by0)))
-    mid = int(_best_text(g, [str(m // 2) for m in MAXES], 11, reg(by0 + L // 2)))
-    if mid * 2 != mx:
-        raise core.Abstain(f"bar-scale {mx} {mid}")
+    mx = _joint_scale(g, [str(m).rjust(3) for m in MAXES], reg(by0), [str(m // 2) for m in MAXES], reg(by0 + L // 2),
+                      11, "bar-scale")
     k = (by1 - hy) / L * 10
     if abs(k - round(k)) > 0.3 or not 6 <= round(k) <= 9:
         raise core.Abstain(f"bar-hi {k:.2f}")
@@ -188,12 +212,22 @@ def _seg_geo(inner, n):
     return h, (wx, wy, wx + ww, wy + int(h * 1.36)), (wx + int(0.2 * h), wy + int(0.18 * h))
 
 
-def _is_seg(g, inner, n):
+def _is_seg(g, inner, n, well_max=45):
     h, (wx0, wy0, wx1, wy1), _ = _seg_geo(inner, n)
     ym = slice(wy0 + 4, wy1 - 3)
     well = float(np.median(np.r_[g[ym, wx0 + 3], g[ym, wx1 - 3]]))
     out = float(np.median(np.r_[g[ym, wx0 - 5], g[ym, wx1 + 5]]))
-    return well < 45 and out - well > 18
+    return well < well_max and out - well > 18
+
+
+def _local_ink(a, g, cx, cy, R):
+    """Glare, low contrast and resampling push thin dial ink past the fixed theme threshold: ink here is any
+    grey pixel far from this dial's own face brightness (median of the disc between hub and labels)."""
+    yy, xx = np.ogrid[:g.shape[0], :g.shape[1]]
+    rr = np.hypot(xx - cx, yy - cy)
+    face = float(np.median(g[(rr > 0.5 * R) & (rr < 0.7 * R)]))
+    grey = a.max(2) - a.min(2) < 40
+    return grey & (np.abs(g - face) > 70) & (rr < 1.2 * R)
 
 
 def _seg(a, g, theme, inner, n):
@@ -250,6 +284,27 @@ def _panel(a, g, theme, ink, box):
         kinds.append("7seg")
     if _ticks_ok(ink, cx, cy, R):
         kinds.append("dial")
+    if not kinds:
+        # degraded screen: the same three tests, against this panel's own face and a light-theme well
+        # that glare and contrast loss lifted above the fixed limit
+        segs = [n for n in (2, 3) if _is_seg(g, inner, n, 45 if theme == "dark" else 90)]
+        if segs:
+            kinds.append("7seg")
+        ink = _local_ink(a, g, cx, cy, R)
+        if _ticks_ok(ink, cx, cy, R):
+            kinds.append("dial")
+    if len(kinds) == 1 and segs == [2, 3]:
+        # a narrow panel's window is as wide as the panel for both digit counts: the count whose segment
+        # pattern, HI head and legal HI value all read is the one drawn
+        reads = []
+        for n in segs:
+            try:
+                reads.append(("7seg",) + _seg(a, g, theme, inner, n))
+            except core.Abstain:
+                pass
+        if len(reads) == 1:
+            return reads[0]
+        raise core.Abstain(f"seg-count {len(reads)}")
     if len(kinds) != 1 or len(segs) > 1:
         raise core.Abstain(f"kind {kinds} {segs}")
     k = kinds[0]
@@ -279,8 +334,9 @@ def check(rgb: np.ndarray, task: dict):
     m = re.match(r"(What does|How far is) ([A-Z]{2}-\d{3}[ABC]?) (read|below its HI)", q)
     if m:
         tag = m.group(2)
-        tags = [t for t, _ in _layout(core.lum(a))]
-        near = core.closest_tag(tag, tags)
+        lay = _layout(core.lum(a))
+        tags = [t for t, _ in lay]
+        near = core.closest_tag(tag, tags) or _suffix_cap(core.lum(a), lay, tag)
         if near is None:
             raise core.Abstain("tag-not-on-screen")
         r = read_screen(a, only=near)
