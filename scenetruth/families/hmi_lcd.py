@@ -20,6 +20,7 @@ PREFIX = {"FC": "M3/H", "TC": "DEGC", "PC": "BAR", "LC": "%"}
 MODES = ["AUT", "MAN", "CAS"]
 LIT = {"AUT": K.OK, "MAN": K.WARN, "CAS": K.CYAN}
 CAP = 12
+SEG = dict(thick=0.17, gap=0.12, ghost=False, bar=True)  # bold segments, no unlit ghosts: legible after degrade
 
 
 def _dev(loop):
@@ -104,7 +105,7 @@ def generate(rng, d):
             K.draw_mono(dr, (ix1 - 4 - K.mono_w(u, 10), iy + 3), u, 10, th["dim"])
             ww = int(nd * K.digit_w(h) + 0.3 * h)
             org, win = K.seg_window(dr, (ix0 + (ix1 - ix0 - ww) // 2, iy + 17), th, nd, h)
-            K.draw_7seg(dr, org, str(l[key]).rjust(nd), h, colour, th["well"])
+            K.draw_7seg(dr, org, str(l[key]).rjust(nd), h, colour, th["well"], **SEG)
             rec[key] = {"org": org, "n": nd, "h": h}
             iy = win[3] + 8
         # PV bargraph with SP pointer (scale end labels make it readable, it is not measured)
@@ -215,7 +216,7 @@ def _generate_deep(rng, d):
             K.draw_mono(dr, (ix0 + 3, iy + wh // 2 - 14), label, 11, th["dim"], bold=True)
             K.draw_mono(dr, (ix0 + 3, iy + wh // 2 + 1), u, 10, th["dim"])
             org, win = K.seg_window(dr, (ix1 - 3 - ww, iy), th, nd, h)
-            K.draw_7seg(dr, org, str(l[key]).rjust(nd), h, colour, th["well"])
+            K.draw_7seg(dr, org, str(l[key]).rjust(nd), h, colour, th["well"], **SEG)
             rec[key] = {"org": org, "n": nd, "h": h}
             iy = win[3] + 6
         lamp_y = iy1 - 21
@@ -273,7 +274,7 @@ def measure(arr, scene, mask):
         loop = {"tag": tg}
         for key in ("pv", "sp", "out"):
             r = rec[key]
-            s = K.read_7seg(arr, r["org"], r["n"], r["h"])
+            s = K.read_7seg(arr, r["org"], r["n"], r["h"], thick=SEG["thick"], floor_q=10)
             if s is None or not s.strip().isdigit():
                 return None
             loop[key] = int(s.strip())

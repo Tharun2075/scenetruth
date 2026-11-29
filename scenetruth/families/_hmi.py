@@ -230,10 +230,10 @@ SEGS = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": 
 SEG_LOOKUP = {frozenset(v): k for k, v in SEGS.items()}
 
 
-def seg_geom(x: float, y: float, h: float) -> dict:
+def seg_geom(x: float, y: float, h: float, thick: float = 0.13) -> dict:
     """Segment centre lines for one digit cell of height h at (x, y): name -> ((xa, ya), (xb, yb))."""
     w = 0.52 * h
-    t = 0.13 * h
+    t = thick * h
     l, r, top, mid, bot = x + t / 2, x + w - t / 2, y + t / 2, y + h / 2, y + h - t / 2
     return {"a": ((l, top), (r, top)), "g": ((l, mid), (r, mid)), "d": ((l, bot), (r, bot)),
             "f": ((l, top), (l, mid)), "b": ((r, top), (r, mid)), "e": ((l, mid), (l, bot)),
@@ -244,9 +244,14 @@ def digit_w(h: float) -> float:
     return 0.52 * h + 0.22 * h
 
 
-def _seg_poly(p, q, t):
+def _seg_poly(p, q, t, gap: float = 0.62, bar: bool = False):
     (xa, ya), (xb, yb) = p, q
-    g = t * 0.62  # gap at the joints
+    g = t * gap  # gap at the joints
+    if bar:  # plain bars that run over the corners (block LCD look; legible when small or blurred)
+        e = t / 2 - g
+        if abs(ya - yb) < 1e-6:
+            return [(xa - e, ya - t / 2), (xb + e, ya - t / 2), (xb + e, ya + t / 2), (xa - e, ya + t / 2)]
+        return [(xa - t / 2, ya - e), (xa + t / 2, ya - e), (xa + t / 2, yb + e), (xa - t / 2, yb + e)]
     if abs(ya - yb) < 1e-6:  # horizontal
         xa, xb = xa + g, xb - g
         return [(xa, ya), (xa + t / 2, ya - t / 2), (xb - t / 2, ya - t / 2), (xb, ya), (xb - t / 2, ya + t / 2),
@@ -256,21 +261,26 @@ def _seg_poly(p, q, t):
             (xa - t / 2, ya + t / 2)]
 
 
-def draw_7seg(draw: ImageDraw.ImageDraw, xy, text: str, h: int, colour: str, well: tuple) -> tuple:
+def draw_7seg(draw: ImageDraw.ImageDraw, xy, text: str, h: int, colour: str, well: tuple,
+              thick: float = 0.13, gap: float = 0.62, ghost: bool = True, bar: bool = False) -> tuple:
     """Right-aligned digits are the caller's job; text uses 0-9, '-', ' ' and '.' after a digit.
-    Unlit segments are drawn dim. Returns the window box."""
+    Unlit segments are drawn dim (``ghost=False``: not drawn at all). ``thick`` is the segment
+    thickness as a fraction of h and ``gap`` the joint gap as a fraction of the thickness; the
+    defaults are the original look, ``bar=True`` draws plain bars (pass the same ``thick`` to read_7seg). Returns the window box."""
     on = SEG_COLOURS[colour]
     off = tuple(int(0.11 * c + 0.89 * w) for c, w in zip(on, well))
     x, y = xy
     cells = _cells(text)
-    t = 0.13 * h
+    t = thick * h
     for i, (ch, dp) in enumerate(cells):
         cx = x + i * digit_w(h)
         lit = SEGS[ch]
-        for name, (p, q) in seg_geom(cx, y, h).items():
-            draw.polygon(_seg_poly(p, q, t), fill=on if name in lit else off)
+        for name, (p, q) in seg_geom(cx, y, h, thick).items():
+            if name in lit or ghost:
+                draw.polygon(_seg_poly(p, q, t, gap, bar), fill=on if name in lit else off)
         dx, dy = cx + 0.52 * h + 0.06 * h, y + h - t
-        draw.ellipse([dx, dy - t / 2, dx + t, dy + t / 2], fill=on if dp else off)
+        if dp or ghost:
+            draw.ellipse([dx, dy - t / 2, dx + t, dy + t / 2], fill=on if dp else off)
     return (x, y, x + len(cells) * digit_w(h), y + h)
 
 
@@ -293,24 +303,24 @@ def seg_window(draw, box, th, n: int, h: int) -> tuple:
     return (x0 + int(0.2 * h), y0 + int(0.18 * h)), (x0, y0, x0 + ww, y0 + wh)
 
 
-def read_7seg(arr: np.ndarray, xy, n: int, h: int) -> str | None:
+def read_7seg(arr: np.ndarray, xy, n: int, h: int, thick: float = 0.13, floor_q: float = 50) -> str | None:
     """Read n digit cells: sample the brightest channel at each segment's centre and split lit / dim
     halfway between the display-well floor and the brightest segment. Unknown pattern -> None."""
     x, y = xy
     M = arr[..., :3].astype(np.float64).max(-1)
-    t = 0.13 * h
+    t = thick * h
     r = max(1, int(t * 0.3))
     samples = []
     for i in range(n):
         cx = x + i * digit_w(h)
         row = {}
-        for name, ((xa, ya), (xb, yb)) in seg_geom(cx, y, h).items():
+        for name, ((xa, ya), (xb, yb)) in seg_geom(cx, y, h, thick).items():
             mx, my = int(round((xa + xb) / 2)), int(round((ya + yb) / 2))
             row[name] = float(M[my - r:my + r + 1, mx - r:mx + r + 1].mean())
         dx, dy = cx + 0.52 * h + 0.06 * h + t / 2, y + h - t
         row["dp"] = float(M[int(dy) - r:int(dy) + r + 1, int(dx) - r:int(dx) + r + 1].mean())
         samples.append(row)
-    floor = float(np.median(M[int(y + 0.25 * h), int(x):int(x + n * digit_w(h))]))
+    floor = float(np.percentile(M[int(y + 0.25 * h), int(x):int(x + n * digit_w(h))], floor_q))
     top = max(v for s in samples for v in s.values())
     if top - floor < 60:
         return None
