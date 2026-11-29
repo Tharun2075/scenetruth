@@ -25,6 +25,21 @@ def _seg_points(h: float, n: int) -> np.ndarray:
 
 
 def read_digits(a: np.ndarray, wl: dict):
+    """The fixed geometry can sit a few px off the drawn well (frame bar in the crop, glyph cut at the bottom):
+    the placed well is read first, then small vertical shifts; each must pass the segment-fit gate on its own."""
+    err = None
+    for dy in (0, 4, -4, 2, 6, -2, 8):
+        w = dict(wl, y0=wl["y0"] + dy, y1=wl["y1"] + dy)
+        if w["y0"] < 0 or w["y1"] > a.shape[0]:
+            continue
+        try:
+            return _read_digits(a, w, 60.0)
+        except core.Abstain as e:
+            err = err or e
+    raise err
+
+
+def _read_digits(a: np.ndarray, wl: dict, delta: float):
     """Ghost-free bold 7-seg reader: the digits are anchored on the ink (glyph top, right edge of the last cell)
     and each segment is sampled at its centre (3x3 mean) over a small digit-height and +-2 px origin search;
     a segment is lit above the midpoint between the well floor and the brightest segment."""
@@ -32,7 +47,7 @@ def read_digits(a: np.ndarray, wl: dict):
     n = wl["n"]
     sub = M[wl["y0"] + 2:wl["y1"] - 1, wl["x0"] + 2:wl["x1"] - 1]
     floor = float(np.median(sub))
-    on = sub > floor + 60
+    on = sub > floor + delta
     on[on.mean(1) > 0.7] = False                       # bevel / frame lines, never glyph ink
     on[:, on.mean(0) > 0.9] = False
     on[:, on.sum(0) < 3] = False
@@ -41,7 +56,7 @@ def read_digits(a: np.ndarray, wl: dict):
         raise core.Abstain("empty-well")
     right, top = xs_.max() + 1, ys.min()            # in well-crop coordinates
     ink_h = ys.max() - ys.min() + 1                 # bars span the full cell height (+-1 px of resampling)
-    thr = floor + 60
+    thr = floor + delta
     best = None
     for h in np.arange(ink_h - 1.5, ink_h + 1.51, 0.25):
         t, e = 0.17 * h, 0.38 * 0.17 * h            # bar thickness, bar overrun past the corner centres
