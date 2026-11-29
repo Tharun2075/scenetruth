@@ -1,0 +1,28 @@
+model: claude-sonnet-5-5
+task: hmi_gauge-s42-00049 family=hmi_gauge difficulty=8
+question: How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?
+choices: None
+truth: 4
+parsed answer: 3
+raw response:
+Check each instrument:
+
+Digital readouts:
+- LT-882: 89 vs HI 105 → below.
+- LT-488: 53 vs HI 135 → below.
+- TT-687B: 101 vs HI 120 → below (orange but not above).
+- LT-465: 137 vs HI 120 → above.
+
+Bar graphs (red marker indicates the HI zone):
+- LT-836B: the red mark is at the top, about 135–150. The bar reaches about 143, so it is above the limit, since the red begins around 135 (the bar top is near y=82, and the red spans y=78–93). The bar top at y≈82 lies within the red range → above.
+- LT-311: the red spans y≈78–135, which is about 100–148. The bar is at about 78 → below.
+- LT-700B: the red spans y≈285–328, which is about 150–105. The bar top is at y≈348, about 87 → below.
+- LT-229B: the red spans y≈285–315, which is about 150–120. The bar top is at y≈300, about 135 → within red → above.
+
+Dials:
+- TT-628: the needle points at about 130, and the red starts at about 160 → below.
+- LT-617: the needle points at about 140 (toward the lower right), and the red starts at about 135–140. The needle at around 145 is near the red zone start. The needle points toward (693,365), and the red arc is at about (730,385). The needle angle is shallower than the red arc... the red arc is near 150, and the needle is at about 135–140, so it's probably below, since the red starts about 140. This is ambiguous, so I'll estimate it as not in the red.
+
+Count: LT-465, LT-836B, LT-229B = 3.
+
+ANSWER: 3

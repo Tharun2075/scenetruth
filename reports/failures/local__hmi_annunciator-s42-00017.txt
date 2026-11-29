@@ -1,0 +1,8 @@
+model: mlx-community/Qwen2.5-VL-3B-Instruct-4bit
+task: hmi_annunciator-s42-00017 family=hmi_annunciator difficulty=3
+question: What state is the tile directly to the right of AT-151A?
+choices: ['ALARM', 'WARN', 'NORMAL']
+truth: NORMAL
+parsed answer: WARN
+raw response:
+ANSWER: WARN

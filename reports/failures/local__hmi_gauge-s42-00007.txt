@@ -1,0 +1,8 @@
+model: mlx-community/Qwen2.5-VL-3B-Instruct-4bit
+task: hmi_gauge-s42-00007 family=hmi_gauge difficulty=2
+question: How far is FT-771 below its HI alarm limit, in M3/H? (HI limit minus reading; negative if it is above)
+choices: None
+truth: 27
+parsed answer: -2
+raw response:
+-2

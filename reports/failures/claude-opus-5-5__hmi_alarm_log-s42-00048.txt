@@ -1,0 +1,16 @@
+model: claude-opus-5-5
+task: hmi_alarm_log-s42-00048 family=hmi_alarm_log difficulty=7
+question: Take the tag of the most recent UNACK alarm and the tag of the oldest ACK alarm. What is the difference between their live values (larger minus smaller)?
+choices: None
+truth: 2914
+parsed answer: 214
+raw response:
+Reading the alarm list:
+- **Most recent UNACK alarm:** AT-944B at 08:49.
+- **Oldest ACK alarm:** PT-340 at 07:52.
+
+On the live-value panel I read AT-944B as about 465 and PT-340 as about 251. These seven-segment digits are hard to make out, so both readings are uncertain.
+
+Difference: 465 − 251 = 214.
+
+ANSWER: 214

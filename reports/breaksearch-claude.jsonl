@@ -1,16 +1,14 @@
-{"family": "counting", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "spatial", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "chart", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "gauge", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "text", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "binding", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "spotdiff", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [16, 20]}}
-{"family": "grid", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "counting", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "spatial", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "chart", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "gauge", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "text", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "binding", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
-{"family": "spotdiff", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [17, 20]}}
-{"family": "grid", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"5": [20, 20]}}
+{"family": "hmi_alarm_log", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"8": [13, 20], "10": [15, 20]}}
+{"family": "hmi_alarm_log", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"10": [17, 20]}}
+{"family": "hmi_annunciator", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"8": [17, 20]}}
+{"family": "hmi_annunciator", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"8": [20, 20]}}
+{"family": "hmi_gauge", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 8, "probes": {"4": [14, 20], "6": [14, 20], "7": [12, 20], "8": [5, 20]}}
+{"family": "hmi_gauge", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"8": [13, 20]}}
+{"family": "hmi_lcd", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"8": [20, 20], "10": [19, 20]}}
+{"family": "hmi_lcd", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"10": [20, 20]}}
+{"family": "hmi_pid_count", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 10, "probes": {"5": [20, 20], "8": [14, 20], "9": [15, 20], "10": [6, 20]}}
+{"family": "hmi_pid_count", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"8": [16, 20], "10": [14, 20]}}
+{"family": "hmi_shift_diff", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"8": [20, 20]}}
+{"family": "hmi_shift_diff", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"8": [20, 20]}}
+{"family": "hmi_trend", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": null, "probes": {"8": [18, 20]}}
+{"family": "hmi_trend", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"8": [17, 20]}}

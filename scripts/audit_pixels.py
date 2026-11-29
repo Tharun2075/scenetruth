@@ -428,7 +428,7 @@ def agrees(ours, mine, t) -> bool:
         if not isinstance(mine, (int, float)) or isinstance(mine, bool):
             return False
         return abs(float(mine) - float(ours)) <= tol + (0.6 if isinstance(mine, float) else 0)
-    if t["meta"].get("norm") == "time" or t["meta"]["params"]["t"] == "time":
+    if t["meta"].get("norm") == "time" or t["meta"].get("params", {}).get("t") == "time":
         try:
             h1, m1 = map(int, str(ours).split(":"))
             h2, m2 = map(int, str(mine).split(":"))

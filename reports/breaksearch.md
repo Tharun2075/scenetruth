@@ -1,30 +1,24 @@
-# Break-point search (binary search over difficulty 1-5, fresh probe tasks)
+# Break-point search, HMI modules (binary search over difficulty, fresh probe tasks, k=20 per bin)
 
-| model | family | break-point | probed bins (correct/n) |
+Break-point = first difficulty where accuracy drops below 50%. `>N` = never below 50% up to the top level N.
+Probe tasks use fresh seeds, separate from the seed-42 n=1400 eval (see leaderboard.md for the dense sweep).
+
+| model | module | break-point | probed bins (correct/n) |
 |---|---|---|---|
-| claude-haiku-5-5 | counting | >5 | d5: 20/20 |
-| claude-haiku-5-5 | spatial | >5 | d5: 20/20 |
-| claude-haiku-5-5 | chart | >5 | d5: 20/20 |
-| claude-haiku-5-5 | gauge | >5 | d5: 20/20 |
-| claude-haiku-5-5 | text | >5 | d5: 20/20 |
-| claude-haiku-5-5 | binding | >5 | d5: 20/20 |
-| claude-haiku-5-5 | spotdiff | >5 | d5: 16/20 |
-| claude-haiku-5-5 | grid | >5 | d5: 20/20 |
-| claude-sonnet-5-5 | counting | >5 | d5: 20/20 |
-| claude-sonnet-5-5 | spatial | >5 | d5: 20/20 |
-| claude-sonnet-5-5 | chart | >5 | d5: 20/20 |
-| claude-sonnet-5-5 | gauge | >5 | d5: 20/20 |
-| claude-sonnet-5-5 | text | >5 | d5: 20/20 |
-| claude-sonnet-5-5 | binding | >5 | d5: 20/20 |
-| claude-sonnet-5-5 | spotdiff | >5 | d5: 17/20 |
-| claude-sonnet-5-5 | grid | >5 | d5: 20/20 |
-| random | counting | 1 | d1: 0/20, d2: 2/20, d3: 1/20, d5: 0/20 |
-| random | spatial | 1 | d1: 8/20, d2: 4/20, d3: 9/20, d5: 9/20 |
-| random | chart | 1 | d1: 2/20, d2: 1/20, d3: 4/20, d5: 2/20 |
-| random | gauge | 1 | d1: 0/20, d2: 3/20, d3: 2/20, d5: 2/20 |
-| random | text | 1 | d1: 4/20, d2: 2/20, d3: 2/20, d5: 1/20 |
-| random | binding | 1 | d1: 2/20, d2: 1/20, d3: 6/20, d5: 6/20 |
-| random | spotdiff | 1 | d1: 7/20, d2: 7/20, d3: 9/20, d5: 6/20 |
-| random | grid | 1 | d1: 0/20, d2: 0/20, d3: 2/20, d5: 1/20 |
+| claude-haiku-5-5 | hmi_alarm_log | >10 | d8: 13/20, d10: 15/20 |
+| claude-haiku-5-5 | hmi_annunciator | >8 | d8: 17/20 |
+| claude-haiku-5-5 | hmi_gauge | 8 | d4: 14/20, d6: 14/20, d7: 12/20, d8: 5/20 |
+| claude-haiku-5-5 | hmi_lcd | >10 | d8: 20/20, d10: 19/20 |
+| claude-haiku-5-5 | hmi_pid_count | 10 | d5: 20/20, d8: 14/20, d9: 15/20, d10: 6/20 |
+| claude-haiku-5-5 | hmi_shift_diff | >8 | d8: 20/20 |
+| claude-haiku-5-5 | hmi_trend | >8 | d8: 18/20 |
+| claude-sonnet-5-5 | hmi_alarm_log | >10 | d10: 17/20 |
+| claude-sonnet-5-5 | hmi_annunciator | >8 | d8: 20/20 |
+| claude-sonnet-5-5 | hmi_gauge | >8 | d8: 13/20 |
+| claude-sonnet-5-5 | hmi_lcd | >10 | d10: 20/20 |
+| claude-sonnet-5-5 | hmi_pid_count | >10 | d8: 16/20, d10: 14/20 |
+| claude-sonnet-5-5 | hmi_shift_diff | >8 | d8: 20/20 |
+| claude-sonnet-5-5 | hmi_trend | >8 | d8: 17/20 |
 
-Break-point = first dial setting with accuracy below 50% (k=20 fresh probe tasks per bin, probe seed 9042, no overlap with seed42). ">5" = no break inside the dial. Finding: the dial breaks the random baseline at d1 and lowers the small local model (qwen 74% at d1 to 58% at d5 on seed42), but Claude Haiku and Sonnet stay at or above 80% on every d5 probe, so the dial does not yet reach their break-point.
+Only claude-haiku-5-5 breaks inside the range: hmi_gauge at d8 (5/20) and hmi_pid_count at d10 (6/20).
+claude-sonnet-5-5 stays at or above 50% on every module at the top level.

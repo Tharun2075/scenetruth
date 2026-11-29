@@ -1,0 +1,23 @@
+model: claude-haiku-5-5
+task: hmi_alarm_log-s42-00041 family=hmi_alarm_log difficulty=6
+question: Among the alarms that are still unacknowledged (UNACK), take the SECOND most recent one. What live value is shown for its tag?
+choices: None
+truth: 6400
+parsed answer: 54
+raw response:
+Unacknowledged alarms (UNACK):
+- 10:36 LT-991B (HIGH)
+- 09:35 TT-490 (MED)
+- 09:22 TT-191 (MED)
+- 10:13 LT-905C (LOW)
+- 09:59 PT-996 (LOW)
+
+Sorted by most recent time: 10:36 LT-991B, 10:13 LT-905C, 09:59 PT-996, 09:35 TT-490, 09:22 TT-191.
+
+Second most recent: LT-905C at 10:13.
+
+Live value for LT-905C is shown as a seven-segment display reading. The display reads "05.4000" pattern; in the image the LT-905C digits appear as 5 4 0 0 0 0... Reading the display: the digits shown are "5 4 0 0 0 0" with a leading 5, so the value is 54000-like. Based on the segment rendering, the value is 5.4000 style; the integer reading is 54.
+
+Interpreting the displayed value as the integer shown: 54
+
+ANSWER: 54

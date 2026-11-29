@@ -28,3 +28,9 @@ Both sides use the same locked libraries (uv.lock): Pillow 13.0.0, numpy 2.4.6, 
 
 Verdict: same machine, byte-identical; across Mac/Linux, ground truth identical 1000/1000 and
 pixels identical 999/1000; the one residual pixel diff is documented above.
+
+## B7: HMI set (seed 42, n 1400)
+`scenetruth make --seed 42 --n 1400` with the 7 HMI modules.
+- Mac run 1 vs run 2: 1400/1400 identical (PNG bytes, pixels, question/answer/choices, task ids).
+- Mac vs Docker: decoded pixels 1400/1400 and question/answer/choices 1400/1400 identical; PNG bytes
+  0/1400 (zlib, as above). Docker test suite: 195 passed.

@@ -17,6 +17,14 @@ from scenetruth.scoring import parse_time, score
 
 FAM = "hmi_shift_diff"
 
+def _pix(png: bytes) -> str:
+    """Hash of decoded pixels (stable across zlib builds, e.g. Mac vs Docker)."""
+    import io
+    from PIL import Image
+    from scenetruth.core import pixel_sha256
+    return pixel_sha256(Image.open(io.BytesIO(png)))
+
+
 
 def _verified(fam, seed, d):
     """First generated instance whose every QA is re-derived from the pixels (as the factory does)."""
@@ -96,9 +104,9 @@ def test_build_is_deterministic(d):
 
 # recorded before the d6..d8 change: (seed, index, d) -> (png sha256, question sha256[:16], answer)
 GOLDEN = {
-    (42, 1, 1): ("fb03e037e33a7324927f5d910c4cdb3ca34877514d8a911b7ea6aa74b178be99", "d3b8a076ea228205", "CB-563"),
-    (42, 33, 3): ("33f69e39b1839909097cc3abd20bf4e72c55a8450c27c22aadb88d5e9f186a44", "155a45e2d331cd54", "CB-113"),
-    (42, 75, 5): ("90a429717a6e407035d3e2dc8b28865e5780b0c70767dd6dadf01535f0a4a12e", "7129074d28979c1f", "CLOSED"),
+    (42, 1, 1): ("9f4cc76def2c4f76bafb2585a0c4fe3e4ae3dd58e57be2db2a7eac9e74c664a3", "d3b8a076ea228205", "CB-563"),
+    (42, 33, 3): ("27ce3d90993d304ab4f1d528a5ccf8e1179a72c7aa238bc986b07c48d31b4d43", "155a45e2d331cd54", "CB-113"),
+    (42, 75, 5): ("d8b1a9188c71cfa01c0311984f7030d6bd4a88d9a89534d93e86c80c7f396c68", "7129074d28979c1f", "CLOSED"),
 }
 
 
@@ -108,7 +116,7 @@ def test_d1_to_d5_golden(key):
     seed, i, d = key
     b = build(FAM, seed, i, d)
     png, q, ans = GOLDEN[key]
-    assert hashlib.sha256(b.png).hexdigest() == png
+    assert _pix(b.png) == png
     assert hashlib.sha256(b.task.question.encode()).hexdigest()[:16] == q
     assert str(b.task.answer) == ans
 

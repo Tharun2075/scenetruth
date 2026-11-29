@@ -1,0 +1,23 @@
+model: claude-sonnet-5-5
+task: hmi_alarm_log-s42-00041 family=hmi_alarm_log difficulty=6
+question: Among the alarms that are still unacknowledged (UNACK), take the SECOND most recent one. What live value is shown for its tag?
+choices: None
+truth: 6400
+parsed answer: 6900
+raw response:
+The unacknowledged alarms and their times are:
+- LT-991B at 10:36
+- TT-490 at 09:35
+- TT-191 at 09:22
+- LT-905C at 10:13
+- PT-996 at 09:59
+
+Sorted from most recent: 10:36 (LT-991B), 10:13 (LT-905C), 09:59, 09:35, 09:22.
+
+The second most recent is LT-905C, whose live value appears as "6900" in the panel.
+
+The display reads "6900" or similar, so I need to check the digits. The panel shows LT-905C as 6900 in green 7-segment digits. The other values are less clear: TT-490 reads 26.15, FT-382A reads 6828, AT-883B reads 8461, LT-991B is dim at 1090, and TT-191 reads 8255. For LT-905C, the digits look like "6900", though it may be "6.900" or "6980".
+
+I'll go with 6900.
+
+ANSWER: 6900

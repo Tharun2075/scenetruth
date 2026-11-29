@@ -1,8 +1,0 @@
-model: mlx-community/Qwen2.5-VL-3B-Instruct-4bit
-task: gauge-s42-00003 family=gauge difficulty=1
-question: What time does the clock show? Answer as H:MM.
-choices: None
-truth: 5:00
-parsed answer: 1:30
-raw response:
-1:30

@@ -22,12 +22,16 @@ MODEL = "claude-opus-5-5"
 PRICE_IN, PRICE_OUT = 15.0, 75.0  # USD per MTok, deliberate upper bound
 
 
+def tmpl(t: dict) -> str:
+    return t["meta"].get("template") or t["meta"]["params"]["t"]
+
+
 def stratified(tasks: list[dict], per_family: int) -> list[dict]:
     """Round-robin over (template, difficulty) cells inside each family, in file order."""
     out = []
     by_fam = defaultdict(lambda: defaultdict(list))
     for t in tasks:
-        by_fam[t["family"]][(t["meta"]["params"]["t"], t["difficulty"])].append(t)
+        by_fam[t["family"]][(tmpl(t), t["difficulty"])].append(t)
     for fam in sorted(by_fam):
         cells = [list(v) for _, v in sorted(by_fam[fam].items())]
         picked = []
@@ -122,7 +126,7 @@ def main() -> None:
                 verdict, i2, o2 = call(client, img, judge_text(t), 200)
             cost = ((i1 + i2) * PRICE_IN + (o1 + o2) * PRICE_OUT) / 1e6
             spent += cost
-            f.write(json.dumps({"task_id": t["task_id"], "family": t["family"], "template": t["meta"]["params"]["t"],
+            f.write(json.dumps({"task_id": t["task_id"], "family": t["family"], "template": tmpl(t),
                                 "difficulty": t["difficulty"], "ours": t["answer"], "blind": blind,
                                 "verdict": verdict, "cost_usd_upper": round(cost, 5)}) + "\n")
             f.flush()

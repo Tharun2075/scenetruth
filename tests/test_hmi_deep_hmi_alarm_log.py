@@ -13,10 +13,18 @@ from scenetruth.factory import build
 from scenetruth.scoring import parse_time, score
 
 FAM = "hmi_alarm_log"
-GOLDEN = [  # (index, d, sha256 of build(FAM, 42, index, d).png)
-    (1, 1, "8db227dc8d2c0cf392ceca5503ac8eb96d9ef5129cb96d24810ba0f71240994b"),
-    (33, 3, "8f49e3f16158d40bdda93bb7c08c5608a03a46b5c9c8c885ae118db8dcba7f6b"),
-    (75, 5, "4b94718763a62f149f7ab0fd301327cf711f8ce085d70f61249d70cc81f1c7cc"),
+
+def _pix(png: bytes) -> str:
+    """Hash of decoded pixels (stable across zlib builds, e.g. Mac vs Docker)."""
+    import io
+    from PIL import Image
+    from scenetruth.core import pixel_sha256
+    return pixel_sha256(Image.open(io.BytesIO(png)))
+
+GOLDEN = [  # (index, d, pixel_sha256 of build(FAM, 42, index, d).png)
+    (1, 1, "7818300c78d32ed29107e8987034aa8e70d6268cdd2e7748d4e7f8e88781be8d"),
+    (33, 3, "dfee1aa20f6b66653215f2dad94081b5dfb3213bb22c9c3809ba373116c102df"),
+    (75, 5, "5c8729ee72427ff56113c2c59bf3bc0784d3d87755cad177794e3053cadbf1cc"),
 ]
 
 
@@ -92,7 +100,7 @@ def test_levels_cover_1_to_10():
 
 @pytest.mark.parametrize("index,d,sha", GOLDEN)
 def test_d1_to_d5_unchanged(index, d, sha):
-    assert hashlib.sha256(build(FAM, 42, index, d).png).hexdigest() == sha
+    assert _pix(build(FAM, 42, index, d).png) == sha
 
 
 @pytest.mark.parametrize("d", [6, 7, 8, 9, 10])

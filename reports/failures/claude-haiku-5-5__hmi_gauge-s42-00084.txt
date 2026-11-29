@@ -1,0 +1,10 @@
+model: claude-haiku-5-5
+task: hmi_gauge-s42-00084 family=hmi_gauge difficulty=5
+question: How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?
+choices: None
+truth: 2
+parsed answer: 1
+raw response:
+Only LT-401A is above its HI limit. Its digital readout shows 46 against a HI limit of 30. The other instruments are below their limits: LT-852A reads 10 (HI 45), LT-435's needle sits well below its red zone, TI-650 and LT-635 bars are below their red markers, and LT-312 reads 3 (HI 30).
+
+ANSWER: 1

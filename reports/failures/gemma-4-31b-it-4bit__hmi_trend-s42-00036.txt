@@ -1,0 +1,18 @@
+model: mlx-community/gemma-4-31b-it-4bit
+task: hmi_trend-s42-00036 family=hmi_trend difficulty=6
+question: At 03:52, which pen had the second highest value?
+choices: ['PT-122B', 'PT-828', 'PT-685C', 'PT-116']
+truth: PT-116
+parsed answer: PT-685C
+raw response:
+To determine which pen had the second highest value at 03:52, we look at the vertical axis for the time mark 03:52 on the x-axis:
+
+1.  **PT-328A (Purple):** This is the highest line, near the 190 mark.
+2.  **PT-685C (Green):** This is the second highest line, located around the 130-140 mark.
+3.  **PT-116 (Yellow):** This is the third highest, around the 130 mark (slightly below the green line).
+4.  **PT-828 (Blue):** This is lower, around the 90 mark.
+5.  **PT-122B (Cyan):** This is the lowest, around the 50 mark.
+
+Comparing the values at 03:52, the highest is PT-328A and the second highest is PT-685C.
+
+ANSWER: PT-685C

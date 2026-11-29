@@ -13,6 +13,14 @@ from scenetruth.scoring import parse_time, score
 
 FAM = "hmi_gauge"
 
+def _pix(png: bytes) -> str:
+    """Hash of decoded pixels (stable across zlib builds, e.g. Mac vs Docker)."""
+    import io
+    from PIL import Image
+    from scenetruth.core import pixel_sha256
+    return pixel_sha256(Image.open(io.BytesIO(png)))
+
+
 
 def _verified(fam, seed, d):
     """First generated instance whose every QA is re-derived from the pixels (as the factory does)."""
@@ -60,12 +68,12 @@ def test_deep_build_is_deterministic(d):
 
 
 @pytest.mark.parametrize("seed,d,sha", [
-    (0, 1, "fbdfb1aac3afa1844a97ff487f769a988b6fafc28773ade8a2b9ed921a96ce6c"),
-    (3, 3, "f8dce527b23a0f4108fb7bdc2f72f879f6bc7cc6270b80012064906083a64af0"),
-    (7, 5, "684e685996a72ba5a7e230c81f5c2a9f4916f4e2b8934527aca15c7c4bc792f2"),
+    (0, 1, "ed4fb6aff9d9ace19d68fc208b301d86dccf94913e155c7a1f2d7050303d7361"),
+    (3, 3, "78cdc28bb76287443d6dd5f209ad4ef0b84df5962831ec1a74b887103d5c7216"),
+    (7, 5, "f377fb5795ddbfda0a8a20a6ea7845b4171856cee2dcbfb3dc8aba573d16414f"),
 ])
 def test_d1_to_d5_golden(seed, d, sha):
-    assert hashlib.sha256(build(FAM, 42, seed * 10 + d, d).png).hexdigest() == sha
+    assert _pix(build(FAM, 42, seed * 10 + d, d).png) == sha
 
 
 @pytest.mark.parametrize("d", [6, 7, 8])

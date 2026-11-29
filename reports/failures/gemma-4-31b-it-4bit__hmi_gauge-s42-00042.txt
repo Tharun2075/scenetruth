@@ -1,0 +1,16 @@
+model: mlx-community/gemma-4-31b-it-4bit
+task: hmi_gauge-s42-00042 family=hmi_gauge difficulty=7
+question: How far is LT-803 below its HI alarm limit, in %? (HI limit minus reading; negative if it is above)
+choices: None
+truth: -20
+parsed answer: 20
+raw response:
+To find how far LT-803 is below its HI alarm limit, we look at the instrument labeled "LT-803" in the bottom row.
+
+1.  **Identify the reading:** The bar graph for LT-803 shows a blue level. Looking at the scale on the left, the top of the blue bar is slightly below the 200 mark. Based on the visual proportion between 125 and 250, the reading is approximately 180%.
+2.  **Identify the HI alarm limit:** The HI alarm limit is indicated by the red section at the top of the bar. The red section begins at the 200 mark.
+3.  **Calculate the difference:** HI limit (200%) - Reading (180%) = 20%.
+
+Looking closer at the scale, the reading is exactly at the 180 mark (three-fifths of the way from 125 to 225, or more simply, the red starts at 200 and the blue is at 180).
+
+ANSWER: 20

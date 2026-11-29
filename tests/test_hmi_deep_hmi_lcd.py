@@ -13,12 +13,20 @@ from scenetruth.factory import build
 from scenetruth.scoring import parse_time, score
 
 FAM = "hmi_lcd"
-GOLDEN = [  # (index, d, sha256 of build(FAM, 42, index, d).png)
-    (1, 1, "687c672156ef8768fb6d447ce1e7fcb39997f86cef0a18d25f3c76892ea0b4a6"),
-    (33, 3, "a6e22beedefa83cb17920aaecf807440ec7da7b118b3e6500033fe3fa070c9cd"),
-    (75, 5, "174a3299a52ed62d09cb4f8dea07e7e5e5c649ce2c39a1e2c0208394a2ac81bb"),
-    (7, 8, "91751435b01b34d13d9dda6e3009e801a451016b467ead04cbac17066eaceeed"),
-    (9, 10, "bb68ee52741e68b5df23e7e38b669f6c3342a80dfb770bf6b7c8ca0626f46192"),
+
+def _pix(png: bytes) -> str:
+    """Hash of decoded pixels (stable across zlib builds, e.g. Mac vs Docker)."""
+    import io
+    from PIL import Image
+    from scenetruth.core import pixel_sha256
+    return pixel_sha256(Image.open(io.BytesIO(png)))
+
+GOLDEN = [  # (index, d, pixel_sha256 of build(FAM, 42, index, d).png)
+    (1, 1, "7f72db576e21bd610f3093d16b94a385878fc6c95f8a73a81842d9f262f594d9"),
+    (33, 3, "df94bbbfbde5362e34d14b2e105b7645d8ce8be5ddac614fce77fe7deca81e7a"),
+    (75, 5, "2253eb23ef50ea2f29e7254ef74f3592f20d2858dac5144bb550877afdbf7d07"),
+    (7, 8, "106b49553b7d6aacc471b88d069dfa12eba2aeda9e22f380d92831f46f2c2b65"),
+    (9, 10, "126db4b8e09a93ffb253735e4c2a0acf0b3947a18d0ea89acffd6009ce5d9180"),
 ]
 DEEP = [6, 7, 8, 9, 10]
 
@@ -95,4 +103,4 @@ def test_levels_cover_1_to_10():
 
 @pytest.mark.parametrize("index,d,sha", GOLDEN)
 def test_golden_png(index, d, sha):
-    assert hashlib.sha256(build(FAM, 42, index, d).png).hexdigest() == sha
+    assert _pix(build(FAM, 42, index, d).png) == sha
