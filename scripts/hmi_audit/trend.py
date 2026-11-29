@@ -44,38 +44,48 @@ def axes(go):
     return ymax, t0, step
 
 
-def classify(a):
-    """Per-pixel nearest palette entry inside the plot; -1 for background/grid/HI/unsure."""
+def classify(a, refs=None):
+    """Per-pixel nearest palette entry inside the plot; -1 for background/grid/HI/unsure.  refs (pen name ->
+    swatch colour read off this image's legend) replaces the nominal colour so faded pens still classify."""
     sub = a[Y0 + 1:Y1, X0 + 1:X1]
     names = list(PENS) + list(BACK)
-    d = np.stack([core.cdist(sub, c) for c in list(PENS.values()) + list(BACK.values())], -1)
+    pens = [refs.get(n, (1e4, 1e4, 1e4)) if refs else c for n, c in PENS.items()]  # pens off the legend never match
+    d = np.stack([core.cdist(sub, c) for c in pens + list(BACK.values())], -1)
     k = d.argmin(-1)
     k[d.min(-1) > 70] = -1
     k[k >= len(PENS)] = -1
     return k, names
 
 
-def legend(a, go):
-    """Swatches are found by pen colour in the legend band; the tag right of each swatch is OCR'd."""
-    out = {}
+def legend(a, go, need, deep):
+    """Legend slots sit at COPIED fixed x steps; each slot's swatch interior is matched to the nearest pen
+    colour (with a clear margin to the runner-up, so faded swatches still read) and its tag is OCR'd."""
+    out, swatch = {}, {}
     ly = Y1 + 28
-    band = a[ly + 1:ly + 14]
-    for ci, (name, rgb) in enumerate(PENS.items()):
-        m = np.zeros(a.shape[:2], bool)
-        m[ly + 1:ly + 14] = core.cdist(band, rgb) < 60
-        for c in core.components(m, 60):
-            if 13 <= c["w"] <= 19 and 6 <= c["h"] <= 11 and c["n"] > 0.6 * c["w"] * c["h"]:
-                x = c["x0"] + 24
-                tag, sc, _ = core.ocr_box(go, (x - 2, ly - 1, x + 7 * core.pitch(13) + 2, ly + core.line_h(13)),
-                                          [(13, False)], TAG_PATS)
-                if tag is None or sc < 0.5:
-                    raise core.Abstain(f"legend-tag {name}")
-                if name in out:
-                    raise core.Abstain(f"legend-dup {name}")
-                out[name] = (ci, tag)
+    step = 24 + 7 * core.pitch(13) + (20 if deep else 36)
+    names, cols = list(PENS), np.array(list(PENS.values()), float)
+    for k in range(need):
+        lx = X0 + k * step
+        patch = a[ly + 5:ly + 10, lx + 3:lx + 14].reshape(-1, 3)
+        if patch.std(0).max() > 30:
+            raise core.Abstain(f"legend-swatch {k}")
+        d = np.sqrt(((cols - np.median(patch, 0)) ** 2).sum(1))
+        o = np.argsort(d)
+        if d[o[0]] > 100 or d[o[1]] - d[o[0]] < 20:
+            raise core.Abstain(f"legend-colour {k}")
+        name = names[o[0]]
+        x = lx + 24
+        tag, sc, _ = core.ocr_box(go, (x - 2, ly - 1, x + 7 * core.pitch(13) + 2, ly + core.line_h(13)),
+                                  [(13, False)], TAG_PATS)
+        if tag is None or sc < 0.5:
+            raise core.Abstain(f"legend-tag {name}")
+        if name in out:
+            raise core.Abstain(f"legend-dup {name}")
+        out[name] = (names.index(name), tag)
+        swatch[name] = tuple(np.median(patch, 0))
     if len(out) < 2 or len({t for _, t in out.values()}) != len(out):
         raise core.Abstain("legend")
-    return out
+    return out, swatch
 
 
 def _centre(k, ci, x):
@@ -121,11 +131,11 @@ def hi_row(a):
 
 
 class Reading:
-    def __init__(self, a, go, deep):
+    def __init__(self, a, go, need, deep):
         self.ymax, self.t0, self.step = axes(go)
         self.n = 6 * self.step + 1
-        self.k, _ = classify(a)
-        self.leg = legend(a, go)
+        self.leg, sw = legend(a, go, need, deep)
+        self.k, _ = classify(a, sw)
         self.tag2pen = {t: (name, ci) for name, (ci, t) in self.leg.items()}
         self.yh = hi_row(a)
         self.hi_px = self.yh
@@ -255,10 +265,10 @@ def check(rgb: np.ndarray, task: dict):
     g = core.lum(a)
     # glyph bank is light-on-dark; the plot well is always dark, so polarity comes from the page margin
     go = g if np.median(g[Y1 + 4:Y1 + 50, X0 - 60:X0 - 4]) < 128 else 255.0 - g
-    r = Reading(a, go, (task.get("difficulty") or 0) >= 6)
-    need = LEVELS.get(task.get("difficulty") or 0)
-    if need and len(r.leg) != need:
-        raise core.Abstain(f"legend-count {len(r.leg)}!={need}")
+    d = task.get("difficulty") or 0
+    if d not in LEVELS:
+        raise core.Abstain(f"difficulty {d}")
+    r = Reading(a, go, LEVELS[d], d >= 6)
     ans = solve(r, task["question"])
     if task.get("choices") and isinstance(ans, str) and ans not in task["choices"]:
         raise core.Abstain(f"not-a-choice {ans}")
