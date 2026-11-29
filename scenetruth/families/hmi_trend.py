@@ -174,61 +174,110 @@ def generate(rng, d):
     return Instance(image=img, scene=scene, qas=qas)
 
 
+def _filled(vals, max_gap=6):
+    """Series with interior runs of up to ``max_gap`` hidden minutes interpolated and up to 2 hidden
+    end minutes copied from the nearest one; None if more is missing."""
+    out = list(vals)
+    for rng_ in (range(len(out)), range(len(out) - 1, -1, -1)):
+        idx = list(rng_)
+        k = next((n for n, j in enumerate(idx) if out[j] is not None), None)
+        if k is None or k > 2:
+            return None
+        for j in idx[:k]:
+            out[j] = out[idx[k]]
+    j = 0
+    while j < len(out):
+        if out[j] is None:
+            k = j
+            while out[k] is None:
+                k += 1
+            if k - j > max_gap:
+                return None
+            for m in range(j, k):
+                out[m] = out[j - 1] + (out[k] - out[j - 1]) * (m - j + 1) / (k - j + 1)
+            j = k
+        j += 1
+    return out
+
+
+def _ups(vals, hi):
+    """Minute indices where a pen crosses the HI line going up."""
+    return [j for j in range(1, len(vals)) if vals[j - 1] < hi < vals[j]]
+
+
 def _deep_qas(rng, d, pens, sep, t0, step, n_min, hi, ymax, unit, pk, deg):
-    """d6..d8 templates; every one needs several pens or a search along time."""
+    """d6..d8 templates: a quantity derived per pen over the whole window (minutes above HI, first
+    upward crossing) compared across pens, a rank among several pens at an interpolated minute, or a
+    two-hop lookup (pen B's peak minute -> pen A's value / the other pens' state there). The display
+    stays at the d5 level; only the reasoning grows."""
     qas, np_, tol = [], len(pens), ymax // 20
     ax = lambda depth, cross: K.axes("trend", depth, np_, cross, True, deg)  # noqa: E731
-    if d == 6:
-        for _ in range(12):
-            i, a = int(rng.integers(1, n_min - 1)), int(rng.integers(np_))
-            if all(sep(j, [a], ymax / 12) for j in range(i - 1, i + 2)):
-                p = pens[a]
-                qas.append(QA("value_at", f"On this trend, what did {p['tag']} read at {_hhmm(t0 + i)}, in {unit}?",
-                              "int", p["values"][i], tolerance=tol,
-                              params={"q": "value", "tag": p["tag"], "time": _hhmm(t0 + i), "axes": ax(2, False)}))
-                break
+    tags = [p["tag"] for p in pens]
+    tgap = 3 if step == 5 else 4  # derived times must differ by more than the time axis can blur
+    offgrid = [i for i in range(2, n_min - 2) if i % step]
+    above = [sum(x > hi for x in p["values"]) for p in pens]
+    first_up = [(_ups(p["values"], hi) or [None])[0] for p in pens]
     v = np.array(pens[pk]["values"])
     ipk = int(np.argmax(v))
     rest = np.delete(v, range(max(0, ipk - 1), min(n_min, ipk + 2)))
     spike = v[ipk] - rest.max() >= ymax / 15 and sep(ipk, [pk], ymax / 12)
-    if spike and d <= 7:
-        qas.append(QA("peak_time", f"At what time (HH:MM) did {pens[pk]['tag']} reach its highest value in this "
-                      "window?", "str", _hhmm(t0 + ipk), tolerance=1 if step == 5 else 2, norm="time",
-                      params={"q": "peak", "tag": pens[pk]["tag"], "axes": ax(2, False)}))
-    if spike and d == 8:
-        col = sorted((p["values"][ipk], p["tag"]) for p in pens)
-        if col[1][0] - col[0][0] >= ymax / 10:
-            low = col[0][1]
-            qas.append(QA("lowest_at_peak", f"At the moment {pens[pk]['tag']} reached its highest value in this "
-                          "window, which pen was lowest?", "choice", low,
-                          choices=options(rng, low, [p["tag"] for p in pens]),
-                          params={"q": "lowest_at_peak", "tag": pens[pk]["tag"], "axes": ax(np_ + 1, True)}))
-    crossers = [k for k, p in enumerate(pens) if p["values"][0] < hi and max(p["values"]) > hi]
-    if crossers:
-        p = pens[pick(rng, crossers)]
-        i = next(j for j, x in enumerate(p["values"]) if x > hi)
-        qas.append(QA("first_cross", f"At what time (HH:MM) did {p['tag']} first rise above the dashed HI alarm "
-                      "line?", "str", _hhmm(t0 + i), tolerance=1 if step == 5 else 2, norm="time",
-                      params={"q": "first_cross", "tag": p["tag"], "axes": ax(2, False)}))
-    if d >= 7:
-        a = int(rng.integers(np_))
-        if pens[a]["values"][0] < hi:
-            qas.append(QA("hi_excursions", f"How many separate times did {pens[a]['tag']} rise above the dashed HI "
-                          "alarm line in this window?", "int", _excursions(pens[a]["values"], hi),
-                          params={"q": "excursions", "tag": pens[a]["tag"], "axes": ax(2, False)}))
-        end = n_min - 1
-        qas.append(QA("above_at_end", f"How many pens are above the dashed HI alarm line at the end of the window "
-                      f"({_hhmm(t0 + end)})?", "int", sum(p["values"][end] > hi for p in pens),
-                      params={"q": "above_end", "axes": ax(np_, True)}))
-    for _ in range(12):  # any minute, not only a gridline: the time axis must be interpolated
-        i = int(rng.integers(1, n_min - 1))
-        col = sorted(((p["values"][i], p["tag"]) for p in pens), reverse=True)
-        if col[0][0] - col[1][0] >= ymax / 10:
-            best = col[0][1]
-            qas.append(QA("highest_at", f"Which pen was highest at {_hhmm(t0 + i)}?", "choice", best,
-                          choices=options(rng, best, [p["tag"] for p in pens]),
-                          params={"q": "highest", "time": _hhmm(t0 + i), "axes": ax(np_, True)}))
-            break
+    ups = sorted((j, k) for k, j in enumerate(first_up) if j is not None)
+
+    if d in (6, 7):  # count of pens above HI at an interpolated minute
+        i = pick(rng, offgrid)
+        qas.append(QA("count_above_at", f"How many pens were above the dashed HI alarm line at {_hhmm(t0 + i)}?",
+                      "int", int(sum(p["values"][i] > hi for p in pens)),
+                      params={"q": "count_above_at", "time": _hhmm(t0 + i), "axes": ax(np_ + 1, True)}))
+    if d == 6 and spike:  # two hops: B's peak minute, then A's value there
+        cand = [a for a in range(np_) if a != pk and all(sep(j, [a], ymax / 12) for j in range(ipk - 1, ipk + 2)
+                                                          if 0 <= j < n_min)]
+        if cand:
+            a = pick(rng, cand)
+            qas.append(QA("value_at_peak", f"What did {tags[a]} read at the moment {tags[pk]} reached its highest "
+                          f"value in this window, in {unit}?", "int", pens[a]["values"][ipk], tolerance=tol,
+                          params={"q": "value_at_peak", "tag": tags[a], "ref": tags[pk], "axes": ax(3, True)}))
+    if d in (6, 7) and len(ups) >= 2 and ups[1][0] - ups[0][0] >= tgap:
+        best = tags[ups[0][1]]
+        qas.append(QA("first_to_cross", "Which pen was the first to cross the dashed HI alarm line going upward in "
+                      "this window?", "choice", best, choices=options(rng, best, tags),
+                      params={"q": "first_to_cross", "n": 1, "axes": ax(np_ * 2, True)}))
+    if d == 7:  # duration above HI for one pen, summed over all its excursions
+        cand = [k for k in range(np_) if 0 < above[k] < n_min - 1 and first_up[k] is not None]
+        if cand:
+            a = pick(rng, cand)
+            qas.append(QA("minutes_above", f"For how many minutes in total was {tags[a]} above the dashed HI alarm "
+                          "line in this window?", "int", int(above[a]), tolerance=2 if step == 5 else 4,
+                          params={"q": "minutes_above", "tag": tags[a], "axes": ax(4, False)}))
+    if d >= 6:  # rank at an interpolated minute (2nd highest at d6, 3rd at d7, 3rd or 4th at d8)
+        for _ in range(12):
+            i = pick(rng, offgrid)
+            r = {6: 1, 7: 2}.get(d) or int(rng.integers(2, 4))
+            col = sorted(((p["values"][i], p["tag"]) for p in pens), reverse=True)
+            if min(col[r - 1][0] - col[r][0], col[r][0] - col[r + 1][0]) >= ymax / 12:
+                ans = col[r][1]
+                word = {1: "second", 2: "third", 3: "fourth"}[r]
+                qas.append(QA("rank_at", f"At {_hhmm(t0 + i)}, which pen had the {word} highest value?", "choice",
+                              ans, choices=options(rng, ans, tags),
+                              params={"q": "rank_at", "time": _hhmm(t0 + i), "rank": r + 1, "axes": ax(np_, True)}))
+                break
+    if d == 8:
+        if len(ups) >= 3 and min(ups[1][0] - ups[0][0], ups[2][0] - ups[1][0]) >= tgap:
+            best = tags[ups[1][1]]
+            qas.append(QA("second_to_cross", "Which pen was the SECOND one to cross the dashed HI alarm line going "
+                          "upward in this window (count each pen only at its first upward crossing)?", "choice",
+                          best, choices=options(rng, best, tags),
+                          params={"q": "first_to_cross", "n": 2, "axes": ax(np_ * 2, True)}))
+        top = sorted(((m, k) for k, m in enumerate(above)), reverse=True)
+        if top[0][0] - top[1][0] >= tgap + 1:
+            best = tags[top[0][1]]
+            qas.append(QA("most_minutes_above", "Which pen spent the most time in total above the dashed HI alarm "
+                          "line in this window?", "choice", best, choices=options(rng, best, tags),
+                          params={"q": "most_minutes_above", "axes": ax(np_ * 3, True)}))
+        if spike:
+            qas.append(QA("count_above_at_peak", f"At the moment {tags[pk]} reached its highest value in this window, "
+                          "how many OTHER pens were above the dashed HI alarm line?", "int",
+                          int(sum(p["values"][ipk] > hi for k, p in enumerate(pens) if k != pk)),
+                          params={"q": "count_above_at_peak", "tag": tags[pk], "axes": ax(np_ + 2, True)}))
     return qas
 
 
@@ -316,6 +365,33 @@ def answer(facts, params):
     if q == "above_end":
         end = [v[-1] for v in facts["pens"].values()]
         return None if any(v is None for v in end) else sum(v > facts["hi"] for v in end)
+    if q in ("count_above_at", "rank_at"):
+        i = _idx(facts, params["time"])
+        col = {t: v[i] for t, v in facts["pens"].items()} if i is not None else {}
+        if not col or any(v is None for v in col.values()):
+            return None
+        if q == "rank_at":
+            return sorted(col, key=col.get, reverse=True)[params["rank"] - 1]
+        return sum(v > facts["hi"] for v in col.values())
+    # deep whole-window questions: minutes hidden under other pens are bridged linearly from both sides
+    allv = {t: _filled(v) for t, v in facts["pens"].items()}
+    if q in ("first_to_cross", "most_minutes_above", "count_above_at_peak", "value_at_peak"):
+        if any(v is None for v in allv.values()):
+            return None
+    if q in ("first_to_cross", "most_minutes_above"):
+        if q == "most_minutes_above":
+            return max(allv, key=lambda t: sum(x > facts["hi"] for x in allv[t]))
+        ups = sorted((u[0], t) for t, v in allv.items() if (u := _ups(v, facts["hi"])))
+        return ups[params["n"] - 1][1] if len(ups) >= params["n"] else None
+    if q in ("value_at_peak", "count_above_at_peak"):
+        ref = allv.get(params.get("ref", params["tag"]))
+        if ref is None:
+            return None
+        i = int(np.argmax(ref))
+        if q == "value_at_peak":
+            vals = facts["pens"].get(params["tag"])
+            return None if vals is None else vals[i]
+        return sum(v[i] > facts["hi"] for t, v in allv.items() if t != params["tag"])
     if q == "highest":
         i = _idx(facts, params["time"])
         col = {t: v[i] for t, v in facts["pens"].items()} if i is not None else {}
@@ -343,4 +419,6 @@ def answer(facts, params):
         return None if any(v is None for v in col.values()) else min(col, key=col.get)
     if q == "excursions":
         return None if vals[0] >= facts["hi"] else _excursions(vals, facts["hi"])
+    if q == "minutes_above":
+        return sum(x > facts["hi"] for x in vals)
     raise KeyError(q)
