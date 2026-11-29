@@ -25,7 +25,16 @@ LEVELS = {1: dict(lines=2, nv=(2, 2), cross=(0, 0), fault=False, decor=False),
           2: dict(lines=3, nv=(2, 3), cross=(0, 1), fault=False, decor=False),
           3: dict(lines=4, nv=(2, 4), cross=(1, 2), fault=False, decor=True),
           4: dict(lines=4, nv=(3, 4), cross=(2, 3), fault=True, decor=True),
-          5: dict(lines=5, nv=(3, 4), cross=(3, 4), fault=True, decor=True)}
+          5: dict(lines=5, nv=(3, 4), cross=(3, 4), fault=True, decor=True),
+          # d6..d8: reasoning load (denser crossover graph, hop-overs, multi-hop questions), no more noise
+          6: dict(lines=5, nv=(3, 4), cross=(4, 5), fault=True, decor=True, skip=0.0, p_fault=0.08,
+                  min_open=1, fix_k=4, qs=("not_open", "reach", "fix", "min_open")),
+          7: dict(lines=5, nv=(4, 4), cross=(5, 6), fault=True, decor=True, skip=0.35, p_fault=0.10,
+                  min_open=2, fix_k=4, qs=("reach", "fix", "min_open", "isolate")),
+          8: dict(lines=6, nv=(4, 4), cross=(6, 7), fault=True, decor=True, skip=0.4, p_fault=0.12,
+                  min_open=2, fix_k=5, qs=("reach", "fix", "min_open", "isolate"))}
+HOP = ("A crossover that hops over a line (semicircle bump) does NOT connect to it; a dot marks a real "
+       "junction.")
 DEST_PREFIX = ["TK", "RX", "VS", "HX", "DR"]
 OUTLINE = {"dark": (10, 12, 15), "light": (20, 24, 28)}
 
@@ -35,27 +44,33 @@ def _seg(cols, x):
     return sum(c < x for c in cols)
 
 
-def _reachable(facts, override=None):
-    """Destinations (vessel tags) reachable from the header through OPEN valves."""
+def _edges(facts):
+    """(node_a, node_b, valve_tag or None): header taps, line valves, crossover valves."""
+    out = []
+    for i, ln in enumerate(facts["lines"]):
+        out.append(("H", (i, 0), None))
+        for j, (tag, _) in enumerate(ln["valves"]):
+            out.append(((i, j), (i, j + 1), tag))
+    for cr in facts["cross"]:
+        a, b, x = cr["a"], cr["b"], cr["x"]
+        out.append(((a, _seg([c for _, c in facts["lines"][a]["valves"]], x)),
+                    (b, _seg([c for _, c in facts["lines"][b]["valves"]], x)), cr["tag"]))
+    return out
+
+
+def _reachable(facts, override=None, state=None):
+    """Destinations (vessel tags) reachable from the header through OPEN valves.
+    ``override`` opens one valve; ``state`` maps tags to replacement states."""
     st = dict(facts["state"])
     if override:
         st[override] = "OPEN"
+    if state:
+        st.update(state)
     adj: dict = {}
-
-    def link(a, b):
-        adj.setdefault(a, set()).add(b)
-        adj.setdefault(b, set()).add(a)
-
-    for i, ln in enumerate(facts["lines"]):
-        link("H", (i, 0))
-        for j, (tag, _) in enumerate(ln["valves"]):
-            if st[tag] == "OPEN":
-                link((i, j), (i, j + 1))
-    for cr in facts["cross"]:
-        if st[cr["tag"]] == "OPEN":
-            a, b, x = cr["a"], cr["b"], cr["x"]
-            link((a, _seg([c for _, c in facts["lines"][a]["valves"]], x)),
-                 (b, _seg([c for _, c in facts["lines"][b]["valves"]], x)))
+    for a, b, tag in _edges(facts):
+        if tag is None or st[tag] == "OPEN":
+            adj.setdefault(a, set()).add(b)
+            adj.setdefault(b, set()).add(a)
     seen, todo = {"H"}, ["H"]
     while todo:
         for nb in adj.get(todo.pop(), ()):
@@ -69,12 +84,47 @@ def _fixes(facts, dest):
     return [t for t, s in facts["state"].items() if s == "CLOSED" and dest in _reachable(facts, t)]
 
 
+def _min_open(facts, dest):
+    """Fewest CLOSED valves to open so flow reaches ``dest`` (0-1 BFS; FAULT never passes)."""
+    st = facts["state"]
+    end = next(((i, len(ln["valves"])) for i, ln in enumerate(facts["lines"]) if ln["dest"] == dest), None)
+    if end is None:
+        return None
+    adj: dict = {}
+    for a, b, tag in _edges(facts):
+        s = "OPEN" if tag is None else st[tag]
+        if s == "FAULT":
+            continue
+        w = int(s == "CLOSED")
+        adj.setdefault(a, []).append((b, w))
+        adj.setdefault(b, []).append((a, w))
+    dist, todo = {"H": 0}, ["H"]
+    while todo:  # small graph: relax until stable
+        nxt = []
+        for u in todo:
+            for v, w in adj.get(u, ()):
+                if dist[u] + w < dist.get(v, 1 << 30):
+                    dist[v] = dist[u] + w
+                    nxt.append(v)
+        todo = nxt
+    return dist.get(end)
+
+
+def _loss(facts, tag):
+    """Vessels that receive flow now and would lose it if ``tag`` were closed."""
+    return len(_reachable(facts)) - len(_reachable(facts, state={tag: "CLOSED"}))
+
+
 def answer(facts, params):
     q = params["q"]
     if q == "state":
         return facts["state"].get(params["tag"])
     if q == "reach":
         return len(_reachable(facts))
+    if q == "isolate":
+        return _loss(facts, params["tag"]) if facts["state"].get(params["tag"]) == "OPEN" else None
+    if q == "min_open":
+        return _min_open(facts, params["dest"])
     line = next((ln for ln in facts["lines"] if ln["dest"] == params["dest"]), None)
     if line is None:
         return None
@@ -117,7 +167,19 @@ def generate(rng, d):
         lines.append({"dest": K.tag(rng, pick(rng, DEST_PREFIX), used),
                       "valves": [(K.tag(rng, "XV", used), c) for c in cols]})
     cross, taken = [], set()
-    for _ in range(int(rng.integers(L["cross"][0], L["cross"][1] + 1))):
+    deep = d >= 6
+    for _ in range(int(rng.integers(L["cross"][0], L["cross"][1] + 1)) if deep else 0):
+        # d>=6: crossovers may stack on a shared line (dot = junction) or hop over one line (span 2)
+        for _ in range(30):
+            g = pick(rng, GAPS)
+            span = 2 if (nl > 2 and rng.random() < L["skip"]) else 1
+            a = int(rng.integers(nl - span))
+            slots = {(s, g) for s in range(a, a + span)}
+            if not slots & taken:
+                taken |= slots
+                cross.append({"tag": K.tag(rng, "XV", used), "a": a, "b": a + span, "x": g})
+                break
+    for _ in range(int(rng.integers(L["cross"][0], L["cross"][1] + 1)) if not deep else 0):
         for _ in range(20):
             a, g = int(rng.integers(nl - 1)), pick(rng, GAPS)
             if (a, g) not in taken and (a - 1, g) not in taken and (a + 1, g) not in taken:
@@ -131,13 +193,24 @@ def generate(rng, d):
         st = {}
         for t in all_tags:
             r = rng.random()
-            st[t] = "FAULT" if (L["fault"] and r < 0.08) else ("OPEN" if r < p_open else "CLOSED")
+            st[t] = "FAULT" if (L["fault"] and r < L.get("p_fault", 0.08)) else ("OPEN" if r < p_open else "CLOSED")
         return st
 
     facts = {"lines": lines, "cross": cross, "state": draw_states()}
     # guide: plant one starved vessel with exactly one single-valve fix (the counterfactual template)
     target = None
-    for _ in range(40):
+    for _ in range(60 if deep else 0):
+        # d>=6: also need a vessel that takes >= min_open valve openings (multi-hop) and an OPEN valve
+        # whose closure starves >= 1 vessel (the isolation template)
+        reach = _reachable(facts)
+        cand = [ln["dest"] for ln in lines if ln["dest"] not in reach and len(_fixes(facts, ln["dest"])) == 1]
+        far = [ln["dest"] for ln in lines if (_min_open(facts, ln["dest"]) or 0) >= L["min_open"]]
+        cut = [t for t in all_tags if facts["state"][t] == "OPEN" and _loss(facts, t) >= 1]
+        if cand and reach and far and cut:
+            target = pick(rng, cand)
+            break
+        facts["state"] = draw_states()
+    for _ in range(40 if not deep else 0):
         cand = [ln["dest"] for ln in lines if ln["dest"] not in _reachable(facts) and len(_fixes(facts, ln["dest"])) == 1]
         if cand and len(_reachable(facts)) >= 1:
             target = pick(rng, cand)
@@ -178,8 +251,20 @@ def generate(rng, d):
     for i, ln in enumerate(lines):
         y = ys[i]
         dr.line([(HEADER_X, y), (DEST_X0, y)], fill=pipe, width=pw)
-    for cr in cross:
+    for cr in cross if not deep else ():
         dr.line([(cr["x"], ys[cr["a"]]), (cr["x"], ys[cr["b"]])], fill=pipe, width=pw)
+    hop_r = 9
+    for cr in cross if deep else ():
+        x, ya, yb = cr["x"], ys[cr["a"]], ys[cr["b"]]
+        mids = [ys[m] for m in range(cr["a"] + 1, cr["b"])]
+        y = ya
+        for ym in mids:  # hop over the passed line: gap + right-hand semicircle, the line stays whole
+            dr.line([(x, y), (x, ym - hop_r)], fill=pipe, width=pw)
+            dr.arc([x - hop_r, ym - hop_r, x + hop_r, ym + hop_r], 270, 90, fill=pipe, width=pw - 1)
+            y = ym + hop_r
+        dr.line([(x, y), (x, yb)], fill=pipe, width=pw)
+        for yy in (ya, yb):  # junction dots where the crossover really tees in
+            dr.ellipse([x - 6, yy - 6, x + 6, yy + 6], fill=pipe)
     for i, ln in enumerate(lines):
         y = ys[i]
         dr.rectangle([DEST_X0, y - 15, DEST_X1, y + 15], fill=th["face"])
@@ -194,6 +279,9 @@ def generate(rng, d):
             render["valves"].append({"line": i, "x": c, "y": y, "tag_xy": txy, "v": False})
     for cr in cross:
         vy = int(ys[cr["a"]] + 0.4 * (ys[cr["b"]] - ys[cr["a"]]))  # upper part: label clears the lower line's tags
+        if deep:  # valve in the first line gap; tag bottom stays above the next line's valve tags
+            sp = ys[cr["a"] + 1] - ys[cr["a"]]
+            vy = int(ys[cr["a"]] + min(0.4 * sp, sp - 21 - K.line_h(TAG) - 10))
         _valve(dr, cr["x"], vy, state[cr["tag"]], theme, vertical=True)
         txy = (cr["x"] + 14, vy - K.line_h(TAG) // 2)
         K.draw_mono(dr, txy, cr["tag"], TAG, th["text"])
@@ -202,7 +290,7 @@ def generate(rng, d):
     if L["decor"]:
         for i in range(nl):
             for g in GAPS:
-                if (i, g) in taken or rng.random() < 0.55:
+                if (i, g) in taken or rng.random() < (0.4 if deep else 0.55):
                     continue
                 s = f"{rng.uniform(0.5, 9.5):.1f} BAR"
                 bx = g - K.mono_w(s, 10) // 2 - 4
@@ -213,6 +301,8 @@ def generate(rng, d):
              "render": render, "degradation": deg}
 
     nv_all = len(all_tags)
+    if deep:
+        return Instance(image=img, scene=scene, qas=_deep_qas(rng, L, facts, target, pump_tag, all_tags, deg))
     qas = []
     t = pick(rng, all_tags)
     states = ["OPEN", "CLOSED"] + (["FAULT"] if L["fault"] else [])
@@ -237,6 +327,63 @@ def generate(rng, d):
     if not qas:
         raise Reject("no questions")
     return Instance(image=img, scene=scene, qas=qas)
+
+
+def _deep_qas(rng, L, facts, target, pump, all_tags, deg):
+    """d>=6 questions: every one needs the whole valve graph (multi-hop routing), none is a single lookup."""
+    lines, cross, state = facts["lines"], facts["cross"], facts["state"]
+    nl, nv_all = len(lines), len(all_tags)
+    hop = (" " + HOP) if any(c["b"] - c["a"] > 1 for c in cross) else ""
+    rule = f"Flow passes only OPEN valves; crossover lines count.{hop}"
+    topo = lambda depth: K.axes("topology", depth, nv_all, bool(cross), False, deg)  # noqa: E731
+    qas = []
+    for q in L["qs"]:
+        if q == "not_open":
+            ln = pick(rng, lines)
+            qas.append(QA("not_open_on_line", f"How many valves on the horizontal line that feeds {ln['dest']} are "
+                          "closed or in fault? (do not count crossover valves)", "int",
+                          answer(facts, {"q": "not_open", "dest": ln["dest"]}),
+                          params={"q": "not_open", "dest": ln["dest"],
+                                  "axes": K.axes("colour", len(ln["valves"]), nv_all, False, False, deg)}))
+        elif q == "reach":
+            qas.append(QA("reachable_count", f"With the valves as shown, how many destination vessels can receive "
+                          f"flow from pump {pump}? {rule}", "int", answer(facts, {"q": "reach"}),
+                          params={"q": "reach", "axes": topo(nl + len(cross))}))
+        elif q == "fix" and target is not None:
+            fx = _fixes(facts, target)[0]
+            ti = next(i for i, ln in enumerate(lines) if ln["dest"] == target)
+            closed = [x for x in all_tags if state[x] == "CLOSED"]
+            # plausible distractors first: closed valves on the starved line or on crossovers touching it
+            near = [x for x, _ in lines[ti]["valves"] if state[x] == "CLOSED"] + \
+                   [c["tag"] for c in cross if ti in (c["a"], c["b"]) and state[c["tag"]] == "CLOSED"]
+            near = [x for x in near if x != fx]
+            k = L["fix_k"]
+            pool = near if len(near) >= k - 1 else near + [x for x in closed if x not in near]
+            qas.append(QA("restore_flow", f"{target} receives no flow. Which ONE closed valve, if opened, would let "
+                          f"flow from {pump} reach it? {rule}", "choice", fx, choices=options(rng, fx, pool, k),
+                          params={"q": "fix", "dest": target, "axes": topo(3)}))
+        elif q == "min_open":
+            mo = {ln["dest"]: _min_open(facts, ln["dest"]) for ln in lines}
+            far = [t for t, v in mo.items() if v is not None and v >= L["min_open"]] or \
+                  [t for t, v in mo.items() if v is not None]
+            want = pick(rng, sorted({mo[t] for t in far}))  # spread answers: pick the value first
+            dest = pick(rng, [t for t in far if mo[t] == want])
+            qas.append(QA("min_valves_to_open", f"What is the smallest number of CLOSED valves that would have to be "
+                          f"opened so that flow from pump {pump} reaches {dest}? FAULT valves never pass flow. {rule}",
+                          "int", mo[dest], params={"q": "min_open", "dest": dest, "axes": topo(mo[dest] + 2)}))
+        elif q == "isolate":
+            opn = [t for t in all_tags if state[t] == "OPEN"]
+            if not opn:
+                continue
+            cut = [t for t in opn if _loss(facts, t) >= 1] or opn
+            want = pick(rng, sorted({_loss(facts, t) for t in cut}))  # spread answers: pick the value first
+            v = pick(rng, [t for t in cut if _loss(facts, t) == want])
+            qas.append(QA("vessels_lost_if_closed", f"If valve {v} were closed (every other valve as shown), how many "
+                          f"destination vessels that receive flow now would lose it? {rule}", "int", _loss(facts, v),
+                          params={"q": "isolate", "tag": v, "axes": topo(nl + len(cross))}))
+    if len(qas) < 2:
+        raise Reject("too few deep questions")
+    return qas
 
 
 # ---------------------------------------------------------------- pixels
