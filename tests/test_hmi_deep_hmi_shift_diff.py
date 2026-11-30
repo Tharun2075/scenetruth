@@ -64,7 +64,7 @@ def test_levels_cover_1_to_8():
 @pytest.mark.parametrize("d", [6, 7, 8])
 def test_rederive_score_and_mutations(d):
     mod, inst, got = _verified(FAM, 101, d)
-    assert len(inst.qas) >= 2 and len({qa.template for qa in inst.qas}) == len(inst.qas)
+    assert len(inst.qas) >= (1 if d >= 11 else 2) and len({qa.template for qa in inst.qas}) == len(inst.qas)
     assert "state_in_b" not in {qa.template for qa in inst.qas}  # no single-lookup question at d>=6
     for qa, measured in zip(inst.qas, got):
         assert "axes" in qa.params

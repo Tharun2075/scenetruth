@@ -12,6 +12,8 @@ mask (segment extrapolation from both sides of the minute column); HI from the r
 """
 from __future__ import annotations
 
+import itertools
+
 import numpy as np
 
 from ..core import QA, Instance, Reject, options, pick
@@ -78,6 +80,20 @@ def generate(rng, d):
             sh = top - ymax // 7
             if sh > v[j] and abs(sh - hi) >= margin:
                 v[j] = sh
+    if deep and d >= 11:  # hard levels: every pen stays 3+ minutes on a side of HI, so no crossing hides under the line
+        for k, p in enumerate(pens):
+            v = p["values"]
+            cap, flo = int(0.95 * ymax) - k * margin, int(0.05 * ymax) + k * margin  # pens never pile up at the rails
+            v[:] = [min(cap, max(flo, x)) if abs(min(cap, max(flo, x)) - hi) >= margin else x for x in v]
+            while True:
+                runs = [(k, len(list(g))) for k, g in itertools.groupby(x > hi for x in v)]
+                short = [i for i, (_, n) in enumerate(runs) if n < 3]
+                if len(runs) < 2 or not short:
+                    break
+                i = short[0]
+                s = sum(n for _, n in runs[:i])
+                lo, up = (int(0.05 * ymax), hi - margin) if runs[i][0] else (hi + margin, int(0.95 * ymax))
+                v[s:s + runs[i][1]] = [min(up, max(lo, 2 * hi - x)) for x in v[s:s + runs[i][1]]]  # mirror across HI
 
     img, dr, (cx0, cy0, cx1, cy1) = K.chassis(rng, theme, K.plant_name(rng), "TRENDS")
     K.panel(dr, (cx0, cy0, cx1, cy1), th, f"TREND GROUP {prefix}  {unit}", cap_size=12)
@@ -134,7 +150,7 @@ def generate(rng, d):
 
     if deep:
         qas = _deep_qas(rng, d, pens, sep, t0, step, n_min, hi, ymax, unit, pk, deg)
-        if len(qas) < 2:
+        if len(qas) < (1 if d >= 11 else 2):
             raise Reject("too few unambiguous deep trend questions")
         return Instance(image=img, scene=scene, qas=qas)
     qas = []
@@ -294,6 +310,15 @@ def _deep_qas(rng, d, pens, sep, t0, step, n_min, hi, ymax, unit, pk, deg):
                           "how many OTHER pens were above the dashed HI alarm line?", "int",
                           int(sum(p["values"][ipk] > hi for k, p in enumerate(pens) if k != pk)),
                           params={"q": "count_above_at_peak", "tag": tags[pk], "axes": ax(np_ + 2, True)}))
+    if d >= 11:  # hard levels: one whole-screen count, every upward HI crossing of every pen added up
+        near = min(abs(x - hi) for p in pens for x in p["values"])
+        total = sum(_excursions(p["values"], hi) for p in pens)
+        runs = [len(list(g)) for p in pens for _, g in itertools.groupby(v > hi for v in p["values"])]
+        if near < ymax / 40 or min(runs) < 3 or total < 4 + (d >= 13):  # >=3 min per side: a short dip is never hidden
+            raise Reject("crossing count unclear")
+        qas = [QA("total_crossings", "Count every time ANY pen crosses the dashed HI alarm line going upward in this "
+                  "window (a pen that rises above it three separate times counts 3). How many upward crossings are "
+                  "there in total, over all pens?", "int", total, params={"q": "total_ups", "axes": ax(np_ * 3, True)})]
     return qas
 
 
@@ -391,9 +416,11 @@ def answer(facts, params):
         return sum(v > facts["hi"] for v in col.values())
     # deep whole-window questions: minutes hidden under other pens are bridged linearly from both sides
     allv = {t: _filled(v) for t, v in facts["pens"].items()}
-    if q in ("first_to_cross", "most_minutes_above", "count_above_at_peak", "value_at_peak"):
+    if q in ("first_to_cross", "most_minutes_above", "count_above_at_peak", "value_at_peak", "total_ups"):
         if any(v is None for v in allv.values()):
             return None
+    if q == "total_ups":
+        return None if any(v is None for v in allv.values()) else sum(_excursions(v, facts["hi"]) for v in allv.values())
     if q in ("first_to_cross", "most_minutes_above"):
         if q == "most_minutes_above":
             return max(allv, key=lambda t: sum(x > facts["hi"] for x in allv[t]))

@@ -182,6 +182,29 @@ class Reading:
         return [t for _, t in sorted(self.leg.values())]
 
 
+def _sides(r, tag, run=2):
+    """Above/below-HI flag per minute for crossing counts: a hidden run of up to ``run`` minutes is
+    bridged from its visible neighbours; the generator keeps every pen on one side of HI for 3+ minutes,
+    so a gap of up to ``run`` minutes with the same side at both ends hides no crossing, and one of up to
+    2*run+1 minutes with different sides hides exactly one (a second and third crossing need 3+3 hidden minutes)."""
+    ys = list(r.px(tag))
+    ab = [None if y is None else r.above(y) for y in ys]
+    i = 0
+    while i < len(ab):
+        if ab[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(ab) and ab[j] is None:
+            j += 1
+        nb = {ab[k] for k in (i - 1, j) if 0 <= k < len(ab)}
+        if not nb or j - i > (2 * run + 1 if len(nb) == 2 else run):  # two hidden crossings need 6+ minutes
+            raise core.Abstain(f"hidden {tag}@{i}+{j - i}")
+        ab[i:j] = [ab[i - 1] if i > 0 else ab[j]] * (j - i)
+        i = j
+    return ab
+
+
 def _ups(r, ys):
     ab = [r.above(y) for y in ys]
     return [j for j in range(1, len(ab)) if ab[j] and not ab[j - 1]]
@@ -257,6 +280,8 @@ def solve(r, q):
     if m:
         i = _peak(r, m.group(1))
         return sum(r.above(r.at(t, i)) for t in r.tags() if t != m.group(1))
+    if q.startswith("Count every time ANY pen crosses the dashed HI alarm line going upward"):
+        return sum(sum(1 for j in range(1, len(ab)) if ab[j] and not ab[j - 1]) for ab in map(lambda t: _sides(r, t), r.tags()))
     raise core.Abstain("unknown-template")
 
 

@@ -208,6 +208,19 @@ def _lit(t):
     return t["state"] != "NORMAL"
 
 
+PREFIXES = ["PT", "TT", "FT", "LT", "AT", "ST"]
+
+
+def _prefix(g, t):
+    """Tag prefix of one tile: best of the six 'XX-' stamps inside the tile, with a clear margin."""
+    box = (t["x0"], t["y0"], t["x1"], t["y1"])
+    sc = sorted(((core.find_text(g, f"{p}-", TAG_FONT, region=box, min_score=0.0) or [(0.0,)])[0][0], p)
+                for p in PREFIXES)
+    if sc[-1][0] < 0.5 or sc[-1][0] - sc[-2][0] < 0.04:
+        raise core.Abstain("prefix-unclear")
+    return sc[-1][1]
+
+
 def solve_deep(g, panels, task):
     """d>=6: three panels side by side (same rows x columns); pop-ups hide tag tops, never the colour strip."""
     q = task["question"]
@@ -226,6 +239,11 @@ def solve_deep(g, panels, task):
         if lit.count(max(lit)) != 1:
             raise core.Abstain("busiest-tie")
         return sum(t["state"] == m.group(1) for row in panels[lit.index(max(lit))] for t in row)
+    m = re.match(r"Look at all three annunciator panels together\. How many lit tiles \(ALARM or WARN\) have a tag "
+                 r"starting with ([A-Z]{2}) or ([A-Z]{2})\?", q)
+    if m:
+        want = {m.group(1), m.group(2)}
+        return sum(_prefix(g, t) in want for p in panels for row in p for t in row if _lit(t))
     m = re.match(r"Find tile (\S+)\. On the OTHER two annunciator panels", q)
     if m:
         p2, r2, _ = locate(g, panels, m.group(1))

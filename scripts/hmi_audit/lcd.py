@@ -221,6 +221,20 @@ def wells(box, deep: bool):
         iy = wy + wh + (6 if deep else 8)
 
 
+UNITS = ("M3/H", "DEGC", "BAR", "%")
+
+
+def read_unit(g, box):
+    """The small unit label left of the PV well (deep faceplates): best of the four stamps, clear margin."""
+    x0, y0, x1, _ = box
+    reg = (x0 + 5, y0 + 24, x0 + 5 + 50, y0 + 24 + 40)
+    sc = sorted(((core.find_text(g, u, [(10, False)], region=reg, min_score=0.0) or [(0.0,)])[0][0], u)
+                for u in UNITS)
+    if sc[-1][0] < 0.5 or sc[-1][0] - sc[-2][0] < 0.04:
+        return None
+    return sc[-1][1]
+
+
 def parse(a: np.ndarray):
     g = core.lum(a)
     n, deep, boxes = pick_layout(a)
@@ -243,6 +257,8 @@ def parse(a: np.ndarray):
             raise core.Abstain(f"tag-ocr {txt} {round(s, 2)}")
         lp["tag"] = txt
         lp["mode"] = read_mode(a, box, deep)
+        if deep:
+            lp["unit"] = read_unit(g, box)
         loops.append(lp)
     if len({l["tag"] for l in loops}) != len(loops):
         raise core.Abstain("dup-tag")
@@ -257,6 +273,13 @@ def solve(loops, q: str):
     num = re.search(r"by more than (\d+)", q)
     thr = int(num.group(1)) if num else None
     tags = core.tags_in(q)
+    un = re.match(r"Look only at the faceplates whose PV is shown in (\S+?)(?: or (\S+?))?(?: and that are NOT in "
+                  r"(CAS|AUT|MAN) mode)?\. Add up PV minus SP", q)
+    if un:
+        if any(l.get("unit") is None for l in loops):
+            raise core.Abstain("unit-unclear")
+        want = {u for u in un.group(1, 2) if u}
+        return sum(d(l) for l in loops if l["unit"] in want and l["mode"] != un.group(3))
     if "faceplate directly below" in q:
         up = tagged[tags[0]]
         below = [l for l in loops if abs(l["x"] - up["x"]) < 30 and l["y"] > up["y"] + 50]

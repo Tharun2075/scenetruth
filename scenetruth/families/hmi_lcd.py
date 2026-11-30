@@ -76,6 +76,9 @@ def answer(facts, params):
     if q in ("sum_mode", "sum_not", "sum_all"):
         sel = [l for l in loops if q == "sum_all" or (l["mode"] == params["mode"]) != (q == "sum_not")]
         return sum(_dev(l) for l in sel) if sel else None
+    if q == "unit_sum":  # d11+: loops whose PV unit is in the set (and, d13+, not in the excluded mode)
+        sel = [l for l in loops if PREFIX[l["tag"][:2]] in params["units"] and l["mode"] != params.get("not_mode")]
+        return sum(_dev(l) for l in sel) if sel else None
     if q == "spread":
         devs = [_dev(l) for l in loops]
         return max(devs) - min(devs)
@@ -277,6 +280,22 @@ def _generate_deep(rng, d):
     scene = {"theme": theme, "loops": facts["loops"], "render": render, "degradation": deg}
 
     tags = [l["tag"] for l in loops]
+    if d >= 11:  # one reasoning template: filter by the small unit label (and lamp), then sum signed deviations
+        units = sorted(pick(rng, ["M3/H", "DEGC", "BAR"], 1 if d <= 12 else 2))
+        nm = None if d <= 12 else "CAS"
+        inu = [l for l in loops if PREFIX[l["tag"][:2]] in units]
+        sel = [l for l in inu if l["mode"] != nm]
+        if len(sel) < 3 or len(inu) - len(sel) < (0 if nm is None else 2) or len(loops) - len(inu) < 3:
+            raise Reject("unit filter too thin")
+        if nm is None:
+            q = (f"Look only at the faceplates whose PV is shown in {units[0]}. Add up PV minus SP for them "
+                 f"(negative when PV is below SP). What is the total?")
+        else:
+            q = (f"Look only at the faceplates whose PV is shown in {units[0]} or {units[1]} and that are NOT in "
+                 f"{nm} mode. Add up PV minus SP for them (negative when PV is below SP). What is the total?")
+        params = {"q": "unit_sum", "units": units, "not_mode": nm}
+        params["axes"] = K.axes("text+colour+digits", 3 * len(sel) + n, n, False, False, deg)
+        return Instance(image=img, scene=scene, qas=[QA("unit_sum", q, "int", answer(facts, params), params=params)])
     qas = []
     for key in DEEP[d]:
         qa = _deep_qa(rng, key, facts, loops, tags, n, ncol, deg)

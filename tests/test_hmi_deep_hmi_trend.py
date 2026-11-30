@@ -92,7 +92,7 @@ def test_deep_builds_never_raise(d):
 @pytest.mark.parametrize("seed", [101, 202, 303])
 def test_rederive_score_and_mutations(seed, d):
     mod, inst, got = _verified(FAM, seed, d)
-    assert len(inst.qas) >= 2 and len({qa.template for qa in inst.qas}) == len(inst.qas)
+    assert len(inst.qas) >= (1 if d >= 11 else 2) and len({qa.template for qa in inst.qas}) == len(inst.qas)
     for qa, measured in zip(inst.qas, got):
         assert "axes" in qa.params
         # answer() must not depend on the axes metadata

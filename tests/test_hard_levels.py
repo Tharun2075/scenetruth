@@ -101,3 +101,17 @@ def test_make_run_upto14_deterministic(tmp_path):
     make_run(tmp_path / "a", 9, 7, FAMS, difficulty=13, log=None, upto=14)
     make_run(tmp_path / "b", 9, 7, FAMS, difficulty=13, log=None, upto=14)
     assert (tmp_path / "a" / "tasks.jsonl").read_bytes() == (tmp_path / "b" / "tasks.jsonl").read_bytes()
+
+
+# B23: d11..d14 of these modules ask one multi-step reasoning question each (filters, sums, whole-screen counts)
+REASONING = {"hmi_annunciator": {"prefix_lit_count"}, "hmi_lcd": {"unit_sum"},
+             "hmi_shift_diff": {"changed_load_net", "big_change_net"}, "hmi_trend": {"total_crossings"}}
+
+
+@pytest.mark.parametrize("fam", sorted(REASONING))
+def test_hard_levels_ask_reasoning_templates(fam):
+    for d in HARD:
+        for i in range(3):
+            b = build(fam, 7, i, d)
+            assert b.task.meta["template"] in REASONING[fam], (fam, d, i, b.task.meta["template"])
+            assert isinstance(b.task.answer, int)

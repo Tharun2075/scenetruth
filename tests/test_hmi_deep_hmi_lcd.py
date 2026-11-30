@@ -64,7 +64,7 @@ def _mutants(qa, inst):
 @pytest.mark.parametrize("d", DEEP)
 def test_rederive_score_and_mutations(d):
     mod, inst, got = _verified(FAM, 101, d)
-    assert len(inst.qas) >= 2 and len({qa.template for qa in inst.qas}) == len(inst.qas)
+    assert len(inst.qas) >= (1 if d >= 11 else 2) and len({qa.template for qa in inst.qas}) == len(inst.qas)
     for qa, measured in zip(inst.qas, got):
         assert "axes" in qa.params
         bare = {k: v for k, v in qa.params.items() if k != "axes"}

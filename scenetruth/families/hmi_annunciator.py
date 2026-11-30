@@ -212,7 +212,7 @@ def measure(arr, scene, mask):
 
 
 # ---------------------------------------------------------------- d>=6: three panels, cross-panel reasoning
-DEEP_Q = {"aligned", "tag_row", "busiest_panel", "exactly_one"}
+DEEP_Q = {"aligned", "tag_row", "busiest_panel", "exactly_one", "prefix_lit"}
 PANEL_NAMES = ["A", "B", "C"]
 POPUP_TEXT = [("ACK PENDING", "F9 = SILENCE HORN"), ("SHIFT NOTE", "CHECK LOOP TUNING"),
               ("COMMS WARN", "RTU-4 POLL SLOW"), ("ACK PENDING", "SUPV CALLED")]
@@ -239,6 +239,11 @@ def _deep_answer(facts, params):
         grids = [_grid(facts, p) for p in range(len(facts["panels"]))]
         return sum(sum(_lit(g[r][c]) for g in grids) == 1
                    for r in range(len(grids[0])) for c in range(len(grids[0][0])))
+    if q == "prefix_lit":  # d>=11: lit tiles on all panels whose tag starts with one of two prefixes
+        cells = [c for p in facts["panels"] for r in p["rows"] for c in r["tiles"]]
+        if any(t is None and _lit(s) for t, s in cells):
+            return None  # a lit tile whose tag is hidden: the count cannot be read off the screen
+        return sum(_lit(s) and t[:2] in params["prefixes"] for t, s in cells)
     if q == "tag_row":  # find a tag, then count lit tiles in the same row number on the other panels
         for pi, p in enumerate(facts["panels"]):
             for r in p["rows"]:
@@ -325,6 +330,12 @@ def _generate_deep(rng, d):
     spots = [(int(p), int(r)) for p, r in zip(rng.permutation(npan), rng.integers(0, nr, npan))][:d - 6]
     for p, r in spots:
         c = int(rng.integers(nc - 1))
+        if d >= 11:  # hard levels count tags across every panel: pop-ups only hide tags of unlit tiles
+            ok = [k for k in range(nc - 1) if not any(_lit(facts["panels"][p]["rows"][r]["tiles"][j][1])
+                                                     for j in (k, k + 1))]
+            if not ok:
+                continue
+            c = ok[c % len(ok)]
         row = render["panels"][p]["rows"][r]["tiles"]
         a, b = row[c]["box"], row[c + 1]["box"]
         box = (a[0] + 12, a[1] - 3, b[2] - 8, a[1] + int(0.58 * (a[3] - a[1])))
@@ -369,6 +380,16 @@ def _generate_deep(rng, d):
                       "many positions is the tile lit (ALARM or WARN) on exactly one of the three panels?", "int",
                       _deep_answer(facts, prm),
                       params={**prm, "axes": K.axes("colour", n_all, n_all, True, False, deg)}))
+    if d >= 11:  # hard levels: one cross-panel join (state AND tag prefix over every tile on all panels)
+        pre = sorted(pick(rng, prefixes, 2))
+        prm = {"q": "prefix_lit", "prefixes": pre}
+        n = _deep_answer(facts, prm)
+        if n is None or n < 6:
+            raise Reject("prefix count unreadable or too small")
+        return Instance(image=img, scene=scene, qas=[QA(
+            "prefix_lit_count", "Look at all three annunciator panels together. How many lit tiles (ALARM or WARN) "
+            f"have a tag starting with {pre[0]} or {pre[1]}?", "int", n,
+            params={**prm, "axes": K.axes("text+colour", n_all, n_all, True, False, deg)})])
     if len(qas) < 3:
         raise Reject("too few questions")
     return Instance(image=img, scene=scene, qas=qas)
