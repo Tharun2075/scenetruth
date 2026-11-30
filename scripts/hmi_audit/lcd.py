@@ -107,8 +107,18 @@ def _read_digits(a: np.ndarray, wl: dict, delta: float):
 CX0, CY0, CX1, CY1, GAP = 6, 36, 762, 450, 6      # chassis content box and plate gap (layout only)
 
 
-def layouts():
-    """Every faceplate grid the screen can show: n = 2..6 plates in one centred row, 7..9 in two rows."""
+def layouts(width: int = 768):
+    """Every faceplate grid the screen can show: n = 2..6 plates in one centred row, 7..9 in two rows;
+    d11+ screens (11..14 plates, two rows of 146 px plates) are wider than 768 px."""
+    if width != 768:
+        for n in range(11, 15):
+            ncol = (n + 1) // 2
+            if max(768, 12 + ncol * 146 + GAP * (ncol - 1)) == width:
+                ph = (CY1 - CY0 - GAP) // 2
+                yield n, True, [(CX0 + c * 152, CY0 + r * (ph + GAP), CX0 + c * 152 + 146,
+                                 CY0 + r * (ph + GAP) + ph) for r, c in (divmod(i, ncol) for i in range(n))]
+    if width != 768:
+        return
     W = CX1 - CX0
     for n in range(2, 7):
         pw = min(196, (W - GAP * (n - 1)) // n)
@@ -127,7 +137,7 @@ def _row_score(T: np.ndarray, boxes) -> float:
     p = np.median(T[CY0 + 5:CY0 + 20, :], 0)
     S = np.zeros(T.shape[1], bool)
     N = np.zeros(T.shape[1], bool)
-    N[CX0:CX1] = True
+    N[CX0:T.shape[1] - 6] = True
     for x0, y0, x1, y1 in boxes:
         if y0 == CY0:
             S[x0 + 4:x1 - 4] = True
@@ -144,16 +154,18 @@ def pick_layout(a: np.ndarray):
     """Column count from the first row of caption strips; second-row plates by matching each slot's
     strip patch against the plate above it (a deep grid repeats the strip, a shallow plate does not)."""
     g = core.lum(a)
-    href, fref = float(np.median(g[4:26, CX0:CX1])), float(np.median(g[CY0 + 30:CY0 + 40, CX0:CX1]))
+    href, fref = float(np.median(g[4:26, CX0:-6])), float(np.median(g[CY0 + 30:CY0 + 40, CX0:-6]))
     if abs(href - fref) < 6:
         raise core.Abstain("strip contrast")
     T = (g - fref) / (href - fref)
     groups = {}
-    for n, deep, boxes in layouts():
+    for n, deep, boxes in layouts(a.shape[1]):
         ncol = sum(1 for b in boxes if b[1] == CY0)
         groups.setdefault(ncol, []).append((n, deep, boxes))
     gs = sorted(((max(_row_score(T, b) for _, _, b in c), k) for k, c in groups.items()), reverse=True)
-    if gs[0][0] < 0.15 or gs[1][0] > 0.7 * gs[0][0]:
+    if not groups:
+        raise core.Abstain(f"screen width {a.shape[1]}")
+    if gs[0][0] < 0.15 or (len(gs) > 1 and gs[1][0] > 0.7 * gs[0][0]):
         raise core.Abstain(f"layout cols {round(gs[0][0], 2)} vs {round(gs[1][0], 2)}")
     cands = groups[gs[0][1]]
     deep = [c for c in cands if c[1]]

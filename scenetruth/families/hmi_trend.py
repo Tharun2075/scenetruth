@@ -23,6 +23,9 @@ PENS_DEEP = {**PENS, "white": (236, 236, 236), "blue": (84, 120, 255)}
 # pens per trend; d6..d8 add reasoning load (more pens, first-crossing / end-state / two-step questions) while
 # the display degradation stays capped at the d5 level
 LEVELS = {1: 2, 2: 2, 3: 3, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6}
+# hard levels: the full six-pen palette, deeper ranks (4th/5th), the THIRD upward crossing, and at d13+ the
+# dense 60-minute window (61 samples on the same plot width); every answer is still re-fitted from the pens
+LEVELS.update({11: 6, 12: 6, 13: 6, 14: 6})
 YMAXES = [100, 150, 200, 250]
 WELL, GRID, MINOR = (12, 15, 19), (52, 60, 70), (32, 38, 45)
 HI_RED = (236, 44, 44)
@@ -54,7 +57,7 @@ def generate(rng, d):
     prefix = pick(rng, ["TT", "PT", "FT", "LT", "TI", "PI"])
     unit = K.PREFIX_UNITS[prefix]
     ymax = pick(rng, YMAXES)
-    step = 5 if d <= 2 else pick(rng, [5, 10])
+    step = 5 if d <= 2 else 10 if d >= 13 else pick(rng, [5, 10])
     n_min = 6 * step + 1
     t0 = int(rng.integers(0, 23 * 60 // step)) * step
     hi = int(ymax * int(rng.integers(11, 17)) / 20)
@@ -251,16 +254,29 @@ def _deep_qas(rng, d, pens, sep, t0, step, n_min, hi, ymax, unit, pk, deg):
     if d >= 6:  # rank at an interpolated minute (2nd highest at d6, 3rd at d7, 3rd or 4th at d8)
         for _ in range(12):
             i = pick(rng, offgrid)
-            r = {6: 1, 7: 2}.get(d) or int(rng.integers(2, 4))
+            r = {6: 1, 7: 2}.get(d) or int(rng.integers(2, 4) if d < 11 else rng.integers(3, 5))
             col = sorted(((p["values"][i], p["tag"]) for p in pens), reverse=True)
-            if min(col[r - 1][0] - col[r][0], col[r][0] - col[r + 1][0]) >= ymax / 12:
+            if r + 1 < len(col) and min(col[r - 1][0] - col[r][0], col[r][0] - col[r + 1][0]) >= ymax / 12:
                 ans = col[r][1]
-                word = {1: "second", 2: "third", 3: "fourth"}[r]
+                word = {1: "second", 2: "third", 3: "fourth", 4: "fifth"}[r]
                 qas.append(QA("rank_at", f"At {_hhmm(t0 + i)}, which pen had the {word} highest value?", "choice",
                               ans, choices=options(rng, ans, tags),
                               params={"q": "rank_at", "time": _hhmm(t0 + i), "rank": r + 1, "axes": ax(np_, True)}))
                 break
-    if d == 8:
+    if d >= 12 and len(ups) >= 4 and min(ups[j + 1][0] - ups[j][0] for j in range(3)) >= tgap:
+        best = tags[ups[2][1]]
+        qas.append(QA("third_to_cross", "Which pen was the THIRD one to cross the dashed HI alarm line going "
+                      "upward in this window (count each pen only at its first upward crossing)?", "choice",
+                      best, choices=options(rng, best, tags),
+                      params={"q": "first_to_cross", "n": 3, "axes": ax(np_ * 2, True)}))
+    if d >= 11 and d != 12:  # duration above HI for one pen (as d7), on the six-pen screen
+        cand = [k for k in range(np_) if 0 < above[k] < n_min - 1 and first_up[k] is not None]
+        if cand:
+            a = pick(rng, cand)
+            qas.append(QA("minutes_above", f"For how many minutes in total was {tags[a]} above the dashed HI alarm "
+                          "line in this window?", "int", int(above[a]), tolerance=2 if step == 5 else 4,
+                          params={"q": "minutes_above", "tag": tags[a], "axes": ax(4, False)}))
+    if d >= 8:
         if len(ups) >= 3 and min(ups[1][0] - ups[0][0], ups[2][0] - ups[1][0]) >= tgap:
             best = tags[ups[1][1]]
             qas.append(QA("second_to_cross", "Which pen was the SECOND one to cross the dashed HI alarm line going "

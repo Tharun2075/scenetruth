@@ -16,7 +16,8 @@ from ..core import QA, Instance, Reject, options, pick
 from . import _hmi as K
 
 LEVELS = {1: (5, 4), 2: (7, 4), 3: (9, 5), 4: (11, 6), 5: (13, 6),  # list rows, readouts
-          6: (15, 6), 7: (17, 7), 8: (19, 8), 9: (19, 8), 10: (19, 8)}
+          6: (15, 6), 7: (17, 7), 8: (19, 8), 9: (19, 8), 10: (19, 8),
+          11: (26, 8), 12: (32, 10), 13: (38, 10), 14: (44, 12)}  # d11+: alarm flood on a taller screen
 PRI_FILL = {"HIGH": K.ALARM, "MED": K.WARN, "LOW": K.CYAN}
 DESC = {"PT": ["PRESS HI", "PRESS LO", "PRESS HIHI"], "TT": ["TEMP HI", "TEMP LO", "TEMP HIHI"],
         "FT": ["FLOW LO", "FLOW HI", "FLOW LOLO"], "LT": ["LEVEL HI", "LEVEL LO", "LEVEL LOLO"],
@@ -52,7 +53,7 @@ def _draw_rows(dr, rng, th, theme, shown, cols, xs, hy, iy1, n):
         dr.rectangle(pb, fill=PRI_FILL[pri])
         K.draw_mono(dr, (pb[0] + (62 - K.mono_w(pri, 10)) // 2, (ry0 + ry1) // 2 - K.line_h(10) // 2), pri, 10,
                     (255, 255, 255) if pri == "HIGH" else (20, 20, 20), bold=True)
-        K.draw_mono(dr, (cols["STATE"], ty), st, TXT, th["text"], bold=st == "UNACK")
+        K.draw_mono(dr, (cols["STATE"], ty), st, TXT, th["dim"] if st == "SHLVD" else th["text"], bold=st == "UNACK")
         if st == "UNACK":
             dr.polygon([(cols["STATE"] - 14, ty + 2), (cols["STATE"] - 6, ty + lh // 2), (cols["STATE"] - 14, ty + lh - 2)],
                        fill=K.ALARM)
@@ -118,11 +119,21 @@ def answer(facts, params):
         s = sorted(rows)
         g = sorted((_mins(b[0]) - _mins(a[0]), b[1]) for a, b in zip(s, s[1:]))
         return g[-1][1] if len(g) >= 2 and g[-1][0] > g[-2][0] else None
+    if q == "count_where":  # every condition at once: priority x state x time cut (x tag prefix)
+        return sum(r[2] in params["pris"] and r[3] in params["sts"] and r[1][:2] in (params.get("pref") or r[1][:2])
+                   and (r[0] > params["t"] if params["side"] == "after" else r[0] < params["t"]) for r in rows)
+    if q == "value_sum":  # LIVE VALUES tag -> its row's priority and state -> add the matching values
+        rr = {r[1]: r for r in rows}
+        if any(t not in rr for t in ro):
+            return None
+        return sum(v for t, v in ro.items() if rr[t][2] in params["pris"] and rr[t][3] in params["sts"])
     hit = [r[0] for r in rows if r[1] == params["tag"]]  # q == "time"
     return hit[0] if len(hit) == 1 else None
 
 
 def generate(rng, d):
+    if d >= 11:
+        return _generate_hard(rng, d)
     if d >= 6:
         return _generate_deep(rng, d)
     n, nro = LEVELS[d]
@@ -339,6 +350,118 @@ def _generate_deep(rng, d):
     return Instance(image=img, scene=scene, qas=qas)
 
 
+def _either(xs):
+    return " or ".join(xs)
+
+
+def _generate_hard(rng, d):
+    """d11..d14: an alarm flood (26/32/38/44 rows) on a taller screen, sorted by tag (d11, d12) or priority
+    (d13, d14), with a third state SHLVD (shelved: neither acknowledged nor UNACK) from d12. Questions
+    combine two or three row conditions (priority x state x time cut, x tag prefix at d13+) over the whole
+    list, or sum LIVE VALUES whose alarm row meets two conditions. Degradation stays at the d3 strength:
+    the load is the flood and the conditions, never unreadable pixels."""
+    n, nro = LEVELS[d]
+    theme = pick(rng, ["dark", "light"])
+    th = K.THEMES[theme]
+    used: set = set()
+    newest = int(rng.integers(300, 1440))
+    t, rows = newest, []
+    p_sh = 0.0 if d == 11 else 0.14
+    for k in range(n):
+        tg = K.tag(rng, pick(rng, list(DESC)), used)
+        u = rng.random()
+        st = "SHLVD" if u < p_sh else ("UNACK" if u < p_sh + 0.42 else "ACK")
+        rows.append((_hhmm(t), tg, pick(rng, ["HIGH", "HIGH", "MED", "MED", "LOW"]), st))
+        t -= int(rng.integers(1, 6))
+    rows_t = sorted(rows)
+    cuts = [(_mins(a[0]) + _mins(b[0])) // 2 for a, b in zip(rows_t, rows_t[1:]) if _mins(b[0]) - _mins(a[0]) >= 2]
+    if len(cuts) < 8 or sum(r[3] == "UNACK" for r in rows) < 5:
+        raise Reject("flood too even")
+    # LIVE VALUES: tags of several UNACK and HIGH rows (so the sums have 2+ terms), the rest random
+    pool = [r[1] for r in rows if r[3] == "UNACK" or r[2] == "HIGH"]
+    pool = [pool[int(i)] for i in rng.permutation(len(pool))][: nro - 2]
+    others = [r[1] for r in rows if r[1] not in pool]
+    ro_tags = pool + [others[int(i)] for i in rng.permutation(len(others))[: nro - len(pool)]]
+    ro_tags = [ro_tags[int(i)] for i in rng.permutation(len(ro_tags))]
+    readouts = [(tg, int(rng.integers(0, 10000))) for tg in ro_tags]
+    if d <= 12:
+        shown, sort = sorted(rows, key=lambda r: r[1]), "TAG"
+    else:
+        shown, sort = sorted(rows, key=lambda r: (SORT_RANK[r[2]], r[1])), "PRIORITY"
+    facts = {"rows": shown, "readouts": readouts}
+
+    rh = 18
+    hgt = max(K.H, 36 + 30 + 22 + n * rh + 12)
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "ALARM SUMMARY", h=hgt)
+    split = x0 + 522
+    ix0, iy0, ix1, iy1 = K.panel(dr, (x0, y0, split, y1), th, f"ACTIVE ALARMS  SORT: {sort}", cap_size=RO)
+    cols = {"TIME": ix0 + 8, "TAG": ix0 + 76, "DESCRIPTION": ix0 + 170, "PRI": ix0 + 360, "STATE": ix0 + 450}
+    for name, x in cols.items():
+        K.draw_mono(dr, (x, iy0), name, 10, th["dim"], bold=True)
+    hy = iy0 + K.line_h(10) + 3
+    dr.line([(ix0, hy), (ix1, hy)], fill=th["grid"])
+    rrec = _draw_rows(dr, rng, th, theme, shown, cols, (ix0, ix1), hy, min(iy1, hy + 4 + n * rh), n)
+
+    jx0, jy0, jx1, jy1 = K.panel(dr, (split + 6, y0, x1, y1), th, "LIVE VALUES", cap_size=RO)
+    sh = 24
+    ww = int(4 * K.digit_w(sh) + 0.3 * sh)
+    step = min(60.0, (jy1 - jy0) / nro)
+    orec = []
+    for j, (tg, v) in enumerate(readouts):
+        cy = jy0 + (j + 0.5) * step
+        wy = int(cy - sh * 1.36 / 2)
+        txy = (jx0 + 6, int(cy - K.line_h(RO) / 2))
+        K.draw_mono(dr, txy, tg, RO, th["text"], bold=True)
+        org, _ = K.seg_window(dr, (jx1 - 6 - ww, wy), th, 4, sh)
+        K.draw_7seg(dr, org, str(v).rjust(4), sh, "green", th["well"])
+        orec.append({"tag_xy": txy, "org": org, "n": 4, "h": sh})
+        if j:
+            dr.line([(jx0 + 2, int(jy0 + j * step)), (jx1 - 2, int(jy0 + j * step))], fill=th["grid"])
+    img, deg = K.degrade(img, rng, 3)
+    scene = {"theme": theme, "rows": shown, "readouts": readouts, "render": {"rows": rrec, "readouts": orec},
+             "degradation": deg}
+
+    qas = []
+    tags = [r[1] for r in rows]
+    ax = lambda kind, depth, cross: K.axes(kind, depth, n + nro, cross, True, deg)  # noqa: E731
+
+    def add(tpl, text, atype, params, choices=False):
+        a = answer(facts, params)
+        if a is None:
+            return
+        qas.append(QA(tpl, text, atype, a, choices=options(rng, a, tags) if choices else None, params=params))
+
+    # two (d11, d12) or three (d13, d14) conditions on every row, plus a tag prefix at d13+
+    pris = pick(rng, [["HIGH"], ["HIGH", "MED"], ["MED", "LOW"]])
+    sts = ["UNACK"] if d == 11 else pick(rng, [["UNACK"], ["ACK", "SHLVD"], ["UNACK", "SHLVD"]])
+    side = pick(rng, ["after", "before"])
+    tcut = _hhmm(cuts[int(rng.integers(len(cuts) // 4, 3 * len(cuts) // 4))])
+    pref = pick(rng, sorted({r[1][:2] for r in rows})) if d >= 13 else None
+    where = (f"How many alarms in the list have priority {_either(pris)}, state {_either(sts)}, and were raised "
+             f"{side} {tcut}" + (f", with a tag starting {pref}" if pref else "") + "?")
+    add("count_where", where, "int", {"q": "count_where", "pris": pris, "sts": sts, "side": side, "t": tcut,
+                                       "pref": pref, "axes": ax("colour+text", 3 + bool(pref), False)})
+    vp = pick(rng, [["HIGH"], ["HIGH", "MED"]])
+    vs = ["UNACK"] if d <= 12 else pick(rng, [["UNACK"], ["UNACK", "SHLVD"]])
+    if 2 <= answer(facts, {"q": "count_where", "pris": vp, "sts": vs, "side": "after", "t": "00:00"}):
+        rr = {r[1]: r for r in rows}
+        if sum(rr[t][2] in vp and rr[t][3] in vs for t, _ in readouts) >= 2:
+            add("value_sum", f"Add up the live values shown in the LIVE VALUES panel for every tag whose alarm has "
+                f"priority {_either(vp)} and state {_either(vs)}. What is the total?", "int",
+                {"q": "value_sum", "pris": vp, "sts": vs, "axes": ax("colour+text+digits", 2 * nro, True)})
+    if d in (12, 14):  # a deep positional question in the time order of a list that is not in time order
+        k = int(rng.integers(n // 2 - 3, n // 2 + 4))
+        add("kth_oldest", f"Counting from the oldest alarm (the oldest is number 1), which tag raised alarm "
+            f"number {k}?", "choice", {"q": "kth_oldest", "k": k, "axes": ax("text", k + n, False)}, choices=True)
+    if d >= 13:
+        add("unack_nth_value", "Among the alarms that are still unacknowledged (UNACK), take the FOURTH most "
+            "recent one. What live value is shown for its tag?", "int",
+            {"q": "unack_nth_value", "n": 4, "axes": ax("text+digits", 6, True)})
+    if len(qas) < 2:
+        raise Reject("too few hard alarm questions")
+    return Instance(image=img, scene=scene, qas=qas)
+
+
 def measure(arr, scene, mask):
     bright = scene["theme"] == "dark"
     rows, seen = [], set()
@@ -352,8 +475,8 @@ def measure(arr, scene, mask):
         sx, sy = r["state_xy"]
         marked = K.classify(K.patch(arr, sx - 11, sy + K.line_h(TXT) // 2, 1), {"m": K.ALARM}, 90) is not None
         word = K.read_mono(arr, r["state_xy"], 5, TXT, bright, bold=marked, pattern="AAAAA")
-        st = "UNACK" if marked and word in ("UNACK", None) else ("ACK" if not marked and word == "ACK" else None)
-        if not tm or len(tm) != 5 or tg is None or tg in seen or pri is None or st not in ("ACK", "UNACK"):
+        st = "UNACK" if marked and word in ("UNACK", None) else (word if not marked and word in ("ACK", "SHLVD") else None)
+        if not tm or len(tm) != 5 or tg is None or tg in seen or pri is None or st not in ("ACK", "UNACK", "SHLVD"):
             return None
         seen.add(tg)
         rows.append((tm, tg, pri, st))

@@ -50,10 +50,10 @@ def check_task(run_dir: Path, task: dict):
     return mine, ("AGREE" if core.agrees(task, mine) else "DISAGREE"), info
 
 
-def generate(n: int, seed: int, dest: Path) -> Path:
+def generate(n: int, seed: int, dest: Path, upto: int = 10) -> Path:
     root = HERE.parent
     cmd = [sys.executable, "-m", "scenetruth.cli", "make", "--seed", str(seed), "--n", str(n),
-           "--families", "hmi", "--out", str(dest), "--run", "audit"]
+           "--families", "hmi", "--upto", str(upto), "--out", str(dest), "--run", "audit"]
     subprocess.run(cmd, check=True, cwd=root, stdout=subprocess.DEVNULL,
                    env={**__import__("os").environ, "PYTHONPATH": str(root)})
     return dest / "audit"
@@ -117,6 +117,7 @@ def main(argv=None):
     ap.add_argument("--n", type=int, default=700)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--upto", type=int, default=10, help="highest level to cycle (14 adds the hard d11-d14)")
     ap.add_argument("--out", type=Path, default=Path("reports/hmi-audit"))
     a = ap.parse_args(argv)
     tmp = None
@@ -126,7 +127,7 @@ def main(argv=None):
             run_dir = a.run
         else:
             tmp = Path(tempfile.mkdtemp(prefix="hmi-audit-"))
-            run_dir = generate(a.n, a.seed, tmp)
+            run_dir = generate(a.n, a.seed, tmp, a.upto)
         gen = time.time() - t0
         rows, secs = audit(run_dir, a.out, a.limit)
     finally:

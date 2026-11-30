@@ -15,7 +15,7 @@ PENS = {"yellow": (240, 220, 40), "cyan": (60, 210, 240), "magenta": (226, 92, 2
         "white": (236, 236, 236), "blue": (84, 120, 255)}  # COPIED pen palette (white/blue only at d>=6)
 BACK = {"well": (12, 15, 19), "grid": (52, 60, 70), "minor": (32, 38, 45), "hi": (236, 44, 44)}
 LAB = 11
-LEVELS = {1: 2, 2: 2, 3: 3, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6}  # COPIED pens per difficulty (difficulty is task text)
+LEVELS = {1: 2, 2: 2, 3: 3, 4: 3, 5: 4, 6: 5, 7: 6, 8: 6, 11: 6, 12: 6, 13: 6, 14: 6}  # COPIED pens per difficulty
 TAG_PATS = ["AA-999", "AA-999s"]
 GUARD = 3.0  # px: a reading this close to a boundary (HI line, another pen) abstains
 
@@ -223,7 +223,7 @@ def solve(r, q):
         return _rank(r, r.minute(m.group(1)), 1)
     m = re.match(r"At (\d\d:\d\d), which pen had the (\w+) highest value\?", q)
     if m:
-        return _rank(r, r.minute(m.group(1)), ["first", "second", "third", "fourth"].index(m.group(2)) + 1)
+        return _rank(r, r.minute(m.group(1)), ["first", "second", "third", "fourth", "fifth"].index(m.group(2)) + 1)
     m = re.match(r"How many pens were above the dashed HI alarm line at (\d\d:\d\d)\?", q)
     if m:
         i = r.minute(m.group(1))
@@ -239,9 +239,9 @@ def solve(r, q):
         if mins[-1][0] - mins[-2][0] < 2:
             raise core.Abstain("minutes-tie")
         return mins[-1][1]
-    m = re.match(r"Which pen was the (first|SECOND)( one)? to cross", q)
+    m = re.match(r"Which pen was the (first|SECOND|THIRD)( one)? to cross", q)
     if m:
-        n = 1 if m.group(1) == "first" else 2
+        n = {"first": 1, "SECOND": 2, "THIRD": 3}[m.group(1)]
         firsts = []
         for t in r.tags():
             u = _ups(r, r.full(t))

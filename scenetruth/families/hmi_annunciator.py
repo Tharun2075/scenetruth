@@ -15,7 +15,8 @@ from ..core import QA, Instance, Reject, options, pick
 from . import _hmi as K
 
 LEVELS = {1: (1, 3, 4), 2: (1, 4, 5), 3: (2, 4, 3), 4: (2, 4, 4), 5: (2, 5, 4),  # panels, rows, cols
-          6: (3, 4, 3), 7: (3, 5, 3), 8: (3, 6, 3)}  # d>=6: three panels, cross-panel reasoning, pop-ups
+          6: (3, 4, 3), 7: (3, 5, 3), 8: (3, 6, 3),
+          11: (3, 7, 4), 12: (3, 8, 4), 13: (3, 8, 5), 14: (3, 9, 5)}  # d11+: bigger screen, same tile size  # d>=6: three panels, cross-panel reasoning, pop-ups
 NORMAL = {"dark": (58, 64, 72), "light": (206, 210, 215)}
 NORMAL_TEXT = {"dark": (156, 162, 170), "light": (84, 90, 98)}
 FILL = {"ALARM": K.ALARM, "WARN": K.WARN}
@@ -279,11 +280,12 @@ def _generate_deep(rng, d):
             r["tiles"] = [tuple(c) for c in r["tiles"]]
 
     # ---- render
-    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "ANNUNCIATOR")
+    sw, sh = (K.W + 256 * (nc - 3), K.H + 64 * (nr - 6)) if d >= 11 else (K.W, K.H)
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "ANNUNCIATOR", w=sw, h=sh)
     gap = 8
     pw = (x1 - x0 - gap * (npan - 1)) // npan
-    lx = K.W - 10  # legend in the footer (the caption strips are too narrow for three panels)
-    fy = K.H - K.FOOTER_H
+    lx = sw - 10  # legend in the footer (the caption strips are too narrow for three panels)
+    fy = sh - K.FOOTER_H
     for s in ["NORMAL", "WARN", "ALARM"]:
         lx -= K.mono_w(s, 10)
         K.draw_mono(dr, (lx, fy + 7), s, 10, th["header_text"])

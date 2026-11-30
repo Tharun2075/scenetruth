@@ -16,7 +16,8 @@ from ..core import QA, Instance, Reject, options, pick
 from . import _hmi as K
 
 LEVELS = {1: (4, 1), 2: (5, 1), 3: (6, 2), 4: (8, 2), 5: (10, 3),
-          6: (10, 3), 7: (12, 4), 8: (14, 5)}  # breakers per panel, planted state changes
+          6: (10, 3), 7: (12, 4), 8: (14, 5),
+          11: (16, 5), 12: (18, 6), 13: (20, 6), 14: (22, 7)}  # breakers per panel, planted state changes
 STATE_FILL = {"CLOSED": K.ALARM, "OPEN": K.OK}
 TAG = 12
 SHIFTS = ["A", "B"]
@@ -172,10 +173,14 @@ def measure(arr, scene, mask):
 # means OPEN <-> CLOSED of a tag shown in both shifts; a tag shown in one shift only is "does not appear".
 DEEP = {6: {"r": 0, "look": False, "stagger": False}, 7: {"r": 1, "look": True, "stagger": False},
         8: {"r": 1, "look": True, "stagger": True}}
+# hard levels: more breakers on a wider screen, more look-alike tags, loads that sit 1-2 A from the cut
+DEEP.update({d: {"r": 1 if d < 13 else 2, "look": True, "stagger": True, "w": w}
+             for d, w in [(11, 1024), (12, 1100), (13, 1200), (14, 1280)]})
 DEEP_Q = {"rose_over", "fell_closed", "largest_change", "largest_rise", "not_changed", "changed_both",
           "added", "removed", "abs_over", "switched_on", "net_total"}
 # margins per level: near-threshold offset range, gap of the largest rise, gap of the largest |change|
-MARGIN = {6: ((1, 6), 12, (18, 70)), 7: ((1, 4), 5, (5, 15)), 8: ((1, 3), 2, (2, 6))}
+MARGIN = {6: ((1, 6), 12, (18, 70)), 7: ((1, 4), 5, (5, 15)), 8: ((1, 3), 2, (2, 6)),
+          **{d: ((1, 3), 2, (2, 5)) for d in (11, 12, 13, 14)}}
 AMP = 11  # amps field: 4 mono cells, "999A" right-aligned
 
 
@@ -315,7 +320,8 @@ def _generate_deep(rng, d):
     tags_b = [tags_b[int(i)] for i in rng.permutation(n)]
     facts = {"A": [(t, sa[t], amp_a[t]) for t in tags_a], "B": [(t, sb[t], amp_b[t]) for t in tags_b]}
 
-    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "SHIFT HANDOVER")
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "SHIFT HANDOVER",
+                                         w=cfg.get("w", K.W))
     hh = (y1 - y0 - 8) // 2
     times = {"A": f"{int(rng.integers(5, 8)):02d}:00", "B": f"{int(rng.integers(13, 16)):02d}:00"}
     kv = pick(rng, ["11KV", "6.6KV", "33KV", "415V"])

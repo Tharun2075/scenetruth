@@ -95,7 +95,7 @@ def test_deep_is_deterministic(d):
 
 
 def test_levels_cover_1_to_10():
-    assert sorted(F.get(FAM).LEVELS) == list(range(1, 11))
+    assert F.levels(FAM) == list(range(1, 11))
 
 
 @pytest.mark.parametrize("index,d,sha", GOLDEN)

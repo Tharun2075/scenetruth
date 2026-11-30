@@ -58,7 +58,7 @@ def _mutants(qa, inst):
 
 
 def test_levels_cover_1_to_8():
-    assert sorted(F.get(FAM).LEVELS) == list(range(1, 9))
+    assert F.levels(FAM) == list(range(1, 9))
 
 
 @pytest.mark.parametrize("d", [6, 7, 8])

@@ -24,7 +24,9 @@ def make(seed: int = typer.Option(42, help="master seed"),
          n: int = typer.Option(80, help="number of tasks"),
          families: str = typer.Option("hmi", help="legacy | hmi | all | comma-separated family names"),
          difficulty: Optional[int] = typer.Option(None, min=1, max=MAX_DIFFICULTY,
-                                                  help="fix difficulty (default: cycle 1..MAX_DIFFICULTY)"),
+                                                  help="fix difficulty (default: cycle the levels up to --upto)"),
+         upto: int = typer.Option(10, min=1, max=MAX_DIFFICULTY,
+                                  help="top level of the cycle: 10 = v1 dial, 14 adds the hard levels 11..14"),
          out: str = typer.Option("out", help="output root"),
          run: Optional[str] = typer.Option(None, help="run name (default seed<seed>)")):
     """Generate tasks into out/<run>/ (images/, tasks.jsonl, manifest.sqlite)."""
@@ -35,7 +37,7 @@ def make(seed: int = typer.Option(42, help="master seed"),
     except ValueError as e:
         raise typer.BadParameter(str(e))
     d = _run_dir(out, run, seed)
-    s = make_run(d, seed, n, fams, difficulty, log=typer.echo)
+    s = make_run(d, seed, n, fams, difficulty, log=typer.echo, upto=upto)
     typer.echo(f"wrote {s['tasks']} tasks to {d} ({s['rejected_candidates']} candidate scenes rejected by the gate)")
 
 

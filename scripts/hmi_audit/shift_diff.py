@@ -210,7 +210,7 @@ def check(rgb: np.ndarray, task: dict):
         g = 255.0 - g
     ra, rb = breakers(a)
     if deep:
-        if len(ra) not in (10, 12, 14):  # COPIED feeder counts per panel at d6/d7/d8
+        if len(ra) not in (10, 12, 14, 16, 18, 20, 22):  # COPIED feeder counts per panel at d6/d7/d8, d11-d14
             raise core.Abstain(f"deep-count {len(ra)}")
         stag = (task.get("difficulty") or 0) >= 8
         sa, sb = read_tags(g, ra, stag), read_tags(g, rb, stag)

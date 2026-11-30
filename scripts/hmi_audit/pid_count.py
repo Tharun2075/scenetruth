@@ -45,7 +45,7 @@ def _lines(A):
     far = np.linalg.norm(band - bg, axis=1)
     hit = far > 40
     hit[:LINE_Y0] = False
-    hit[LINE_Y1:] = False
+    hit[LINE_Y1 + len(hit) - 480:] = False  # COPIED d11+ screens grow taller by whole line pitches
     runs, y = [], 0
     while y < len(hit):
         if hit[y]:
@@ -58,7 +58,7 @@ def _lines(A):
         else:
             y += 1
     ys = [int(round(r)) for r in runs]
-    if not 2 <= len(ys) <= 6:
+    if not 2 <= len(ys) <= 8:  # COPIED up to 6 lines at d1-d10, 7-8 at d11-d14
         raise core.Abstain(f"lines {len(ys)}")
     pipe = np.mean([band[y] for y in ys], 0)
     return ys, pipe, bg

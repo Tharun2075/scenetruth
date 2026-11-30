@@ -24,6 +24,10 @@ MAXES = [50, 100, 150, 200, 250]
 # widgets per screen; d6..d8 add reasoning load (more widgets, readings close to their HI limit, two-step
 # lookups) while the display degradation stays capped at the d5 level
 LEVELS = {1: (2, 3), 2: (3, 4), 3: (4, 5), 4: (5, 6), 5: (6, 6), 6: (7, 7), 7: (8, 8), 8: (10, 10)}
+# d11..d14 (hard): 12-20 instruments on a larger screen, each cell the d8 size, almost all near their limit
+LEVELS.update({11: (12, 12), 12: (15, 15), 13: (18, 18), 14: (20, 20)})
+BIG_COLS = {12: 6, 15: 5, 18: 6, 20: 5}
+CELL_W, CELL_H = 151, 207
 CAP = 13
 FACE = {"dark": (24, 29, 35), "light": (238, 240, 242)}
 NEEDLE = {"dark": (238, 242, 246), "light": (18, 22, 26)}
@@ -146,7 +150,7 @@ def generate(rng, d):
         mx = maxes[p]
         hi = mx * int(rng.integers(6, 10)) // 10
         v = hi
-        if deep and rng.random() < 0.8:  # close to the limit, but still a clear half-tick or more away from it
+        if deep and rng.random() < (0.95 if d >= 11 else 0.8):  # close to the limit, but still a clear half-tick or more away from it
             off = float(rng.uniform(0.06, 0.17)) * mx
             v = int(round(min(0.97 * mx, hi + off) if rng.random() < 0.45 else hi - off))
             if v - hi < mx / 20 and v > hi - mx / 20:
@@ -156,8 +160,12 @@ def generate(rng, d):
         widgets.append({"tag": K.tag(rng, p, used), "kind": pick(rng, kinds), "max": mx, "hi": hi, "value": v,
                         "unit": K.PREFIX_UNITS[p]})
     widgets = [widgets[int(i)] for i in rng.permutation(n)]
-    img, dr, (cx0, cy0, cx1, cy1) = K.chassis(rng, theme, K.plant_name(rng), "INSTRUMENTS")
-    cols = min(n, 3) if n <= 6 else (4 if n <= 8 else 5)
+    if d >= 11:
+        cols = BIG_COLS[n]
+        size = dict(w=12 + cols * CELL_W, h=66 + -(-n // cols) * CELL_H)
+    else:
+        cols, size = min(n, 3) if n <= 6 else (4 if n <= 8 else 5), {}
+    img, dr, (cx0, cy0, cx1, cy1) = K.chassis(rng, theme, K.plant_name(rng), "INSTRUMENTS", **size)
     rows = -(-n // cols)
     cw, ch = (cx1 - cx0) // cols, (cy1 - cy0) // rows
     render = []

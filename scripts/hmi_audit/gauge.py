@@ -17,7 +17,8 @@ from . import core
 MAXES = [50, 100, 150, 200, 250]
 CAP = 13
 CONTENT = (6, 36, 762, 450)                       # COPIED chassis content box
-LAYOUTS = {(2, 1): (2, 2), (3, 1): (3, 3), (3, 2): (4, 6), (4, 2): (7, 8), (5, 2): (9, 10)}  # grid -> n range
+LAYOUTS = {(2, 1): (2, 2), (3, 1): (3, 3), (3, 2): (4, 6), (4, 2): (7, 8), (5, 2): (9, 10),  # grid -> n range
+           (6, 2): (11, 12), (5, 3): (13, 15), (6, 3): (16, 18), (5, 4): (19, 20)}  # COPIED d11-d14 screens
 
 def _ink(a: np.ndarray, theme: str) -> np.ndarray:
     g = core.lum(a)
@@ -104,8 +105,9 @@ def _dial_hi(a: np.ndarray, cx, cy, R, mx) -> int:
 
 
 # ------------------------------------------------------------------------------------------ layout
-def _cells(cols, rows):
-    x0, y0, x1, y1 = CONTENT
+def _cells(cols, rows, shape=(480, 768)):
+    x0, y0 = CONTENT[:2]  # larger d11+ screens keep the same frame margins
+    x1, y1 = shape[1] - (768 - CONTENT[2]), shape[0] - (480 - CONTENT[3])
     cw, ch = (x1 - x0) // cols, (y1 - y0) // rows
     return [(x0 + c * cw + 3, y0 + r * ch + 3, x0 + (c + 1) * cw - 3, y0 + (r + 1) * ch - 3)
             for r in range(rows) for c in range(cols)]
@@ -146,7 +148,7 @@ def _layout(g):
     """The grid whose caption strips read as tags in a prefix of its cells, with the count in its range."""
     found = []
     for (cols, rows), (lo, hi) in LAYOUTS.items():
-        boxes = _cells(cols, rows)
+        boxes = _cells(cols, rows, g.shape)
         caps = [_cap(g, b) for b in boxes]
         n = sum(c is not None for c in caps)
         if lo <= n <= hi and all(c is not None for c in caps[:n]) and len(set(caps[:n])) == n:

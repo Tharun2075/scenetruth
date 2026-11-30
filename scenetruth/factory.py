@@ -78,22 +78,24 @@ def build(family: str, seed: int, index: int, difficulty: int) -> Built:
                        f"in {MAX_ATTEMPTS} attempts")
 
 
-def plan(n: int, families: list[str] | None = None, difficulty: int | None = None):
-    """(family, index, difficulty) for n tasks: families round-robin, difficulties cycle 1..top of each
-    family's dial (legacy 5, HMI max(LEVELS), 8 or 10); a fixed difficulty is capped at the family's top."""
-    from .families import max_difficulty
+def plan(n: int, families: list[str] | None = None, difficulty: int | None = None, upto: int = 10):
+    """(family, index, difficulty) for n tasks: families round-robin, difficulties cycle over each family's
+    levels up to `upto` (legacy 1..5; HMI the LEVELS keys, 1..8 or 1..10, plus the hard 11..14 when
+    upto >= 11); a fixed difficulty maps to the family's largest level at or below it. upto=10 is the v1
+    plan, byte for byte."""
+    from .families import levels
     fams = families or FAMILIES
-    top = {f: max_difficulty(f) for f in fams}
+    lv = {f: levels(f, upto if not difficulty else max(upto, difficulty)) for f in fams}
     out = []
     for i in range(n):
         f = fams[i % len(fams)]
-        d = min(difficulty, top[f]) if difficulty else 1 + (i // len(fams)) % top[f]
+        d = max(k for k in lv[f] if k <= difficulty) if difficulty else lv[f][(i // len(fams)) % len(lv[f])]
         out.append((f, i, d))
     return out
 
 
 def make_run(out_dir: str | Path, seed: int, n: int, families: list[str] | None = None,
-             difficulty: int | None = None, log=print) -> dict:
+             difficulty: int | None = None, log=print, upto: int = 10) -> dict:
     from .store import Store
 
     run = Path(out_dir)
@@ -101,7 +103,7 @@ def make_run(out_dir: str | Path, seed: int, n: int, families: list[str] | None 
     (run / "masks").mkdir(exist_ok=True)
     store = Store(run / "manifest.sqlite")
     rejects = 0
-    for k, (fam, idx, d) in enumerate(plan(n, families, difficulty)):
+    for k, (fam, idx, d) in enumerate(plan(n, families, difficulty, upto)):
         b = build(fam, seed, idx, d)
         rejects += b.rejects
         write_files(run, b)

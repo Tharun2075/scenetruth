@@ -14,15 +14,21 @@ from ..core import QA, Instance, Reject, options, pick
 from . import _hmi as K
 
 LEVELS = {1: (2, 999), 2: (3, 999), 3: (4, 1999), 4: (5, 1999), 5: (6, 1999),  # faceplates, PV max
-          6: (7, 1999), 7: (8, 1999), 8: (9, 1999), 9: (9, 1999), 10: (9, 1999)}
-DEV_DIV = {6: 10, 7: 16, 8: 25, 9: 25, 10: 25}  # d6+: PV within max / DEV_DIV of SP, so comparisons are close
+          6: (7, 1999), 7: (8, 1999), 8: (9, 1999), 9: (9, 1999), 10: (9, 1999),
+          11: (11, 1999), 12: (12, 1999), 13: (13, 1999), 14: (14, 1999)}  # d11+: wider screen, same plate size
+DEV_DIV = {6: 10, 7: 16, 8: 25, 9: 25, 10: 25, 11: 30, 12: 30, 13: 40, 14: 40}  # d6+: PV within max / DEV_DIV of SP, so comparisons are close
 # d6+ question sets: each level swaps easy lookups for longer chains (filter -> argmax -> second readout,
 # signed sums over many faceplates, negated filters, ranks below the top, a spatial hop on the grid)
 DEEP = {6: ("furthest", "count_above", "max_out_pv", "man_dev", "cas_below"),
         7: ("rank2", "count_mode", "mode_maxout_dev", "man_dev"),
         8: ("count_not", "mode_maxout_dev", "sum_mode", "below_dev"),
         9: ("rank3", "sum_not", "spread", "below_dev", "count_not"),
-        10: ("sum_all", "spread", "rank3", "count_not", "sum_not")}
+        10: ("sum_all", "spread", "rank3", "count_not", "sum_not"),
+        11: ("rank3", "sum_not", "spread", "below_dev", "count_not"),
+        12: ("sum_all", "spread", "rank3", "count_not", "sum_not"),
+        13: ("rank3", "sum_not", "sum_all", "below_dev", "count_not"),
+        14: ("sum_all", "sum_not", "rank3", "count_not", "spread")}
+PLATE_W = 146  # d8 plate width (5 columns on the 768 screen); d11+ widen the screen to keep it
 PREFIX = {"FC": "M3/H", "TC": "DEGC", "PC": "BAR", "LC": "%"}
 MODES = ["AUT", "MAN", "CAS"]
 LIT = {"AUT": K.OK, "MAN": K.WARN, "CAS": K.CYAN}
@@ -196,7 +202,7 @@ def generate(rng, d):
 
 
 def _generate_deep(rng, d):
-    """d6..d8: 7 / 8 / 9 compact faceplates in two rows, PV close to SP (closer each level). Every
+    """d6..d8: 7 / 8 / 9 (d11+: 11..14 on a wider screen) compact faceplates in two rows, PV close to SP (closer each level). Every
     question scans all faceplates and combines two readouts, or a lamp state and readouts."""
     n, _ = LEVELS[d]
     theme = pick(rng, ["dark", "light"])
@@ -227,9 +233,10 @@ def _generate_deep(rng, d):
         raise Reject("PV out of display range")
     facts = {"loops": [{k: l[k] for k in ("tag", "pv", "sp", "out", "mode")} for l in loops]}
 
-    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "LOOP FACEPLATES")
     gap = 6
     ncol = (n + 1) // 2
+    w = max(K.W, 12 + ncol * PLATE_W + gap * (ncol - 1)) if d >= 11 else K.W
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "LOOP FACEPLATES", w=w)
     pw = (x1 - x0 - gap * (ncol - 1)) // ncol
     ph = (y1 - y0 - gap) // 2
     render = {"plates": []}

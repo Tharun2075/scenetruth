@@ -126,6 +126,10 @@ def _rows(a, g, ix0, hy, cells):
         if 0.15 < red < 0.5:
             raise core.Abstain("marker-unsure")
         st = "UNACK" if red >= 0.5 else "ACK"
+        if st == "ACK":  # no marker: ACK, or SHLVD (shelved, dim word, hard levels) told apart by the word
+            w, wsc, _ = core.ocr_box(g, (sx - 3, ty + 1, sx + 48, ty + lh - 1), [(TXT, False)], ["AAA", "AAAAA"])
+            if w is not None and wsc >= 0.5 and w.startswith("SH"):
+                st = "SHLVD"
         out.append((tm, tg, pri, st))
     # the next row slot below the last must be empty (no clipped row)
     if len({r[0] for r in out}) != len(out) or len({r[1] for r in out}) != len(out):
@@ -266,6 +270,24 @@ def solve(q, R, ro_fn, choices):
         if len(gaps) < 2 or gaps[-1][0] == gaps[-2][0]:
             raise core.Abstain("gap-tie")
         return gaps[-1][1]
+    m = re.match(r"How many alarms in the list have priority (.+?), state (.+?), and were raised (after|before) "
+                 r"(\d\d:\d\d)(?:, with a tag starting (\w\w))?\?", q)
+    if m:
+        pris, sts = set(m.group(1).split(" or ")), set(m.group(2).split(" or "))
+        side, t, pref = m.group(3), m.group(4), m.group(5)
+        return sum(r[2] in pris and r[3] in sts and (pref is None or r[1][:2] == pref)
+                   and (r[0] > t if side == "after" else r[0] < t) for r in R)
+    m = re.match(r"Add up the live values shown in the LIVE VALUES panel for every tag whose alarm has priority "
+                 r"(.+?) and state (.+?)\. What is the total\?", q)
+    if m:
+        pris, sts = set(m.group(1).split(" or ")), set(m.group(2).split(" or "))
+        ro = dict(ro_fn())
+        if ro.pop("_missed"):
+            raise core.Abstain("wells-missed")
+        rr = {r[1]: r for r in R}
+        if any(t not in rr for t in ro):
+            raise core.Abstain("live-tag-not-in-list")
+        return sum(v for t, v in ro.items() if rr[t][2] in pris and rr[t][3] in sts)
     raise core.Abstain("unknown-template")
 
 

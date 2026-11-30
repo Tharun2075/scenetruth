@@ -55,7 +55,7 @@ def _mutants(qa, inst):
 
 
 def test_levels_contiguous():
-    lv = sorted(F.get(FAM).LEVELS)
+    lv = F.levels(FAM)  # the v1 dial; the hard 11..14 are tested in test_hard_levels
     assert lv == list(range(1, len(lv) + 1)) and 8 <= len(lv) <= 10
 
 

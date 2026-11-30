@@ -38,6 +38,11 @@ LEVELS = {1: dict(lines=2, nv=(2, 2), cross=(0, 0), fault=False, decor=False),
                   min_open=2, fix_k=5, twin=0.3, qs=("fed_blocked", "isolate2", "dead_open", "reach")),
           10: dict(lines=6, nv=(4, 4), cross=(7, 8), fault=True, decor=True, skip=0.45, p_fault=0.12,
                    min_open=2, fix_k=5, twin=0.5, qs=("fed_blocked", "isolate2", "dead_open", "isolate"))}
+# d11..d14 (hard): 7-8 lines on a taller screen (same 66-px line pitch), up to 12 crossovers, most tags twinned
+for _d, (_nl, _cr, _tw, _q) in {11: (7, (8, 9), 0.5, "reach"), 12: (7, (9, 10), 0.6, "isolate"),
+                                13: (8, (10, 11), 0.6, "reach"), 14: (8, (11, 12), 0.7, "isolate")}.items():
+    LEVELS[_d] = dict(lines=_nl, nv=(4, 4), cross=_cr, fault=True, decor=True, skip=0.45, p_fault=0.12,
+                      min_open=2, fix_k=5, twin=_tw, qs=("fed_blocked", "isolate2", "dead_open", _q))
 HOP = ("A crossover that hops over a line (semicircle bump) does NOT connect to it; a dot marks a real "
        "junction.")
 DEST_PREFIX = ["TK", "RX", "VS", "HX", "DR"]
@@ -299,7 +304,8 @@ def generate(rng, d):
     state = facts["state"]
 
     # ---- render
-    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "LINE-UP")
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "LINE-UP",
+                                          h=K.H + 66 * max(0, nl - 6) if d >= 11 else K.H)
     box = (x0, y0, x1, y1)
     inner = K.panel(dr, box, th, "PROCESS LINE-UP", cap_size=11)
     ol = OUTLINE[theme]

@@ -19,10 +19,16 @@ def get(name: str):
     return import_module(f"{__name__}.{name}")
 
 
-def max_difficulty(name: str) -> int:
-    """Top of a family's difficulty dial: max(LEVELS) for HMI modules, 5 for the legacy families."""
-    levels = getattr(get(name), "LEVELS", None)
-    return max(levels) if isinstance(levels, dict) else 5
+def levels(name: str, upto: int = 10) -> list[int]:
+    """A family's difficulty levels up to `upto`: the LEVELS keys for HMI modules (1..8 or 1..10, plus the
+    hard 11..14 added in B21; modules whose dial stops at 8 have no 9, 10), 1..5 for the legacy families."""
+    lv = getattr(get(name), "LEVELS", None)
+    return sorted(k for k in lv if k <= upto) if isinstance(lv, dict) else list(range(1, min(5, upto) + 1))
+
+
+def max_difficulty(name: str, upto: int = 10) -> int:
+    """Top of a family's v1 difficulty dial (levels up to `upto`, default 10: the hard 11..14 are opt-in)."""
+    return levels(name, upto)[-1]
 
 
 def agrees(qa, measured) -> bool:
