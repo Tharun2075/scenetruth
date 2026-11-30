@@ -3,7 +3,7 @@ IMAGE ?= scenetruth:latest
 .PHONY: install test report validate determinism demo-data demo hashes docker-build docker-demo docker-t4 clean
 install:
 	uv venv --python 3.11 .venv || true
-	uv pip install --python $(PY) -e '.[dev]'
+	uv pip install --python .venv/bin/python -e '.[dev]'
 test:
 	$(PY) -m pytest -q
 VRUN ?= out/b21-seed42
