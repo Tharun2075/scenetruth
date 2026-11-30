@@ -370,7 +370,122 @@ class OracleAdapter:
         return f"ANSWER: {task.answer}"
 
 
+# USD per 1M tokens (in, out), us-east-1 on-demand standard, AWS Price List offer AmazonBedrock
+# (publication 2026-11-06): AWS-sold, so promotional credits cover them (no Marketplace).
+BEDROCK_PRICES = {
+    "qwen.qwen3-vl-235b-a22b": (0.53, 2.66),
+    "google.gemma-3-4b-it": (0.04, 0.08),
+    "google.gemma-3-27b-it": (0.23, 0.38),
+    "mistral.mistral-large-3-675b-instruct": (0.50, 1.50),
+    "moonshotai.kimi-k2.5": (0.60, 3.00),
+    "openai.gpt-oss-120b-1:0": (0.15, 0.60),
+}
+BEDROCK_TEXT_ONLY = {"openai.gpt-oss-120b-1:0"}
+BEDROCK_RETRY = {"ThrottlingException", "ServiceUnavailableException", "ModelNotReadyException",
+                 "InternalServerException", "ModelTimeoutException"}
+
+
+def _bedrock_client(region: str):
+    """boto3 bedrock-runtime as the thatched-bedrock user; the secret is read per process via
+    secret-get and never printed or written."""
+    import subprocess
+    import boto3
+    from botocore.config import Config
+    key_id = os.environ.get("SCENETRUTH_BEDROCK_KEY_ID", "AWS_KEY_ID_REMOVED")
+    secret = subprocess.run(["secret-get", "aws-thatched-bedrock", key_id], capture_output=True,
+                            text=True, check=True).stdout.strip()
+    return boto3.client("bedrock-runtime", region_name=region, aws_access_key_id=key_id,
+                        aws_secret_access_key=secret,
+                        config=Config(read_timeout=300, retries={"max_attempts": 1}, max_pool_connections=32))
+
+
+class BedrockAdapter:
+    """AWS Bedrock Converse API (`bedrock:<modelId>`). The image goes in as raw bytes; spend is
+    token counts x BEDROCK_PRICES in an append-only USD ledger, so the cap holds across runs."""
+    name = "bedrock"
+    cacheable = True
+
+    def __init__(self, model: str | None = None, max_retries: int = 8, base_delay: float = 2.0,
+                 client=None, ledger: str | None = None, max_tokens: int = 2048):
+        self.version = model or os.environ.get("SCENETRUTH_BEDROCK_MODEL", "qwen.qwen3-vl-235b-a22b")
+        self.region = os.environ.get("SCENETRUTH_BEDROCK_REGION", "us-east-1")
+        self.cap_usd = float(os.environ.get("SCENETRUTH_BEDROCK_CAP_USD", "40"))
+        self.ledger = ledger or os.environ.get("SCENETRUTH_BEDROCK_LEDGER", "out/bedrock-ledger.jsonl")
+        self.text_only = self.version in BEDROCK_TEXT_ONLY
+        self.max_retries, self.base_delay, self.max_tokens = max_retries, base_delay, max_tokens
+        self._client = client
+        self._lock = threading.Lock()
+        self._spent_usd = self._ledger_total()
+
+    def _ledger_total(self) -> float:
+        import json
+        if not os.path.exists(self.ledger):
+            return 0.0
+        with open(self.ledger) as f:
+            return sum(json.loads(l).get("usd", 0.0) for l in f if l.strip())
+
+    def cost_usd(self, tin: int, tout: int) -> float:
+        pi, po = BEDROCK_PRICES.get(self.version, (5.0, 25.0))  # unknown id: priced high
+        return (tin * pi + tout * po) / 1e6
+
+    @property
+    def spent_usd(self) -> float:
+        return self._spent_usd
+
+    def _record(self, task: Task, tin: int, tout: int, latency: float) -> None:
+        import json
+        usd = self.cost_usd(tin, tout)
+        with self._lock:
+            self._spent_usd += usd
+            d = os.path.dirname(self.ledger)
+            if d:
+                os.makedirs(d, exist_ok=True)
+            with open(self.ledger, "a") as f:
+                f.write(json.dumps({"ts": time.time(), "model": self.version, "task_id": task.task_id,
+                                    "in": tin, "out": tout, "latency_s": round(latency, 3),
+                                    "usd": usd}) + "\n")
+
+    def _rt(self):
+        with self._lock:
+            if self._client is None:
+                try:
+                    self._client = _bedrock_client(self.region)
+                except Exception as e:
+                    raise ModelSkipped(f"bedrock auth: {type(e).__name__}") from e
+            return self._client
+
+    def ask(self, task: Task) -> str:
+        if self._spent_usd >= self.cap_usd:
+            raise ModelSkipped(f"bedrock spend cap reached: {self._spent_usd:.2f} >= {self.cap_usd:.0f} USD")
+        content = [{"text": build_prompt(task)}]
+        if not self.text_only:
+            mt, _ = _img_b64(task.image_path)
+            with open(task.image_path, "rb") as f:
+                content.insert(0, {"image": {"format": mt.split("/")[-1].replace("jpg", "jpeg"),
+                                             "source": {"bytes": f.read()}}})
+        rt = self._rt()
+        for attempt in range(self.max_retries + 1):
+            t0 = time.time()
+            try:
+                r = rt.converse(modelId=self.version, messages=[{"role": "user", "content": content}],
+                                inferenceConfig={"temperature": 0.0, "maxTokens": self.max_tokens})
+            except Exception as e:
+                code = getattr(e, "response", {}).get("Error", {}).get("Code", type(e).__name__)
+                if code in BEDROCK_RETRY and attempt < self.max_retries:
+                    time.sleep(self.base_delay * 2 ** attempt * (0.5 + random.random()))
+                    continue
+                if code in BEDROCK_RETRY or code in ("AccessDeniedException", "ValidationException"):
+                    raise ModelSkipped(f"bedrock {code}: {str(e)[:200]}") from e
+                raise
+            u = r.get("usage", {})
+            self._record(task, u.get("inputTokens", 0), u.get("outputTokens", 0), time.time() - t0)
+            parts = r["output"]["message"]["content"]
+            return "".join(p.get("text", "") for p in parts)
+        raise ModelSkipped("bedrock retries exhausted")
+
+
 REGISTRY = {"claude": ClaudeAdapter, "gemini": GeminiAdapter, "vertex": VertexAdapter,
+            "bedrock": BedrockAdapter,
             "local": LocalVLMAdapter, "random": RandomBaseline}
 
 

@@ -56,6 +56,9 @@ Opus 5.5 96.50% (1351/1400); Sonnet 5.5 92.93% (1301/1400); Haiku 5.5 89.00% (12
 11 of 35 module x model cells are SAFE for unattended reading (Wilson 95% lower bound >= 95%; `reports/SAFE-MODEL-MATRIX.md`). Gauges and alarm logs are where models break first.
 <!-- results:end -->
 
+Amazon Bedrock (`--models bedrock:<modelId>`, all 1400): Kimi K2.5 75.4%, Qwen3-VL 235B 62.3%,
+Mistral Large 3 50.1%, Gemma 3 27B 43.6%; per-module tables, cost and latency in [results/bedrock-summary.md](results/bedrock-summary.md).
+
 ![break-points per module and model](reports/breakpoints.png)
 
 ## One sample sheet per module
