@@ -1,38 +1,40 @@
 # HMI pixel truth audit
 
-run: out/b21-seed42  tasks: 1400  checker time: 222s
-AGREE 1227  DISAGREE 0  ABSTAIN 173
+run: out/b21-seed42  tasks: 1400  checker time: 236s
+AGREE 1248  DISAGREE 0  ABSTAIN 152
 
 ## Per module
 
 | group | n | agree | disagree | abstain | abstain % |
 |---|---|---|---|---|---|
-| hmi_alarm_log | 200 | 156 | 0 | 44 | 22 |
+| hmi_alarm_log | 200 | 165 | 0 | 35 | 18 |
 | hmi_annunciator | 200 | 178 | 0 | 22 | 11 |
 | hmi_gauge | 200 | 172 | 0 | 28 | 14 |
 | hmi_lcd | 200 | 185 | 0 | 15 | 8 |
-| hmi_pid_count | 200 | 194 | 0 | 6 | 3 |
+| hmi_pid_count | 200 | 193 | 0 | 7 | 4 |
 | hmi_shift_diff | 200 | 200 | 0 | 0 | 0 |
-| hmi_trend | 200 | 142 | 0 | 58 | 29 |
+| hmi_trend | 200 | 155 | 0 | 45 | 22 |
 
 ## Per module x template
 
 | group | n | agree | disagree | abstain | abstain % |
 |---|---|---|---|---|---|
 | hmi_alarm_log:alarm_time | 20 | 18 | 0 | 2 | 10 |
+| hmi_alarm_log:bar_above | 5 | 5 | 0 | 0 | 0 |
+| hmi_alarm_log:bar_hop | 14 | 13 | 0 | 1 | 7 |
 | hmi_alarm_log:count_before_high | 10 | 10 | 0 | 0 | 0 |
 | hmi_alarm_log:count_pri_between | 5 | 4 | 0 | 1 | 20 |
-| hmi_alarm_log:count_where | 19 | 19 | 0 | 0 | 0 |
-| hmi_alarm_log:kth_oldest | 11 | 10 | 0 | 1 | 9 |
+| hmi_alarm_log:count_where | 19 | 18 | 0 | 1 | 5 |
+| hmi_alarm_log:kth_oldest | 7 | 6 | 0 | 1 | 14 |
 | hmi_alarm_log:largest_gap | 1 | 1 | 0 | 0 | 0 |
 | hmi_alarm_log:latest_alarm | 26 | 23 | 0 | 3 | 12 |
 | hmi_alarm_log:max_value_unack | 8 | 4 | 0 | 4 | 50 |
 | hmi_alarm_log:nth_high_after | 6 | 6 | 0 | 0 | 0 |
 | hmi_alarm_log:oldest_unack_value | 13 | 8 | 0 | 5 | 38 |
-| hmi_alarm_log:unack_nth_value | 24 | 18 | 0 | 6 | 25 |
+| hmi_alarm_log:unack_nth_value | 21 | 16 | 0 | 5 | 24 |
 | hmi_alarm_log:unacked_high | 15 | 15 | 0 | 0 | 0 |
 | hmi_alarm_log:value_diff | 16 | 12 | 0 | 4 | 25 |
-| hmi_alarm_log:value_sum | 26 | 8 | 0 | 18 | 69 |
+| hmi_alarm_log:value_sum | 14 | 6 | 0 | 8 | 57 |
 | hmi_annunciator:aligned_count | 15 | 13 | 0 | 2 | 13 |
 | hmi_annunciator:busiest_panel_state | 21 | 18 | 0 | 3 | 14 |
 | hmi_annunciator:busiest_row | 25 | 24 | 0 | 1 | 4 |
@@ -71,15 +73,15 @@ AGREE 1227  DISAGREE 0  ABSTAIN 173
 | hmi_lcd:sum_mode | 5 | 5 | 0 | 0 | 0 |
 | hmi_lcd:sum_not | 6 | 5 | 0 | 1 | 17 |
 | hmi_lcd:unit_sum | 28 | 25 | 0 | 3 | 11 |
-| hmi_pid_count:fed_despite_blocked_line | 24 | 24 | 0 | 0 | 0 |
+| hmi_pid_count:fed_despite_blocked_line | 27 | 26 | 0 | 1 | 4 |
 | hmi_pid_count:min_valves_to_open | 15 | 14 | 0 | 1 | 7 |
 | hmi_pid_count:not_open_on_line | 14 | 14 | 0 | 0 | 0 |
-| hmi_pid_count:open_valves_cut_off | 22 | 20 | 0 | 2 | 9 |
+| hmi_pid_count:open_valves_cut_off | 24 | 22 | 0 | 2 | 8 |
 | hmi_pid_count:reachable_count | 28 | 27 | 0 | 1 | 4 |
 | hmi_pid_count:restore_flow | 40 | 40 | 0 | 0 | 0 |
 | hmi_pid_count:valve_state | 22 | 22 | 0 | 0 | 0 |
-| hmi_pid_count:vessels_lost_if_closed | 14 | 12 | 0 | 2 | 14 |
-| hmi_pid_count:vessels_lost_if_two_closed | 21 | 21 | 0 | 0 | 0 |
+| hmi_pid_count:vessels_lost_if_closed | 11 | 9 | 0 | 2 | 18 |
+| hmi_pid_count:vessels_lost_if_two_closed | 19 | 19 | 0 | 0 | 0 |
 | hmi_shift_diff:added_feeder | 3 | 3 | 0 | 0 | 0 |
 | hmi_shift_diff:bar_crossed | 16 | 16 | 0 | 0 | 0 |
 | hmi_shift_diff:bar_rose_past | 16 | 16 | 0 | 0 | 0 |
@@ -98,19 +100,19 @@ AGREE 1227  DISAGREE 0  ABSTAIN 173
 | hmi_shift_diff:removed_feeder | 2 | 2 | 0 | 0 | 0 |
 | hmi_shift_diff:state_in_b | 18 | 18 | 0 | 0 | 0 |
 | hmi_shift_diff:switched_on_load | 3 | 3 | 0 | 0 | 0 |
-| hmi_trend:count_above_at | 10 | 6 | 0 | 4 | 40 |
+| hmi_trend:count_above_at | 10 | 7 | 0 | 3 | 30 |
 | hmi_trend:count_above_at_peak | 3 | 1 | 0 | 2 | 67 |
-| hmi_trend:crowded_crossings | 32 | 10 | 0 | 22 | 69 |
+| hmi_trend:crowded_crossings | 32 | 14 | 0 | 18 | 56 |
 | hmi_trend:first_to_cross | 5 | 1 | 0 | 4 | 80 |
-| hmi_trend:hi_excursions | 27 | 23 | 0 | 4 | 15 |
-| hmi_trend:highest_at | 19 | 18 | 0 | 1 | 5 |
-| hmi_trend:minutes_above | 5 | 3 | 0 | 2 | 40 |
-| hmi_trend:most_minutes_above | 2 | 1 | 0 | 1 | 50 |
-| hmi_trend:peak_time | 10 | 9 | 0 | 1 | 10 |
+| hmi_trend:hi_excursions | 27 | 24 | 0 | 3 | 11 |
+| hmi_trend:highest_at | 19 | 19 | 0 | 0 | 0 |
+| hmi_trend:minutes_above | 5 | 4 | 0 | 1 | 20 |
+| hmi_trend:most_minutes_above | 2 | 2 | 0 | 0 | 0 |
+| hmi_trend:peak_time | 10 | 10 | 0 | 0 | 0 |
 | hmi_trend:rank_at | 23 | 20 | 0 | 3 | 13 |
 | hmi_trend:second_to_cross | 3 | 0 | 0 | 3 | 100 |
-| hmi_trend:total_crossings | 32 | 24 | 0 | 8 | 25 |
-| hmi_trend:value_at | 29 | 26 | 0 | 3 | 10 |
+| hmi_trend:total_crossings | 32 | 25 | 0 | 7 | 22 |
+| hmi_trend:value_at | 29 | 28 | 0 | 1 | 3 |
 
 ## Per module x level
 
@@ -120,8 +122,8 @@ AGREE 1227  DISAGREE 0  ABSTAIN 173
 | hmi_alarm_log:d10 | 14 | 12 | 0 | 2 | 14 |
 | hmi_alarm_log:d11 | 14 | 10 | 0 | 4 | 29 |
 | hmi_alarm_log:d12 | 14 | 9 | 0 | 5 | 36 |
-| hmi_alarm_log:d13 | 14 | 9 | 0 | 5 | 36 |
-| hmi_alarm_log:d14 | 14 | 8 | 0 | 6 | 43 |
+| hmi_alarm_log:d13 | 14 | 13 | 0 | 1 | 7 |
+| hmi_alarm_log:d14 | 14 | 13 | 0 | 1 | 7 |
 | hmi_alarm_log:d2 | 15 | 14 | 0 | 1 | 7 |
 | hmi_alarm_log:d3 | 15 | 13 | 0 | 2 | 13 |
 | hmi_alarm_log:d4 | 15 | 11 | 0 | 4 | 27 |
@@ -173,7 +175,7 @@ AGREE 1227  DISAGREE 0  ABSTAIN 173
 | hmi_pid_count:d11 | 14 | 14 | 0 | 0 | 0 |
 | hmi_pid_count:d12 | 14 | 14 | 0 | 0 | 0 |
 | hmi_pid_count:d13 | 14 | 14 | 0 | 0 | 0 |
-| hmi_pid_count:d14 | 14 | 14 | 0 | 0 | 0 |
+| hmi_pid_count:d14 | 14 | 13 | 0 | 1 | 7 |
 | hmi_pid_count:d2 | 15 | 15 | 0 | 0 | 0 |
 | hmi_pid_count:d3 | 15 | 15 | 0 | 0 | 0 |
 | hmi_pid_count:d4 | 15 | 15 | 0 | 0 | 0 |
@@ -195,17 +197,17 @@ AGREE 1227  DISAGREE 0  ABSTAIN 173
 | hmi_shift_diff:d7 | 17 | 17 | 0 | 0 | 0 |
 | hmi_shift_diff:d8 | 17 | 17 | 0 | 0 | 0 |
 | hmi_trend:d1 | 17 | 17 | 0 | 0 | 0 |
-| hmi_trend:d11 | 16 | 11 | 0 | 5 | 31 |
+| hmi_trend:d11 | 16 | 12 | 0 | 4 | 25 |
 | hmi_trend:d12 | 16 | 13 | 0 | 3 | 19 |
-| hmi_trend:d13 | 16 | 6 | 0 | 10 | 62 |
-| hmi_trend:d14 | 16 | 4 | 0 | 12 | 75 |
+| hmi_trend:d13 | 16 | 9 | 0 | 7 | 44 |
+| hmi_trend:d14 | 16 | 5 | 0 | 11 | 69 |
 | hmi_trend:d2 | 17 | 17 | 0 | 0 | 0 |
 | hmi_trend:d3 | 17 | 17 | 0 | 0 | 0 |
-| hmi_trend:d4 | 17 | 12 | 0 | 5 | 29 |
-| hmi_trend:d5 | 17 | 13 | 0 | 4 | 24 |
+| hmi_trend:d4 | 17 | 16 | 0 | 1 | 6 |
+| hmi_trend:d5 | 17 | 14 | 0 | 3 | 18 |
 | hmi_trend:d6 | 17 | 12 | 0 | 5 | 29 |
-| hmi_trend:d7 | 17 | 11 | 0 | 6 | 35 |
-| hmi_trend:d8 | 17 | 9 | 0 | 8 | 47 |
+| hmi_trend:d7 | 17 | 13 | 0 | 4 | 24 |
+| hmi_trend:d8 | 17 | 10 | 0 | 7 | 41 |
 
 ## Disagreements (0)
 

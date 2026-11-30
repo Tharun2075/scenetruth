@@ -36,10 +36,10 @@ Scoring rules (exact match, numeric tolerance where `meta.tolerance` is set) are
 - Seeds are deterministic: `(seed, family, index, attempt)` fixes the scene, so the same command gives
   byte-identical PNGs (`make determinism`, `make hashes`).
 - Gates: the generator refuses scenes where it cannot plant unambiguous questions; the pixel reader
-  must read the PNG with confidence; every question's pixel answer must match the scene graph. 331
-  candidate scenes failed a gate and were dropped, never patched; each is replayed and explained in
+  must read the PNG with confidence; every question's pixel answer must match the scene graph. 505
+  rejected at build: candidate scenes that failed a gate and were dropped, never patched; each is replayed and explained in
   [validation/REJECTIONS.md](validation/REJECTIONS.md).
-- Validation: `make validate` re-derives every kept answer from pixels (1400/1400 agree,
+- Validation: `make validate` re-derives every kept answer from pixels (1400/1400 answers re-derived; independent checker 1248 agree / 0 disagree / 152 abstain,
   [validation/validation.md](validation/validation.md)); a blind text-only baseline checks how much each
   module can be guessed without the image ([validation/blind-baseline.md](validation/blind-baseline.md)).
 - No real plant data, no personal data and no human annotation is used. Tag names and values are random.

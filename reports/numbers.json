@@ -1,0 +1,68 @@
+{
+ "run": "out/b21-seed42",
+ "seed": 42,
+ "tasks_kept": 1400,
+ "rejected_at_build": 505,
+ "candidates": 1905,
+ "rederived_ok": 1400,
+ "wrong_key_rejected": 1400,
+ "flat_pixels_rejected": 1400,
+ "checker_agree": 1248,
+ "checker_disagree": 0,
+ "checker_abstain": 152,
+ "checker_modules_answered": 7,
+ "hmi_audit_agree": 1248,
+ "hmi_audit_disagree": 0,
+ "hmi_audit_abstain": 152,
+ "modules": {
+  "hmi_alarm_log": {
+   "tasks": 200,
+   "rejected_at_build": 26,
+   "checker_agree": 165,
+   "checker_disagree": 0,
+   "checker_abstain": 35
+  },
+  "hmi_annunciator": {
+   "tasks": 200,
+   "rejected_at_build": 89,
+   "checker_agree": 178,
+   "checker_disagree": 0,
+   "checker_abstain": 22
+  },
+  "hmi_gauge": {
+   "tasks": 200,
+   "rejected_at_build": 13,
+   "checker_agree": 172,
+   "checker_disagree": 0,
+   "checker_abstain": 28
+  },
+  "hmi_lcd": {
+   "tasks": 200,
+   "rejected_at_build": 53,
+   "checker_agree": 185,
+   "checker_disagree": 0,
+   "checker_abstain": 15
+  },
+  "hmi_pid_count": {
+   "tasks": 200,
+   "rejected_at_build": 48,
+   "checker_agree": 193,
+   "checker_disagree": 0,
+   "checker_abstain": 7
+  },
+  "hmi_shift_diff": {
+   "tasks": 200,
+   "rejected_at_build": 148,
+   "checker_agree": 200,
+   "checker_disagree": 0,
+   "checker_abstain": 0
+  },
+  "hmi_trend": {
+   "tasks": 200,
+   "rejected_at_build": 128,
+   "checker_agree": 155,
+   "checker_disagree": 0,
+   "checker_abstain": 45
+  }
+ }
+}

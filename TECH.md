@@ -6,10 +6,10 @@
   layout) from a seeded RNG, renders it with Pillow, then re-derives the answer from the rendered PIXELS
   (`read_mono` cell OCR against the bundled font's own glyphs, `read_7seg` segment sampling, colour and
   geometry reads). Layout geometry may come from the scene; values, states and tags never do. A candidate
-  whose pixel answer differs from the scene answer is thrown away (331 of 1731 candidates at seed 42).
+  whose pixel answer differs from the scene answer is thrown away (505 of 1905 candidates in the canonical seed-42 set `out/b21-seed42`).
 - **A second, independent checker** (`scripts/hmi_audit/`) never imports `scenetruth`. It finds widgets by
   colour and shape, reads text by its own template matching, and abstains when unsure. Result:
-  111 agree / 0 disagree / 1289 abstain (lcd 29, annunciator 38, gauge 15, shift_diff 29).
+  1248 agree / 0 disagree / 152 abstain on all 7 modules (abstain: trend 45, alarm_log 35, gauge 28, annunciator 22, lcd 15, pid_count 7, shift_diff 0). All counts: `reports/numbers.json`.
 - **Mutation tests** in `make validate`: every task's key is corrupted (int + tol + 1, another choice, an
   altered string) and every image is flattened; the scorer must reject all of them (1400/1400 each).
 - **Determinism:** one seed -> identical PNG bytes, pixels and Q/A on the same machine (3 parallel builds);

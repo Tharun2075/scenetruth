@@ -1,4 +1,4 @@
-"""Why the factory rejected 331 scenes in the HMI seed-42 run: deterministic replay, read-only.
+"""Why the factory rejected scenes in the canonical HMI seed-42 run (out/b21-seed42): deterministic replay, read-only.
 
 The factory logs only the count of rejects (``meta.attempt`` = rejects before the kept scene). Every
 attempt seed is ``rng_for(seed, family, index, attempt)``, so replaying attempts 0..attempt-1 reproduces
@@ -10,7 +10,7 @@ each rejected scene exactly and shows which gate stopped it:
 
 Also lists the answer-key audit's blind misses (stored audit, no new model calls).
 
-usage: python scripts/rejections.py [--run out/hmi-seed42] [--audit-run out/hmi-seed42-v1]
+usage: python scripts/rejections.py [--run out/b21-seed42] [--audit-run out/b7-seed42]
 writes validation/REJECTIONS.md and validation/rejections/*.png
 """
 from __future__ import annotations
@@ -53,8 +53,8 @@ def classify(family: str, seed: int, index: int, difficulty: int, attempt: int) 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default="out/hmi-seed42")
-    ap.add_argument("--audit-run", default="out/hmi-seed42-v1", help="run the answer-key audit was done on")
+    ap.add_argument("--run", default="out/b21-seed42")
+    ap.add_argument("--audit-run", default="out/b7-seed42", help="run the answer-key audit was done on")
     ap.add_argument("--out", default="validation/REJECTIONS.md")
     a = ap.parse_args()
 
@@ -75,7 +75,7 @@ def main() -> int:
     for c in by_mod.values():
         reasons.update(c)
 
-    L = ["# Rejections: why 331 scenes never became tasks", "",
+    L = [f"# Rejections: why {total} scenes never became tasks", "",
          f"Source: `{a.run}/tasks.jsonl` (1400 kept tasks; `meta.attempt` = rejects before each kept scene) "
          f"and `{a.run}/run.json`. Regenerate: `python scripts/rejections.py`.", "",
          "The factory keeps a scene only when every candidate question's answer, recomputed from the "

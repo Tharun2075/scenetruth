@@ -41,7 +41,7 @@ leave it out for the v1 set (d1-d10). `--sample N` / `--limit N` run a smaller s
 | criterion | evidence in this repo |
 |---|---|
 | Working implementation & repeatability | `make docker-demo` (272 passed, 1 skipped in Docker); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
-| Accuracy & validation | `make validate`: 1400/1400 answers re-derived from pixels, 1400/1400 wrong keys and flat images rejected, independent checker 111 agree / 0 disagree (`validation/validation.md`); 331 candidate scenes thrown away at build |
+| Accuracy & validation | `make validate`: 1400/1400 answers re-derived from pixels, 1400/1400 wrong keys and flat images rejected, independent checker 1248 agree / 0 disagree / 152 abstain (`validation/validation.md`); 505 candidate scenes thrown away at build (1400 kept of 1905, `validation/REJECTIONS.md`); every count from one file, `reports/numbers.json` (`make report`) |
 | Meaningful variation | 7 modules x 8-10 levels; axes: encoding, routing depth, clutter, degradation, temporal, cross-panel multi-hop; 774 distinct questions, 0% duplicate images (`reports/variation.md`) |
 | Break-point finding | dense sweep (`reports/leaderboard.md`), binary search on fresh probes (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |
 | Originality & engineering | pixel-level answer re-derivation, mutation tests, a second checker with its own OCR and geometry (`scripts/hmi_audit/`); design notes in `TECH.md` |
@@ -96,8 +96,8 @@ Mistral Large 3 50.1%, Gemma 3 27B 43.6%; per-module tables, cost and latency in
 ## Limitations
 
 - Synthetic screens only: the look follows ISA-101 style HMIs but no real plant screenshot is in the set.
-- The independent checker answers 111 of 1400 tasks (lcd, annunciator, gauge, shift_diff) and abstains on the
-  rest; alarm_log, pid_count and trend are covered by the generator's own pixel re-derivation only.
+- The independent checker answers 1248 of 1400 tasks across all 7 modules and abstains on the other 152
+  (most on trend and alarm_log); those 152 rest on the generator's own pixel re-derivation only.
 - Several modules (lcd, annunciator, shift_diff, trend) are near 100% for Claude models: they saturate early.
 - 20-25 tasks per (module, level) point: one task moves a point by 4-5%.
 - Gemini results are excluded from the leaderboard (cached answers no longer match the regenerated images).

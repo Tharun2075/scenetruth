@@ -10,6 +10,7 @@ VRUN ?= out/b21-seed42
 # re-render every published number from the stored canonical run (no API key)
 report:
 	$(PY) scripts/report.py
+	$(PY) scripts/report_numbers.py
 validate:
 	test -f $(VRUN)/run.json || $(PY) -m scenetruth.cli make --seed 42 --n 1400 --families hmi --upto 14 --out $(dir $(VRUN)) --run $(notdir $(VRUN))
 	$(PY) -m scenetruth.cli validate --run $(VRUN) --out validation
