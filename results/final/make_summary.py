@@ -109,7 +109,10 @@ def main():
     out = head + ["", "## Per-module accuracy at d14 (n in brackets)", "",
                   "| model | " + " | ".join(m.replace("hmi_", "") for m in mods) + " |",
                   "|---" * (len(mods) + 1) + "|"] + mod_rows
-    out += ["", "## Break-point level per module (first level < 50%)", "",
+    out += ["", "## Break-point level per module (first level < 50%, single-seed sweep)", "",
+            "Read off the seed-42 eval set (200 tasks per module over d1-d14, so about 7-14 per level per model). "
+            "The canonical break-points (fresh seeds, k=10/20 per probed level, 4 models) are in reports/breaksearch.md; "
+            "the deck and video use those.", "",
             "| model | " + " | ".join(m.replace("hmi_", "") for m in mods) + " |",
             "|---" * (len(mods) + 1) + "|"] + bp_rows
     tot = {k: sum(v) for k, v in cost.items()}

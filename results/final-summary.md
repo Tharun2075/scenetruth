@@ -36,7 +36,9 @@ Overall accuracy depends on the mix: Opus and the 700-subset runs hold 424 d11-d
 | Qwen2.5-VL-3B-Instruct-4bit | 14.3% (14) | 0.0% (16) | 6.2% (16) | 0.0% (14) | 35.7% (14) | 6.2% (16) | 0.0% (16) |
 | gpt-oss-120b-maas | 14.3% (14) | 0.0% (16) | 0.0% (16) | 14.3% (14) | 7.1% (14) | 12.5% (16) | 0.0% (16) |
 
-## Break-point level per module (first level < 50%)
+## Break-point level per module (first level < 50%, single-seed sweep)
+
+Read off the seed-42 eval set (200 tasks per module over d1-d14, so about 7-14 per level per model). The canonical break-points (fresh seeds, k=10/20 per probed level, 4 models) are in reports/breaksearch.md; the deck and video use those.
 
 | model | alarm_log | annunciator | gauge | lcd | pid_count | shift_diff | trend |
 |---|---|---|---|---|---|---|---|
