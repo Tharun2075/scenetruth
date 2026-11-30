@@ -6,6 +6,14 @@ charts) and asks questions about them. Every answer is true by construction, re-
 the task is kept, and cross-checked by an independent pixel checker that never imports the generator.
 Ten difficulty levels per module find the point where a vision model breaks.
 
+## Why it matters
+
+1. Plants are starting to let vision models read operator screens; a misread gauge or alarm list becomes a wrong action on a live process ([docs/INDUSTRY-MAPPING.md](docs/INDUSTRY-MAPPING.md)).
+2. Per module and per model, SceneTruth says whether a model is SAFE to read unattended, needs a HUMAN IN THE LOOP, or is UNSAFE, on a 95% confidence bound ([reports/SAFE-MODEL-MATRIX.md](reports/SAFE-MODEL-MATRIX.md)).
+3. Real misses with their plant consequence, one image each ([reports/FAILURE-CASEBOOK.md](reports/FAILURE-CASEBOOK.md)).
+4. The questions cannot be answered without the image: a blind text-only baseline per module ([validation/blind-baseline.md](validation/blind-baseline.md)); every rejected scene is counted by reason ([validation/REJECTIONS.md](validation/REJECTIONS.md)).
+5. Every number is rendered by `make report` from one stored run, and the data comes with a card ([DATASET_CARD.md](DATASET_CARD.md)).
+
 ## Quickstart (3 commands, no API key)
 
     make install      # local venv (uv), pinned deps from uv.lock
@@ -13,13 +21,14 @@ Ten difficulty levels per module find the point where a vision model breaks.
     make docker-demo  # full test suite + the same demo inside a clean python:3.11.11-slim container
 
 More: `make test` (195 tests), `make validate` (re-derive all 1400 tasks + independent checker),
-`make determinism` (3 builds from scratch, byte-identical).
+`make determinism` (3 builds from scratch, byte-identical), `make report` (re-render every published number
+from the stored run `results/hmi-seed42/`, no API key).
 
 ## Judging criteria -> evidence
 
 | criterion | evidence in this repo |
 |---|---|
-| Working implementation & repeatability | `make docker-demo` (195 passed in Docker); `make determinism`: 3 runs, PNG, pixel and Q/A digests identical (`validation/determinism.log`); Mac vs Docker pixels 1400/1400 identical (`reports/repeatability.md`) |
+| Working implementation & repeatability | `make docker-demo` (195 passed in Docker); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
 | Accuracy & validation | `make validate`: 1400/1400 answers re-derived from pixels, 1400/1400 wrong keys and flat images rejected, independent checker 111 agree / 0 disagree (`validation/validation.md`); 331 candidate scenes thrown away at build |
 | Meaningful variation | 7 modules x 8-10 levels; axes: encoding, routing depth, clutter, degradation, temporal, cross-panel multi-hop; 774 distinct questions, 0% duplicate images (`reports/variation.md`) |
 | Break-point finding | dense sweep (`reports/leaderboard.md`), binary search on fresh probes (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |
@@ -27,8 +36,13 @@ More: `make test` (195 tests), `make validate` (re-derive all 1400 tasks + indep
 
 ## Results (seed 42, 1400 tasks)
 
-Opus 5.5 96.5%, Sonnet 5.5 92.9%, Haiku 5.5 89.0%, Gemma 4 31B (4-bit, 256 tasks) 59%,
-Qwen2.5-VL-3B local (1289 tasks) 33.9%, random 13.1%. Gauges and alarm logs are where models break first.
+<!-- results:start -->
+Canonical run `hmi-seed42`; every number here is rendered by `make report` from `results/hmi-seed42/` (see `reports/RESULTS.md`).
+
+Opus 5.5 96.50% (1351/1400); Sonnet 5.5 92.93% (1301/1400); Haiku 5.5 89.00% (1246/1400); Gemma 4 31B (4-bit, local) 58.98% (151/256, PARTIAL 256/1400 scored); Qwen2.5-VL-3B (4-bit, local) 33.90% (437/1289, PARTIAL 1289/1400 scored); random baseline 13.07% (183/1400).
+
+11 of 35 module x model cells are SAFE for unattended reading (Wilson 95% lower bound >= 95%; `reports/SAFE-MODEL-MATRIX.md`). Gauges and alarm logs are where models break first.
+<!-- results:end -->
 
 ![break-points per module and model](reports/breakpoints.png)
 
@@ -48,4 +62,5 @@ Qwen2.5-VL-3B local (1289 tasks) 33.9%, random 13.1%. Gauges and alarm logs are 
   rest; alarm_log, pid_count and trend are covered by the generator's own pixel re-derivation only.
 - Several modules (lcd, annunciator, shift_diff, trend) are near 100% for Claude models: they saturate early.
 - 20-25 tasks per (module, level) point: one task moves a point by 4-5%.
-- Gemini results are excluded from the B8 leaderboard (cached answers no longer match the regenerated images).
+- Gemini results are excluded from the leaderboard (cached answers no longer match the regenerated images).
+- Gemma and Qwen ran on part of the set only (labelled PARTIAL in `reports/RESULTS.md`).

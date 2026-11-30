@@ -4,7 +4,7 @@ Writes validation/difficulty-curve.md and reports/difficulty_curve.png. A level 
 inversion when level j scores higher than level i; it counts as beyond noise when a one-sided Fisher exact
 test gives p < 0.05. A cell (module x model) is monotone when it has no inversion beyond noise.
 
-    python scripts/difficulty_curve.py --before out/b7-seed42 --after out/b8-seed42
+    python scripts/difficulty_curve.py --before out/hmi-seed42-v1 --after out/hmi-seed42
 """
 from __future__ import annotations
 
@@ -82,8 +82,8 @@ def plot(table: dict, path: Path) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--before", default="out/b7-seed42")
-    ap.add_argument("--after", default="out/b8-seed42")
+    ap.add_argument("--before", default="out/hmi-seed42-v1")
+    ap.add_argument("--after", default="out/hmi-seed42")
     ap.add_argument("--md", default="validation/difficulty-curve.md")
     ap.add_argument("--png", default="reports/difficulty_curve.png")
     a = ap.parse_args()
@@ -93,27 +93,27 @@ def main() -> int:
                        sum(len(v["up"]) for v in s.values()), sum(len(v["sig"]) for v in s.values()))
     (mb, nb, ub, gb), (ma, na, ua, ga) = count(sb), count(sa)
     out = ["# Difficulty curve (Haiku 5.5, Sonnet 5.5)", "",
-           f"Runs: before = `{a.before}` (B7), after = `{a.after}` (B8 generator fixes). "
+           f"Runs: before = `{a.before}` (v1), after = `{a.after}` (v2 generator fixes). "
            "A cell is one module x model. An inversion beyond noise is a pair of levels i < j where j scores "
            f"higher with a one-sided Fisher exact p < {ALPHA}. Raw up-steps are adjacent levels where the "
            "harder one scores higher by any margin (with 20-25 tasks a point, one task is 4-5 points).", "",
            "| | monotone cells (no inversion beyond noise) | raw adjacent up-steps | inversions beyond noise |",
            "|---|---|---|---|",
-           f"| before (B7) | {mb}/{nb} | {ub} | {gb} |",
-           f"| after (B8) | {ma}/{na} | {ua} | {ga} |", "",
+           f"| before (v1) | {mb}/{nb} | {ub} | {gb} |",
+           f"| after (v2) | {ma}/{na} | {ua} | {ga} |", "",
            "## Inversions beyond noise", ""]
     for tag, s in (("before", sb), ("after", sa)):
         hits = [f"- {tag}: {f} {m}: level {i} -> {j} (p={p:.3f})" for (f, m), v in s.items() for i, j, p in v["sig"]]
         out += hits or [f"- {tag}: none"]
-    out += ["", "## Per-level accuracy (correct/n, level 1 first)", "", "| module | model | before (B7) | after (B8) |",
+    out += ["", "## Per-level accuracy (correct/n, level 1 first)", "", "| module | model | before (v1) | after (v2) |",
             "|---|---|---|---|"]
     for (f, m) in sa:
         out.append(f"| {f} | {m} | {curve_row(tb[f][m])} | {curve_row(ta[f][m])} |")
     out += ["", "## Honest notes", "",
-            "- Fix (B8): alarm_log d8-d10 had been dominated by templates that were 100% for both models "
+            "- Fix (v2): alarm_log d8-d10 had been dominated by templates that were 100% for both models "
             "(kth_oldest, largest_gap, count_pri_between). The hard templates (unack_nth_value, max_value_unack, "
             "value_diff) now carry d9-d10, and the easy ones moved down. Only alarm_log d7-d10 and the pid_count "
-            "question text changed (111 tasks); every other image and answer is byte-identical to B7.",
+            "question text changed (111 tasks); every other image and answer is byte-identical to v1.",
             "- alarm_log d6 is still a local dip (Haiku 10/20), but no harder level beats it beyond noise.",
             "- lcd, annunciator, shift_diff, trend and pid_count d1-6 stay near 100% for both models: "
             "these modules are saturated, so their curves are flat by design, not monotone by evidence.",

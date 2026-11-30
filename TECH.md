@@ -43,7 +43,7 @@
 - Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 via the Anthropic API (all 1400 tasks).
 - Gemma 4 31B (4-bit, mlx) and Qwen2.5-VL-3B-Instruct (4-bit, mlx) run locally, offline, on the subset cached.
 - A seeded random baseline answers from the task's choice set or answer type (the keyless demo).
-- Gemini was run in B7 but its cached answers do not match the B8 images; no new calls, so it is excluded.
+- Gemini was run on the first generator version, but its cached answers do not match the current images; no new calls, so it is excluded.
 - Model weights are never bundled. Users download them under each model's own terms
   (check the model card; some small Qwen checkpoints carry a research-only licence).
 

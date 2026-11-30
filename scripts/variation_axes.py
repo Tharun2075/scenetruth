@@ -1,6 +1,6 @@
 """HMI variation report: coverage, duplicates, pHash spread, and accuracy grouped by variation axis.
 
-usage: python scripts/variation_axes.py out/b7-seed42 reports out/b7-seed42/eval/*/results.jsonl
+usage: python scripts/variation_axes.py out/hmi-seed42 reports out/hmi-seed42/eval/*/results.jsonl
 """
 from __future__ import annotations
 

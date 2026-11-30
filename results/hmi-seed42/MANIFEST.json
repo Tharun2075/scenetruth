@@ -1,0 +1,31 @@
+{
+ "run": "hmi-seed42",
+ "seed": 42,
+ "n_tasks": 1400,
+ "families": 7,
+ "rejected_candidates": 331,
+ "note": "Snapshot of the canonical evaluation run. Images are regenerated deterministically by `make data`; per-PNG sha256 is in each task's meta.png_sha256.",
+ "excluded": {
+  "gemini-3.8-flash": "all 1400 rows skipped (no cached answers), not scored"
+ },
+ "files_sha256": {
+  "gemini.jsonl.gz": "6d0de03e3d8d3afc5d04fcf793957b14889e2418404b2ffba69e788ea88d6c24",
+  "gemma.jsonl.gz": "0d9ec6f90896b077c5bbc9e983a4bed3be5144852df9aa7451a0a596df9d5626",
+  "haiku.jsonl.gz": "d71117f60fc3b4773a9bcf0be9915e28bfe64b7c00b32c56201d97d36ef7f003",
+  "opus.jsonl.gz": "14dc4c76ea6db42c0a3de10128746f759a6912edca00b1f46c48f2a2bc75aaa0",
+  "qwen.jsonl.gz": "e364d5d106e25d1d6e42a370c7f2216d5509cfa6fa0a33e9a6ff6ba56c2d65e7",
+  "random.jsonl.gz": "e68b5a2e72cca35f5a7c7c807b6a57c8474b6d11690d167a96972ef90a8dad03",
+  "sonnet.jsonl.gz": "0a424ebbee42d1da38eb427f7e8fb2b7e1f9e20f73973803030780abb09a59d8",
+  "tasks.jsonl.gz": "d4b93bafcc4d7ff8c021676025cf6d4d99c5a545b50d0ea084ac46c9a24319b9"
+ },
+ "uncompressed_source_sha256": {
+  "eval/haiku/results.jsonl": "99274267ba5d4f7f39ffc67efdcc654ef933855af5c2f307bd5d62fbd38e7c7b",
+  "eval/sonnet/results.jsonl": "d56962a60d403038109257a9bf33b9339a068f8e030937bc449f390f46cde18b",
+  "eval/opus/results.jsonl": "a3cdd2aada92d486b34568c461c2a9525d3f15cf454e78dc887a0157d39127b3",
+  "eval/gemma/results.jsonl": "46c88b75f846d20a75a257fc57d8048cd43874de840d8da29cfcf411470fe759",
+  "eval/qwen/results.jsonl": "e44d1431bb8e0fd58456660d230dc88022fdceecdf7b2be52341da91fb14e42a",
+  "eval/random/results.jsonl": "e2778a3abb87a71cc25c734a8ec61ab887695dcfe5d59e2ec0a5ff10831b137e",
+  "eval/gemini/results.jsonl": "951e7b379bd40f344f60612b84b94d4b72a8b4ae034114a9ca0c3c21a51bb837",
+  "tasks.jsonl": "25e0b6008f10f82ec6dd345d3e1fbe8731451b83567306864fa3dae3dda0c2c6"
+ }
+}

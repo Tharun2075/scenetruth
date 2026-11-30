@@ -1,6 +1,6 @@
 # Validation report
 
-Run: `out/b8-seed42` (seed 42, 1400 tasks). Regenerate: `make validate`.
+Run: `out/hmi-seed42` (seed 42, 1400 tasks). Regenerate: `make validate`.
 Per-task rows: [validation.csv](validation.csv). Code: `scenetruth/validate.py`.
 
 ## Every task, re-derived
@@ -37,5 +37,5 @@ What each checker cannot read yet (it abstains there, never guesses):
 - Flat pixels (image replaced by its median colour, scene graph kept): re-derivation fails in **1400/1400** tasks, so answers are read from pixels, not copied from the scene.
 
 ## Model audit (independent of the generator)
-- B5 classic families (seed 7, n 400): pixel checker 0 disagreements; claude-opus-5-5 blind + judge on 200 tasks, every miss ruled by hand: no wrong answer key ([reports/truth-audit.md](../reports/truth-audit.md)).
-- B7 HMI modules (seed 42, n 1400): claude-opus-5-5 on 140 tasks (20/module), blind agree 136/140, judge yes 139/140, every miss opened and ruled by hand: **140/140 keys correct**, no generator fix.
+- Classic families (seed 7, n 400): pixel checker 0 disagreements; claude-opus-5-5 blind + judge on 200 tasks, every miss ruled by hand: no wrong answer key ([reports/truth-audit.md](../reports/truth-audit.md)).
+- HMI modules v1 (seed 42, n 1400): claude-opus-5-5 on 140 tasks (20/module), blind agree 136/140, judge yes 139/140, every miss opened and ruled by hand: **140/140 keys correct**, no generator fix.
