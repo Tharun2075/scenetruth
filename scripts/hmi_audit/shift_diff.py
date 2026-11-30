@@ -211,7 +211,26 @@ def solve(sa: dict, sb: dict, task: dict):
     raise core.Abstain("template")
 
 
+def bar_reads(a: np.ndarray, row, ticks):
+    """d13+: for each breaker, the red rating tick straight below it and the green fill top in that bar;
+    True = fill top above the tick."""
+    out = {}
+    for c in row:
+        cx = (c["x0"] + c["x1"]) / 2
+        m = [t for t in ticks if abs((t["x0"] + t["x1"]) / 2 - cx) < 5 and 40 < t["cy"] - c["y1"] < 260]
+        if len(m) != 1:
+            raise core.Abstain("rating-tick-pair")
+        cy = m[0]["cy"]
+        top, _ = core.vbar_top(a, int(cx - 2), int(cx + 2), int(cy) - 30, int(cy) + 40)
+        if abs(top - cy) < 4:
+            raise core.Abstain("margin<2px")
+        out[c["tag"]] = top < cy
+    return out
+
+
 def check(rgb: np.ndarray, task: dict):
+    if "rating tick" in task["question"]:
+        return check_bars(rgb, task)
     deep = (task.get("difficulty") or 0) >= 6
     a = rgb.astype(np.float64)
     g = core.lum(a)
@@ -232,3 +251,22 @@ def check(rgb: np.ndarray, task: dict):
         return solve_deep(sa, sb, aa, ab, task), {"breakers": len(ra), "amps_a": aa, "amps_b": ab}
     sa, sb = read_tags(g, ra), read_tags(g, rb)
     return solve(sa, sb, task), {"breakers": len(ra), "changed": sum(sa[t] != sb.get(t) for t in sa)}
+
+
+def check_bars(rgb: np.ndarray, task: dict):
+    a = rgb.astype(np.float64)
+    g = core.lum(a)
+    if core.theme_of(a) == "light":
+        g = 255.0 - g
+    ra, rb = breakers(a)
+    if len(ra) not in (20, 22):  # COPIED feeder counts per panel at d13/d14
+        raise core.Abstain(f"bar-count {len(ra)}")
+    read_tags(g, ra, True), read_tags(g, rb, True)
+    ticks = core.tick_marks(rgb, 0)
+    ua, ub = bar_reads(rgb, ra, ticks), bar_reads(rgb, rb, ticks)
+    both = [t for t in ua if t in ub]
+    if "exactly one" in task["question"]:
+        ans = sum(ua[t] != ub[t] for t in both)
+    else:
+        ans = sum(not ua[t] and ub[t] for t in both)
+    return ans, {"breakers": len(ra), "common": len(both)}
