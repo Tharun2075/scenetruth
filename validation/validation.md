@@ -1,26 +1,26 @@
 # Validation report
 
-Run: `out/hmi-seed42` (seed 42, 1400 tasks). Regenerate: `make validate`.
+Run: `out/b21-seed42` (seed 42, 1400 tasks). Regenerate: `make validate`.
 Per-task rows: [validation.csv](validation.csv). Code: `scenetruth/validate.py`.
 
 ## Every task, re-derived
 | module | tasks | re-derived ok | rejected at build | checker agree | checker disagree | checker abstain | wrong key rejected | flat pixels rejected |
 |---|---|---|---|---|---|---|---|---|
-| hmi_alarm_log | 200 | 200 | 44 | 173 | 0 | 27 | 200 | 200 |
-| hmi_annunciator | 200 | 200 | 30 | 175 | 0 | 25 | 200 | 200 |
-| hmi_gauge | 200 | 200 | 3 | 192 | 0 | 8 | 200 | 200 |
-| hmi_lcd | 200 | 200 | 15 | 184 | 0 | 16 | 200 | 200 |
-| hmi_pid_count | 200 | 200 | 35 | 196 | 0 | 4 | 200 | 200 |
-| hmi_shift_diff | 200 | 200 | 118 | 200 | 0 | 0 | 200 | 200 |
-| hmi_trend | 200 | 200 | 86 | 159 | 0 | 41 | 200 | 200 |
-| TOTAL | 1400 | 1400 | 331 | 1279 | 0 | 121 | 1400 | 1400 |
+| hmi_alarm_log | 200 | 200 | 28 | 156 | 0 | 44 | 200 | 200 |
+| hmi_annunciator | 200 | 200 | 102 | 173 | 0 | 27 | 200 | 200 |
+| hmi_gauge | 200 | 200 | 7 | 184 | 0 | 16 | 200 | 200 |
+| hmi_lcd | 200 | 200 | 29 | 192 | 0 | 8 | 200 | 200 |
+| hmi_pid_count | 200 | 200 | 36 | 193 | 0 | 7 | 200 | 200 |
+| hmi_shift_diff | 200 | 200 | 164 | 200 | 0 | 0 | 200 | 200 |
+| hmi_trend | 200 | 200 | 88 | 144 | 0 | 56 | 200 | 200 |
+| TOTAL | 1400 | 1400 | 454 | 1242 | 0 | 158 | 1400 | 1400 |
 
 - re-derived ok = PNG SHA-256 matches the manifest, `measure()` re-reads the answer from the decoded pixels, and the scorer accepts the key. **1400/1400**.
-- rejected at build = candidate scenes the factory threw away because their pixels did not re-derive the answer (sum of `meta.attempt`; run.json says 331).
+- rejected at build = candidate scenes the factory threw away because their pixels did not re-derive the answer (sum of `meta.attempt`; run.json says 454).
 - tasks.jsonl matches the manifest: ok.
 
 ## Independent pixel checker
-`scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 173/200, annunciator 175/200, gauge 192/200, lcd 184/200, pid_count 196/200, shift_diff 200/200, trend 159/200.
+`scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 156/200, annunciator 173/200, gauge 184/200, lcd 192/200, pid_count 193/200, shift_diff 200/200, trend 144/200.
 Disagreements: **0**.
 
 What each checker cannot read yet (it abstains there, never guesses):

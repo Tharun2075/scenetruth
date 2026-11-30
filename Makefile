@@ -6,12 +6,12 @@ install:
 	uv pip install --python $(PY) -e '.[dev]'
 test:
 	$(PY) -m pytest -q
-VRUN ?= out/hmi-seed42
+VRUN ?= out/b21-seed42
 # re-render every published number from the stored canonical run (no API key)
 report:
 	$(PY) scripts/report.py
 validate:
-	test -f $(VRUN)/run.json || $(PY) -m scenetruth.cli make --seed 42 --n 1400 --families hmi --out $(dir $(VRUN)) --run $(notdir $(VRUN))
+	test -f $(VRUN)/run.json || $(PY) -m scenetruth.cli make --seed 42 --n 1400 --families hmi --upto 14 --out $(dir $(VRUN)) --run $(notdir $(VRUN))
 	$(PY) -m scenetruth.cli validate --run $(VRUN) --out validation
 determinism:
 	$(PY) scripts/determinism.py --seed 42 --n 1400 --log validation/determinism.log

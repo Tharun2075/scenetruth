@@ -236,7 +236,16 @@ def solve(q, R, ro_fn, choices):
         if ro.pop("_missed"):
             raise core.Abstain("wells-missed")
         st = {r[1]: r[3] for r in R}
-        c = [t for t in ro if st.get(t) == "UNACK"]
+
+        def st_of(t):  # glare can drop a log row's suffix letter: fall back to the AA-999 stem when unique
+            if t in st:
+                return st[t]
+            hit = [k for k in st if k[:6] == t[:6]]
+            if len(hit) == 1 and sum(k[:6] == t[:6] for k in ro) == 1:
+                return st[hit[0]]
+            return None
+
+        c = [t for t in ro if st_of(t) == "UNACK"]
         if not c:
             raise core.Abstain("no-candidates")
         best = max(ro[t] for t in c)
