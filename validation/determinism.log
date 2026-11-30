@@ -8,3 +8,12 @@ note Mac vs Docker (python:3.11.11-slim, HMI v1, seed 42 n 1400; see reports/rep
 note   decoded pixels 1400/1400 and question/answer/choices 1400/1400 identical;
 note   PNG bytes differ only because the system zlib (zlib-ng on Mac, zlib 1.2.13 on Debian)
 note   compresses the same pixels differently, so cross-machine checks use pixels_sha256.
+# determinism 2026-11-30T07:19:08Z seed=42 n=1400 families=hmi upto=14 runs=2 python=3.11.17 platform=darwin
+run1 tasks=1400 png_sha256=0b520a31681a2fe164f3e76c8ecb6cfb8d48abb89ac5c7c2a0c3a63183f8d51d pixels_sha256=610797da1e3bdcd6ffecf134260fd22b8d489418cf18dc7494678a29e3c150cc qa_sha256=f0861a0283384a05ff1b45e19679c32563fe5a7e67dca8bd04bc3eede015123c
+run2 tasks=1400 png_sha256=0b520a31681a2fe164f3e76c8ecb6cfb8d48abb89ac5c7c2a0c3a63183f8d51d pixels_sha256=610797da1e3bdcd6ffecf134260fd22b8d489418cf18dc7494678a29e3c150cc qa_sha256=f0861a0283384a05ff1b45e19679c32563fe5a7e67dca8bd04bc3eede015123c
+build_secs=223 (runs in parallel)
+verdict tasks=IDENTICAL png=IDENTICAL pixels=IDENTICAL qa=IDENTICAL
+note Mac vs Docker (python:3.11.11-slim, HMI v1, seed 42 n 1400; see reports/repeatability.md):
+note   decoded pixels 1400/1400 and question/answer/choices 1400/1400 identical;
+note   PNG bytes differ only because the system zlib (zlib-ng on Mac, zlib 1.2.13 on Debian)
+note   compresses the same pixels differently, so cross-machine checks use pixels_sha256.

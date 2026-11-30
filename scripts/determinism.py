@@ -43,17 +43,19 @@ def main() -> int:
     ap.add_argument("--n", type=int, default=1400)
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--families", default="hmi")
+    ap.add_argument("--upto", type=int, default=None, help="highest difficulty (default: the v1 dial)")
     ap.add_argument("--root", default="out/determinism")
     ap.add_argument("--log", default="validation/determinism.log")
     a = ap.parse_args()
     root = Path(a.root)
     shutil.rmtree(root, ignore_errors=True)
     lines = [f"# determinism {datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%SZ} seed={a.seed} n={a.n} "
-             f"families={a.families} runs={a.runs} python={sys.version.split()[0]} platform={sys.platform}"]
+             f"families={a.families} upto={a.upto or 'v1'} runs={a.runs} python={sys.version.split()[0]} platform={sys.platform}"]
     # the runs are independent processes started together (each from a clean directory), then compared
     t0 = time.time()
     procs = [subprocess.Popen([sys.executable, "-m", "scenetruth.cli", "make", "--seed", str(a.seed), "--n", str(a.n),
-                               "--families", a.families, "--out", str(root), "--run", f"run{i}"],
+                               "--families", a.families, "--out", str(root), "--run", f"run{i}"]
+                              + (["--upto", str(a.upto)] if a.upto else []),
                               stdout=subprocess.DEVNULL) for i in range(1, a.runs + 1)]
     if any(p.wait() for p in procs):
         raise SystemExit("a build failed")
