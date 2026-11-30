@@ -24,6 +24,18 @@ More: `make test` (195 tests), `make validate` (re-derive all 1400 tasks + indep
 `make determinism` (3 builds from scratch, byte-identical), `make report` (re-render every published number
 from the stored run `results/hmi-seed42/`, no API key).
 
+## Bring your own model
+
+    .venv/bin/python -m scenetruth.cli make --seed 42 --n 1400 --families hmi --upto 14 --out out --run b21-seed42
+    .venv/bin/python -m scenetruth.cli eval --run out/b21-seed42 --models local:mlx-community/Qwen2.5-VL-3B-Instruct-4bit
+    .venv/bin/python -m scenetruth.cli eval --run out/b21-seed42 --models claude:claude-sonnet-5-5,gemini:<model id>
+
+`--models` takes a comma list of `adapter:model_id`; adapters are `claude`, `gemini`, `vertex`, `local`
+(any MLX vision model id) and `random` (seeded baseline). `--upto 14` adds the hard levels d11-d14;
+leave it out for the v1 set (d1-d10). `--sample N` / `--limit N` run a smaller slice. Results land in
+`<run>/eval/results.jsonl` with per-module, per-level reports in `<run>/reports/`. `SCENETRUTH_SPEND_CAP`
+(USD, per adapter) stops paid calls once reached; API keys are read from the environment only.
+
 ## Judging criteria -> evidence
 
 | criterion | evidence in this repo |

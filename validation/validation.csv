@@ -209,7 +209,7 @@ hmi_annunciator-s42-00045,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,
 hmi_annunciator-s42-00052,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 54}"
 hmi_annunciator-s42-00059,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 84}"
 hmi_annunciator-s42-00066,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,row-label 7!=1
-hmi_annunciator-s42-00073,hmi_annunciator,aligned_count,8,True,True,True,9,True,True,AGREE,8,"{'panels': 3, 'tiles': 120}"
+hmi_annunciator-s42-00073,hmi_annunciator,aligned_count,8,True,True,True,9,True,True,ABSTAIN,,deep-no-rows
 hmi_annunciator-s42-00080,hmi_annunciator,busiest_panel_state,12,True,True,True,13,True,True,AGREE,12,"{'panels': 3, 'tiles': 135}"
 hmi_annunciator-s42-00087,hmi_annunciator,row_state_tag,PT-638,True,True,True,PT-331,True,True,AGREE,PT-638,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00094,hmi_annunciator,count_state,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 20}"
@@ -222,7 +222,7 @@ hmi_annunciator-s42-00136,hmi_annunciator,exactly_one_lit,9,True,True,True,10,Tr
 hmi_annunciator-s42-00143,hmi_annunciator,aligned_count,9,True,True,True,10,True,True,AGREE,9,"{'panels': 3, 'tiles': 84}"
 hmi_annunciator-s42-00150,hmi_annunciator,exactly_one_lit,13,True,True,True,14,True,True,AGREE,13,"{'panels': 3, 'tiles': 96}"
 hmi_annunciator-s42-00157,hmi_annunciator,tag_row_cross,6,True,True,True,7,True,True,ABSTAIN,,row-label 9!=1
-hmi_annunciator-s42-00164,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,AGREE,5,"{'panels': 3, 'tiles': 135}"
+hmi_annunciator-s42-00164,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00171,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00178,hmi_annunciator,row_state_tag,TT-306B,True,True,True,TT-969,True,True,AGREE,TT-306B,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-00185,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 2, 'tiles': 24}"
@@ -233,7 +233,7 @@ hmi_annunciator-s42-00213,hmi_annunciator,aligned_count,2,True,True,True,3,True,
 hmi_annunciator-s42-00220,hmi_annunciator,busiest_panel_state,6,True,True,True,7,True,True,ABSTAIN,,no-tiles
 hmi_annunciator-s42-00227,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00234,hmi_annunciator,exactly_one_lit,9,True,True,True,10,True,True,AGREE,9,"{'panels': 3, 'tiles': 96}"
-hmi_annunciator-s42-00241,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,AGREE,4,"{'panels': 3, 'tiles': 120}"
+hmi_annunciator-s42-00241,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00248,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,AGREE,5,"{'panels': 3, 'tiles': 135}"
 hmi_annunciator-s42-00255,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00262,hmi_annunciator,count_state,8,True,True,True,9,True,True,AGREE,8,"{'panels': 1, 'tiles': 20}"
@@ -245,8 +245,8 @@ hmi_annunciator-s42-00297,hmi_annunciator,busiest_panel_state,4,True,True,True,5
 hmi_annunciator-s42-00304,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,AGREE,3,"{'panels': 3, 'tiles': 54}"
 hmi_annunciator-s42-00311,hmi_annunciator,exactly_one_lit,9,True,True,True,10,True,True,AGREE,9,"{'panels': 3, 'tiles': 84}"
 hmi_annunciator-s42-00318,hmi_annunciator,tag_row_cross,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 96}"
-hmi_annunciator-s42-00325,hmi_annunciator,aligned_count,8,True,True,True,9,True,True,AGREE,8,"{'panels': 3, 'tiles': 120}"
-hmi_annunciator-s42-00332,hmi_annunciator,aligned_count,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 135}"
+hmi_annunciator-s42-00325,hmi_annunciator,aligned_count,8,True,True,True,9,True,True,ABSTAIN,,gap-in-grid
+hmi_annunciator-s42-00332,hmi_annunciator,aligned_count,6,True,True,True,7,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00339,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00346,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-00353,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 2, 'tiles': 24}"
@@ -269,8 +269,8 @@ hmi_annunciator-s42-00465,hmi_annunciator,aligned_count,6,True,True,True,7,True,
 hmi_annunciator-s42-00472,hmi_annunciator,exactly_one_lit,8,True,True,True,9,True,True,AGREE,8,"{'panels': 3, 'tiles': 54}"
 hmi_annunciator-s42-00479,hmi_annunciator,aligned_count,7,True,True,True,8,True,True,AGREE,7,"{'panels': 3, 'tiles': 84}"
 hmi_annunciator-s42-00486,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,AGREE,3,"{'panels': 3, 'tiles': 96}"
-hmi_annunciator-s42-00493,hmi_annunciator,exactly_one_lit,18,True,True,True,19,True,True,AGREE,18,"{'panels': 3, 'tiles': 120}"
-hmi_annunciator-s42-00500,hmi_annunciator,busiest_panel_state,18,True,True,True,19,True,True,AGREE,18,"{'panels': 3, 'tiles': 135}"
+hmi_annunciator-s42-00493,hmi_annunciator,exactly_one_lit,18,True,True,True,19,True,True,ABSTAIN,,column-offset
+hmi_annunciator-s42-00500,hmi_annunciator,busiest_panel_state,18,True,True,True,19,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00507,hmi_annunciator,row_state_tag,AT-773C,True,True,True,FT-810,True,True,AGREE,AT-773C,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00514,hmi_annunciator,count_state,8,True,True,True,9,True,True,AGREE,8,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-00521,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 2, 'tiles': 24}"
@@ -293,7 +293,7 @@ hmi_annunciator-s42-00633,hmi_annunciator,tag_row_cross,1,True,True,True,2,True,
 hmi_annunciator-s42-00640,hmi_annunciator,aligned_count,0,True,True,True,1,True,True,AGREE,0,"{'panels': 3, 'tiles': 54}"
 hmi_annunciator-s42-00647,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00654,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,AGREE,2,"{'panels': 3, 'tiles': 96}"
-hmi_annunciator-s42-00661,hmi_annunciator,exactly_one_lit,16,True,True,True,17,True,True,ABSTAIN,,no-tiles
+hmi_annunciator-s42-00661,hmi_annunciator,exactly_one_lit,16,True,True,True,17,True,True,ABSTAIN,,deep-no-rows
 hmi_annunciator-s42-00668,hmi_annunciator,aligned_count,10,True,True,True,11,True,True,AGREE,10,"{'panels': 3, 'tiles': 135}"
 hmi_annunciator-s42-00675,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00682,hmi_annunciator,busiest_row,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
@@ -317,7 +317,7 @@ hmi_annunciator-s42-00801,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,
 hmi_annunciator-s42-00808,hmi_annunciator,exactly_one_lit,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 54}"
 hmi_annunciator-s42-00815,hmi_annunciator,busiest_panel_state,8,True,True,True,9,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00822,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,AGREE,5,"{'panels': 3, 'tiles': 96}"
-hmi_annunciator-s42-00829,hmi_annunciator,busiest_panel_state,17,True,True,True,18,True,True,AGREE,17,"{'panels': 3, 'tiles': 120}"
+hmi_annunciator-s42-00829,hmi_annunciator,busiest_panel_state,17,True,True,True,18,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-00836,hmi_annunciator,tag_row_cross,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 135}"
 hmi_annunciator-s42-00843,hmi_annunciator,count_state,3,True,True,True,4,True,True,AGREE,3,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00850,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
@@ -330,7 +330,7 @@ hmi_annunciator-s42-00892,hmi_annunciator,busiest_panel_state,4,True,True,True,5
 hmi_annunciator-s42-00899,hmi_annunciator,tag_row_cross,8,True,True,True,9,True,True,ABSTAIN,,row-label 7!=1
 hmi_annunciator-s42-00906,hmi_annunciator,aligned_count,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 96}"
 hmi_annunciator-s42-00913,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,AGREE,4,"{'panels': 3, 'tiles': 120}"
-hmi_annunciator-s42-00920,hmi_annunciator,busiest_panel_state,14,True,True,True,15,True,True,ABSTAIN,,cell-colour
+hmi_annunciator-s42-00920,hmi_annunciator,busiest_panel_state,11,True,True,True,12,True,True,ABSTAIN,,no-tiles
 hmi_annunciator-s42-00927,hmi_annunciator,right_neighbour,ALARM,True,True,True,WARN,True,True,AGREE,ALARM,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-00934,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-00941,hmi_annunciator,busiest_row,3,True,True,True,4,True,True,AGREE,3,"{'panels': 2, 'tiles': 24}"
@@ -341,8 +341,8 @@ hmi_annunciator-s42-00969,hmi_annunciator,aligned_count,2,True,True,True,3,True,
 hmi_annunciator-s42-00976,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,AGREE,3,"{'panels': 3, 'tiles': 54}"
 hmi_annunciator-s42-00983,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,AGREE,4,"{'panels': 3, 'tiles': 84}"
 hmi_annunciator-s42-00990,hmi_annunciator,aligned_count,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 96}"
-hmi_annunciator-s42-00997,hmi_annunciator,busiest_panel_state,12,True,True,True,13,True,True,AGREE,12,"{'panels': 3, 'tiles': 120}"
-hmi_annunciator-s42-01004,hmi_annunciator,aligned_count,8,True,True,True,9,True,True,AGREE,8,"{'panels': 3, 'tiles': 135}"
+hmi_annunciator-s42-00997,hmi_annunciator,busiest_panel_state,12,True,True,True,13,True,True,ABSTAIN,,deep-no-rows
+hmi_annunciator-s42-01004,hmi_annunciator,aligned_count,8,True,True,True,9,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-01011,hmi_annunciator,row_state_tag,FT-787C,True,True,True,TT-592,True,True,AGREE,FT-787C,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01018,hmi_annunciator,count_state,4,True,True,True,5,True,True,AGREE,4,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-01025,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 2, 'tiles': 24}"
@@ -353,7 +353,7 @@ hmi_annunciator-s42-01053,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,
 hmi_annunciator-s42-01060,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,row-label 7!=1
 hmi_annunciator-s42-01067,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,AGREE,3,"{'panels': 3, 'tiles': 84}"
 hmi_annunciator-s42-01074,hmi_annunciator,busiest_panel_state,14,True,True,True,15,True,True,AGREE,14,"{'panels': 3, 'tiles': 96}"
-hmi_annunciator-s42-01081,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,AGREE,5,"{'panels': 3, 'tiles': 120}"
+hmi_annunciator-s42-01081,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-01088,hmi_annunciator,tag_row_cross,8,True,True,True,9,True,True,AGREE,8,"{'panels': 3, 'tiles': 135}"
 hmi_annunciator-s42-01095,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01102,hmi_annunciator,row_state_tag,LT-420B,True,True,True,TT-936C,True,True,AGREE,LT-420B,"{'panels': 1, 'tiles': 20}"
@@ -365,7 +365,7 @@ hmi_annunciator-s42-01137,hmi_annunciator,tag_row_cross,4,True,True,True,5,True,
 hmi_annunciator-s42-01144,hmi_annunciator,aligned_count,1,True,True,True,2,True,True,AGREE,1,"{'panels': 3, 'tiles': 54}"
 hmi_annunciator-s42-01151,hmi_annunciator,aligned_count,5,True,True,True,6,True,True,AGREE,5,"{'panels': 3, 'tiles': 84}"
 hmi_annunciator-s42-01158,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,AGREE,3,"{'panels': 3, 'tiles': 96}"
-hmi_annunciator-s42-01165,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,AGREE,5,"{'panels': 3, 'tiles': 120}"
+hmi_annunciator-s42-01165,hmi_annunciator,tag_row_cross,5,True,True,True,6,True,True,ABSTAIN,,no-tiles
 hmi_annunciator-s42-01172,hmi_annunciator,tag_row_cross,6,True,True,True,7,True,True,ABSTAIN,,row-label 9!=1
 hmi_annunciator-s42-01179,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01186,hmi_annunciator,row_state_tag,AT-882,True,True,True,ST-736,True,True,AGREE,AT-882,"{'panels': 1, 'tiles': 20}"
@@ -378,7 +378,7 @@ hmi_annunciator-s42-01228,hmi_annunciator,busiest_panel_state,2,True,True,True,3
 hmi_annunciator-s42-01235,hmi_annunciator,aligned_count,2,True,True,True,3,True,True,AGREE,2,"{'panels': 3, 'tiles': 84}"
 hmi_annunciator-s42-01242,hmi_annunciator,tag_row_cross,2,True,True,True,3,True,True,ABSTAIN,,row-label 7!=1
 hmi_annunciator-s42-01249,hmi_annunciator,tag_row_cross,3,True,True,True,4,True,True,ABSTAIN,,row-label 7!=1
-hmi_annunciator-s42-01256,hmi_annunciator,busiest_panel_state,13,True,True,True,14,True,True,AGREE,13,"{'panels': 3, 'tiles': 135}"
+hmi_annunciator-s42-01256,hmi_annunciator,busiest_panel_state,13,True,True,True,14,True,True,ABSTAIN,,deep-no-rows
 hmi_annunciator-s42-01263,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01270,hmi_annunciator,right_neighbour,NORMAL,True,True,True,ALARM,True,True,AGREE,NORMAL,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-01277,hmi_annunciator,row_state_tag,FT-401A,True,True,True,TT-920C,True,True,AGREE,FT-401A,"{'panels': 2, 'tiles': 24}"
@@ -390,7 +390,7 @@ hmi_annunciator-s42-01312,hmi_annunciator,busiest_panel_state,5,True,True,True,6
 hmi_annunciator-s42-01319,hmi_annunciator,aligned_count,4,True,True,True,5,True,True,ABSTAIN,,no-tiles
 hmi_annunciator-s42-01326,hmi_annunciator,aligned_count,3,True,True,True,4,True,True,AGREE,3,"{'panels': 3, 'tiles': 96}"
 hmi_annunciator-s42-01333,hmi_annunciator,aligned_count,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 120}"
-hmi_annunciator-s42-01340,hmi_annunciator,aligned_count,6,True,True,True,7,True,True,AGREE,6,"{'panels': 3, 'tiles': 135}"
+hmi_annunciator-s42-01340,hmi_annunciator,aligned_count,6,True,True,True,7,True,True,ABSTAIN,,cell-colour
 hmi_annunciator-s42-01347,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 1, 'tiles': 12}"
 hmi_annunciator-s42-01354,hmi_annunciator,busiest_row,1,True,True,True,2,True,True,AGREE,1,"{'panels': 1, 'tiles': 20}"
 hmi_annunciator-s42-01361,hmi_annunciator,busiest_row,2,True,True,True,3,True,True,AGREE,2,"{'panels': 2, 'tiles': 24}"
@@ -410,7 +410,7 @@ hmi_gauge-s42-00049,hmi_gauge,alarm_count,4,True,True,True,5,True,True,AGREE,4,"
 hmi_gauge-s42-00056,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,AGREE,5,"{'LT-825A': ['7seg', 109, 120, None], 'TT-111': ['7seg', 123, 105, None], 'TT-401': ['bar', 110, 120, 150], 'TT-863': ['"
 hmi_gauge-s42-00063,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,kind [] []
 hmi_gauge-s42-00070,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'PT-441': ['bar', 66, 80, 100], 'PT-459C': ['bar', 65, 80, 100], 'PI-623A': ['bar', 146, 135, 150], 'PI-865': ['7seg', "
-hmi_gauge-s42-00077,hmi_gauge,alarm_count,6,True,True,True,7,True,True,AGREE,6,"{'TT-809': ['dial', 23, 30, 50], 'LT-395': ['bar', 37, 45, 50], 'TT-223B': ['bar', 22, 30, 50], 'LT-522': ['dial', 34, 4"
+hmi_gauge-s42-00077,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,kind [] []
 hmi_gauge-s42-00084,hmi_gauge,highest_of_type,TI-635,True,True,True,TI-852A,True,True,AGREE,TI-635,"{'TI-229': ['7seg', 64, 120, None], 'TI-635': ['dial', 135, 160, 200], 'TI-852A': ['7seg', 43, 180, None]}"
 hmi_gauge-s42-00091,hmi_gauge,headroom,39,True,True,True,45,True,True,AGREE,39,"{'kind': 'bar', 'v': 51, 'hi': 90, 'max': 100}"
 hmi_gauge-s42-00098,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'PT-124C': ['7seg', 40, 90, None], 'PT-634B': ['dial', 50, 70, 100], 'PT-639C': ['7seg', 29, 70, None], 'PT-986B': ['di"
@@ -421,7 +421,7 @@ hmi_gauge-s42-00126,hmi_gauge,headroom,14,True,True,True,20,True,True,AGREE,14,"
 hmi_gauge-s42-00133,hmi_gauge,alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'PI-728': ['7seg', 185, 225, None], 'PI-100A': ['7seg', 169, 200, None], 'TI-469': ['7seg', 32, 35, None], 'TI-660C': ["
 hmi_gauge-s42-00140,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'LT-265': ['bar', 134, 150, 250], 'FT-821': ['bar', 55, 70, 100], 'LT-917': ['7seg', 208, 175, None], 'LT-879': ['dial'"
 hmi_gauge-s42-00147,hmi_gauge,alarm_count,7,True,True,True,8,True,True,AGREE,7,"{'PT-879': ['7seg', 164, 140, None], 'PT-282': ['7seg', 147, 120, None], 'PT-435C': ['7seg', 104, 120, None], 'PT-301': "
-hmi_gauge-s42-00154,hmi_gauge,alarm_count,5,True,True,True,6,True,True,AGREE,5,"{'PI-588A': ['dial', 31, 40, 50], 'PI-292': ['dial', 23, 30, 50], 'PI-728': ['dial', 37, 40, 50], 'FT-764': ['7seg', 216"
+hmi_gauge-s42-00154,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,bar-fill
 hmi_gauge-s42-00161,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,AGREE,5,"{'TT-751B': ['dial', 32, 30, 50], 'TT-634': ['bar', 37, 30, 50], 'TT-675': ['dial', 33, 30, 50], 'TT-612': ['bar', 34, 4"
 hmi_gauge-s42-00168,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'PI-613': ['7seg', 53, 80, None], 'PI-129': ['7seg', 13, 90, None], 'PI-687C': ['dial', 26, 80, 100]}"
 hmi_gauge-s42-00175,hmi_gauge,highest_of_type,TT-535,True,True,True,TT-864,True,True,AGREE,TT-535,"{'TT-864': ['7seg', 21, 40, None], 'TT-535': ['7seg', 26, 40, None], 'TT-825': ['bar', 6, 30, 50], 'TT-587': ['7seg', 13"
@@ -434,7 +434,7 @@ hmi_gauge-s42-00217,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABST
 hmi_gauge-s42-00224,hmi_gauge,type_alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'PT-943': ['7seg', 223, 200, None], 'PT-956': ['bar', 117, 150, 250], 'PT-305A': ['dial', 162, 150, 250], 'LT-550C': ['"
 hmi_gauge-s42-00231,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,AGREE,3,"{'PT-196': ['7seg', 231, 200, None], 'PT-519': ['dial', 108, 150, 250], 'TT-133': ['bar', 90, 120, 200], 'TT-853': ['7se"
 hmi_gauge-s42-00238,hmi_gauge,type_alarm_count,6,True,True,True,7,True,True,AGREE,6,"{'TT-416': ['dial', 102, 120, 200], 'TI-511': ['dial', 96, 90, 100], 'TI-762A': ['dial', 82, 70, 100], 'TI-294A': ['bar'"
-hmi_gauge-s42-00245,hmi_gauge,alarm_count,5,True,True,True,6,True,True,AGREE,5,"{'TI-571': ['bar', 103, 120, 200], 'TI-354B': ['7seg', 180, 160, None], 'TT-627': ['7seg', 35, 40, None], 'TT-848': ['ba"
+hmi_gauge-s42-00245,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,bar-scale 200:1.44/0.71 100:1.22 sz11
 hmi_gauge-s42-00252,hmi_gauge,headroom,65,True,True,True,66,True,True,AGREE,65,"{'kind': '7seg', 'v': 85, 'hi': 150, 'max': None}"
 hmi_gauge-s42-00259,hmi_gauge,alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'FT-275A': ['7seg', 145, 225, None], 'FT-257': ['bar', 88, 150, 250], 'PI-497': ['bar', 37, 40, 50]}"
 hmi_gauge-s42-00266,hmi_gauge,read_value,203,True,True,True,216,True,True,AGREE,203,"{'kind': 'bar', 'v': 203, 'hi': 225, 'max': 250}"
@@ -445,7 +445,7 @@ hmi_gauge-s42-00294,hmi_gauge,headroom,-13,True,True,True,-2,True,True,AGREE,-11
 hmi_gauge-s42-00301,hmi_gauge,least_headroom,PT-844,True,True,True,PT-724,True,True,AGREE,PT-844,"{'FT-385': ['7seg', 27, 35, None], 'FT-848C': ['bar', 38, 30, 50], 'PT-576': ['dial', 26, 60, 100], 'FT-154': ['dial', 2"
 hmi_gauge-s42-00308,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,AGREE,3,"{'PI-558': ['7seg', 216, 200, None], 'PI-542': ['7seg', 242, 225, None], 'LT-673': ['7seg', 50, 60, None], 'PI-701': ['b"
 hmi_gauge-s42-00315,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'TI-794A': ['dial', 130, 120, 200], 'TI-115B': ['7seg', 156, 140, None], 'TI-657C': ['dial', 133, 160, 200], 'TI-544': "
-hmi_gauge-s42-00322,hmi_gauge,alarm_count,7,True,True,True,8,True,True,AGREE,7,"{'PI-848': ['dial', 196, 225, 250], 'PI-613A': ['bar', 241, 225, 250], 'PI-577': ['7seg', 179, 200, None], 'PT-426': ['7"
+hmi_gauge-s42-00322,hmi_gauge,alarm_count,7,True,True,True,8,True,True,ABSTAIN,,bar-scale 250:1.35/0.67 50:1.20 sz11
 hmi_gauge-s42-00329,hmi_gauge,alarm_count,13,True,True,True,14,True,True,AGREE,13,"{'PI-701': ['7seg', 214, 175, None], 'PI-738': ['dial', 188, 225, 250], 'TI-679': ['7seg', 142, 120, None], 'TI-900': ['"
 hmi_gauge-s42-00336,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'PT-333': ['dial', 41, 90, 150], 'TI-137': ['7seg', 88, 80, None], 'PT-869A': ['dial', 41, 105, 150]}"
 hmi_gauge-s42-00343,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'FT-586': ['bar', 9, 60, 100], 'TT-237': ['dial', 126, 105, 150], 'FT-747A': ['dial', 26, 70, 100]}"
@@ -458,7 +458,7 @@ hmi_gauge-s42-00385,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,AGRE
 hmi_gauge-s42-00392,hmi_gauge,alarm_count,5,True,True,True,6,True,True,ABSTAIN,,no-red-arc
 hmi_gauge-s42-00399,hmi_gauge,alarm_count,4,True,True,True,5,True,True,AGREE,4,"{'LT-769B': ['dial', 29, 35, 50], 'LT-754': ['bar', 37, 45, 50], 'LT-241A': ['7seg', 31, 35, None], 'LT-663': ['dial', 2"
 hmi_gauge-s42-00406,hmi_gauge,hi_of_highest,180,True,True,True,181,True,True,AGREE,180,"{'FT-713': ['bar', 152, 120, 200], 'TT-486': ['7seg', 162, 140, None], 'TT-281': ['bar', 157, 140, 200], 'TT-129B': ['7s"
-hmi_gauge-s42-00413,hmi_gauge,alarm_count,10,True,True,True,11,True,True,ABSTAIN,,no-red-arc
+hmi_gauge-s42-00413,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,kind [] []
 hmi_gauge-s42-00420,hmi_gauge,headroom,5,True,True,True,8,True,True,AGREE,5,"{'kind': 'dial', 'v': 40, 'hi': 45, 'max': 50}"
 hmi_gauge-s42-00427,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'LT-720C': ['dial', 119, 200, 250], 'LT-578A': ['dial', 66, 150, 250], 'FT-496': ['7seg', 52, 120, None], 'LT-666': ['7"
 hmi_gauge-s42-00434,hmi_gauge,read_value,71,True,True,True,72,True,True,AGREE,71,"{'kind': '7seg', 'v': 71, 'hi': 175, 'max': None}"
@@ -505,8 +505,8 @@ hmi_gauge-s42-00714,hmi_gauge,alarm_count,3,True,True,True,4,True,True,AGREE,3,"
 hmi_gauge-s42-00721,hmi_gauge,alarm_count,4,True,True,True,5,True,True,AGREE,4,"{'FT-940C': ['bar', 27, 35, 50], 'FT-820C': ['dial', 45, 40, 50], 'FT-210B': ['dial', 38, 30, 50], 'FT-302A': ['bar', 40"
 hmi_gauge-s42-00728,hmi_gauge,hi_of_highest,135,True,True,True,136,True,True,AGREE,135,"{'TI-192': ['7seg', 90, 105, None], 'TI-863': ['7seg', 70, 90, None], 'TT-826C': ['dial', 47, 60, 100], 'TI-882A': ['7se"
 hmi_gauge-s42-00735,hmi_gauge,alarm_count,9,True,True,True,10,True,True,AGREE,9,"{'TT-599': ['dial', 34, 30, 50], 'FT-966A': ['7seg', 177, 160, None], 'FT-442': ['dial', 133, 120, 200], 'FT-244': ['dia"
-hmi_gauge-s42-00742,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'PI-467': ['bar', 48, 60, 100], 'PI-493': ['bar', 66, 60, 100], 'PI-699': ['bar', 78, 90, 100], 'TI-252': ['dial', 84, "
-hmi_gauge-s42-00749,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,AGREE,5,"{'PI-422': ['7seg', 151, 120, None], 'LT-556': ['bar', 44, 40, 50], 'LT-416': ['dial', 25, 30, 50], 'LT-476': ['7seg', 4"
+hmi_gauge-s42-00742,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,ABSTAIN,,label-unread 150:1.45/0.70 250:1.30 sz11
+hmi_gauge-s42-00749,hmi_gauge,alarm_count,13,True,True,True,14,True,True,ABSTAIN,,bar-fill
 hmi_gauge-s42-00756,hmi_gauge,highest_of_type,TT-575,True,True,True,TT-681B,True,True,AGREE,TT-575,"{'TT-575': ['dial', 163, 180, 200], 'TT-681B': ['dial', 44, 140, 200]}"
 hmi_gauge-s42-00763,hmi_gauge,read_value,109,True,True,True,117,True,True,AGREE,109,"{'kind': 'bar', 'v': 109, 'hi': 90, 'max': 150}"
 hmi_gauge-s42-00770,hmi_gauge,alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'TT-109': ['dial', 54, 90, 150], 'TT-844': ['dial', 16, 135, 150], 'FT-403': ['dial', 81, 60, 100], 'FT-529': ['7seg', "
@@ -517,8 +517,8 @@ hmi_gauge-s42-00798,hmi_gauge,headroom,102,True,True,True,113,True,True,AGREE,10
 hmi_gauge-s42-00805,hmi_gauge,alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'PI-135': ['dial', 79, 90, 150], 'LT-535': ['bar', 203, 225, 250], 'PI-634': ['7seg', 90, 105, None], 'LT-929': ['dial'"
 hmi_gauge-s42-00812,hmi_gauge,alarm_count,7,True,True,True,8,True,True,AGREE,7,"{'PI-180B': ['7seg', 48, 45, None], 'LT-679B': ['bar', 108, 120, 200], 'PI-965': ['7seg', 48, 45, None], 'LT-647': ['dia"
 hmi_gauge-s42-00819,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,ABSTAIN,,kind [] []
-hmi_gauge-s42-00826,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,AGREE,5,"{'PT-529': ['dial', 129, 175, 250], 'PT-569': ['bar', 240, 200, 250], 'FT-177': ['dial', 162, 150, 250], 'PT-701': ['7se"
-hmi_gauge-s42-00833,hmi_gauge,alarm_count,6,True,True,True,7,True,True,AGREE,6,"{'FT-519': ['dial', 172, 160, 200], 'PT-536': ['dial', 165, 180, 200], 'FT-834A': ['7seg', 160, 180, None], 'PT-344': ['"
+hmi_gauge-s42-00826,hmi_gauge,type_alarm_count,5,True,True,True,6,True,True,ABSTAIN,,bar-scale 250:1.44/0.71 50:1.32 sz11
+hmi_gauge-s42-00833,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,bar-scale 200:1.43/0.70 100:1.22 sz11
 hmi_gauge-s42-00840,hmi_gauge,headroom,22,True,True,True,23,True,True,AGREE,22,"{'kind': '7seg', 'v': 113, 'hi': 135, 'max': None}"
 hmi_gauge-s42-00847,hmi_gauge,alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'FT-309': ['7seg', 125, 160, None], 'FT-852': ['7seg', 123, 180, None], 'TI-804': ['7seg', 39, 35, None], 'FT-223': ['b"
 hmi_gauge-s42-00854,hmi_gauge,headroom,75,True,True,True,88,True,True,AGREE,77,"{'kind': 'dial', 'v': 148, 'hi': 225, 'max': 250}"
@@ -529,8 +529,8 @@ hmi_gauge-s42-00882,hmi_gauge,alarm_count,5,True,True,True,6,True,True,AGREE,5,"
 hmi_gauge-s42-00889,hmi_gauge,least_headroom,TI-496,True,True,True,TI-501B,True,True,AGREE,TI-496,"{'TI-289': ['bar', 98, 120, 150], 'TT-371': ['dial', 51, 70, 100], 'TI-501B': ['dial', 85, 120, 150], 'TI-496': ['bar', "
 hmi_gauge-s42-00896,hmi_gauge,type_alarm_count,4,True,True,True,5,True,True,AGREE,4,"{'PT-109A': ['7seg', 77, 90, None], 'PT-527A': ['bar', 84, 90, 100], 'PT-666B': ['bar', 55, 70, 100], 'TI-883': ['dial',"
 hmi_gauge-s42-00903,hmi_gauge,alarm_count,6,True,True,True,7,True,True,AGREE,6,"{'FT-443': ['bar', 127, 160, 200], 'TI-751A': ['dial', 158, 140, 200], 'TI-471': ['7seg', 159, 140, None], 'TI-895': ['b"
-hmi_gauge-s42-00910,hmi_gauge,hi_of_highest,200,True,True,True,201,True,True,AGREE,200,"{'PT-843': ['bar', 133, 175, 250], 'PI-933': ['bar', 82, 90, 100], 'PI-151': ['bar', 48, 60, 100], 'PT-361': ['bar', 134"
-hmi_gauge-s42-00917,hmi_gauge,alarm_count,10,True,True,True,11,True,True,AGREE,10,"{'PT-110': ['7seg', 184, 160, None], 'TT-459A': ['7seg', 87, 80, None], 'TT-242C': ['7seg', 97, 90, None], 'PT-757C': ['"
+hmi_gauge-s42-00910,hmi_gauge,hi_of_highest,200,True,True,True,201,True,True,ABSTAIN,,bar-scale 250:1.44/0.70 50:1.35 sz11
+hmi_gauge-s42-00917,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,ABSTAIN,,kind [] []
 hmi_gauge-s42-00924,hmi_gauge,highest_of_type,FT-772,True,True,True,FT-584B,True,True,AGREE,FT-772,"{'FT-584B': ['dial', 23, 160, 200], 'FT-772': ['7seg', 142, 120, None], 'FT-579': ['dial', 51, 140, 200]}"
 hmi_gauge-s42-00931,hmi_gauge,highest_of_type,LT-227,True,True,True,LT-563,True,True,AGREE,LT-227,"{'LT-959': ['bar', 59, 135, 150], 'LT-563': ['bar', 40, 120, 150], 'LT-227': ['dial', 139, 90, 150]}"
 hmi_gauge-s42-00938,hmi_gauge,headroom,9,True,True,True,12,True,True,AGREE,10,"{'kind': 'dial', 'v': 35, 'hi': 45, 'max': 50}"
@@ -541,7 +541,7 @@ hmi_gauge-s42-00966,hmi_gauge,headroom,66,True,True,True,79,True,True,AGREE,66,"
 hmi_gauge-s42-00973,hmi_gauge,type_alarm_count,4,True,True,True,5,True,True,ABSTAIN,,no-red-arc
 hmi_gauge-s42-00980,hmi_gauge,alarm_count,4,True,True,True,5,True,True,AGREE,4,"{'FT-110A': ['7seg', 26, 30, None], 'PI-990A': ['bar', 120, 105, 150], 'PI-620': ['7seg', 74, 90, None], 'FT-102': ['bar"
 hmi_gauge-s42-00987,hmi_gauge,alarm_count,4,True,True,True,5,True,True,AGREE,4,"{'LT-430': ['bar', 176, 200, 250], 'LT-240': ['dial', 201, 175, 250], 'PT-379': ['dial', 66, 90, 150], 'LT-197': ['7seg'"
-hmi_gauge-s42-00994,hmi_gauge,alarm_count,6,True,True,True,7,True,True,AGREE,6,"{'TI-262': ['bar', 179, 160, 200], 'PI-634': ['dial', 222, 200, 250], 'PI-609': ['7seg', 242, 225, None], 'PI-269': ['di"
+hmi_gauge-s42-00994,hmi_gauge,alarm_count,6,True,True,True,7,True,True,ABSTAIN,,no-red-arc
 hmi_gauge-s42-01001,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'PI-222': ['bar', 97, 120, 150], 'PI-307': ['dial', 100, 90, 150], 'TI-763A': ['dial', 133, 120, 200], 'TI-203': ['bar'"
 hmi_gauge-s42-01008,hmi_gauge,read_value,59,True,True,True,67,True,True,AGREE,59,"{'kind': 'dial', 'v': 59, 'hi': 120, 'max': 150}"
 hmi_gauge-s42-01015,hmi_gauge,read_value,12,True,True,True,15,True,True,AGREE,12,"{'kind': 'bar', 'v': 12, 'hi': 45, 'max': 50}"
@@ -565,8 +565,8 @@ hmi_gauge-s42-01134,hmi_gauge,least_headroom,TT-635B,True,True,True,TT-863,True,
 hmi_gauge-s42-01141,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,AGREE,3,"{'PI-387': ['bar', 146, 135, 150], 'TI-983': ['bar', 58, 70, 100], 'TI-216': ['bar', 90, 80, 100], 'PI-589': ['7seg', 11"
 hmi_gauge-s42-01148,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'TT-800B': ['bar', 45, 40, 50], 'TI-711A': ['bar', 160, 200, 250], 'TT-801': ['7seg', 34, 40, None], 'TT-570': ['bar', "
 hmi_gauge-s42-01155,hmi_gauge,type_alarm_count,0,True,True,True,1,True,True,AGREE,0,"{'TI-623': ['7seg', 82, 90, None], 'TI-155': ['7seg', 77, 90, None], 'TI-663': ['dial', 44, 60, 100], 'TI-830A': ['dial'"
-hmi_gauge-s42-01162,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'PI-810': ['dial', 78, 105, 150], 'LT-868': ['bar', 40, 45, 50], 'LT-607': ['dial', 6, 45, 50], 'PI-872': ['dial', 128,"
-hmi_gauge-s42-01169,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'LT-679': ['7seg', 108, 120, None], 'LT-275': ['bar', 157, 180, 200], 'TI-656': ['bar', 216, 200, 250], 'TI-182': ['dia"
+hmi_gauge-s42-01162,hmi_gauge,hi_of_highest,135,True,True,True,136,True,True,AGREE,135,"{'TI-405C': ['bar', 146, 135, 150], 'TI-279B': ['bar', 146, 135, 150], 'PI-574': ['7seg', 117, 105, None], 'TI-183': ['b"
+hmi_gauge-s42-01169,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,ABSTAIN,,no-red-arc
 hmi_gauge-s42-01176,hmi_gauge,headroom,7,True,True,True,10,True,True,AGREE,7,"{'kind': 'dial', 'v': 33, 'hi': 40, 'max': 50}"
 hmi_gauge-s42-01183,hmi_gauge,headroom,69,True,True,True,70,True,True,AGREE,69,"{'kind': '7seg', 'v': 71, 'hi': 140, 'max': None}"
 hmi_gauge-s42-01190,hmi_gauge,read_value,33,True,True,True,34,True,True,AGREE,33,"{'kind': '7seg', 'v': 33, 'hi': 90, 'max': None}"
@@ -589,7 +589,7 @@ hmi_gauge-s42-01302,hmi_gauge,headroom,-18,True,True,True,-10,True,True,AGREE,-1
 hmi_gauge-s42-01309,hmi_gauge,alarm_count,6,True,True,True,7,True,True,AGREE,6,"{'PI-652C': ['dial', 152, 120, 200], 'TT-921': ['bar', 84, 70, 100], 'PI-150A': ['7seg', 125, 140, None], 'PI-130': ['7s"
 hmi_gauge-s42-01316,hmi_gauge,hi_of_highest,135,True,True,True,136,True,True,AGREE,135,"{'PT-419A': ['bar', 191, 225, 250], 'TT-442A': ['dial', 144, 135, 150], 'TT-502A': ['bar', 94, 105, 150], 'PT-522C': ['d"
 hmi_gauge-s42-01323,hmi_gauge,alarm_count,5,True,True,True,6,True,True,AGREE,5,"{'LT-183B': ['7seg', 63, 70, None], 'LT-227B': ['7seg', 77, 90, None], 'LT-529A': ['dial', 74, 60, 100], 'LT-384A': ['ba"
-hmi_gauge-s42-01330,hmi_gauge,type_alarm_count,1,True,True,True,2,True,True,AGREE,1,"{'TI-590A': ['7seg', 25, 40, None], 'TI-154': ['7seg', 42, 35, None], 'TI-128A': ['bar', 41, 35, 50], 'TI-586A': ['dial'"
+hmi_gauge-s42-01330,hmi_gauge,type_alarm_count,3,True,True,True,4,True,True,AGREE,3,"{'LT-138': ['dial', 89, 80, 100], 'LT-174': ['dial', 94, 80, 100], 'LT-207C': ['bar', 47, 60, 100], 'LT-991': ['7seg', 9"
 hmi_gauge-s42-01337,hmi_gauge,type_alarm_count,2,True,True,True,3,True,True,AGREE,2,"{'PI-235': ['bar', 154, 180, 200], 'PI-363': ['bar', 181, 160, 200], 'PT-616': ['7seg', 65, 80, None], 'PT-370': ['bar',"
 hmi_gauge-s42-01344,hmi_gauge,highest_of_type,TI-825,True,True,True,TI-916,True,True,AGREE,TI-825,"{'TI-825': ['dial', 72, 60, 100], 'PT-497B': ['7seg', 75, 70, None], 'TI-916': ['7seg', 50, 80, None]}"
 hmi_gauge-s42-01351,hmi_gauge,headroom,117,True,True,True,118,True,True,AGREE,117,"{'kind': '7seg', 'v': 33, 'hi': 150, 'max': None}"
@@ -612,7 +612,7 @@ hmi_lcd-s42-00067,hmi_lcd,spread,33,True,True,True,34,True,True,AGREE,33,{'loops
 hmi_lcd-s42-00074,hmi_lcd,rank3_loop,FC-104C,True,True,True,LC-902,True,True,AGREE,FC-104C,{'loops': 11}
 hmi_lcd-s42-00081,hmi_lcd,sum_not,92,True,True,True,93,True,True,AGREE,92,{'loops': 12}
 hmi_lcd-s42-00088,hmi_lcd,sum_all,19,True,True,True,20,True,True,AGREE,19,{'loops': 13}
-hmi_lcd-s42-00095,hmi_lcd,rank3_loop,LC-166B,True,True,True,FC-353,True,True,AGREE,LC-166B,{'loops': 14}
+hmi_lcd-s42-00095,hmi_lcd,rank3_loop,PC-919A,True,True,True,PC-714,True,True,ABSTAIN,,tag-ocr LC-133 0.69
 hmi_lcd-s42-00102,hmi_lcd,furthest_loop,TC-825B,True,True,True,TC-897,True,True,AGREE,TC-825B,{'loops': 2}
 hmi_lcd-s42-00109,hmi_lcd,manual_output,57,True,True,True,58,True,True,AGREE,57,{'loops': 3}
 hmi_lcd-s42-00116,hmi_lcd,pv_minus_sp,20,True,True,True,21,True,True,AGREE,20,{'loops': 4}
@@ -625,7 +625,7 @@ hmi_lcd-s42-00158,hmi_lcd,sum_not,18,True,True,True,19,True,True,AGREE,18,{'loop
 hmi_lcd-s42-00165,hmi_lcd,spread,79,True,True,True,80,True,True,AGREE,79,{'loops': 9}
 hmi_lcd-s42-00172,hmi_lcd,sum_not,-4,True,True,True,-3,True,True,AGREE,-4,{'loops': 11}
 hmi_lcd-s42-00179,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops': 12}
-hmi_lcd-s42-00186,hmi_lcd,sum_not,-9,True,True,True,-8,True,True,AGREE,-9,{'loops': 13}
+hmi_lcd-s42-00186,hmi_lcd,below_dev,-15,True,True,True,-14,True,True,ABSTAIN,,tag-ocr FC-330B 0.7
 hmi_lcd-s42-00193,hmi_lcd,rank3_loop,LC-841,True,True,True,LC-483A,True,True,AGREE,LC-841,{'loops': 14}
 hmi_lcd-s42-00200,hmi_lcd,furthest_loop,LC-266A,True,True,True,PC-534C,True,True,AGREE,LC-266A,{'loops': 2}
 hmi_lcd-s42-00207,hmi_lcd,pv_minus_sp,-74,True,True,True,-73,True,True,AGREE,-74,{'loops': 3}
@@ -682,7 +682,7 @@ hmi_lcd-s42-00557,hmi_lcd,sum_all,21,True,True,True,22,True,True,AGREE,21,{'loop
 hmi_lcd-s42-00564,hmi_lcd,below_dev,-4,True,True,True,-3,True,True,AGREE,-4,{'loops': 11}
 hmi_lcd-s42-00571,hmi_lcd,sum_all,67,True,True,True,68,True,True,AGREE,67,{'loops': 12}
 hmi_lcd-s42-00578,hmi_lcd,rank3_loop,TC-280,True,True,True,TC-365,True,True,AGREE,TC-280,{'loops': 13}
-hmi_lcd-s42-00585,hmi_lcd,sum_not,-61,True,True,True,-60,True,True,AGREE,-61,{'loops': 14}
+hmi_lcd-s42-00585,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops': 14}
 hmi_lcd-s42-00592,hmi_lcd,manual_output,96,True,True,True,97,True,True,AGREE,96,{'loops': 2}
 hmi_lcd-s42-00599,hmi_lcd,read_pv,118,True,True,True,119,True,True,AGREE,118,{'loops': 3}
 hmi_lcd-s42-00606,hmi_lcd,pv_minus_sp,-20,True,True,True,-19,True,True,AGREE,-20,{'loops': 4}
@@ -696,7 +696,7 @@ hmi_lcd-s42-00655,hmi_lcd,spread,61,True,True,True,62,True,True,AGREE,61,{'loops
 hmi_lcd-s42-00662,hmi_lcd,below_dev,-63,True,True,True,-62,True,True,AGREE,-63,{'loops': 11}
 hmi_lcd-s42-00669,hmi_lcd,sum_not,60,True,True,True,61,True,True,AGREE,60,{'loops': 12}
 hmi_lcd-s42-00676,hmi_lcd,below_dev,-3,True,True,True,-2,True,True,AGREE,-3,{'loops': 13}
-hmi_lcd-s42-00683,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops': 14}
+hmi_lcd-s42-00683,hmi_lcd,count_not,1,True,True,True,2,True,True,ABSTAIN,,"mode [0.07, 0.0, 0.0]"
 hmi_lcd-s42-00690,hmi_lcd,read_pv,607,True,True,True,608,True,True,AGREE,607,{'loops': 2}
 hmi_lcd-s42-00697,hmi_lcd,manual_output,17,True,True,True,18,True,True,AGREE,17,{'loops': 3}
 hmi_lcd-s42-00704,hmi_lcd,manual_output,43,True,True,True,44,True,True,AGREE,43,{'loops': 4}
@@ -779,8 +779,8 @@ hmi_lcd-s42-01236,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops
 hmi_lcd-s42-01243,hmi_lcd,spread,60,True,True,True,61,True,True,AGREE,60,{'loops': 9}
 hmi_lcd-s42-01250,hmi_lcd,rank3_loop,TC-919,True,True,True,FC-166A,True,True,AGREE,TC-919,{'loops': 11}
 hmi_lcd-s42-01257,hmi_lcd,count_not,1,True,True,True,2,True,True,AGREE,1,{'loops': 12}
-hmi_lcd-s42-01264,hmi_lcd,below_dev,1,True,True,True,2,True,True,AGREE,1,{'loops': 13}
-hmi_lcd-s42-01271,hmi_lcd,count_not,2,True,True,True,3,True,True,AGREE,2,{'loops': 14}
+hmi_lcd-s42-01264,hmi_lcd,count_not,2,True,True,True,3,True,True,AGREE,2,{'loops': 13}
+hmi_lcd-s42-01271,hmi_lcd,rank3_loop,TC-211A,True,True,True,PC-155,True,True,AGREE,TC-211A,{'loops': 14}
 hmi_lcd-s42-01278,hmi_lcd,read_pv,159,True,True,True,160,True,True,AGREE,159,{'loops': 2}
 hmi_lcd-s42-01285,hmi_lcd,read_pv,57,True,True,True,58,True,True,AGREE,57,{'loops': 3}
 hmi_lcd-s42-01292,hmi_lcd,furthest_loop,FC-716C,True,True,True,TC-748,True,True,AGREE,FC-716C,{'loops': 4}
@@ -825,7 +825,7 @@ hmi_pid_count-s42-00156,hmi_pid_count,open_valves_cut_off,2,True,True,True,3,Tru
 hmi_pid_count-s42-00163,hmi_pid_count,open_valves_cut_off,5,True,True,True,6,True,True,AGREE,5,lines=6 valves=32 cross=8 deep=1
 hmi_pid_count-s42-00170,hmi_pid_count,vessels_lost_if_two_closed,1,True,True,True,2,True,True,AGREE,1,lines=7 valves=36 cross=8 deep=1
 hmi_pid_count-s42-00177,hmi_pid_count,vessels_lost_if_two_closed,2,True,True,True,3,True,True,AGREE,2,lines=7 valves=37 cross=9 deep=1
-hmi_pid_count-s42-00184,hmi_pid_count,vessels_lost_if_two_closed,2,True,True,True,3,True,True,AGREE,2,lines=8 valves=42 cross=10 deep=1
+hmi_pid_count-s42-00184,hmi_pid_count,open_valves_cut_off,2,True,True,True,3,True,True,AGREE,2,lines=8 valves=42 cross=10 deep=1
 hmi_pid_count-s42-00191,hmi_pid_count,fed_despite_blocked_line,1,True,True,True,2,True,True,AGREE,1,lines=8 valves=43 cross=11 deep=1
 hmi_pid_count-s42-00198,hmi_pid_count,valve_state,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,lines=2 valves=4 cross=0 deep=0
 hmi_pid_count-s42-00205,hmi_pid_count,valve_state,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,lines=3 valves=8 cross=1 deep=0
@@ -839,8 +839,8 @@ hmi_pid_count-s42-00254,hmi_pid_count,open_valves_cut_off,1,True,True,True,2,Tru
 hmi_pid_count-s42-00261,hmi_pid_count,open_valves_cut_off,2,True,True,True,3,True,True,ABSTAIN,,"tag-ocr VU-446A 0.26 at (394, 364, 448, 379)"
 hmi_pid_count-s42-00268,hmi_pid_count,vessels_lost_if_two_closed,2,True,True,True,3,True,True,AGREE,2,lines=7 valves=37 cross=9 deep=1
 hmi_pid_count-s42-00275,hmi_pid_count,fed_despite_blocked_line,3,True,True,True,4,True,True,AGREE,3,lines=7 valves=38 cross=10 deep=1
-hmi_pid_count-s42-00282,hmi_pid_count,reachable_count,3,True,True,True,4,True,True,AGREE,3,lines=8 valves=42 cross=10 deep=1
-hmi_pid_count-s42-00289,hmi_pid_count,vessels_lost_if_two_closed,2,True,True,True,3,True,True,ABSTAIN,,"tag width 8 chars at (534, 312, 588, 323)"
+hmi_pid_count-s42-00282,hmi_pid_count,fed_despite_blocked_line,2,True,True,True,3,True,True,AGREE,2,lines=8 valves=43 cross=11 deep=1
+hmi_pid_count-s42-00289,hmi_pid_count,open_valves_cut_off,4,True,True,True,5,True,True,AGREE,4,lines=8 valves=43 cross=11 deep=1
 hmi_pid_count-s42-00296,hmi_pid_count,restore_flow,XV-115,True,True,True,XV-570,True,True,AGREE,XV-115,lines=2 valves=4 cross=0 deep=0
 hmi_pid_count-s42-00303,hmi_pid_count,valve_state,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,lines=3 valves=8 cross=0 deep=0
 hmi_pid_count-s42-00310,hmi_pid_count,restore_flow,XV-161,True,True,True,XV-273,True,True,AGREE,XV-161,lines=4 valves=13 cross=1 deep=0
@@ -867,7 +867,7 @@ hmi_pid_count-s42-00450,hmi_pid_count,open_valves_cut_off,1,True,True,True,2,Tru
 hmi_pid_count-s42-00457,hmi_pid_count,vessels_lost_if_two_closed,2,True,True,True,3,True,True,AGREE,2,lines=6 valves=32 cross=8 deep=1
 hmi_pid_count-s42-00464,hmi_pid_count,open_valves_cut_off,5,True,True,True,6,True,True,AGREE,5,lines=7 valves=37 cross=9 deep=1
 hmi_pid_count-s42-00471,hmi_pid_count,vessels_lost_if_two_closed,3,True,True,True,4,True,True,AGREE,3,lines=7 valves=38 cross=10 deep=1
-hmi_pid_count-s42-00478,hmi_pid_count,vessels_lost_if_two_closed,1,True,True,True,2,True,True,AGREE,1,lines=8 valves=42 cross=10 deep=1
+hmi_pid_count-s42-00478,hmi_pid_count,fed_despite_blocked_line,1,True,True,True,2,True,True,AGREE,1,lines=8 valves=42 cross=10 deep=1
 hmi_pid_count-s42-00485,hmi_pid_count,vessels_lost_if_two_closed,4,True,True,True,5,True,True,AGREE,4,lines=8 valves=44 cross=12 deep=1
 hmi_pid_count-s42-00492,hmi_pid_count,restore_flow,XV-463,True,True,True,XV-991,True,True,AGREE,XV-463,lines=2 valves=4 cross=0 deep=0
 hmi_pid_count-s42-00499,hmi_pid_count,restore_flow,XV-489B,True,True,True,XV-419,True,True,AGREE,XV-489B,lines=3 valves=8 cross=1 deep=0
@@ -881,7 +881,7 @@ hmi_pid_count-s42-00548,hmi_pid_count,fed_despite_blocked_line,2,True,True,True,
 hmi_pid_count-s42-00555,hmi_pid_count,vessels_lost_if_closed,2,True,True,True,3,True,True,AGREE,2,lines=6 valves=32 cross=8 deep=1
 hmi_pid_count-s42-00562,hmi_pid_count,open_valves_cut_off,6,True,True,True,7,True,True,AGREE,6,lines=7 valves=37 cross=9 deep=1
 hmi_pid_count-s42-00569,hmi_pid_count,vessels_lost_if_two_closed,2,True,True,True,3,True,True,AGREE,2,lines=7 valves=37 cross=9 deep=1
-hmi_pid_count-s42-00576,hmi_pid_count,fed_despite_blocked_line,3,True,True,True,4,True,True,AGREE,3,lines=8 valves=42 cross=10 deep=1
+hmi_pid_count-s42-00576,hmi_pid_count,reachable_count,2,True,True,True,3,True,True,AGREE,2,lines=8 valves=42 cross=10 deep=1
 hmi_pid_count-s42-00583,hmi_pid_count,open_valves_cut_off,2,True,True,True,3,True,True,AGREE,2,lines=8 valves=44 cross=12 deep=1
 hmi_pid_count-s42-00590,hmi_pid_count,reachable_count,1,True,True,True,2,True,True,AGREE,1,lines=2 valves=4 cross=0 deep=0
 hmi_pid_count-s42-00597,hmi_pid_count,valve_state,CLOSED,True,True,True,OPEN,True,True,AGREE,CLOSED,lines=3 valves=9 cross=0 deep=0
@@ -924,7 +924,7 @@ hmi_pid_count-s42-00849,hmi_pid_count,open_valves_cut_off,0,True,True,True,1,Tru
 hmi_pid_count-s42-00856,hmi_pid_count,fed_despite_blocked_line,1,True,True,True,2,True,True,AGREE,1,lines=7 valves=36 cross=8 deep=1
 hmi_pid_count-s42-00863,hmi_pid_count,fed_despite_blocked_line,2,True,True,True,3,True,True,AGREE,2,lines=7 valves=38 cross=10 deep=1
 hmi_pid_count-s42-00870,hmi_pid_count,reachable_count,2,True,True,True,3,True,True,AGREE,2,lines=8 valves=43 cross=11 deep=1
-hmi_pid_count-s42-00877,hmi_pid_count,vessels_lost_if_closed,2,True,True,True,3,True,True,AGREE,2,lines=8 valves=43 cross=11 deep=1
+hmi_pid_count-s42-00877,hmi_pid_count,vessels_lost_if_closed,1,True,True,True,2,True,True,AGREE,1,lines=8 valves=43 cross=11 deep=1
 hmi_pid_count-s42-00884,hmi_pid_count,valve_state,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,lines=2 valves=4 cross=0 deep=0
 hmi_pid_count-s42-00891,hmi_pid_count,valve_state,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,lines=3 valves=8 cross=0 deep=0
 hmi_pid_count-s42-00898,hmi_pid_count,valve_state,OPEN,True,True,True,CLOSED,True,True,AGREE,OPEN,lines=4 valves=15 cross=2 deep=0
@@ -1010,7 +1010,7 @@ hmi_shift_diff-s42-00054,hmi_shift_diff,switched_on_load,1753,True,True,True,175
 hmi_shift_diff-s42-00061,hmi_shift_diff,load_change_over_abs,5,True,True,True,6,True,True,AGREE,5,"{'breakers': 16, 'amps_a': {'CB-292A': 553, 'CB-292C': 220, 'CB-257': 523, 'CB-337C': 726, 'CB-337': 890, 'CB-373': 0, '"
 hmi_shift_diff-s42-00068,hmi_shift_diff,changed_state_both,6,True,True,True,7,True,True,AGREE,6,"{'breakers': 18, 'amps_a': {'CB-322A': 876, 'CB-165': 769, 'CB-318C': 0, 'CB-165B': 0, 'CB-251A': 453, 'CB-318A': 589, '"
 hmi_shift_diff-s42-00075,hmi_shift_diff,load_rose_over,2,True,True,True,3,True,True,AGREE,2,"{'breakers': 20, 'amps_a': {'CB-944': 0, 'CB-111C': 859, 'CB-452A': 154, 'CB-809B': 185, 'CB-452C': 412, 'CB-368': 866, "
-hmi_shift_diff-s42-00082,hmi_shift_diff,largest_load_change,CB-474A,True,True,True,CB-643B,True,True,AGREE,CB-474A,"{'breakers': 22, 'amps_a': {'CB-995B': 769, 'CB-570': 295, 'CB-109': 0, 'CB-657': 0, 'CB-474B': 241, 'CB-675': 597, 'CB-"
+hmi_shift_diff-s42-00082,hmi_shift_diff,load_change_over_abs,5,True,True,True,6,True,True,AGREE,5,"{'breakers': 22, 'amps_a': {'CB-593A': 283, 'CB-668B': 391, 'CB-952A': 0, 'CB-144': 257, 'CB-215B': 84, 'CB-144C': 0, 'C"
 hmi_shift_diff-s42-00089,hmi_shift_diff,opened_breaker,CB-184C,True,True,True,CB-778,True,True,AGREE,CB-184C,"{'breakers': 4, 'changed': 1}"
 hmi_shift_diff-s42-00096,hmi_shift_diff,opened_breaker,CB-104,True,True,True,CB-919,True,True,AGREE,CB-104,"{'breakers': 5, 'changed': 1}"
 hmi_shift_diff-s42-00103,hmi_shift_diff,opened_breaker,CB-716,True,True,True,CB-144B,True,True,AGREE,CB-716,"{'breakers': 6, 'changed': 1}"
@@ -1245,7 +1245,7 @@ hmi_trend-s42-00295,hmi_trend,first_to_cross,FT-550C,True,True,True,FT-265,True,
 hmi_trend-s42-00302,hmi_trend,most_minutes_above,TT-851A,True,True,True,TT-777C,True,True,AGREE,TT-851A,"{'ymax': 250, 't0': '14:05', 'step': 5, 'pens': 6}"
 hmi_trend-s42-00309,hmi_trend,minutes_above,6,True,True,True,9,True,True,AGREE,6,"{'ymax': 200, 't0': '11:15', 'step': 5, 'pens': 6}"
 hmi_trend-s42-00316,hmi_trend,rank_at,PT-737,True,True,True,PT-663A,True,True,ABSTAIN,,hidden PT-223@24
-hmi_trend-s42-00323,hmi_trend,rank_at,FT-195,True,True,True,FT-486,True,True,AGREE,FT-195,"{'ymax': 250, 't0': '17:20', 'step': 10, 'pens': 6}"
+hmi_trend-s42-00323,hmi_trend,third_to_cross,LT-892,True,True,True,LT-622C,True,True,ABSTAIN,,hidden LT-292@10
 hmi_trend-s42-00330,hmi_trend,rank_at,TI-785,True,True,True,TI-886C,True,True,AGREE,TI-785,"{'ymax': 200, 't0': '22:40', 'step': 10, 'pens': 6}"
 hmi_trend-s42-00337,hmi_trend,hi_excursions,0,True,True,True,1,True,True,AGREE,0,"{'ymax': 150, 't0': '14:25', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00344,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 100, 't0': '14:30', 'step': 5, 'pens': 2}"
@@ -1258,7 +1258,7 @@ hmi_trend-s42-00386,hmi_trend,rank_at,TI-950A,True,True,True,TI-293B,True,True,A
 hmi_trend-s42-00393,hmi_trend,rank_at,PT-132C,True,True,True,PT-669,True,True,AGREE,PT-132C,"{'ymax': 250, 't0': '02:45', 'step': 5, 'pens': 6}"
 hmi_trend-s42-00400,hmi_trend,most_minutes_above,TI-512A,True,True,True,TI-335,True,True,AGREE,TI-512A,"{'ymax': 100, 't0': '20:10', 'step': 10, 'pens': 6}"
 hmi_trend-s42-00407,hmi_trend,minutes_above,50,True,True,True,55,True,True,ABSTAIN,,hidden PI-739C@26
-hmi_trend-s42-00414,hmi_trend,rank_at,FT-546,True,True,True,FT-209C,True,True,AGREE,FT-546,"{'ymax': 250, 't0': '06:30', 'step': 10, 'pens': 6}"
+hmi_trend-s42-00414,hmi_trend,rank_at,FT-546,True,True,True,FT-209C,True,True,ABSTAIN,,hidden FT-546@57
 hmi_trend-s42-00421,hmi_trend,highest_at,LT-291,True,True,True,LT-617,True,True,AGREE,LT-291,"{'ymax': 250, 't0': '12:05', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00428,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 250, 't0': '01:30', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00435,hmi_trend,value_at,165,True,True,True,176,True,True,AGREE,165,"{'ymax': 200, 't0': '22:50', 'step': 10, 'pens': 3}"
@@ -1282,7 +1282,7 @@ hmi_trend-s42-00554,hmi_trend,rank_at,TT-218B,True,True,True,TT-894C,True,True,A
 hmi_trend-s42-00561,hmi_trend,rank_at,LT-905B,True,True,True,LT-249,True,True,ABSTAIN,,hidden LT-249@12
 hmi_trend-s42-00568,hmi_trend,rank_at,PI-850,True,True,True,PI-787A,True,True,AGREE,PI-850,"{'ymax': 250, 't0': '00:50', 'step': 10, 'pens': 6}"
 hmi_trend-s42-00575,hmi_trend,minutes_above,23,True,True,True,28,True,True,AGREE,23,"{'ymax': 200, 't0': '11:30', 'step': 10, 'pens': 6}"
-hmi_trend-s42-00582,hmi_trend,rank_at,LT-910,True,True,True,LT-158,True,True,ABSTAIN,,hidden LT-158@17
+hmi_trend-s42-00582,hmi_trend,count_above_at_peak,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 250, 't0': '05:40', 'step': 10, 'pens': 6}"
 hmi_trend-s42-00589,hmi_trend,hi_excursions,1,True,True,True,2,True,True,AGREE,1,"{'ymax': 150, 't0': '03:45', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00596,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 250, 't0': '06:20', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00603,hmi_trend,value_at,65,True,True,True,78,True,True,AGREE,64,"{'ymax': 250, 't0': '10:20', 'step': 5, 'pens': 3}"
@@ -1306,7 +1306,7 @@ hmi_trend-s42-00722,hmi_trend,rank_at,PI-557C,True,True,True,PI-114,True,True,AB
 hmi_trend-s42-00729,hmi_trend,rank_at,TI-103,True,True,True,TI-692,True,True,AGREE,TI-103,"{'ymax': 150, 't0': '15:50', 'step': 10, 'pens': 6}"
 hmi_trend-s42-00736,hmi_trend,second_to_cross,TI-784,True,True,True,TI-641A,True,True,ABSTAIN,,hidden TI-784@21
 hmi_trend-s42-00743,hmi_trend,rank_at,PI-882,True,True,True,PI-546,True,True,AGREE,PI-882,"{'ymax': 100, 't0': '09:20', 'step': 10, 'pens': 6}"
-hmi_trend-s42-00750,hmi_trend,most_minutes_above,PT-759,True,True,True,PT-597,True,True,ABSTAIN,,hidden PT-759@7
+hmi_trend-s42-00750,hmi_trend,most_minutes_above,PT-759,True,True,True,PT-597,True,True,ABSTAIN,,hidden PT-542@14
 hmi_trend-s42-00757,hmi_trend,highest_at,FT-627,True,True,True,FT-427C,True,True,AGREE,FT-627,"{'ymax': 200, 't0': '05:15', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00764,hmi_trend,peak_time,21:19,True,True,True,22:19,True,True,AGREE,21:19,"{'ymax': 100, 't0': '21:15', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00771,hmi_trend,value_at,75,True,True,True,81,True,True,AGREE,75,"{'ymax': 100, 't0': '21:55', 'step': 5, 'pens': 3}"
@@ -1330,7 +1330,7 @@ hmi_trend-s42-00890,hmi_trend,rank_at,LT-791,True,True,True,LT-804,True,True,AGR
 hmi_trend-s42-00897,hmi_trend,rank_at,LT-363A,True,True,True,LT-770B,True,True,AGREE,LT-363A,"{'ymax': 150, 't0': '09:55', 'step': 5, 'pens': 6}"
 hmi_trend-s42-00904,hmi_trend,rank_at,FT-968,True,True,True,FT-820,True,True,AGREE,FT-968,"{'ymax': 150, 't0': '01:40', 'step': 10, 'pens': 6}"
 hmi_trend-s42-00911,hmi_trend,minutes_above,1,True,True,True,6,True,True,ABSTAIN,,hidden TI-255@11
-hmi_trend-s42-00918,hmi_trend,minutes_above,17,True,True,True,22,True,True,AGREE,17,"{'ymax': 200, 't0': '06:40', 'step': 10, 'pens': 6}"
+hmi_trend-s42-00918,hmi_trend,minutes_above,17,True,True,True,22,True,True,ABSTAIN,,hidden PI-269@4
 hmi_trend-s42-00925,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 250, 't0': '13:10', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00932,hmi_trend,hi_excursions,2,True,True,True,3,True,True,AGREE,2,"{'ymax': 200, 't0': '05:50', 'step': 5, 'pens': 2}"
 hmi_trend-s42-00939,hmi_trend,peak_time,18:18,True,True,True,19:18,True,True,AGREE,18:18,"{'ymax': 150, 't0': '18:00', 'step': 10, 'pens': 3}"

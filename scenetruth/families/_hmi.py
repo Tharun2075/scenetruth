@@ -364,7 +364,9 @@ def degrade(img: Image.Image, rng, difficulty: int) -> tuple[Image.Image, dict]:
     a = np.asarray(img, np.float64)
     hgt, wid = a.shape[:2]
     info = {"scanlines": 0.0, "glare": 0.0, "contrast": 1.0, "downsample": 1.0, "noise": 0.0}
-    lvl = min(4, max(0, difficulty - 1))  # 0..4; levels above 5 add reasoning load, not more noise
+    lvl = min(4, max(0, difficulty - 1))  # 0..4; levels 6-12 add reasoning load, not more noise
+    if difficulty >= 13:  # hard d13/d14: one more step of display wear on top of the reasoning load
+        lvl = difficulty - 8
     if lvl >= 1 and rng.random() < 0.7:
         k = float(rng.uniform(0.04, 0.05 + 0.025 * lvl))
         a[::3] *= (1 - k)
@@ -382,7 +384,7 @@ def degrade(img: Image.Image, rng, difficulty: int) -> tuple[Image.Image, dict]:
         a = m + (a - m) * c
         info["contrast"] = round(c, 3)
     if lvl >= 3 and rng.random() < 0.5:
-        s = float(rng.choice([0.85, 0.8]))
+        s = float(rng.choice([0.85, 0.8] if lvl < 5 else [0.75, 0.7]))
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         small = im.resize((int(wid * s), int(hgt * s)), Image.BILINEAR)
         a = np.asarray(small.resize((wid, hgt), Image.BILINEAR), np.float64)
