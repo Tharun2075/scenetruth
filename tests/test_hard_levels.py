@@ -103,9 +103,9 @@ def test_make_run_upto14_deterministic(tmp_path):
     assert (tmp_path / "a" / "tasks.jsonl").read_bytes() == (tmp_path / "b" / "tasks.jsonl").read_bytes()
 
 
-# B23: d11..d14 of these modules ask one multi-step reasoning question each (filters, sums, whole-screen counts)
-REASONING = {"hmi_annunciator": {"prefix_lit_count", "prefix_lone_count"}, "hmi_lcd": {"unit_sum"},
-             "hmi_shift_diff": {"changed_load_net", "big_change_net", "load_story_net"}, "hmi_trend": {"total_crossings", "crowded_crossings"}}
+# B23: d11..d14 of these modules ask one multi-step reasoning question each (filters, sums, whole-screen counts); B26 d13/d14 bar reads
+REASONING = {"hmi_annunciator": {"prefix_lit_count", "prefix_lone_count", "unack_prefix_count", "unack_lone_count"}, "hmi_lcd": {"unit_sum", "bar_above", "bar_outside"},
+             "hmi_shift_diff": {"changed_load_net", "big_change_net", "load_story_net", "bar_rose_past", "bar_crossed"}, "hmi_trend": {"total_crossings", "crowded_crossings"}}
 
 
 @pytest.mark.parametrize("fam", sorted(REASONING))

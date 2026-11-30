@@ -16,7 +16,7 @@ from . import _hmi as K
 
 LEVELS = {1: (1, 3, 4), 2: (1, 4, 5), 3: (2, 4, 3), 4: (2, 4, 4), 5: (2, 5, 4),  # panels, rows, cols
           6: (3, 4, 3), 7: (3, 5, 3), 8: (3, 6, 3),
-          11: (3, 7, 4), 12: (3, 8, 4), 13: (3, 8, 5), 14: (3, 9, 5)}  # d11+: bigger screen, same tile size  # d>=6: three panels, cross-panel reasoning, pop-ups
+          11: (3, 7, 4), 12: (3, 8, 4), 13: (3, 8, 5), 14: (3, 10, 5)}  # d11+: bigger screen, same tile size  # d>=6: three panels, cross-panel reasoning, pop-ups
 NORMAL = {"dark": (58, 64, 72), "light": (206, 210, 215)}
 NORMAL_TEXT = {"dark": (156, 162, 170), "light": (84, 90, 98)}
 FILL = {"ALARM": K.ALARM, "WARN": K.WARN}
@@ -184,7 +184,7 @@ def measure(arr, scene, mask):
     theme = scene["theme"]
     pal = _palette(theme)
     bright_label = theme == "dark"
-    panels, seen = [], set()
+    panels, seen, unack = [], set(), []
     for prend in scene["render"]["panels"]:
         rows = []
         for row in prend["rows"]:
@@ -206,13 +206,22 @@ def measure(arr, scene, mask):
                     return None
                 seen.add(t)
                 tiles.append((t, s))
+                if "pip" in tl and s != "NORMAL":  # d>=13: corner pip = white square, read as local contrast
+                    px, py = tl["pip"]
+                    c = min(K.patch(arr, px, py, 1)) - min(K.patch(arr, px - 10, py, 1))
+                    if 30 <= c <= 90:
+                        return None
+                    if c > 90:
+                        unack.append([len(panels), len(rows), len(tiles) - 1])
             rows.append({"n": int(n), "tiles": tiles})
         panels.append({"rows": rows})
-    return {"panels": panels}
+    pips = any("pip" in tl for prend in scene["render"]["panels"] for row in prend["rows"] for tl in row["tiles"])
+    return {"panels": panels, "unack": unack} if pips else {"panels": panels}
 
 
 # ---------------------------------------------------------------- d>=6: three panels, cross-panel reasoning
-DEEP_Q = {"aligned", "tag_row", "busiest_panel", "exactly_one", "prefix_lit", "prefix_lone"}
+DEEP_Q = {"aligned", "tag_row", "busiest_panel", "exactly_one", "prefix_lit", "prefix_lone", "unack_prefix", "unack_lone"}
+PIP = 6  # d>=13: white corner pip (6x6 px) marks an UNACKNOWLEDGED lit tile
 PANEL_NAMES = ["A", "B", "C"]
 POPUP_TEXT = [("ACK PENDING", "F9 = SILENCE HORN"), ("SHIFT NOTE", "CHECK LOOP TUNING"),
               ("COMMS WARN", "RTU-4 POLL SLOW"), ("ACK PENDING", "SUPV CALLED")]
@@ -251,6 +260,13 @@ def _deep_answer(facts, params):
         return sum(_lit(s) and t[:2] in params["prefixes"]
                    and not any(_lit(ps[o]["rows"][ri]["tiles"][ci][1]) for o in range(len(ps)) if o != pi)
                    for pi, p in enumerate(ps) for ri, r in enumerate(p["rows"]) for ci, (t, s) in enumerate(r["tiles"]))
+    if q in ("unack_prefix", "unack_lone"):  # d>=13: UNACK tiles (corner pip) with a tag prefix [and lone position]
+        ps, un = facts["panels"], {tuple(u) for u in facts.get("unack", [])}
+        if any(t is None and _lit(s) for p in ps for r in p["rows"] for t, s in r["tiles"]):
+            return None
+        return sum((pi, ri, ci) in un and _lit(s) and t[:2] in params["prefixes"]
+                   and (q == "unack_prefix" or not any(_lit(ps[o]["rows"][ri]["tiles"][ci][1]) for o in range(len(ps)) if o != pi))
+                   for pi, p in enumerate(ps) for ri, r in enumerate(p["rows"]) for ci, (t, s) in enumerate(r["tiles"]))
     if q == "tag_row":  # find a tag, then count lit tiles in the same row number on the other panels
         for pi, p in enumerate(facts["panels"]):
             for r in p["rows"]:
@@ -280,13 +296,30 @@ def _generate_deep(rng, d):
 
     facts = {"panels": [{"rows": [{"n": r + 1, "tiles": [[K.tag(rng, pick(rng, prefixes), used), "NORMAL"]
                                                          for _ in range(nc)]} for r in range(nr)]} for _ in names]}
-    for _ in range(40):  # guide: a unique busiest panel, so that template is always asked
-        for p in facts["panels"]:
-            for r in p["rows"]:
-                for cell, s in zip(r["tiles"], states(nc)):
-                    cell[1] = s
-        if _deep_answer(facts, {"q": "busiest_panel", "state": "ALARM"}) is not None:
-            break
+    if d >= 13:  # uniform answer: the UNACK count is drawn first, states and pips rejection-sampled to it
+        uq = "unack_prefix" if d == 13 else "unack_lone"
+        upre = sorted(pick(rng, prefixes, 2 if d == 13 else 3))
+        target = int(rng.integers(5, 14)) if d == 13 else int(rng.integers(2, 9))
+        p_un = rng.uniform(0.35, 0.65)
+        for _ in range(400):
+            for p in facts["panels"]:
+                for r in p["rows"]:
+                    for cell, s in zip(r["tiles"], states(nc)):
+                        cell[1] = s
+            facts["unack"] = [[pi, ri, ci] for pi, p in enumerate(facts["panels"]) for ri, r in enumerate(p["rows"])
+                              for ci, (_, s), u in zip(range(nc), r["tiles"], rng.random(nc)) if _lit(s) and u < p_un]
+            if _deep_answer(facts, {"q": uq, "prefixes": upre}) == target:
+                break
+        else:
+            raise Reject("unack count target")
+    else:
+        for _ in range(40):  # guide: a unique busiest panel, so that template is always asked
+            for p in facts["panels"]:
+                for r in p["rows"]:
+                    for cell, s in zip(r["tiles"], states(nc)):
+                        cell[1] = s
+            if _deep_answer(facts, {"q": "busiest_panel", "state": "ALARM"}) is not None:
+                break
     for p in facts["panels"]:
         for r in p["rows"]:
             r["tiles"] = [tuple(c) for c in r["tiles"]]
@@ -303,6 +336,13 @@ def _generate_deep(rng, d):
         K.draw_mono(dr, (lx, fy + 7), s, 10, th["header_text"])
         dr.rectangle([lx - 14, fy + 7, lx - 4, fy + 17], fill=_palette(theme)[s], outline=(10, 10, 10))
         lx -= 22
+    if d >= 13:  # legend: a lit swatch with the corner pip = UNACK
+        lx -= K.mono_w("UNACK", 10)
+        K.draw_mono(dr, (lx, fy + 7), "UNACK", 10, th["header_text"])
+        dr.rectangle([lx - 20, fy + 4, lx - 4, fy + 20], fill=_palette(theme)["ALARM"], outline=(10, 10, 10))
+        dr.rectangle([lx - 12, fy + 6, lx - 7, fy + 11], fill=(255, 255, 255))
+        lx -= 28
+    unack = {tuple(u) for u in facts.get("unack", [])}
     render = {"panels": [], "popups": []}
     for pi, name in enumerate(names):
         bx0 = x0 + pi * (pw + gap)
@@ -330,7 +370,12 @@ def _generate_deep(rng, d):
                 txy = ((tx0 + tx1) // 2 - K.mono_w("XX-999X", TAG) // 2, cy)
                 K.draw_mono(dr, txy, t, TAG, col, bold=True)
                 K.draw_mono(dr, ((tx0 + tx1) // 2 - K.mono_w(desc, 9) // 2, cy + K.line_h(TAG) + 3), desc, 9, col)
-                tiles.append({"box": (tx0, ty0, tx1, ty1), "tag_xy": txy})
+                tile = {"box": (tx0, ty0, tx1, ty1), "tag_xy": txy}
+                if d >= 13:
+                    if (pi, ri, ci) in unack:
+                        dr.rectangle([tx1 - 2 - PIP, ty0 + 2, tx1 - 3, ty0 + 1 + PIP], fill=(255, 255, 255))
+                    tile["pip"] = (tx1 - 3 - PIP // 2, ty0 + 1 + PIP // 2)
+                tiles.append(tile)
             prend["rows"].append({"label_xy": lxy, "tiles": tiles})
         render["panels"].append(prend)
     # pop-up notes over the TOP of two tiles in one row: tags hidden, the state colour strip stays visible
@@ -358,6 +403,16 @@ def _generate_deep(rng, d):
     scene = {"theme": theme, "panels": facts["panels"], "names": names, "render": render, "degradation": deg}
 
     n_all = npan * nr * nc
+    if d >= 13:  # one UNACK-pip question: corner marker AND tag prefix [AND lone position across panels]
+        scene["unack"] = facts["unack"]
+        cells = [(t, s) for p in facts["panels"] for r in p["rows"] for t, s in r["tiles"]]
+        lone = "" if d == 13 else " AND whose tile at the same row and column is NORMAL (not lit) on both other panels"
+        return Instance(image=img, scene=scene, qas=[QA(
+            uq + "_count", "A lit tile (ALARM or WARN) with a small white square in its top-right corner is "
+            "UNACKNOWLEDGED (see the UNACK legend). Look at all three annunciator panels together. How many "
+            f"UNACKNOWLEDGED tiles have a tag starting with {' or '.join(upre)}{lone}?", "int", target,
+            params={"q": uq, "prefixes": upre, "axes": K.axes("text+colour", n_all, n_all, True, False, deg),
+                    "margin_px": PIP, "near_n": sum(_lit(s) and t[:2] in upre for t, s in cells)})])
     qas = []
     pp, qp = [int(i) for i in rng.permutation(npan)[:2]]
     s = pick(rng, ["ALARM", "WARN"])

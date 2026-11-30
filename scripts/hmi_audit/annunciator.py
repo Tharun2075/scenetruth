@@ -221,6 +221,25 @@ def _prefix(g, t):
     return sc[-1][1]
 
 
+def _pip(t):
+    """UNACK corner pip: min-channel contrast of the top-right corner against the tile fill beside it."""
+    if "pipc" not in t:
+        raise core.Abstain("tile_near_boundary")
+    if 30 <= t["pipc"] <= 90:
+        raise core.Abstain("tile_near_boundary")
+    return t["pipc"] > 90
+
+
+def _pip_contrast(raw, t):
+    x1, y0 = int(t["x1"]), int(t["y0"])
+    if y0 < 1 or x1 + 2 > raw.shape[1] or x1 - 24 < 0:
+        return None
+    mn = raw.min(axis=2)
+    win = mn[y0 + 1:y0 + 9, x1 - 10:x1 - 1]
+    ref = mn[y0 + 3:y0 + 9, x1 - 24:x1 - 15]
+    return float(np.percentile(win, 80) - np.median(ref))
+
+
 def solve_deep(g, panels, task):
     """d>=6: three panels side by side (same rows x columns); pop-ups hide tag tops, never the colour strip."""
     q = task["question"]
@@ -251,6 +270,15 @@ def solve_deep(g, panels, task):
         if len({(len(p), len(p[0])) for p in panels}) != 1:
             raise core.Abstain("grid-shape")
         return sum(_lit(t) and not any(_lit(o[ri][ci]) for oi, o in enumerate(panels) if oi != pi)
+                   and _prefix(g, t) in want
+                   for pi, p in enumerate(panels) for ri, row in enumerate(p) for ci, t in enumerate(row))
+    m = re.match(r"A lit tile \(ALARM or WARN\) with a small white square in its top-right corner is UNACKNOWLEDGED.*"
+                 r"tags? starting with ((?:[A-Z]{2}(?: or )?)+)(\?| AND whose tile at the same row and column is NORMAL)", q)
+    if m:  # d>=13: UNACK pip (white corner square) AND prefix [AND lone position]
+        want, lone = set(m.group(1).split(" or ")), m.group(2) != "?"
+        if len({(len(p), len(p[0])) for p in panels}) != 1:
+            raise core.Abstain("grid-shape")
+        return sum(_lit(t) and _pip(t) and (not lone or not any(_lit(o[ri][ci]) for oi, o in enumerate(panels) if oi != pi))
                    and _prefix(g, t) in want
                    for pi, p in enumerate(panels) for ri, row in enumerate(p) for ci, t in enumerate(row))
     m = re.match(r"Find tile (\S+)\. On the OTHER two annunciator panels", q)
@@ -307,4 +335,11 @@ def solve(g, panels, task):
 def check(rgb: np.ndarray, task: dict):
     a = rgb.astype(np.float64)
     panels = tiles(a, deep=(task.get("difficulty") or 0) >= 6)
+    if (task.get("difficulty") or 0) >= 13:
+        for p in panels:
+            for row in p:
+                for t in row:
+                    c = _pip_contrast(a, t)
+                    if c is not None:
+                        t["pipc"] = c
     return solve(core.lum(a), panels, task), {"panels": len(panels), "tiles": sum(len(r) for p in panels for r in p)}
