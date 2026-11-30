@@ -123,6 +123,178 @@ class GeminiAdapter:
         raise ModelSkipped("gemini")
 
 
+# Vertex AI list prices, USD per 1M tokens (input, output), global endpoint, read 2026-11-29.
+# Thinking tokens bill as output. Sources: cloud.google.com/vertex-ai/generative-ai/pricing
+# and cloud.google.com/model-garden/partner-models/pricing.
+VERTEX_PRICES = {"gemini-4-neon": (3.0, 15.0), "gemini-4-hydrogen": (1.5, 7.5),
+                 "gemini-3.8-flash": (0.75, 3.75), "gemini-3.1-pro-preview": (2.0, 12.0),
+                 "meta/llama-4-maverick-17b-128e-instruct-maas": (0.35, 1.15),
+                 "google/gemma-4-26b-a4b-it-maas": (0.15, 0.60),
+                 "openai/gpt-oss-120b-maas": (0.09, 0.36)}
+VERTEX_TEXT_ONLY = {"openai/gpt-oss-120b-maas"}  # no image input: a text-only baseline
+VERTEX_MAAS_LOCATION = {"meta/": "us-east5", "openai/": "global", "google/": "global"}
+USD_INR = float(os.environ.get("SCENETRUTH_USD_INR", "85"))
+
+
+def _gcloud_token(account: str) -> str:
+    import subprocess
+    cmd = ["gcloud", "auth", "print-access-token"] + ([f"--account={account}"] if account else [])
+    return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout.strip()
+
+
+class VertexAdapter:
+    """Vertex AI: Gemini ids via google-genai (vertexai=True); `publisher/model` ids via the
+    OpenAI-compatible MaaS endpoint. Spend is estimated from token counts x VERTEX_PRICES and
+    kept in an append-only ledger, so the INR cap holds across resumed runs."""
+    name = "vertex"
+    cacheable = True
+    token_ttl = 45 * 60
+
+    def __init__(self, model: str | None = None, max_retries: int = 6, base_delay: float = 4.0,
+                 token_fn=None, http_post=None, ledger: str | None = None):
+        self.version = model or os.environ.get("SCENETRUTH_VERTEX_MODEL", "gemini-3.8-flash")
+        self.project = os.environ.get("SCENETRUTH_VERTEX_PROJECT", "scenetruth-eval-1129")
+        self.account = os.environ.get("SCENETRUTH_VERTEX_ACCOUNT", "kandukuriagrigroup@gmail.com")
+        self.cap_inr = float(os.environ.get("SCENETRUTH_VERTEX_CAP_INR", "2000"))
+        self.ledger = ledger or os.environ.get("SCENETRUTH_VERTEX_LEDGER", "out/vertex-ledger.jsonl")
+        self.text_only = self.version in VERTEX_TEXT_ONLY
+        self.max_retries, self.base_delay = max_retries, base_delay
+        self._token_fn = token_fn or (lambda: _gcloud_token(self.account))
+        self._post = http_post
+        self._tok, self._tok_at = None, 0.0
+        self._client = None
+        self._lock = threading.Lock()
+        self._spent_inr = self._ledger_total()
+
+    # ---- spend ledger -------------------------------------------------------------
+    def _ledger_total(self) -> float:
+        import json
+        if not os.path.exists(self.ledger):
+            return 0.0
+        with open(self.ledger) as f:
+            return sum(json.loads(l).get("inr", 0.0) for l in f if l.strip())
+
+    def cost_inr(self, tin: int, tout: int) -> float:
+        pi, po = VERTEX_PRICES.get(self.version, (4.0, 20.0))  # unknown id: priced high
+        return (tin * pi + tout * po) / 1e6 * USD_INR
+
+    @property
+    def spent_inr(self) -> float:
+        return self._spent_inr
+
+    def _record(self, task: Task, tin: int, tout: int, latency: float) -> None:
+        import json
+        inr = self.cost_inr(tin, tout)
+        with self._lock:
+            self._spent_inr += inr
+            d = os.path.dirname(self.ledger)
+            if d:
+                os.makedirs(d, exist_ok=True)
+            with open(self.ledger, "a") as f:
+                f.write(json.dumps({"ts": time.time(), "model": self.version, "task_id": task.task_id,
+                                    "in": tin, "out": tout, "latency_s": round(latency, 3),
+                                    "inr": inr}) + "\n")
+
+    # ---- auth ---------------------------------------------------------------------
+    def _token(self) -> str:
+        with self._lock:
+            if self._tok is None or time.time() - self._tok_at > self.token_ttl:
+                try:
+                    self._tok, self._tok_at = self._token_fn(), time.time()
+                except Exception as e:
+                    raise ModelSkipped(f"vertex auth: {type(e).__name__}") from e
+                self._client = None
+            return self._tok
+
+    def _genai(self):
+        tok = self._token()
+        with self._lock:  # one shared client; a second one racing in gets closed under the first
+            if self._client is None:
+                from google import genai
+                from google.oauth2.credentials import Credentials
+                self._client = genai.Client(vertexai=True, project=self.project, location="global",
+                                            credentials=Credentials(tok))
+            return self._client
+
+    # ---- calls --------------------------------------------------------------------
+    def _ask_gemini(self, task: Task) -> tuple[str, int, int]:
+        from google.genai import types as gt
+        contents = [build_prompt(task)]
+        if not self.text_only:
+            mt, _ = _img_b64(task.image_path)
+            with open(task.image_path, "rb") as f:
+                contents.insert(0, gt.Part.from_bytes(data=f.read(), mime_type=mt))
+        r = self._genai().models.generate_content(
+            model=self.version, contents=contents, config=gt.GenerateContentConfig(temperature=0))
+        u = r.usage_metadata
+        tin = getattr(u, "prompt_token_count", 0) or 0
+        tout = (getattr(u, "candidates_token_count", 0) or 0) + (getattr(u, "thoughts_token_count", 0) or 0)
+        return r.text or "", tin, tout
+
+    def _maas_url(self) -> str:
+        loc = next((v for k, v in VERTEX_MAAS_LOCATION.items() if self.version.startswith(k)), "global")
+        host = "aiplatform.googleapis.com" if loc == "global" else f"{loc}-aiplatform.googleapis.com"
+        return (f"https://{host}/v1/projects/{self.project}/locations/{loc}"
+                "/endpoints/openapi/chat/completions")
+
+    def _ask_maas(self, task: Task) -> tuple[str, int, int]:
+        content = [{"type": "text", "text": build_prompt(task)}]
+        if not self.text_only:
+            mt, data = _img_b64(task.image_path)
+            content.insert(0, {"type": "image_url", "image_url": {"url": f"data:{mt};base64,{data}"}})
+        body = {"model": self.version, "temperature": 0, "max_tokens": 4096,
+                "messages": [{"role": "user", "content": content}]}
+        headers = {"Authorization": f"Bearer {self._token()}", "Content-Type": "application/json"}
+        status, j = (self._post or _http_post_json)(self._maas_url(), body, headers)
+        if status != 200:
+            raise RuntimeError(f"HTTP {status}: {str(j)[:200]}")
+        u = j.get("usage") or {}
+        msg = (j.get("choices") or [{}])[0].get("message") or {}
+        return msg.get("content") or "", u.get("prompt_tokens", 0), u.get("completion_tokens", 0)
+
+    def ask(self, task: Task) -> str:
+        if self._spent_inr >= self.cap_inr:
+            raise ModelSkipped(f"vertex spend cap {self.cap_inr:.0f} INR reached")
+        call = self._ask_maas if "/" in self.version else self._ask_gemini
+        for attempt in range(self.max_retries + 1):
+            t0 = time.time()
+            try:
+                text, tin, tout = call(task)
+            except ModelSkipped:
+                raise
+            except Exception as e:
+                msg = str(e)
+                if "429" in msg or "RESOURCE_EXHAUSTED" in msg or "HTTP 503" in msg:
+                    if attempt == self.max_retries:
+                        raise ModelSkipped("vertex 429 after backoff") from e
+                    time.sleep(self.base_delay * 2 ** attempt)
+                    continue
+                if "401" in msg or "UNAUTHENTICATED" in msg:
+                    with self._lock:
+                        self._tok = None
+                    if attempt < self.max_retries:
+                        continue
+                raise
+            self._record(task, tin, tout, time.time() - t0)
+            return text
+        raise ModelSkipped("vertex")
+
+
+def _http_post_json(url: str, body: dict, headers: dict) -> tuple[int, dict]:
+    import json
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read())
+        except Exception:
+            return e.code, {}
+
+
 class LocalVLMAdapter:
     """Qwen2.5-VL via mlx-vlm (Apache-2.0). Serialised: one Metal model, one lock."""
     name = "local"
@@ -198,7 +370,7 @@ class OracleAdapter:
         return f"ANSWER: {task.answer}"
 
 
-REGISTRY = {"claude": ClaudeAdapter, "gemini": GeminiAdapter,
+REGISTRY = {"claude": ClaudeAdapter, "gemini": GeminiAdapter, "vertex": VertexAdapter,
             "local": LocalVLMAdapter, "random": RandomBaseline}
 
 

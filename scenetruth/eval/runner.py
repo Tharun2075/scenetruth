@@ -16,7 +16,7 @@ from .prompt import build_prompt, parse_answer, prompt_hash
 from .types import Task
 
 # per-model (workers, min seconds between requests)
-LIMITS = {"claude": (4, 0.2), "gemini": (1, 6.0), "local": (1, 0.0)}
+LIMITS = {"claude": (4, 0.2), "gemini": (1, 6.0), "vertex": (16, 0.0), "local": (1, 0.0)}
 _DEFAULT = (4, 0.0)
 
 MANIFEST_NAMES = ("tasks.jsonl", "manifest.jsonl")
