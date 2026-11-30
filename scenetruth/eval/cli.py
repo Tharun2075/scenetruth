@@ -28,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--out", default=None, help="results dir (default <run>/eval)")
     e.add_argument("--levels", default=None, help="comma list of difficulty levels to keep, e.g. 12,14")
     e.add_argument("--families", default=None, help="comma list of family names to keep")
+    e.add_argument("--task-ids", default=None, help="file with one task_id per line; keep only those")
     d = sub.add_parser("demo")
     d.add_argument("--run", required=True)
     d.add_argument("--cache", default=None)
@@ -64,6 +65,9 @@ def main(argv: list[str] | None = None) -> int:
     if getattr(a, "families", None) and a.cmd == "eval":
         keepf = set(a.families.split(","))
         tasks = [t for t in tasks if t.family in keepf]
+    if getattr(a, "task_ids", None):
+        keepi = {x.strip() for x in open(a.task_ids) if x.strip()}
+        tasks = [t for t in tasks if t.task_id in keepi]
     if a.sample:
         tasks = stratified(tasks, a.sample)
     if a.limit:

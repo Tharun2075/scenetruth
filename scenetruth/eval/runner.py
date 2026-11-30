@@ -59,6 +59,20 @@ class _Limiter:
             time.sleep(delay)
 
 
+_LAT_LOCK = threading.Lock()
+
+
+def _log_latency(adapter, task: Task, seconds: float) -> None:
+    """Optional per-call latency log (env SCENETRUTH_LATENCY_LOG), one JSON line per live call."""
+    import os
+    path = os.environ.get("SCENETRUTH_LATENCY_LOG")
+    if not path:
+        return
+    with _LAT_LOCK, open(path, "a") as f:
+        f.write(json.dumps({"model": adapter.name, "version": getattr(adapter, "version", ""),
+                            "task_id": task.task_id, "latency_s": round(seconds, 3)}) + "\n")
+
+
 def evaluate_one(adapter, task: Task, cache: DiskCache | None, limiter=None,
                  offline: bool = False) -> dict:
     prompt = build_prompt(task)
@@ -72,7 +86,8 @@ def evaluate_one(adapter, task: Task, cache: DiskCache | None, limiter=None,
         key = cache_key(getattr(adapter, "kind", adapter.name), row["version"], prompt_hash(prompt),
                         file_sha256(task.image_path))
         hit = cache.get(key)
-        if hit is not None:
+        if hit is not None and not (getattr(adapter, "reask_unparsed", False) and not offline
+                                    and parse_answer(hit, task) is None):
             resp, row["cached"] = hit, True
     if not row["cached"]:
         if offline:
@@ -82,7 +97,9 @@ def evaluate_one(adapter, task: Task, cache: DiskCache | None, limiter=None,
         try:
             if limiter:
                 limiter.wait()
+            t0 = time.time()
             resp = adapter.ask(task)
+            _log_latency(adapter, task, time.time() - t0)
         except ModelSkipped as e:
             row["status"], row["response"] = "skipped", str(e)
             return row

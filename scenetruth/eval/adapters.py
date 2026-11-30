@@ -41,11 +41,27 @@ class ClaudeAdapter:
         self.effort = os.environ.get("SCENETRUTH_CLAUDE_EFFORT", "low")
         self.tokens_in = self.tokens_out = 0
         self._ulock = threading.Lock()
+        # optional append-only USD ledger (SCENETRUTH_CLAUDE_LEDGER): the cap then holds across runs
+        self.ledger = os.environ.get("SCENETRUTH_CLAUDE_LEDGER")
+        self._prior = 0.0
+        if self.ledger and os.path.exists(self.ledger):
+            import json
+            with open(self.ledger) as f:
+                self._prior = sum(json.loads(l).get("usd", 0.0) for l in f if l.strip())
 
     @property
     def spend(self) -> float:
         pi, po = PRICES.get(self.version, (4.0, 20.0))
         return (self.tokens_in * pi + self.tokens_out * po) / 1e6
+
+    def _record(self, task: Task, tin: int, tout: int) -> None:
+        if not self.ledger:
+            return
+        import json
+        pi, po = PRICES.get(self.version, (4.0, 20.0))
+        with open(self.ledger, "a") as f:
+            f.write(json.dumps({"ts": time.time(), "model": self.version, "task_id": task.task_id,
+                                "in": tin, "out": tout, "usd": (tin * pi + tout * po) / 1e6}) + "\n")
 
     def _c(self):
         if self._client is None:
@@ -57,7 +73,7 @@ class ClaudeAdapter:
         return self._client
 
     def ask(self, task: Task) -> str:
-        if self.spend >= self.cap:
+        if self._prior + self.spend >= self.cap:
             raise ModelSkipped(f"claude spend cap {self.cap} USD reached")
         mt, data = _img_b64(task.image_path)
         try:
@@ -75,6 +91,7 @@ class ClaudeAdapter:
         with self._ulock:
             self.tokens_in += r.usage.input_tokens
             self.tokens_out += r.usage.output_tokens
+            self._record(task, r.usage.input_tokens, r.usage.output_tokens)
         return "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
 
 
@@ -303,6 +320,7 @@ class LocalVLMAdapter:
     def __init__(self, model: str | None = None):
         self.version = model or os.environ.get(
             "SCENETRUTH_LOCAL_MODEL", "mlx-community/Qwen2.5-VL-3B-Instruct-4bit")
+        self.max_tokens = int(os.environ.get("SCENETRUTH_LOCAL_MAX_TOKENS", "256"))
         self._m = None
         self._lock = threading.Lock()
 
@@ -324,7 +342,7 @@ class LocalVLMAdapter:
             model, proc, cfg = self._load()
             prompt = apply_chat_template(proc, cfg, build_prompt(task), num_images=1)
             out = generate(model, proc, prompt, image=[task.image_path],
-                           max_tokens=256, temperature=0.0, verbose=False)
+                           max_tokens=self.max_tokens, temperature=0.0, verbose=False)
             return getattr(out, "text", str(out))
 
 
@@ -406,13 +424,16 @@ class BedrockAdapter:
     cacheable = True
 
     def __init__(self, model: str | None = None, max_retries: int = 8, base_delay: float = 2.0,
-                 client=None, ledger: str | None = None, max_tokens: int = 2048):
+                 client=None, ledger: str | None = None, max_tokens: int | None = None):
         self.version = model or os.environ.get("SCENETRUTH_BEDROCK_MODEL", "qwen.qwen3-vl-235b-a22b")
         self.region = os.environ.get("SCENETRUTH_BEDROCK_REGION", "us-east-1")
         self.cap_usd = float(os.environ.get("SCENETRUTH_BEDROCK_CAP_USD", "40"))
         self.ledger = ledger or os.environ.get("SCENETRUTH_BEDROCK_LEDGER", "out/bedrock-ledger.jsonl")
         self.text_only = self.version in BEDROCK_TEXT_ONLY
+        max_tokens = max_tokens or int(os.environ.get("SCENETRUTH_BEDROCK_MAX_TOKENS", "2048"))
         self.max_retries, self.base_delay, self.max_tokens = max_retries, base_delay, max_tokens
+        # a cached answer cut off at a smaller maxTokens is asked again, not reused
+        self.reask_unparsed = max_tokens > 2048
         self._client = client
         self._lock = threading.Lock()
         self._spent_usd = self._ledger_total()

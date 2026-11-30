@@ -46,7 +46,30 @@ leave it out for the v1 set (d1-d10). `--sample N` / `--limit N` run a smaller s
 | Break-point finding | dense sweep (`reports/leaderboard.md`), binary search on fresh probes (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |
 | Originality & engineering | pixel-level answer re-derivation, mutation tests, a second checker with its own OCR and geometry (`scripts/hmi_audit/`); design notes in `TECH.md` |
 
-## Results (seed 42, 1400 tasks)
+## Final eval (B28): seed 42, 1400 tasks, d1-d14
+
+Set `out/b21-seed42` (d1-d14, validated 1400/1400 with 0 checker disagreements in [validation/validation.md](validation/validation.md)); one harness, prompt and parser for every model, temperature 0. Full table with Wilson 95% CIs, d14 per-module accuracy, break-points, $/1000 reads and latency: [results/final-summary.md](results/final-summary.md) (raw counts: [results/final-summary.csv](results/final-summary.csv)).
+
+<!-- final:start -->
+| model | n | accuracy (95% CI) | d1-d10 | d11-d14 | $/1000 reads | note |
+|---|---|---|---|---|---|---|
+| claude-opus-5-5 | 700 | **84.4%** (81.6%-86.9%) | 94.9% | 77.6% | 20.83 | weighted 700 |
+| claude-sonnet-5-5 | 1400 | **84.5%** (82.5%-86.3%) | 92.2% | 66.7% | 7.19 |  |
+| claude-haiku-5-5 | 1400 | **73.6%** (71.3%-75.9%) | 87.3% | 42.2% | 0.59 |  |
+| gemini-3.8-flash | 486 | **75.5%** (71.5%-79.1%) | 95.5% | 58.9% | 12.66 | PARTIAL |
+| gemini-3.1-pro-preview | 82 | **63.4%** (52.6%-73.0%) | - | 63.4% | 50.39 | PARTIAL |
+| moonshotai.kimi-k2.5 | 1400 | **62.6%** (60.0%-65.1%) | 77.8% | 27.6% | 3.09 |  |
+| qwen.qwen3-vl-235b-a22b | 1400 | **47.9%** (45.3%-50.5%) | 64.7% | 9.4% | 3.11 |  |
+| mistral.mistral-large-3-675b-instruct | 1400 | **38.4%** (35.8%-40.9%) | 48.6% | 14.9% | 0.73 |  |
+| google.gemma-3-27b-it | 1400 | **32.6%** (30.2%-35.1%) | 42.7% | 9.4% | 0.19 |  |
+| gemma-4-31b-it-4bit | 280 | **55.0%** (49.1%-60.7%) | 67.9% | 25.0% | 0 (local) | PARTIAL |
+| Qwen2.5-VL-3B-Instruct-4bit | 1400 | **26.4%** (24.1%-28.7%) | 34.3% | 8.0% | 0 (local) |  |
+| gpt-oss-120b-maas | 700 | **11.6%** (9.4%-14.2%) | 17.4% | 7.8% | 0.10 | TEXT-ONLY baseline (no image), same 700 as Opus |
+<!-- final:end -->
+
+Compare models by the d1-d10 and d11-d14 columns: the 700-item runs (Opus, Flash, gpt-oss) hold all 424 d11-d14 items, so their overall figure leans hard. PARTIAL runs stopped at a spend cap or are local and slow. Other checks: [validation/blind-baseline.md](validation/blind-baseline.md), [validation/difficulty-curve.md](validation/difficulty-curve.md), [validation/REJECTIONS.md](validation/REJECTIONS.md).
+
+### v1 (d1-d10)
 
 <!-- results:start -->
 Canonical run `hmi-seed42`; every number here is rendered by `make report` from `results/hmi-seed42/` (see `reports/RESULTS.md`).
@@ -56,7 +79,7 @@ Opus 5.5 96.50% (1351/1400); Sonnet 5.5 92.93% (1301/1400); Haiku 5.5 89.00% (12
 11 of 35 module x model cells are SAFE for unattended reading (Wilson 95% lower bound >= 95%; `reports/SAFE-MODEL-MATRIX.md`). Gauges and alarm logs are where models break first.
 <!-- results:end -->
 
-Amazon Bedrock (`--models bedrock:<modelId>`, all 1400): Kimi K2.5 75.4%, Qwen3-VL 235B 62.3%,
+v1 Amazon Bedrock (`--models bedrock:<modelId>`, all 1400, d1-d10): Kimi K2.5 75.4%, Qwen3-VL 235B 62.3%,
 Mistral Large 3 50.1%, Gemma 3 27B 43.6%; per-module tables, cost and latency in [results/bedrock-summary.md](results/bedrock-summary.md).
 
 ![break-points per module and model](reports/breakpoints.png)
