@@ -43,6 +43,8 @@ def _dev(loop):
 def answer(facts, params):
     loops = facts["loops"]
     q = params["q"]
+    if q in ("bar_above", "bar_outside"):  # d13+: bar fill height vs tick centres, px from the bar bottom
+        return sum(l["f"] > l["hi"] or (q == "bar_outside" and l["f"] < l["lo"]) for l in loops)
     if q == "furthest":
         devs = sorted((abs(_dev(l)), l["tag"]) for l in loops)
         return devs[-1][1] if devs[-1][0] - devs[-2][0] >= 3 else None
@@ -208,6 +210,8 @@ def generate(rng, d):
 def _generate_deep(rng, d):
     """d6..d8: 7 / 8 / 9 (d11+: 11..14 on a wider screen) compact faceplates in two rows, PV close to SP (closer each level). Every
     question scans all faceplates and combines two readouts, or a lamp state and readouts."""
+    if d >= 13:
+        return _generate_bar(rng, d)
     n, _ = LEVELS[d]
     theme = pick(rng, ["dark", "light"])
     th = K.THEMES[theme]
@@ -313,6 +317,110 @@ def _generate_deep(rng, d):
     return Instance(image=img, scene=scene, qas=qas)
 
 
+BAR_H = 64  # d13+ PV bargraph height (px)
+
+
+def _bar_levels(rng, d, n):
+    """Per faceplate (fill, hi, lo) in px from the bar bottom. The target count is drawn uniformly; every
+    fill edge sits 8..13 px from the nearest tick centre (>= MARGIN_PX clear rows), so each read is a close
+    call that stays decidable."""
+    k = int(rng.integers(2, (10 if d == 13 else 11) + 1))
+    targets = set(int(i) for i in rng.choice(n, size=k, replace=False))
+    out = []
+    for i in range(n):
+        g = int(rng.integers(8, 14))  # centre distance 8..13 -> 6..11 clear rows between edges
+        if d == 13:
+            hi, lo = int(rng.integers(18, 49)), None
+            f = hi + g if i in targets else hi - g
+        else:
+            lo = int(rng.integers(16, 21))
+            hi = int(rng.integers(lo + 28, 50))
+            if i in targets:
+                f = hi + g if rng.random() < 0.5 else lo - g
+            else:  # inside the band, close to one of the two ticks
+                f = lo + g if rng.random() < 0.5 else hi - g
+        f = max(2, min(BAR_H - 2, f))
+        out.append((f, hi, lo))
+    return out
+
+
+def _generate_bar(rng, d):
+    """d13/d14: the PV readout is replaced by a vertical bargraph with a red HI tick (d14: and a blue LO
+    tick), no digits for PV or the limits. The question counts faceplates past their tick(s), so every
+    faceplate is one fine graphical read and the errors compound over 13 / 14 reads."""
+    n, _ = LEVELS[d]
+    theme = pick(rng, ["dark", "light"])
+    th = K.THEMES[theme]
+    used: set = set()
+    levels = _bar_levels(rng, d, n)
+    loops = []
+    for f, hi, lo in levels:
+        tg = K.tag(rng, pick(rng, list(PREFIX)), used)
+        mode = pick(rng, MODES)
+        loops.append({"tag": tg, "f": f, "hi": hi, "lo": lo if lo is not None else -1,
+                      "sp": int(rng.integers(20, 1900)), "out": int(rng.integers(5, 100)), "mode": mode})
+    gaps = [min(K.edge_gap(l["f"], l["hi"]), K.edge_gap(l["f"], l["lo"]) if l["lo"] >= 0 else 99) for l in loops]
+    if not all(K.margin_ok(g) for g in gaps):
+        raise Reject("bar margin")
+    facts = {"loops": [{k: l[k] for k in ("tag", "f", "hi", "lo")} for l in loops]}
+
+    gap = 6
+    ncol = (n + 1) // 2
+    w = max(K.W, 12 + ncol * PLATE_W + gap * (ncol - 1))
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "LOOP FACEPLATES", w=w)
+    pw = (x1 - x0 - gap * (ncol - 1)) // ncol
+    ph = (y1 - y0 - gap) // 2
+    render = {"bars": []}
+    for i, l in enumerate(loops):
+        r, c = divmod(i, ncol)
+        px0 = x0 + c * (pw + gap)
+        py0 = y0 + r * (ph + gap)
+        ix0, iy, ix1, iy1 = K.panel(dr, (px0, py0, px0 + pw, py0 + ph), th, l["tag"], cap_size=CAP)
+        iy += 6
+        box = (ix0 + 10, iy, ix0 + 26, iy + BAR_H)
+        cols = {"well": th["well"], "frame": th["lo"]}
+        K.draw_vbar(dr, box, l["f"] / BAR_H, l["hi"] / BAR_H, cols,
+                    lo_frac=l["lo"] / BAR_H if l["lo"] >= 0 else None)
+        K.draw_mono(dr, (ix0 + 9, iy + BAR_H + 5), "PV", 10, th["dim"], bold=True)
+        wy = iy - 2
+        for key, nd, colour, label in (("sp", 4, "cyan", "SP"), ("out", 3, "amber", "OUT")):
+            h = 22
+            ww = int(nd * K.digit_w(h) + 0.3 * h)
+            wh = int(h * 1.36)
+            K.draw_mono(dr, (ix0 + 36, wy + wh // 2 - 6), label, 10, th["dim"], bold=True)
+            org, win = K.seg_window(dr, (ix1 - 3 - ww, wy), th, nd, h)
+            K.draw_7seg(dr, org, str(l[key]).rjust(nd), h, colour, th["well"], **SEG)
+            wy = win[3] + 6
+        lamp_y = iy1 - 21
+        lw = (ix1 - ix0 - 8 - 2 * 4) // 3
+        for j, m in enumerate(MODES):
+            lx = ix0 + 4 + j * (lw + 4)
+            lb = (lx, lamp_y, lx + lw, lamp_y + 19)
+            on = l["mode"] == m
+            dr.rectangle(lb, fill=LIT[m] if on else _off(th))
+            K.bevel(dr, lb, th, sunken=not on, width=1)
+            K.draw_mono(dr, (lx + (lw - K.mono_w(m, 10)) // 2, lamp_y + 3), m, 10,
+                        (16, 16, 16) if on else th["dim"], bold=on)
+        render["bars"].append({"box": box, "tag_xy": (px0 + 7, py0 + 5)})
+    img, deg = K.degrade(img, rng, d)
+    scene = {"theme": theme, "loops": facts["loops"], "render": render, "degradation": deg}
+    if d == 13:
+        q = ("Each faceplate has a vertical PV bargraph (green fill rising from the bottom) with a red HI limit "
+             "tick across it; the PV and the limit are not printed. How many faceplates have the green fill "
+             "reaching above their red HI tick?")
+        params = {"q": "bar_above"}
+    else:
+        q = ("Each faceplate has a vertical PV bargraph (green fill rising from the bottom) with a red HI tick "
+             "and a blue LO tick across it; the PV and the limits are not printed. How many faceplates have "
+             "their PV outside the band, i.e. the green fill reaching above the red HI tick or its top "
+             "below the blue LO tick?")
+        params = {"q": "bar_outside"}
+    near = sum(1 for g in gaps if g <= 12)
+    params.update(margin_px=int(min(gaps)), near_n=int(near),
+                  axes=K.axes("graphical", n, n, False, False, deg))
+    return Instance(image=img, scene=scene, qas=[QA(params["q"], q, "int", answer(facts, params), params=params)])
+
+
 def _below_by(rng, loops):
     """A threshold that no deficit equals (no > / >= ambiguity), with at least one loop past it."""
     neg = sorted({-_dev(l) for l in loops if _dev(l) < 0})
@@ -395,6 +503,17 @@ def _deep_qa(rng, key, facts, loops, tags, n, ncol, deg):
 
 
 def measure(arr, scene, mask):
+    if "bars" in scene["render"]:
+        loops = []
+        for rec in scene["render"]["bars"]:
+            lo = scene["loops"][0]["lo"] >= 0
+            r = K.read_vbar(arr, rec["box"], lo=lo)
+            if r is None:
+                return None
+            y1 = rec["box"][3]
+            loops.append({"f": y1 - r["fill_top_y"], "hi": y1 - r["tick_y"],
+                          "lo": y1 - r["lo_y"] if lo else -1})
+        return {"loops": loops}
     th = K.THEMES[scene["theme"]]
     loops = []
     for rec in scene["render"]["plates"]:

@@ -26,6 +26,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--sample", type=int, default=None,
                    help="stratified sample of N tasks (equal per family x difficulty cell)")
     e.add_argument("--out", default=None, help="results dir (default <run>/eval)")
+    e.add_argument("--levels", default=None, help="comma list of difficulty levels to keep, e.g. 12,14")
+    e.add_argument("--families", default=None, help="comma list of family names to keep")
     d = sub.add_parser("demo")
     d.add_argument("--run", required=True)
     d.add_argument("--cache", default=None)
@@ -56,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
         run_demo(a.run, a.cache, adapter=ad)
         return 0
     tasks = load_tasks(a.run)
+    if getattr(a, "levels", None):
+        keep = {int(x) for x in a.levels.split(",")}
+        tasks = [t for t in tasks if t.difficulty in keep]
+    if getattr(a, "families", None) and a.cmd == "eval":
+        keepf = set(a.families.split(","))
+        tasks = [t for t in tasks if t.family in keepf]
     if a.sample:
         tasks = stratified(tasks, a.sample)
     if a.limit:

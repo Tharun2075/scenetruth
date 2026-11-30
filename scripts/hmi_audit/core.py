@@ -545,3 +545,33 @@ def closest_tag(t: str, pool) -> str | None:
         return t
     near = [p for p in pool if len(p) == len(t) and sum(a != b for a, b in zip(p, t)) <= 1]
     return near[0] if len(near) == 1 else None
+
+
+# ------------------------------------------------------------------------------------- d13+ bargraphs
+def hue_mask(a: np.ndarray, ch: int, d: float) -> np.ndarray:
+    """Pixels whose channel ch exceeds both other channels by more than d."""
+    f = a[..., :3].astype(np.float32)
+    o = [c for c in range(3) if c != ch]
+    return f[..., ch] - np.maximum(f[..., o[0]], f[..., o[1]]) > d
+
+
+def tick_marks(a: np.ndarray, ch: int, wmin: int = 22, wmax: int = 36):
+    """Horizontal limit ticks (3 px bars of one hue, ~28 px wide) as components."""
+    return [c for c in components(hue_mask(a, ch, 50), min_px=30)
+            if wmin <= c["w"] <= wmax and 2 <= c["h"] <= 6 and c["n"] >= 0.4 * c["w"] * c["h"]]
+
+
+def vbar_top(a: np.ndarray, x0: int, x1: int, ylo: int, yhi: int, max_gap: int = 6):
+    """Topmost row of the green fill column inside cols x0..x1 and rows ylo..yhi, walking up from the
+    lowest green row and stepping over gaps up to max_gap rows (ticks drawn across the fill)."""
+    f = a[max(0, ylo):yhi, x0:x1 + 1, :3].astype(np.float32).mean(axis=1)
+    g = (f[:, 1] - np.maximum(f[:, 0], f[:, 2])) > 25
+    rows = np.nonzero(g)[0]
+    if len(rows) == 0:
+        raise Abstain("no-fill")
+    top = rows[-1]
+    for r in rows[::-1][1:]:
+        if top - r > max_gap:
+            break
+        top = r
+    return int(top + max(0, ylo)), int(rows[-1] + max(0, ylo))

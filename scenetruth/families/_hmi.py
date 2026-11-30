@@ -408,5 +408,72 @@ def axes(modality: str, routing_depth: int, density: int, cross_panel: bool, tem
             "degradation": degradation_level(deg), "degradation_detail": deg}
 
 
+# d13+ graphical threshold reads: a fill bar against a 3 px limit tick. The fill edge sits at least
+# MARGIN_PX clear rows from the tick edge before degrade (>= 4 px after the 0.7 downsample).
+MARGIN_PX = 6
+TICK_PX = 3
+BAR_FILL = (60, 220, 100)
+TICK_HI = (226, 36, 36)
+TICK_LO = (70, 120, 255)
+
+
+def margin_ok(gap_px: int) -> bool:
+    """gap_px = clear rows between the fill edge and the tick edge."""
+    return abs(gap_px) >= MARGIN_PX
+
+
+def edge_gap(fill_px: int, tick_px: int) -> int:
+    """Fill height and tick centre, both in px from the bar bottom -> clear rows between them."""
+    return abs(fill_px - tick_px) - TICK_PX // 2 - 1
+
+
+def draw_vbar(dr, box, frac, tick_frac, colours, lo_frac=None) -> dict:
+    """Vertical bar in box (x0, y0, x1, y1; rows y0..y1-1), fill rising from the bottom, a 3 px tick
+    reaching 6 px past both bar edges. Fractions are of the bar height; returns the pixel rows."""
+    x0, y0, x1, y1 = box
+    h = y1 - y0
+    dr.rectangle((x0 - 2, y0 - 2, x1 + 1, y1 + 1), fill=colours.get("frame", (90, 98, 108)))
+    dr.rectangle((x0, y0, x1 - 1, y1 - 1), fill=colours["well"])
+    fill_top_y = y1 - int(round(frac * h))
+    if fill_top_y < y1:
+        dr.rectangle((x0, fill_top_y, x1 - 1, y1 - 1), fill=colours.get("fill", BAR_FILL))
+    out = {"fill_top_y": fill_top_y}
+    for key, f, col in (("tick_y", tick_frac, colours.get("tick", TICK_HI)),
+                        ("lo_y", lo_frac, colours.get("lo", TICK_LO))):
+        if f is None:
+            continue
+        ty = y1 - int(round(f * h))
+        dr.rectangle((x0 - 6, ty - TICK_PX // 2, x1 + 5, ty + TICK_PX // 2), fill=col)
+        out[key] = ty
+    return out
+
+
+def _hue_rows(block: np.ndarray, ch: int, d: float) -> np.ndarray:
+    m = block.astype(float).mean(axis=1)
+    other = np.delete(m, ch, axis=1).max(axis=1)
+    return np.nonzero(m[:, ch] - other > d)[0]
+
+
+def read_vbar(arr: np.ndarray, box, lo: bool = False) -> dict | None:
+    """Read a draw_vbar bar from (degraded) pixels: topmost fill row inside the bar, tick centres from
+    the tick stubs outside the bar edges. None when a part cannot be found."""
+    x0, y0, x1, y1 = box
+    ya, yb = y0 - 4, y1 + 4
+    inner = arr[ya:yb, x0 + 3:x1 - 3, :3]
+    stubs = np.concatenate([arr[ya:yb, x0 - 5:x0 - 2, :3], arr[ya:yb, x1 + 2:x1 + 5, :3]], axis=1)
+    g = _hue_rows(inner, 1, 25)
+    t = _hue_rows(stubs, 0, 40)
+    if len(g) == 0 or len(t) == 0:
+        return None
+    out = {"fill_top_y": int(ya + g.min()), "tick_y": float(ya + t.mean())}
+    if lo:
+        b = _hue_rows(stubs, 2, 40)
+        if len(b) == 0:
+            return None
+        out["lo_y"] = float(ya + b.mean())
+    return out
+
+
 __all__ = ["THEMES", "chassis", "panel", "bevel", "draw_mono", "read_mono", "read_tag", "draw_7seg", "read_7seg", "degrade",
-           "axes", "tag", "plant_name", "pitch", "line_h", "mono_w", "seg_window", "ImageFilter"]
+           "axes", "tag", "plant_name", "pitch", "line_h", "mono_w", "seg_window", "ImageFilter",
+           "MARGIN_PX", "margin_ok", "edge_gap", "draw_vbar", "read_vbar"]

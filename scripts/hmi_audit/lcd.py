@@ -333,7 +333,35 @@ def solve(loops, q: str):
     raise core.Abstain("unknown-template")
 
 
+def bars(rgb: np.ndarray, lo: bool):
+    """d13+: one record per red HI tick: fill top, tick centre (and the blue LO tick centre) in rows."""
+    blues = core.tick_marks(rgb, 2) if lo else []
+    out = []
+    for t in core.tick_marks(rgb, 0):
+        cx = (t["x0"] + t["x1"]) / 2
+        hw = max(2, int(t["w"] * 0.18))
+        top, _ = core.vbar_top(rgb, int(cx - hw), int(cx + hw), int(t["cy"]) - 70, int(t["cy"]) + 70)
+        rec = {"top": top, "hi": t["cy"]}
+        if lo:
+            m = [b for b in blues if abs((b["x0"] + b["x1"]) / 2 - cx) < 5 and 0 < b["cy"] - t["cy"] < 70]
+            if len(m) != 1:
+                raise core.Abstain("lo-tick-pair")
+            rec["lo"] = m[0]["cy"]
+        for k in ("hi", "lo"):
+            if k in rec and abs(rec["top"] - rec[k]) < 4:
+                raise core.Abstain("margin<2px")
+        out.append(rec)
+    if len(out) not in (13, 14):
+        raise core.Abstain(f"tick-count {len(out)}")
+    return out
+
+
 def check(rgb: np.ndarray, task: dict):
+    q = task["question"]
+    if "bargraph" in q:
+        lo = "blue LO tick" in q
+        bs = bars(rgb, lo)
+        return sum(b["top"] < b["hi"] or (lo and b["top"] > b["lo"]) for b in bs), {"bars": len(bs)}
     loops = parse(rgb)
     try:
         return solve(loops, task["question"]), {"loops": len(loops)}
