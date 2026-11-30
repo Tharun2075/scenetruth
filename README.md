@@ -6,7 +6,7 @@ charts) and asks questions about them. Every answer is true by construction, re-
 the task is kept, and cross-checked by an independent pixel checker that never imports the generator.
 Fourteen difficulty levels per module (d1-d14) find the point where a vision model breaks.
 
-**Demo video:** https://youtu.be/EPge50dGVic (walkthrough: `make install`, `make demo` and `make docker-demo` from a fresh shell, then the results)
+**Demo video:** https://youtu.be/EPge50dGVic (2.5 min: the problem, how SceneTruth builds and checks each task, and where 12 models break)
 
 ## Why it matters
 
