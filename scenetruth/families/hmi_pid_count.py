@@ -43,6 +43,13 @@ for _d, (_nl, _cr, _tw, _q) in {11: (7, (8, 9), 0.5, "reach"), 12: (7, (9, 10), 
                                 13: (8, (10, 11), 0.6, "reach"), 14: (8, (11, 12), 0.7, "isolate")}.items():
     LEVELS[_d] = dict(lines=_nl, nv=(4, 4), cross=_cr, fault=True, decor=True, skip=0.45, p_fault=0.12,
                       min_open=2, fix_k=5, twin=_tw, qs=("fed_blocked", "isolate2", "dead_open", _q))
+# d14: one template per scene, its answer value picked first (the B27 d14 probe had 55% of answers = 1)
+LEVELS[14]["spread"] = (1, 6)
+# d14 lever (B27: Sonnet 75% with all four): only the two whole-graph counts, the templates Sonnet missed most
+LEVELS[14]["qs"] = ("fed_blocked", "dead_open")
+# draw weight per answer value 1..6 = 1 / (share that survived the state draw and gate, B27 100-item run),
+# so the answers that reach the task file come out about flat instead of piling up on 4
+LEVELS[14]["spread_w"] = (1 / 10, 1 / 22, 1 / 17, 1 / 27, 1 / 13, 1 / 11)
 HOP = ("A crossover that hops over a line (semicircle bump) does NOT connect to it; a dot marks a real "
        "junction.")
 DEST_PREFIX = ["TK", "RX", "VS", "HX", "DR"]
@@ -277,14 +284,22 @@ def generate(rng, d):
     facts = {"lines": lines, "cross": cross, "state": draw_states()}
     # guide: plant one starved vessel with exactly one single-valve fix (the counterfactual template)
     target = None
-    for _ in range(60 if deep else 0):
+    want = None
+    if L.get("spread"):  # pick the template and its answer first, then draw states until they match
+        lo, hi = L["spread"]
+        q1 = pick(rng, list(L["qs"]))
+        vals = list(range(lo + (q1 == "isolate2"), hi + 1))
+        w = np.array(L["spread_w"][vals[0] - lo:], float)
+        want = {"q": q1, "v": int(rng.choice(vals, p=w / w.sum()))}
+    for _ in range(60 if deep and want is None else 400 if deep else 0):
         # d>=6: also need a vessel that takes >= min_open valve openings (multi-hop) and an OPEN valve
         # whose closure starves >= 1 vessel (the isolation template)
         reach = _reachable(facts)
         if "isolate2" in L["qs"]:  # d>=9: >=2 fed vessels, a fed vessel on a blocked line, a 2-valve cut
             opn = [t for t in all_tags if facts["state"][t] == "OPEN"]
             if len(reach) >= 2 and _fed_blocked(facts) >= 1 and \
-                    any(_loss2(facts, a, b) >= 2 for i, a in enumerate(opn) for b in opn[i + 1:]):
+                    any(_loss2(facts, a, b) >= 2 for i, a in enumerate(opn) for b in opn[i + 1:]) and \
+                    (want is None or _planted(facts, opn, want)):
                 break
             facts["state"] = draw_states()
             continue
@@ -295,6 +310,11 @@ def generate(rng, d):
             target = pick(rng, cand)
             break
         facts["state"] = draw_states()
+    else:
+        if want is not None:
+            raise Reject("no state draw matches the planted answers")
+    if want is not None:
+        facts["want"] = want
     for _ in range(40 if not deep else 0):
         cand = [ln["dest"] for ln in lines if ln["dest"] not in _reachable(facts) and len(_fixes(facts, ln["dest"])) == 1]
         if cand and len(_reachable(facts)) >= 1:
@@ -415,6 +435,18 @@ def generate(rng, d):
     return Instance(image=img, scene=scene, qas=qas)
 
 
+def _planted(facts, opn, want):
+    """d14: the scene holds the planted answer for the one template it will be asked."""
+    q, v = want["q"], want["v"]
+    if q == "fed_blocked":
+        return _fed_blocked(facts) == v
+    if q == "isolate":
+        return any(_loss(facts, t) == v for t in opn)
+    if q == "isolate2":
+        return any(_loss2(facts, a, b) == v for i, a in enumerate(opn) for b in opn[i + 1:])
+    return _dead_open(facts) == v
+
+
 def _deep_qas(rng, L, facts, target, pump, all_tags, deg):
     """d>=6 questions: every one needs the whole valve graph (multi-hop routing), none is a single lookup."""
     lines, cross, state = facts["lines"], facts["cross"], facts["state"]
@@ -423,7 +455,7 @@ def _deep_qas(rng, L, facts, target, pump, all_tags, deg):
     rule = f"Flow passes only OPEN valves; crossover lines count.{hop}"
     topo = lambda depth: K.axes("topology", depth, nv_all, bool(cross), False, deg)  # noqa: E731
     qas = []
-    for q in L["qs"]:
+    for q in ((facts["want"]["q"],) if "want" in facts else L["qs"]):
         if q == "not_open":
             ln = pick(rng, lines)
             qas.append(QA("not_open_on_line", f"How many valves on the horizontal line that feeds {ln['dest']} are "
@@ -462,7 +494,8 @@ def _deep_qas(rng, L, facts, target, pump, all_tags, deg):
             if not opn:
                 continue
             cut = [t for t in opn if _loss(facts, t) >= 1] or opn
-            want = pick(rng, sorted({_loss(facts, t) for t in cut}))  # spread answers: pick the value first
+            want = facts["want"]["v"] if "want" in facts else \
+                pick(rng, sorted({_loss(facts, t) for t in cut}))  # spread answers: pick the value first
             v = pick(rng, [t for t in cut if _loss(facts, t) == want])
             qas.append(QA("vessels_lost_if_closed", f"If valve {v} were closed (every other valve as shown), how many "
                           f"destination vessels that receive flow now would lose it? {rule}", "int", _loss(facts, v),
@@ -473,9 +506,11 @@ def _deep_qas(rng, L, facts, target, pump, all_tags, deg):
             # prefer pairs whose joint closure cuts more than the two closures alone (redundant paths)
             red = [p for p in pairs if p[2] > _loss(facts, p[0]) + _loss(facts, p[1])]
             pool = red or [p for p in pairs if p[2] >= 1]
+            if "want" in facts:  # d14: a cut of the planted size exists (the state draw made sure)
+                pool = [p for p in pairs if p[2] == facts["want"]["v"]]
             if not pool:
                 continue
-            want = pick(rng, sorted({p[2] for p in pool}))
+            want = facts["want"]["v"] if "want" in facts else pick(rng, sorted({p[2] for p in pool}))
             a, b, n = pick(rng, [p for p in pool if p[2] == want])
             qas.append(QA("vessels_lost_if_two_closed", f"If valves {a} and {b} were BOTH closed (every other valve "
                           f"as shown), how many destination vessels that receive flow now would lose it? {rule}",
@@ -489,7 +524,7 @@ def _deep_qas(rng, L, facts, target, pump, all_tags, deg):
                           "even though their own horizontal line has at least one CLOSED or FAULT valve? "
                           f"{rule}", "int", _fed_blocked(facts),
                           params={"q": "fed_blocked", "axes": topo(nl + len(cross))}))
-    if len(qas) < 2:
+    if len(qas) < (1 if "want" in facts else 2):
         raise Reject("too few deep questions")
     return qas
 
