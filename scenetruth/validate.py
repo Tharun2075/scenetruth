@@ -11,6 +11,7 @@ Writes validation.md (summary) and validation.csv (one row per task)."""
 from __future__ import annotations
 
 import collections
+import concurrent.futures as cf
 import csv
 import io
 import json
@@ -27,6 +28,22 @@ from .scoring import score
 from .store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
+
+CANNOT_READ = {  # top abstain reasons per checker on the seed-42 run (scripts/audit_hmi.py verdicts.csv)
+    "alarm_log": "a readout tag whose suffix and stem both miss the LIVE VALUES wells (tag-not-in-live 9), wells "
+                 "missed after a smear (wells-missed 4), an unsure ack marker or blank well (3 each); 27 of 200",
+    "annunciator": "d>=6 three-panel screens whose panel captions are hidden (9), an unclear lamp colour "
+                   "(cell-colour 8), a deep panel whose border split leaves no whole tile (4); 25 of 200",
+    "gauge": "a panel face not recognised as dial, bar or 7-segment after degradation (kind 5), panel layout "
+             "unclear (2), a 7-segment value unread (1); 8 of 200",
+    "lcd": "plate layout unclear (7), digits too faint to fit segments (seg-fit 5), a blank well or a "
+           "digit that fits no glyph (2 each); 16 of 200",
+    "pid_count": "deep sheets (d>=8) where a crossover chain has no readable junction dot, or a crossover "
+                 "valve tag scores under 0.6 (4 of 200)",
+    "shift_diff": "none on seed 42 (200/200); would abstain on a tied largest change, an amps line that "
+                  "disagrees with the box colour, or a feeder count other than 10/12/14 on a deep screen",
+    "trend": "a pen hidden under another at the asked minute (hidden, 39); a legend tag unread (1); 41 of 200",
+}
 
 
 def _checkers():
@@ -66,40 +83,49 @@ def _rederive(mod, arr, scene, mask, qa):
         return False
 
 
+def _check_task(job):
+    """Every check on one served task: hash, re-derivation, scorer, two mutations, the pixel checker."""
+    run, t, scene, rawtask = job
+    png = (run / t.image_path).read_bytes()
+    mpath = run / "masks" / f"{t.task_id}.png"
+    mask = np.asarray(Image.open(mpath)) if mpath.exists() else None
+    mod, arr = F.get(t.family), decode(png)
+    hash_ok = sha256(png) == t.meta["png_sha256"]
+    rederived = _rederive(mod, arr, scene, mask, _qa(t, t.answer))
+    scorer_ok = bool(score(t, str(t.answer)))
+    wrong = _wrong(t)
+    mut_answer = not _rederive(mod, arr, scene, mask, _qa(t, wrong)) and not score(t, str(wrong))
+    flat = np.empty_like(arr)
+    flat[...] = np.median(arr.reshape(-1, arr.shape[-1]), 0).astype(arr.dtype)
+    mut_pixels = not _rederive(mod, flat, scene, mask, _qa(t, t.answer))
+    check = _checkers()
+    mine, verdict, info = check(run, rawtask) if check else (None, "ABSTAIN", "checker not shipped")
+    row = {"task_id": t.task_id, "module": t.family, "template": t.meta["template"],
+           "answer": t.answer, "png_hash_ok": hash_ok, "rederived_ok": rederived,
+           "scorer_ok": scorer_ok, "wrong_key": wrong, "wrong_key_rejected": mut_answer,
+           "flat_pixels_rejected": mut_pixels, "checker": verdict,
+           "checker_answer": "" if mine is None else mine, "checker_info": str(info)[:120]}
+    return row, mut_answer, mut_pixels
+
+
 def validate_run(run_dir: str | Path, out_dir: str | Path) -> dict:
     run, out = Path(run_dir), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     store = Store(run / "manifest.sqlite")
-    check = _checkers()
     raw = {json.loads(l)["task_id"]: json.loads(l) for l in open(run / "tasks.jsonl")}
     rows, per = [], collections.defaultdict(collections.Counter)
-    for row in store.served_tasks():
-        t, scene = row["task"], row["scene"]
-        png = (run / t.image_path).read_bytes()
-        mpath = run / "masks" / f"{t.task_id}.png"
-        mask = np.asarray(Image.open(mpath)) if mpath.exists() else None
-        mod, arr = F.get(t.family), decode(png)
-        hash_ok = sha256(png) == t.meta["png_sha256"]
-        rederived = _rederive(mod, arr, scene, mask, _qa(t, t.answer))
-        scorer_ok = bool(score(t, str(t.answer)))
-        wrong = _wrong(t)
-        mut_answer = not _rederive(mod, arr, scene, mask, _qa(t, wrong)) and not score(t, str(wrong))
-        flat = np.empty_like(arr)
-        flat[...] = np.median(arr.reshape(-1, arr.shape[-1]), 0).astype(arr.dtype)
-        mut_pixels = not _rederive(mod, flat, scene, mask, _qa(t, t.answer))
-        mine, verdict, info = check(run, raw[t.task_id]) if check else (None, "ABSTAIN", "checker not shipped")
+    jobs = [(run, row["task"], row["scene"], raw[row["task"].task_id]) for row in store.served_tasks()]
+    with cf.ProcessPoolExecutor() as ex:  # each task is independent; the pixel work is the slow part
+        done = list(ex.map(_check_task, jobs, chunksize=8))
+    for t, (r, mut_answer, mut_pixels) in zip((j[1] for j in jobs), done):
         c = per[t.family]
         c["tasks"] += 1
         c["rejects"] += int(t.meta.get("attempt", 0))
-        c["ok"] += hash_ok and rederived and scorer_ok
+        c["ok"] += r["png_hash_ok"] and r["rederived_ok"] and r["scorer_ok"]
         c["mut_answer"] += mut_answer
         c["mut_pixels"] += mut_pixels
-        c[verdict] += 1
-        rows.append({"task_id": t.task_id, "module": t.family, "template": t.meta["template"],
-                     "answer": t.answer, "png_hash_ok": hash_ok, "rederived_ok": rederived,
-                     "scorer_ok": scorer_ok, "wrong_key": wrong, "wrong_key_rejected": mut_answer,
-                     "flat_pixels_rejected": mut_pixels, "checker": verdict,
-                     "checker_answer": "" if mine is None else mine, "checker_info": str(info)[:120]})
+        c[r["checker"]] += 1
+        rows.append(r)
     with open(out / "validation.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
@@ -146,6 +172,10 @@ def _report(run, per, rows, meta, jsonl) -> str:
     p(f"Disagreements: **{len(dis)}**" + ("." if not dis else ":"))
     for r in dis:
         p(f"- {r['task_id']} key={r['answer']} checker={r['checker_answer']} ({r['checker_info']})")
+    p()
+    p("What each checker cannot read yet (it abstains there, never guesses):")
+    for f, why in CANNOT_READ.items():
+        p(f"- {f}: {why}")
     p()
     p("## Mutation tests (the checks are not lenient)")
     p(f"- Wrong key (int + tolerance + 1, another choice, altered string): rejected by re-derivation and "

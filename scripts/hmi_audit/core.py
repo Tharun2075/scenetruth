@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from scipy import ndimage
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,30 +88,10 @@ def nearest(px, palette: dict, max_d: float = 1e9):
 
 
 def label(mask: np.ndarray):
-    """4-connected components (numpy min-propagation with pointer jumping). Returns (labels, n);
+    """4-connected components (scipy.ndimage.label, raster order of first pixel). Returns (labels, n);
     background is -1, components are 0..n-1."""
-    h, w = mask.shape
-    idx = np.arange(h * w).reshape(h, w)
-    big = h * w
-    L = np.where(mask, idx, big)
-    while True:
-        prev = L
-        m = L.copy()
-        m[1:] = np.minimum(m[1:], L[:-1])
-        m[:-1] = np.minimum(m[:-1], L[1:])
-        m[:, 1:] = np.minimum(m[:, 1:], L[:, :-1])
-        m[:, :-1] = np.minimum(m[:, :-1], L[:, 1:])
-        m = np.where(mask, m, big)
-        flat = np.append(m.ravel(), big)
-        for _ in range(4):
-            flat = np.minimum(flat, flat[flat])
-        L = flat[:-1].reshape(h, w)
-        if np.array_equal(L, prev):
-            break
-    roots, inv = np.unique(L[mask], return_inverse=True)
-    out = np.full((h, w), -1, np.int64)
-    out[mask] = inv
-    return out, len(roots)
+    lab, n = ndimage.label(mask)
+    return lab.astype(np.int64) - 1, int(n)
 
 
 def components(mask: np.ndarray, min_px: int = 1):
@@ -358,18 +339,25 @@ def seg_centres(ox: float, oy: float, h: float, i: int):
             "f": (l, (top + mid) / 2), "b": (r, (top + mid) / 2), "e": (l, (mid + bot) / 2), "c": (r, (mid + bot) / 2)}
 
 
-def find_wells(a: np.ndarray, region=None, min_h: int = 14):
+def find_wells(a: np.ndarray, region=None, min_h: int = 14, union: bool = False):
     """Recessed 7-seg display wells: dark rectangles (relative to the image's darkest level) whose bbox
-    is mostly dark (lit segments are holes inside the dark frame).  Returns dicts with bbox, h and n."""
+    is mostly dark (lit segments are holes inside the dark frame).  Returns dicts with bbox, h and n.
+    union=True pools the wells of every threshold (non-overlapping) instead of stopping at the first hit."""
     g = box_blur(lum(a), 1)
     x0, y0 = 0, 0
     if region is not None:
         x0, y0, x1, y1 = [int(v) for v in region]
         g = g[y0:y1, x0:x1]
     p1 = float(np.percentile(g, 0.5))
-    for add in (14.0, 22.0, 32.0, 8.0):
+    chroma = a.max(-1) - a.min(-1)
+    if region is not None:
+        chroma = chroma[y0:y1, x0:x1]
+    pool = []
+    for add, lit in ((14.0, False), (22.0, False), (32.0, False), (8.0, False), (22.0, True), (32.0, True)):
         out = []
         dark = g < p1 + add
+        if lit:  # bright lit segments cut a dark well into slivers: count saturated ink as part of the well
+            dark |= chroma > 60
         for c in components(dark, 50):
             if c["h"] < min_h * WELL_H or c["w"] < c["h"] * 0.5:
                 continue
@@ -382,9 +370,13 @@ def find_wells(a: np.ndarray, region=None, min_h: int = 14):
             if n < 1 or n > 8 or abs((n * SEG_PITCH + WELL_PAD) * h - ww) > 0.25 * h + 3:
                 continue
             out.append(dict(x0=c["x0"] + x0, y0=c["y0"] + y0, x1=c["x1"] + x0, y1=c["y1"] + y0, h=h, n=n))
-        if out:
+        if out and not union:
             return sorted(out, key=lambda d: (d["y0"] // 10, d["x0"]))
-    return []
+        for d in out:
+            if not any(d["x0"] <= e["x1"] and e["x0"] <= d["x1"] and d["y0"] <= e["y1"] and e["y0"] <= d["y1"]
+                       for e in pool):
+                pool.append(d)
+    return sorted(pool, key=lambda d: (d["y0"] // 10, d["x0"]))
 
 
 _SEG_ORDER = "abcdefg"
@@ -469,6 +461,20 @@ def read_well(a: np.ndarray, wl: dict):
         if sc > 8 and (cell_min > bg + 0.4 * (np.percentile(sv, 30) - bg)).all():
             pick = n
             break
+    if pick is None:  # mostly-lit digits (8, 0, 6) push the 30th percentile onto lit bars: use the median cell floor
+        for n in sorted(best_by_n, reverse=True):
+            sc, h, sv, bg = best_by_n[n]
+            cell_min = sv.min(1)
+            ref = min(float(np.percentile(sv, 30)), float(np.median(cell_min)))
+            if sc > 8 and ref - bg > 12 and (cell_min > bg + 0.4 * (ref - bg)).all():
+                pick = n
+                break
+    if pick is None:  # two lit 8s leave no ghost in half the cells: every cell's dimmest segment still clears the holes
+        for n in sorted(best_by_n, reverse=True):
+            sc, h, sv, bg = best_by_n[n]
+            if sc > 8 and float(sv.min(1).min()) - bg > 12:
+                pick = n
+                break
     if pick is None:
         return None, "no-ghosts"
     sc, h, sv, bg = best_by_n[pick]
@@ -500,6 +506,8 @@ def seg_value(txt):
 def seg_colour(a: np.ndarray, wl: dict):
     sub = a[wl["y0"]:wl["y1"] + 1, wl["x0"]:wl["x1"] + 1].reshape(-1, 3)
     br = sub[sub.max(1) > 150]
+    sat = br[br.max(1) - br.min(1) > 60]  # a lit segment is saturated; a grey frame caught by the box is not
+    br = sat if len(sat) >= 5 else br
     if len(br) < 5:
         return None
     return nearest(np.median(br, 0), SEG_COLOURS)
