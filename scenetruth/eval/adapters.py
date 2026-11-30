@@ -346,6 +346,54 @@ class LocalVLMAdapter:
             return getattr(out, "text", str(out))
 
 
+class CpuVLMAdapter:
+    """SmolVLM-500M-Instruct (Apache-2.0) via transformers on CPU: the keyless local model in Docker.
+    Weights are baked into the image at build (scripts/fetch_cpu_vlm.py); runs offline."""
+    name = "smolvlm"
+    cacheable = True
+    DEFAULT = "HuggingFaceTB/SmolVLM-500M-Instruct"
+    REVISION = "753c1752602b5e739af7a7fa6947a635051897a3"
+
+    def __init__(self, model: str | None = None):
+        self.version = model or os.environ.get("SCENETRUTH_CPU_MODEL", self.DEFAULT)
+        self.max_tokens = int(os.environ.get("SCENETRUTH_CPU_MAX_TOKENS", "24"))
+        self._m = None
+        self._lock = threading.Lock()
+
+    def _load(self):
+        if self._m is None:
+            try:
+                import torch
+                from transformers import AutoModelForImageTextToText, AutoProcessor
+                rev = self.REVISION if self.version == self.DEFAULT else None
+                proc = AutoProcessor.from_pretrained(self.version, revision=rev)
+                model = AutoModelForImageTextToText.from_pretrained(
+                    self.version, revision=rev, dtype=torch.float32).eval()
+                self._m = (torch, model, proc)
+            except Exception as e:
+                raise ModelSkipped(f"cpu model unavailable: {type(e).__name__}") from e
+        return self._m
+
+    def ask(self, task: Task) -> str:
+        with self._lock:
+            from PIL import Image
+            torch, model, proc = self._load()
+            # a 500M model copies "<x>" from the shared template: ask it plainly, answer only
+            hint = {"int": "Answer with a single number only.",
+                    "choice": "Answer with exactly one of the options only."}.get(task.answer_type, "")
+            opts = f"\nOptions: {', '.join(task.choices)}" if task.answer_type == "choice" and task.choices else ""
+            text = f"{task.question}{opts}\n{hint}"
+            msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": text}]}]
+            prompt = proc.apply_chat_template(msgs, add_generation_prompt=True)
+            with Image.open(task.image_path) as im:
+                inputs = proc(text=prompt, images=[im.convert("RGB")], return_tensors="pt")
+            with torch.inference_mode():
+                ids = model.generate(**inputs, max_new_tokens=self.max_tokens, do_sample=False)
+            out = proc.batch_decode(ids[:, inputs["input_ids"].shape[1]:], skip_special_tokens=True)[0]
+            line = out.strip().splitlines()[0].strip().rstrip(".") if out.strip() else ""
+            return f"ANSWER: {line.removeprefix('Answer:').strip()}"
+
+
 def _rng(seed: int, task: Task) -> random.Random:
     h = hashlib.sha256(f"{seed}:{task.task_id}".encode()).hexdigest()
     return random.Random(int(h[:16], 16))
@@ -507,7 +555,7 @@ class BedrockAdapter:
 
 REGISTRY = {"claude": ClaudeAdapter, "gemini": GeminiAdapter, "vertex": VertexAdapter,
             "bedrock": BedrockAdapter,
-            "local": LocalVLMAdapter, "random": RandomBaseline}
+            "local": LocalVLMAdapter, "cpu": CpuVLMAdapter, "random": RandomBaseline}
 
 
 def make_adapters(specs: list[str]) -> list:

@@ -32,8 +32,10 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("demo")
     d.add_argument("--run", required=True)
     d.add_argument("--cache", default=None)
-    d.add_argument("--model", default="local", choices=["local", "random"],
-                   help="local = cached/local VLM; random = keyless baseline (Docker)")
+    d.add_argument("--model", default="local", choices=["local", "cpu", "random"],
+                   help="local = cached/local VLM; cpu = SmolVLM on CPU (Docker); random = keyless baseline")
+    d.add_argument("--all", action="store_true", help="answer every task (--pool) and print accuracy")
+    d.add_argument("--pool", type=int, default=16)
     b = sub.add_parser("breaksearch", help="binary-search the difficulty break-point")
     b.add_argument("--models", default="random")
     b.add_argument("--sweep", default="", help="comma list of levels to probe in full besides the binary search")
@@ -55,8 +57,8 @@ def main(argv: list[str] | None = None) -> int:
                       f"usd={ad.spend:.4f}")
         return 0
     if a.cmd == "demo":
-        ad = make_adapters(["random"])[0] if a.model == "random" else None
-        run_demo(a.run, a.cache, adapter=ad)
+        ad = make_adapters([a.model])[0] if a.model != "local" else None
+        run_demo(a.run, a.cache, adapter=ad, pool=a.pool, score_all=a.all)
         return 0
     tasks = load_tasks(a.run)
     if getattr(a, "levels", None):

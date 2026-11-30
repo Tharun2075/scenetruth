@@ -18,9 +18,9 @@ Ten difficulty levels per module find the point where a vision model breaks.
 
     make install      # local venv (uv), pinned deps from uv.lock
     make demo         # 20 fresh tasks, 5 shown, answered by the seeded random baseline (offline)
-    make docker-demo  # full test suite + the same demo inside a clean python:3.11.11-slim container
+    make docker-demo  # no keys: random baseline, then a local CPU VLM (SmolVLM-500M, Apache-2.0, weights baked in) on the 20 demo tasks
 
-More: `make test` (273 tests; 272 + 1 skipped in Docker), `make validate` (re-derive all 1400 tasks + independent checker),
+More: `make test` (284 tests; 274 passed + 10 skipped in Docker), `make docker-test` (the suite in the container), `make validate` (re-derive all 1400 tasks + independent checker),
 `make determinism` (3 builds from scratch, byte-identical), `make report` (re-render every published number
 from the stored run `results/hmi-seed42/`, no API key).
 
@@ -40,7 +40,7 @@ leave it out for the v1 set (d1-d10). `--sample N` / `--limit N` run a smaller s
 
 | criterion | evidence in this repo |
 |---|---|
-| Working implementation & repeatability | `make docker-demo` (272 passed, 1 skipped in Docker); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
+| Working implementation & repeatability | `make docker-test` (274 passed, 10 skipped in Docker); `make docker-demo` with no keys scores random 5/20 = 25% and the baked-in CPU model SmolVLM-500M 8/20 = 40% in 280 s (OrbStack, 24 CPUs; weights + CPU torch add 1.7 GB to the image); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
 | Accuracy & validation | `make validate`: 1400/1400 answers re-derived from pixels, 1400/1400 wrong keys and flat images rejected, independent checker 1248 agree / 0 disagree / 152 abstain (`validation/validation.md`); 505 candidate scenes thrown away at build (1400 kept of 1905, `validation/REJECTIONS.md`); every count from one file, `reports/numbers.json` (`make report`) |
 | Meaningful variation | 7 modules x 8-10 levels; axes: encoding, routing depth, clutter, degradation, temporal, cross-panel multi-hop; 774 distinct questions, 0% duplicate images (`reports/variation.md`) |
 | Break-point finding | dense sweep (`reports/leaderboard.md`), binary search on fresh probes (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |

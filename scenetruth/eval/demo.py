@@ -11,10 +11,11 @@ from .runner import evaluate_one, load_tasks
 
 
 def run_demo(run_dir: str | Path, cache_dir: str | Path | None = None, adapter=None,
-             n: int = 5, pool: int = 16, out=print) -> list[dict]:
+             n: int = 5, pool: int = 16, out=print, score_all: bool = False) -> list[dict]:
     """Answers come from the cache first, the local model otherwise (HF offline, no network).
     The shown set is the first n tasks, with the last swapped for the first wrong answer in
-    the pool when none of them is wrong: one failure is always on screen, and is labelled."""
+    the pool when none of them is wrong: one failure is always on screen, and is labelled.
+    score_all answers every pool task and prints the accuracy over all of them."""
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     t0 = time.time()
     run = Path(run_dir)
@@ -24,7 +25,7 @@ def run_demo(run_dir: str | Path, cache_dir: str | Path | None = None, adapter=N
     rows = []
     for t in tasks:
         rows.append((t, evaluate_one(ad, t, cache)))
-        if len(rows) >= n and any(not r["correct"] and r["status"] in ("ok", "unparsed")
+        if not score_all and len(rows) >= n and any(not r["correct"] and r["status"] in ("ok", "unparsed")
                                   for _, r in rows):
             break
     shown = rows[:n]
@@ -39,4 +40,8 @@ def run_demo(run_dir: str | Path, cache_dir: str | Path | None = None, adapter=N
             f"truth={t.answer} model={r['pred']} {'(cached)' if r['cached'] else ''}")
     out(f"{sum(not r['correct'] for _, r in shown)} wrong of {len(shown)} | "
         f"{time.time() - t0:.1f}s")
+    if score_all:
+        ok = sum(r["correct"] for _, r in rows)
+        out(f"ACCURACY model={ad.name} {ok}/{len(rows)} = {100 * ok / max(len(rows), 1):.1f}% "
+            f"on all {len(rows)} demo tasks")
     return [r for _, r in shown]
