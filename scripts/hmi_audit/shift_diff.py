@@ -172,6 +172,10 @@ def solve_deep(sa: dict, sb: dict, aa: dict, ab: dict, task: dict):
         return sum(abs(v) > x for v in cb.values())
     if "OPEN in SHIFT A and CLOSED in SHIFT B" in q:
         return sum(ab[t] for t in common if sa[t] == "OPEN" and sb[t] == "CLOSED")
+    if "build one total in three steps" in q and x is not None:
+        return (sum(ab[t] for t in common if sa[t] == "OPEN" and sb[t] == "CLOSED")
+                - sum(aa[t] for t in common if sa[t] == "CLOSED" and sb[t] == "OPEN")
+                + sum(v for v in cb.values() if abs(v) > x))
     if "went OPEN to CLOSED, then subtract" in q:
         return (sum(ab[t] for t in common if sa[t] == "OPEN" and sb[t] == "CLOSED")
                 - sum(aa[t] for t in common if sa[t] == "CLOSED" and sb[t] == "OPEN"))

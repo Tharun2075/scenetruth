@@ -177,7 +177,7 @@ DEEP = {6: {"r": 0, "look": False, "stagger": False}, 7: {"r": 1, "look": True, 
 DEEP.update({d: {"r": 1 if d < 13 else 2, "look": True, "stagger": True, "w": w}
              for d, w in [(11, 1024), (12, 1100), (13, 1200), (14, 1280)]})
 DEEP_Q = {"rose_over", "fell_closed", "largest_change", "largest_rise", "not_changed", "changed_both",
-          "added", "removed", "abs_over", "switched_on", "net_total", "changed_net", "big_net"}
+          "added", "removed", "abs_over", "switched_on", "net_total", "changed_net", "big_net", "story_net"}
 # margins per level: near-threshold offset range, gap of the largest rise, gap of the largest |change|
 MARGIN = {6: ((1, 6), 12, (18, 70)), 7: ((1, 4), 5, (5, 15)), 8: ((1, 3), 2, (2, 6)),
           **{d: ((1, 3), 2, (2, 5)) for d in (11, 12, 13, 14)}}
@@ -230,6 +230,8 @@ def _answer_deep(facts, params):
                 - sum(a[t][1] for t in a if t in b and a[t][0] == "CLOSED" and b[t][0] == "OPEN"))
     if q == "big_net":
         return sum(v for v in cb.values() if abs(v) > params["x"])
+    if q == "story_net":  # d13+: the two hard-level sums chained into one total
+        return _answer_deep(facts, {"q": "changed_net"}) + _answer_deep(facts, {"q": "big_net", "x": params["x"]})
     only = [t for t in b if t not in a] if q == "added" else [t for t in a if t not in b]
     return only[0] if len(only) == 1 else None
 
@@ -438,12 +440,14 @@ def _generate_deep(rng, d):
                       "int", _answer_deep(facts, {"q": "changed_net"}), params={"q": "changed_net", "axes": ax(6)})]
         else:
             big = [v for v in _closed_both(facts).values() if abs(v) > x]
-            if len(big) < 3 or not any(v < 0 for v in big):
-                raise Reject("too few big changes")
-            qas = [QA("big_change_net", pre + f"Take only those whose load changed by MORE THAN {x}A (up or down) "
-                      "between the shifts. Add up their changes (SHIFT B amps minus SHIFT A amps, negative for a "
-                      "drop). What is the total in amps?", "int", _answer_deep(facts, {"q": "big_net", "x": x}),
-                      params={"q": "big_net", "x": x, "axes": ax(6)})]
+            if len(big) < 3 or not any(v < 0 for v in big) or len(on) < 2 or len(off) < 2:
+                raise Reject("too few big changes or switches")
+            qas = [QA("load_story_net", "Among breaker tags shown in BOTH shifts, build one total in three steps. "
+                      "Step 1: add the SHIFT B amps of every breaker that went OPEN to CLOSED. Step 2: subtract the "
+                      "SHIFT A amps of every breaker that went CLOSED to OPEN. Step 3: for breakers CLOSED in both "
+                      f"shifts whose load changed by MORE THAN {x}A (up or down), add their change (SHIFT B amps "
+                      "minus SHIFT A amps, negative for a drop). What is the final total in amps?", "int",
+                      _answer_deep(facts, {"q": "story_net", "x": x}), params={"q": "story_net", "x": x, "axes": ax(6)})]
     if any(qa.answer is None for qa in qas):
         raise Reject("unanswerable question")
     return Instance(image=img, scene=scene, qas=qas)

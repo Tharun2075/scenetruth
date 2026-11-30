@@ -244,6 +244,15 @@ def solve_deep(g, panels, task):
     if m:
         want = {m.group(1), m.group(2)}
         return sum(_prefix(g, t) in want for p in panels for row in p for t in row if _lit(t))
+    m = re.match(r"Look at all three annunciator panels together\. Count the lit tiles \(ALARM or WARN\) whose tag "
+                 r"starts with ([A-Z]{2}) or ([A-Z]{2}) AND whose tile at the same row and column is NORMAL", q)
+    if m:
+        want = {m.group(1), m.group(2)}
+        if len({(len(p), len(p[0])) for p in panels}) != 1:
+            raise core.Abstain("grid-shape")
+        return sum(_lit(t) and not any(_lit(o[ri][ci]) for oi, o in enumerate(panels) if oi != pi)
+                   and _prefix(g, t) in want
+                   for pi, p in enumerate(panels) for ri, row in enumerate(p) for ci, t in enumerate(row))
     m = re.match(r"Find tile (\S+)\. On the OTHER two annunciator panels", q)
     if m:
         p2, r2, _ = locate(g, panels, m.group(1))

@@ -212,7 +212,7 @@ def measure(arr, scene, mask):
 
 
 # ---------------------------------------------------------------- d>=6: three panels, cross-panel reasoning
-DEEP_Q = {"aligned", "tag_row", "busiest_panel", "exactly_one", "prefix_lit"}
+DEEP_Q = {"aligned", "tag_row", "busiest_panel", "exactly_one", "prefix_lit", "prefix_lone"}
 PANEL_NAMES = ["A", "B", "C"]
 POPUP_TEXT = [("ACK PENDING", "F9 = SILENCE HORN"), ("SHIFT NOTE", "CHECK LOOP TUNING"),
               ("COMMS WARN", "RTU-4 POLL SLOW"), ("ACK PENDING", "SUPV CALLED")]
@@ -244,6 +244,13 @@ def _deep_answer(facts, params):
         if any(t is None and _lit(s) for t, s in cells):
             return None  # a lit tile whose tag is hidden: the count cannot be read off the screen
         return sum(_lit(s) and t[:2] in params["prefixes"] for t, s in cells)
+    if q == "prefix_lone":  # d>=13: as prefix_lit, but the same row+column must be NORMAL on both other panels
+        ps = facts["panels"]
+        if any(t is None and _lit(s) for p in ps for r in p["rows"] for t, s in r["tiles"]):
+            return None
+        return sum(_lit(s) and t[:2] in params["prefixes"]
+                   and not any(_lit(ps[o]["rows"][ri]["tiles"][ci][1]) for o in range(len(ps)) if o != pi)
+                   for pi, p in enumerate(ps) for ri, r in enumerate(p["rows"]) for ci, (t, s) in enumerate(r["tiles"]))
     if q == "tag_row":  # find a tag, then count lit tiles in the same row number on the other panels
         for pi, p in enumerate(facts["panels"]):
             for r in p["rows"]:
@@ -386,6 +393,16 @@ def _generate_deep(rng, d):
         n = _deep_answer(facts, prm)
         if n is None or n < 6:
             raise Reject("prefix count unreadable or too small")
+        if d >= 13:  # add a cross-panel position join on top of the tag/state filter
+            prm = {"q": "prefix_lone", "prefixes": pre}
+            m = _deep_answer(facts, prm)
+            if m is None or m < 3 or n - m < 2:
+                raise Reject("lone count too thin")
+            return Instance(image=img, scene=scene, qas=[QA(
+                "prefix_lone_count", "Look at all three annunciator panels together. Count the lit tiles (ALARM or "
+                f"WARN) whose tag starts with {pre[0]} or {pre[1]} AND whose tile at the same row and column is "
+                "NORMAL (not lit) on both other panels. How many such tiles are there?", "int", m,
+                params={**prm, "axes": K.axes("text+colour", n_all, n_all, True, False, deg)})])
         return Instance(image=img, scene=scene, qas=[QA(
             "prefix_lit_count", "Look at all three annunciator panels together. How many lit tiles (ALARM or WARN) "
             f"have a tag starting with {pre[0]} or {pre[1]}?", "int", n,

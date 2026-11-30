@@ -78,7 +78,8 @@ def answer(facts, params):
         return sum(_dev(l) for l in sel) if sel else None
     if q == "unit_sum":  # d11+: loops whose PV unit is in the set (and, d13+, not in the excluded mode)
         sel = [l for l in loops if PREFIX[l["tag"][:2]] in params["units"] and l["mode"] != params.get("not_mode")]
-        return sum(_dev(l) for l in sel) if sel else None
+        sign = lambda l: -1 if PREFIX[l["tag"][:2]] == params.get("flip") else 1  # d13+: SP minus PV for that unit
+        return sum(sign(l) * _dev(l) for l in sel) if sel else None
     if q == "spread":
         devs = [_dev(l) for l in loops]
         return max(devs) - min(devs)
@@ -290,10 +291,16 @@ def _generate_deep(rng, d):
         if nm is None:
             q = (f"Look only at the faceplates whose PV is shown in {units[0]}. Add up PV minus SP for them "
                  f"(negative when PV is below SP). What is the total?")
-        else:
-            q = (f"Look only at the faceplates whose PV is shown in {units[0]} or {units[1]} and that are NOT in "
-                 f"{nm} mode. Add up PV minus SP for them (negative when PV is below SP). What is the total?")
+        else:  # d13+: the sign flips by unit, so the reader must keep two groups apart
+            if min(sum(PREFIX[l["tag"][:2]] == u for l in sel) for u in units) < 2:
+                raise Reject("sign group too thin")
+            up, fl = units if rng.random() < 0.5 else units[::-1]
+            q = (f"Look only at the faceplates that are NOT in {nm} mode and whose PV is shown in {up} or {fl}. "
+                 f"For each {up} faceplate take PV minus SP; for each {fl} faceplate take SP minus PV instead. "
+                 f"Add all of these signed values together. What is the total?")
         params = {"q": "unit_sum", "units": units, "not_mode": nm}
+        if nm is not None:
+            params["flip"] = fl
         params["axes"] = K.axes("text+colour+digits", 3 * len(sel) + n, n, False, False, deg)
         return Instance(image=img, scene=scene, qas=[QA("unit_sum", q, "int", answer(facts, params), params=params)])
     qas = []

@@ -280,6 +280,33 @@ def solve(r, q):
     if m:
         i = _peak(r, m.group(1))
         return sum(r.above(r.at(t, i)) for t in r.tags() if t != m.group(1))
+    if q.startswith("Look at every time a pen crosses the dashed HI alarm line going upward. Count only"):
+        tags = r.tags()
+        ab = {t: _sides(r, t) for t in tags}
+        raw = {t: [y is None for y in r.px(t)] for t in tags}
+        unsure = {}  # minutes inside a hidden run whose visible ends sit on different sides of HI
+        for t in tags:
+            u, h, i = [False] * len(raw[t]), raw[t], 0
+            while i < len(h):
+                j = i
+                while j < len(h) and h[j]:
+                    j += 1
+                if j > i and (i == 0 or j == len(h) or ab[t][i - 1] != ab[t][j]):
+                    u[i:j] = [True] * (j - i)
+                i = j + 1 if j == i else j
+            unsure[t] = u
+        n = 0
+        for t in tags:
+            for j in range(1, len(ab[t])):
+                if not ab[t][j] or ab[t][j - 1]:
+                    continue
+                if unsure[t][j - 1] or unsure[t][j]:
+                    raise core.Abstain(f"bridged-crossing {t}@{j}")  # a bridged minute cannot place the crossing
+                sure = [ab[o][j - 1] for o in tags if o != t and not unsure[o][j - 1]]
+                if not any(sure) and len(sure) < len(tags) - 1:
+                    raise core.Abstain(f"bridged-other {t}@{j}")
+                n += any(sure)
+        return n
     if q.startswith("Count every time ANY pen crosses the dashed HI alarm line going upward"):
         return sum(sum(1 for j in range(1, len(ab)) if ab[j] and not ab[j - 1]) for ab in map(lambda t: _sides(r, t), r.tags()))
     raise core.Abstain("unknown-template")

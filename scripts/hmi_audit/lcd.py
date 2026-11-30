@@ -82,12 +82,14 @@ def _read_digits(a: np.ndarray, wl: dict, delta: float):
                     pred[max(0, int(np.ceil(py - hh))):int(py + hh) + 1, max(0, int(np.ceil(px - hw))):int(px + hw) + 1] = True
                 iou = (pred & on).sum() / max(1, (pred | on).sum())
                 if best is None or iou > best[0]:
-                    best = (iou, lit)
+                    best = (iou, lit, sub[yi, xi])
     if best is None:
         raise core.Abstain("empty-well")
-    iou, litv = best
+    iou, litv, vals = best
     if iou < 0.7:
         raise core.Abstain(f"seg-fit {iou:.2f}")
+    if np.abs((vals - thr) / max(1.0, vals.max() - floor)).min() < 0.05:  # a worn segment on the threshold: 4 vs 9
+        raise core.Abstain("seg-ambiguous")
     out = ""
     for i in range(n):
         lit = frozenset(k for k, L in zip("abcdefg", litv[7 * i:7 * i + 7]) if L)
@@ -280,6 +282,13 @@ def solve(loops, q: str):
             raise core.Abstain("unit-unclear")
         want = {u for u in un.group(1, 2) if u}
         return sum(d(l) for l in loops if l["unit"] in want and l["mode"] != un.group(3))
+    fl = re.match(r"Look only at the faceplates that are NOT in (CAS|AUT|MAN) mode and whose PV is shown in (\S+) or "
+                  r"(\S+)\. For each \S+ faceplate take PV minus SP; for each \S+ faceplate take SP minus PV", q)
+    if fl:
+        if any(l.get("unit") is None for l in loops):
+            raise core.Abstain("unit-unclear")
+        sg = {fl.group(2): 1, fl.group(3): -1}
+        return sum(sg[l["unit"]] * d(l) for l in loops if l["unit"] in sg and l["mode"] != fl.group(1))
     if "faceplate directly below" in q:
         up = tagged[tags[0]]
         below = [l for l in loops if abs(l["x"] - up["x"]) < 30 and l["y"] > up["y"] + 50]

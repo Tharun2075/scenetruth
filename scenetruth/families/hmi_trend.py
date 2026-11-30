@@ -319,11 +319,26 @@ def _deep_qas(rng, d, pens, sep, t0, step, n_min, hi, ymax, unit, pk, deg):
         qas = [QA("total_crossings", "Count every time ANY pen crosses the dashed HI alarm line going upward in this "
                   "window (a pen that rises above it three separate times counts 3). How many upward crossings are "
                   "there in total, over all pens?", "int", total, params={"q": "total_ups", "axes": ax(np_ * 3, True)})]
+        if d >= 13:  # only the crossings made while another pen is already in alarm
+            crowd = _crowd_ups({p["tag"]: p["values"] for p in pens}, hi)
+            if crowd < 2 or total - crowd < 2:
+                raise Reject("crowded crossing count trivial")
+            qas = [QA("crowded_crossings", "Look at every time a pen crosses the dashed HI alarm line going upward. Count "
+                      "only the crossings where at least one OTHER pen was already above the HI line just before the "
+                      "crossing (a pen that rises above it three such times counts 3). How many such crossings are "
+                      "there in total, over all pens?", "int", crowd,
+                      params={"q": "crowd_ups", "axes": ax(np_ * 4, True)})]
     return qas
 
 
 def _excursions(vals, hi):
     return int(sum(1 for a, b in zip(vals, vals[1:]) if a < hi < b))
+
+
+def _crowd_ups(allv, hi):
+    """Upward HI crossings (minute j-1 below, j above) where another pen is above HI at minute j-1."""
+    return int(sum(1 for t, v in allv.items() for j in range(1, len(v)) if v[j - 1] < hi < v[j]
+                   and any(o[j - 1] > hi for u, o in allv.items() if u != t)))
 
 
 def _centre_rows(m, x):
@@ -416,11 +431,13 @@ def answer(facts, params):
         return sum(v > facts["hi"] for v in col.values())
     # deep whole-window questions: minutes hidden under other pens are bridged linearly from both sides
     allv = {t: _filled(v) for t, v in facts["pens"].items()}
-    if q in ("first_to_cross", "most_minutes_above", "count_above_at_peak", "value_at_peak", "total_ups"):
+    if q in ("first_to_cross", "most_minutes_above", "count_above_at_peak", "value_at_peak", "total_ups", "crowd_ups"):
         if any(v is None for v in allv.values()):
             return None
     if q == "total_ups":
         return None if any(v is None for v in allv.values()) else sum(_excursions(v, facts["hi"]) for v in allv.values())
+    if q == "crowd_ups":
+        return _crowd_ups(allv, facts["hi"])
     if q in ("first_to_cross", "most_minutes_above"):
         if q == "most_minutes_above":
             return max(allv, key=lambda t: sum(x > facts["hi"] for x in allv[t]))

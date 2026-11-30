@@ -104,8 +104,8 @@ def test_make_run_upto14_deterministic(tmp_path):
 
 
 # B23: d11..d14 of these modules ask one multi-step reasoning question each (filters, sums, whole-screen counts)
-REASONING = {"hmi_annunciator": {"prefix_lit_count"}, "hmi_lcd": {"unit_sum"},
-             "hmi_shift_diff": {"changed_load_net", "big_change_net"}, "hmi_trend": {"total_crossings"}}
+REASONING = {"hmi_annunciator": {"prefix_lit_count", "prefix_lone_count"}, "hmi_lcd": {"unit_sum"},
+             "hmi_shift_diff": {"changed_load_net", "big_change_net", "load_story_net"}, "hmi_trend": {"total_crossings", "crowded_crossings"}}
 
 
 @pytest.mark.parametrize("fam", sorted(REASONING))
