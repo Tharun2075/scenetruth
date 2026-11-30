@@ -33,15 +33,37 @@ def axes(go):
     if ymax not in (100, 150, 200, 250):
         raise core.Abstain(f"ymax {ymax}")
     lw = 5 * core.pitch(LAB)
-    ts = []
-    for k in (0, 1):
-        x = X0 + k * (X1 - X0) / 6
-        ts.append(_ocr(go, (x - lw / 2 - 3, Y1 + 4, x + lw / 2 + 3, Y1 + 6 + core.line_h(LAB) + 1), ["99:99"]))
-    t0 = core.tmin(ts[0])
-    step = (core.tmin(ts[1]) - t0) % 1440
-    if step not in (5, 10):
-        raise core.Abstain(f"step {step}")
-    return ymax, t0, step
+    box = lambda k: (X0 + k * (X1 - X0) / 6 - lw / 2 - 3, Y1 + 4,  # noqa: E731
+                     X0 + k * (X1 - X0) / 6 + lw / 2 + 3, Y1 + 6 + core.line_h(LAB) + 1)
+    try:
+        ts = [_ocr(go, box(k), ["99:99"]) for k in (0, 1)]
+        t0 = core.tmin(ts[0])
+        step = (core.tmin(ts[1]) - t0) % 1440
+        if step not in (5, 10):
+            raise core.Abstain(f"step {step}")
+        return ymax, t0, step
+    except core.Abstain as e:
+        return (ymax, *_ticks_agree(go, box, e))
+
+
+def _ticks_agree(go, box, err):
+    """Dim, noisy time labels: read all seven ticks at any score and keep the (t0, step) that 5+ of them
+    spell exactly; a lone low-score read is never trusted, and a tie or fewer than 5 keeps the abstain."""
+    reads = []
+    for k in range(7):
+        txt, _, _ = core.ocr_box(go, box(k), [(LAB, False)], ["99:99"])
+        ok = txt is not None and len(txt) == 5 and txt[2] == ":" and int(txt[:2]) < 24 and int(txt[3:]) < 60
+        reads.append(core.tmin(txt) if ok else None)
+    votes = {}
+    for k, m in enumerate(reads):
+        for step in (5, 10):
+            if m is not None:
+                c = ((m - k * step) % 1440, step)
+                votes[c] = sum(1 for kk, mm in enumerate(reads) if mm == (c[0] + kk * step) % 1440)
+    best = sorted(votes.items(), key=lambda kv: -kv[1])
+    if not best or best[0][1] < 5 or (len(best) > 1 and best[1][1] == best[0][1]):
+        raise err
+    return best[0][0]
 
 
 def classify(a, refs=None):
@@ -98,6 +120,20 @@ def _centre(k, ci, x):
     return (ys[0] + ys[-1]) / 2
 
 
+def _seg_fit(k, ci, xv, s, px):
+    """Vertex y from a least-squares line through the visible pen centres strictly inside one segment
+    (2 px clear of both vertices); None unless 3+ columns span 3+ px and every one sits within 0.75 px of the line."""
+    ds = [d for d in range(2, int(px) - 1) if 0 <= xv + s * d < k.shape[1]]
+    pts = [(d, c) for d in ds if (c := _centre(k, ci, xv + s * d)) is not None]
+    if len(pts) < 3 or pts[-1][0] - pts[0][0] < 3:
+        return None
+    d, c = np.array(pts, float).T
+    b, a = np.polyfit(d, c, 1)
+    if np.abs(a + b * d - c).max() > 0.75:
+        return None
+    return float(a)
+
+
 def trace(k, ci, n_min):
     """Pixel y (image rows) at every minute vertex, from straight-segment extrapolation on both sides."""
     px = (X1 - X0) / (n_min - 1)
@@ -109,6 +145,10 @@ def trace(k, ci, n_min):
             c2, c4 = _centre(k, ci, xv + 2 * s), _centre(k, ci, xv + 4 * s)
             if c2 is not None and c4 is not None:
                 ests.append(2 * c2 - c4)
+            else:  # gap-aware: the segment to the next vertex is straight, so fit it from any visible columns on it
+                e = _seg_fit(k, ci, xv, s, px)
+                if e is not None:
+                    ests.append(e)
         c0 = _centre(k, ci, xv)
         if not ests and c0 is not None:
             ests = [c0]
@@ -116,7 +156,33 @@ def trace(k, ci, n_min):
             out.append(None)
         else:
             out.append(Y0 + 1 + float(np.mean(ests)))
-    return out
+    return _chain(k, ci, out, px)
+
+
+def _chain(k, ci, out, px):
+    """Gap-aware second pass: a hidden vertex next to a read one lies on the straight segment through the
+    read vertex and any visible pen centre on that segment at least half a segment away from it (so a centre
+    error grows at most 2x).  Read from the left, then the right; both must agree within 2 px."""
+    res = list(out)
+    for i in [i for i, y in enumerate(out) if y is None]:
+        ests = []
+        for s in (-1, 1):
+            j = i + s
+            if not 0 <= j < len(out) or out[j] is None:
+                continue
+            xa, xb = round(j * px) - 1, round(i * px) - 1  # plot-local columns: read vertex, hidden vertex
+            ya = out[j] - Y0 - 1
+            for x in sorted(range(min(xa, xb) + 1, max(xa, xb)), key=lambda x: abs(x - xb)):
+                f = (x - xa) / (xb - xa)
+                if f < 0.5 or abs(x - xb) < 2:
+                    continue
+                c = _centre(k, ci, x)
+                if c is not None:
+                    ests.append(ya + (c - ya) / f)
+                    break
+        if ests and max(ests) - min(ests) <= 2:
+            res[i] = Y0 + 1 + float(np.mean(ests))
+    return res
 
 
 def hi_row(a):
@@ -135,6 +201,7 @@ class Reading:
         self.ymax, self.t0, self.step = axes(go)
         self.n = 6 * self.step + 1
         self.leg, sw = legend(a, go, need, deep)
+        self.a = a
         self.k, _ = classify(a, sw)
         self.tag2pen = {t: (name, ci) for name, (ci, t) in self.leg.items()}
         self.yh = hi_row(a)
@@ -182,6 +249,20 @@ class Reading:
         return [t for _, t in sorted(self.leg.values())]
 
 
+def _clear_far(r, ia, ib, up):
+    """True when the far side of HI between visible minutes ia and ib holds only well, grid and HI
+    pixels: a pen that left its side there sits 6+ px past HI, so it would show (or be covered by
+    something that shows) in that band.  Any other pixel, pen or cover, keeps the abstain."""
+    pm = (X1 - X0) / (r.n - 1)
+    xa, xb = int(X0 + ia * pm) + 2, int(np.ceil(X0 + ib * pm)) - 1
+    ya, yb = (int(r.yh) + 4, Y1) if up else (Y0 + 1, int(r.yh) - 3)
+    band = r.a[ya:yb, xa:xb]
+    if band.size == 0:
+        return False
+    d = np.min(np.stack([core.cdist(band, c) for c in BACK.values()]), 0)
+    return bool(d.max() < 40)
+
+
 def _sides(r, tag, run=2):
     """Above/below-HI flag per minute for crossing counts: a hidden run of up to ``run`` minutes is
     bridged from its visible neighbours; the generator keeps every pen on one side of HI for 3+ minutes,
@@ -199,7 +280,8 @@ def _sides(r, tag, run=2):
             j += 1
         nb = {ab[k] for k in (i - 1, j) if 0 <= k < len(ab)}
         if not nb or j - i > (2 * run + 1 if len(nb) == 2 else run):  # two hidden crossings need 6+ minutes
-            raise core.Abstain(f"hidden {tag}@{i}+{j - i}")
+            if not (len(nb) == 1 and 0 < i and j < len(ab) and _clear_far(r, i - 1, j, ab[i - 1])):
+                raise core.Abstain(f"hidden {tag}@{i}+{j - i}")
         ab[i:j] = [ab[i - 1] if i > 0 else ab[j]] * (j - i)
         i = j
     return ab
@@ -301,12 +383,19 @@ def solve(r, q):
             for j in range(1, len(ab[t])):
                 if not ab[t][j] or ab[t][j - 1]:
                     continue
-                if unsure[t][j - 1] or unsure[t][j]:
-                    raise core.Abstain(f"bridged-crossing {t}@{j}")  # a bridged minute cannot place the crossing
-                sure = [ab[o][j - 1] for o in tags if o != t and not unsure[o][j - 1]]
-                if not any(sure) and len(sure) < len(tags) - 1:
-                    raise core.Abstain(f"bridged-other {t}@{j}")
-                n += any(sure)
+                # gap-aware: a crossing inside a hidden run (bridged with its left side, so found at the run's
+                # first visible minute j) happened at some step j0 in [run start, j]; it counts only when every
+                # such j0 gives the same crowded/not-crowded answer from the other pens' sure sides at j0 - 1
+                j0 = j
+                while j0 > 1 and unsure[t][j0 - 1]:
+                    j0 -= 1
+                votes = set()
+                for jj in range(j0, j + 1):
+                    sure = [ab[o][jj - 1] for o in tags if o != t and not unsure[o][jj - 1]]
+                    votes.add(True if any(sure) else False if len(sure) == len(tags) - 1 else None)
+                if votes != {True} and votes != {False}:
+                    raise core.Abstain(f"bridged-crossing {t}@{j}")
+                n += votes == {True}
         return n
     if q.startswith("Count every time ANY pen crosses the dashed HI alarm line going upward"):
         return sum(sum(1 for j in range(1, len(ab)) if ab[j] and not ab[j - 1]) for ab in map(lambda t: _sides(r, t), r.tags()))

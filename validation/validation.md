@@ -6,21 +6,21 @@ Per-task rows: [validation.csv](validation.csv). Code: `scenetruth/validate.py`.
 ## Every task, re-derived
 | module | tasks | re-derived ok | rejected at build | checker agree | checker disagree | checker abstain | wrong key rejected | flat pixels rejected |
 |---|---|---|---|---|---|---|---|---|
-| hmi_alarm_log | 200 | 200 | 28 | 156 | 0 | 44 | 200 | 200 |
+| hmi_alarm_log | 200 | 200 | 26 | 165 | 0 | 35 | 200 | 200 |
 | hmi_annunciator | 200 | 200 | 89 | 178 | 0 | 22 | 200 | 200 |
 | hmi_gauge | 200 | 200 | 13 | 172 | 0 | 28 | 200 | 200 |
 | hmi_lcd | 200 | 200 | 53 | 185 | 0 | 15 | 200 | 200 |
-| hmi_pid_count | 200 | 200 | 46 | 194 | 0 | 6 | 200 | 200 |
+| hmi_pid_count | 200 | 200 | 48 | 193 | 0 | 7 | 200 | 200 |
 | hmi_shift_diff | 200 | 200 | 148 | 200 | 0 | 0 | 200 | 200 |
-| hmi_trend | 200 | 200 | 128 | 142 | 0 | 58 | 200 | 200 |
-| TOTAL | 1400 | 1400 | 505 | 1227 | 0 | 173 | 1400 | 1400 |
+| hmi_trend | 200 | 200 | 128 | 155 | 0 | 45 | 200 | 200 |
+| TOTAL | 1400 | 1400 | 505 | 1248 | 0 | 152 | 1400 | 1400 |
 
 - re-derived ok = PNG SHA-256 matches the manifest, `measure()` re-reads the answer from the decoded pixels, and the scorer accepts the key. **1400/1400**.
 - rejected at build = candidate scenes the factory threw away because their pixels did not re-derive the answer (sum of `meta.attempt`; run.json says 505).
 - tasks.jsonl matches the manifest: ok.
 
 ## Independent pixel checker
-`scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 156/200, annunciator 178/200, gauge 172/200, lcd 185/200, pid_count 194/200, shift_diff 200/200, trend 142/200.
+`scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 165/200, annunciator 178/200, gauge 172/200, lcd 185/200, pid_count 193/200, shift_diff 200/200, trend 155/200.
 Disagreements: **0**.
 
 What each checker cannot read yet (it abstains there, never guesses):
