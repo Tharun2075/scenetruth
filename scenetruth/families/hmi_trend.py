@@ -67,33 +67,64 @@ def generate(rng, d):
     deep = d >= 6
     pal = PENS_DEEP if deep else PENS
     names = pick(rng, list(pal), LEVELS[d])
-    used: set = set()
-    pens = [{"tag": K.tag(rng, prefix, used), "colour": c, "values": _series(rng, n_min, ymax, hi, margin).tolist()}
-            for c in names]
-    pk = int(rng.integers(len(pens)))  # one pen gets a clear spike, so its peak time is unambiguous on screen
-    v = pens[pk]["values"]
-    i = int(rng.integers(2, n_min - 2))
-    top = min(int(0.97 * ymax), max(v) + ymax // 10)
-    if top - max(v[:max(0, i - 1)] + v[i + 2:]) >= ymax / 15 and abs(top - hi) >= margin:
-        v[i] = top
-        for j in (i - 1, i + 1):  # shoulders make it a process surge, not a one-sample glitch
-            sh = top - ymax // 7
-            if sh > v[j] and abs(sh - hi) >= margin:
-                v[j] = sh
-    if deep and d >= 11:  # hard levels: every pen stays 3+ minutes on a side of HI, so no crossing hides under the line
-        for k, p in enumerate(pens):
-            v = p["values"]
-            cap, flo = int(0.95 * ymax) - k * margin, int(0.05 * ymax) + k * margin  # pens never pile up at the rails
-            v[:] = [min(cap, max(flo, x)) if abs(min(cap, max(flo, x)) - hi) >= margin else x for x in v]
-            while True:
-                runs = [(k, len(list(g))) for k, g in itertools.groupby(x > hi for x in v)]
-                short = [i for i, (_, n) in enumerate(runs) if n < 3]
-                if len(runs) < 2 or not short:
-                    break
-                i = short[0]
-                s = sum(n for _, n in runs[:i])
-                lo, up = (int(0.05 * ymax), hi - margin) if runs[i][0] else (hi + margin, int(0.95 * ymax))
-                v[s:s + runs[i][1]] = [min(up, max(lo, 2 * hi - x)) for x in v[s:s + runs[i][1]]]  # mirror across HI
+    if d >= 13:  # hard levels: samples sit 6-10 px off a solid HI line, so each side read is fine but decisive
+        margin = max(1, -(-K.MARGIN_PX * ymax // (Y1 - Y0)))
+
+    def make_pens():
+        used: set = set()
+        pens = [{"tag": K.tag(rng, prefix, used), "colour": c, "values": _series(rng, n_min, ymax, hi, margin).tolist()}
+                for c in names]
+        pk = int(rng.integers(len(pens)))  # one pen gets a clear spike, so its peak time is unambiguous on screen
+        v = pens[pk]["values"]
+        i = int(rng.integers(2, n_min - 2))
+        top = min(int(0.97 * ymax), max(v) + ymax // 10)
+        if top - max(v[:max(0, i - 1)] + v[i + 2:]) >= ymax / 15 and abs(top - hi) >= margin:
+            v[i] = top
+            for j in (i - 1, i + 1):  # shoulders make it a process surge, not a one-sample glitch
+                sh = top - ymax // 7
+                if sh > v[j] and abs(sh - hi) >= margin:
+                    v[j] = sh
+        if deep and d >= 11:  # hard levels: every pen stays 3+ minutes on a side of HI, so no crossing hides under the line
+            for k, p in enumerate(pens):
+                v = p["values"]
+                cap, flo = int(0.95 * ymax) - k * margin, int(0.05 * ymax) + k * margin  # pens never pile up at the rails
+                v[:] = [min(cap, max(flo, x)) if abs(min(cap, max(flo, x)) - hi) >= margin else x for x in v]
+                while True:
+                    runs = [(k, len(list(g))) for k, g in itertools.groupby(x > hi for x in v)]
+                    short = [i for i, (_, n) in enumerate(runs) if n < 3]
+                    if len(runs) < 2 or not short:
+                        break
+                    i = short[0]
+                    s = sum(n for _, n in runs[:i])
+                    lo, up = (int(0.05 * ymax), hi - margin) if runs[i][0] else (hi + margin, int(0.95 * ymax))
+                    v[s:s + runs[i][1]] = [min(up, max(lo, 2 * hi - x)) for x in v[s:s + runs[i][1]]]  # mirror across HI
+
+        if d >= 13:  # near-miss humps: local peaks pulled to 6-10 px from HI on their own side (no new crossing)
+            for p in pens:
+                v = p["values"]
+                peaks = [j for j in range(1, n_min - 1) if v[j] >= v[j - 1] and v[j] >= v[j + 1]]
+                for j in pick(rng, peaks, min(len(peaks), 1 + (d >= 14))) if peaks else []:
+                    off = max(margin, round(int(rng.integers(K.MARGIN_PX, 11)) * ymax / (Y1 - Y0)))
+                    v[j] = hi + off if v[j] > hi else hi - off
+                    if v[j] < hi:  # a raised peak gets shoulders, so its apex is a broad hump, not a one-sample spike
+                        for u in (j - 1, j + 1):
+                            v[u] = max(v[u], v[j] - ymax // 15)
+        return pens, pk
+
+    if d >= 13:  # uniform answer: the crowded-crossing count is drawn first and the pens rejection-sampled to it
+        target = int(rng.integers(2, 10))
+        for _ in range(600):
+            pens, pk = make_pens()
+            allv = {k: p["values"] for k, p in enumerate(pens)}
+            total = sum(_excursions(v, hi) for v in allv.values())
+            runs = [len(list(g)) for v in allv.values() for _, g in itertools.groupby(x > hi for x in v)]
+            near = min(abs(x - hi) for v in allv.values() for x in v) * (Y1 - Y0) / ymax
+            if _crowd_ups(allv, hi) == target and total - target >= 2 and total >= 5 and min(runs) >= 3 and near >= K.MARGIN_PX:
+                break
+        else:
+            raise Reject("crowded count target")
+    else:
+        pens, pk = make_pens()
 
     img, dr, (cx0, cy0, cx1, cy1) = K.chassis(rng, theme, K.plant_name(rng), "TRENDS")
     K.panel(dr, (cx0, cy0, cx1, cy1), th, f"TREND GROUP {prefix}  {unit}", cap_size=12)
@@ -123,8 +154,11 @@ def generate(rng, d):
         K.draw_mono(dr, xy, _hhmm(t0 + k * step), LAB, th["text"])
         tlabs.append(xy)
     yh = round(Y1 - hi / ymax * (Y1 - Y0))
-    for x in range(X0 + 1, X1 - 1, 12):
-        dr.line([(x, yh), (min(x + 7, X1 - 1), yh)], fill=HI_RED, width=2)
+    if d >= 13:  # solid: a hump peaking under a dash gap would be unreadable
+        dr.line([(X0 + 1, yh), (X1 - 2, yh)], fill=HI_RED, width=2)
+    else:
+        for x in range(X0 + 1, X1 - 1, 12):
+            dr.line([(x, yh), (min(x + 7, X1 - 1), yh)], fill=HI_RED, width=2)
     K.draw_mono(dr, (X1 - 6 - K.mono_w(f"HI {hi}", LAB), yh - K.line_h(LAB) - 2), f"HI {hi}", LAB, HI_RED, bold=True)
     for p in pens:
         pts = [(X0 + i * px_min, Y1 - v / ymax * (Y1 - Y0)) for i, v in enumerate(p["values"])]
@@ -314,7 +348,8 @@ def _deep_qas(rng, d, pens, sep, t0, step, n_min, hi, ymax, unit, pk, deg):
         near = min(abs(x - hi) for p in pens for x in p["values"])
         total = sum(_excursions(p["values"], hi) for p in pens)
         runs = [len(list(g)) for p in pens for _, g in itertools.groupby(v > hi for v in p["values"])]
-        if near < ymax / 40 or min(runs) < 3 or total < 4 + (d >= 13):  # >=3 min per side: a short dip is never hidden
+        if (near * (Y1 - Y0) / ymax < K.MARGIN_PX if d >= 13 else near < ymax / 40) or min(runs) < 3 \
+                or total < 4 + (d >= 13):  # >=3 min per side: a short dip is never hidden
             raise Reject("crossing count unclear")
         qas = [QA("total_crossings", "Count every time ANY pen crosses the dashed HI alarm line going upward in this "
                   "window (a pen that rises above it three separate times counts 3). How many upward crossings are "
@@ -323,11 +358,13 @@ def _deep_qas(rng, d, pens, sep, t0, step, n_min, hi, ymax, unit, pk, deg):
             crowd = _crowd_ups({p["tag"]: p["values"] for p in pens}, hi)
             if crowd < 2 or total - crowd < 2:
                 raise Reject("crowded crossing count trivial")
-            qas = [QA("crowded_crossings", "Look at every time a pen crosses the dashed HI alarm line going upward. Count "
-                      "only the crossings where at least one OTHER pen was already above the HI line just before the "
-                      "crossing (a pen that rises above it three such times counts 3). How many such crossings are "
+            px = [abs(x - hi) * (Y1 - Y0) / ymax for p in pens for x in p["values"]]
+            qas = [QA("crowded_crossings", "Look at every time a pen crosses the solid red HI alarm line going upward. "
+                      "Count only the crossings where at least one OTHER pen was already above the HI line just before "
+                      "the crossing (a pen that rises above it three such times counts 3). How many such crossings are "
                       "there in total, over all pens?", "int", crowd,
-                      params={"q": "crowd_ups", "axes": ax(np_ * 4, True)})]
+                      params={"q": "crowd_ups", "axes": ax(np_ * 4, True), "margin_px": int(min(px)),
+                              "near_n": int(sum(x <= 10 for x in px))})]
     return qas
 
 

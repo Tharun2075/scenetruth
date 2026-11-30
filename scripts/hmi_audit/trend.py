@@ -169,7 +169,7 @@ class Reading:
 
     def above(self, y):
         if abs(y - self.yh) < GUARD:
-            raise core.Abstain("on-hi-line")
+            raise core.Abstain("margin<2px")
         return y < self.yh
 
     def minute(self, hhmm):
@@ -280,7 +280,8 @@ def solve(r, q):
     if m:
         i = _peak(r, m.group(1))
         return sum(r.above(r.at(t, i)) for t in r.tags() if t != m.group(1))
-    if q.startswith("Look at every time a pen crosses the dashed HI alarm line going upward. Count only"):
+    if q.startswith(("Look at every time a pen crosses the dashed HI alarm line going upward. Count only",
+                     "Look at every time a pen crosses the solid red HI alarm line going upward.")):
         tags = r.tags()
         ab = {t: _sides(r, t) for t in tags}
         raw = {t: [y is None for y in r.px(t)] for t in tags}
