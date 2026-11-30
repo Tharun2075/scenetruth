@@ -44,11 +44,12 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--out", default="out/breaksearch")
     b.add_argument("--cache", default="out/cache")
     b.add_argument("--offline", action="store_true")
+    b.add_argument("--upto", type=int, default=10, help="top level searched (14 = include the hard d11..d14)")
     a = p.parse_args(argv)
     if a.cmd == "breaksearch":
         ads = make_adapters(a.models.split(","))
         res = run_search(ads, resolve_families(a.families), a.out, a.cache, k=a.k, offline=a.offline,
-                         sweep=[int(x) for x in a.sweep.split(",") if x])
+                         sweep=[int(x) for x in a.sweep.split(",") if x], upto=a.upto)
         for r in res:
             print(f"{r['model']:24s} {r['family']:9s} bp={r['breakpoint']} {r['probes']}")
         for ad in ads:

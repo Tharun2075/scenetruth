@@ -1,0 +1,28 @@
+{"family": "hmi_alarm_log", "model": "claude-opus-5-5", "version": "claude-opus-5-5", "breakpoint": null, "probes": {"14": [10, 10]}}
+{"family": "hmi_annunciator", "model": "claude-opus-5-5", "version": "claude-opus-5-5", "breakpoint": 13, "probes": {"6": [10, 10], "11": [10, 10], "12": [10, 10], "13": [2, 10], "14": [2, 10]}}
+{"family": "hmi_gauge", "model": "claude-opus-5-5", "version": "claude-opus-5-5", "breakpoint": null, "probes": {"14": [10, 10]}}
+{"family": "hmi_lcd", "model": "claude-opus-5-5", "version": "claude-opus-5-5", "breakpoint": null, "probes": {"14": [7, 10]}}
+{"family": "hmi_pid_count", "model": "claude-opus-5-5", "version": "claude-opus-5-5", "breakpoint": null, "probes": {"14": [6, 10]}}
+{"family": "hmi_shift_diff", "model": "claude-opus-5-5", "version": "claude-opus-5-5", "breakpoint": null, "probes": {"14": [9, 10]}}
+{"family": "hmi_trend", "model": "claude-opus-5-5", "version": "claude-opus-5-5", "breakpoint": null, "probes": {"14": [7, 10]}}
+{"family": "hmi_alarm_log", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"14": [10, 10]}}
+{"family": "hmi_annunciator", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": 13, "probes": {"6": [10, 10], "11": [7, 10], "12": [10, 10], "13": [0, 10], "14": [2, 10]}}
+{"family": "hmi_gauge", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": 11, "probes": {"6": [9, 10], "8": [6, 10], "11": [4, 10], "14": [2, 10]}}
+{"family": "hmi_lcd", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"14": [7, 10]}}
+{"family": "hmi_pid_count", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": 14, "probes": {"7": [7, 10], "11": [9, 10], "13": [7, 10], "14": [3, 10]}}
+{"family": "hmi_shift_diff", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": null, "probes": {"14": [5, 10]}}
+{"family": "hmi_trend", "model": "claude-sonnet-5-5", "version": "claude-sonnet-5-5", "breakpoint": 14, "probes": {"6": [9, 10], "11": [10, 10], "13": [6, 10], "14": [3, 10]}}
+{"family": "hmi_alarm_log", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 10, "probes": {"7": [11, 20], "9": [10, 20], "10": [4, 20], "11": [8, 20], "14": [7, 20]}}
+{"family": "hmi_annunciator", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 13, "probes": {"6": [19, 20], "11": [13, 20], "12": [11, 20], "13": [5, 20], "14": [5, 20]}}
+{"family": "hmi_gauge", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 8, "probes": {"6": [14, 20], "7": [12, 20], "8": [5, 20], "11": [5, 20], "14": [2, 20]}}
+{"family": "hmi_lcd", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 13, "probes": {"7": [20, 20], "11": [20, 20], "12": [19, 20], "13": [8, 20], "14": [2, 20]}}
+{"family": "hmi_pid_count", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 10, "probes": {"7": [13, 20], "9": [15, 20], "10": [6, 20], "11": [9, 20], "14": [1, 20]}}
+{"family": "hmi_shift_diff", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 13, "probes": {"6": [19, 20], "11": [20, 20], "12": [18, 20], "13": [7, 20], "14": [1, 20]}}
+{"family": "hmi_trend", "model": "claude-haiku-5-5", "version": "claude-haiku-5-5", "breakpoint": 14, "probes": {"6": [19, 20], "11": [15, 20], "13": [11, 20], "14": [6, 20]}}
+{"family": "hmi_alarm_log", "model": "moonshotai.kimi-k2.5", "version": "moonshotai.kimi-k2.5", "breakpoint": 6, "probes": {"4": [15, 20], "5": [17, 20], "6": [8, 20], "7": [5, 20], "14": [2, 20]}}
+{"family": "hmi_annunciator", "model": "moonshotai.kimi-k2.5", "version": "moonshotai.kimi-k2.5", "breakpoint": 8, "probes": {"6": [18, 20], "7": [16, 20], "8": [9, 20], "11": [5, 20], "14": [0, 20]}}
+{"family": "hmi_gauge", "model": "moonshotai.kimi-k2.5", "version": "moonshotai.kimi-k2.5", "breakpoint": 6, "probes": {"3": [12, 20], "5": [10, 20], "6": [7, 20], "14": [0, 20]}}
+{"family": "hmi_lcd", "model": "moonshotai.kimi-k2.5", "version": "moonshotai.kimi-k2.5", "breakpoint": 13, "probes": {"7": [19, 20], "11": [19, 20], "12": [18, 20], "13": [0, 20], "14": [1, 20]}}
+{"family": "hmi_pid_count", "model": "moonshotai.kimi-k2.5", "version": "moonshotai.kimi-k2.5", "breakpoint": 7, "probes": {"4": [17, 20], "6": [12, 20], "7": [7, 20], "14": [1, 20]}}
+{"family": "hmi_shift_diff", "model": "moonshotai.kimi-k2.5", "version": "moonshotai.kimi-k2.5", "breakpoint": 12, "probes": {"6": [20, 20], "11": [11, 20], "12": [2, 20], "13": [1, 20], "14": [4, 20]}}
+{"family": "hmi_trend", "model": "moonshotai.kimi-k2.5", "version": "moonshotai.kimi-k2.5", "breakpoint": 11, "probes": {"6": [15, 20], "8": [17, 20], "11": [5, 20], "14": [6, 20]}}

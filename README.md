@@ -43,7 +43,7 @@ leave it out for the v1 set (d1-d10). `--sample N` / `--limit N` run a smaller s
 | Working implementation & repeatability | `make docker-test` (274 passed, 10 skipped in Docker); `make docker-demo` with no keys scores random 5/20 = 25% and the baked-in CPU model SmolVLM-500M 8/20 = 40% in 280 s (OrbStack, 24 CPUs; image grows 1.07 GB to 3.89 GB: 0.97 GB weights, 0.62 GB CPU torch, rest layers); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
 | Accuracy & validation | `make validate`: 1400/1400 answers re-derived from pixels, 1400/1400 wrong keys and flat images rejected, independent checker 1248 agree / 0 disagree / 152 abstain (`validation/validation.md`); 505 candidate scenes thrown away at build (1400 kept of 1905, `validation/REJECTIONS.md`); every count from one file, `reports/numbers.json` (`make report`) |
 | Meaningful variation | 7 modules x 8-10 levels; axes: encoding, routing depth, clutter, degradation, temporal, cross-panel multi-hop; 774 distinct questions, 0% duplicate images (`reports/variation.md`) |
-| Break-point finding | dense sweep (`reports/leaderboard.md`), binary search on fresh probes (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |
+| Break-point finding | dense sweep (`reports/leaderboard.md`), binary search d1-d14 on fresh probes, 4 models (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |
 | Originality & engineering | pixel-level answer re-derivation, mutation tests, a second checker with its own OCR and geometry (`scripts/hmi_audit/`); design notes in `TECH.md` |
 
 ## Final eval (B28): seed 42, 1400 tasks, d1-d14
@@ -83,6 +83,11 @@ v1 Amazon Bedrock (`--models bedrock:<modelId>`, all 1400, d1-d10): Kimi K2.5 75
 Mistral Large 3 50.1%, Gemma 3 27B 43.6%; per-module tables, cost and latency in [results/bedrock-summary.md](results/bedrock-summary.md).
 
 ![break-points per module and model](reports/breakpoints.png)
+
+Break-point search up to the hard tier d14 (Opus 5.5, Sonnet 5.5, Haiku 5.5, Kimi K2.5; table in [reports/breaksearch.md](reports/breaksearch.md)):
+Opus 5.5 holds above 50% to d14 on 6 of 7 modules (annunciator breaks at d13); Kimi K2.5 breaks first everywhere (gauge and alarm_log at d6).
+
+![break-point search d1-d14](reports/breaksearch.png)
 
 ## One sample sheet per module
 
