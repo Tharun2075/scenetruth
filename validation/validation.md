@@ -7,20 +7,20 @@ Per-task rows: [validation.csv](validation.csv). Code: `scenetruth/validate.py`.
 | module | tasks | re-derived ok | rejected at build | checker agree | checker disagree | checker abstain | wrong key rejected | flat pixels rejected |
 |---|---|---|---|---|---|---|---|---|
 | hmi_alarm_log | 200 | 200 | 28 | 156 | 0 | 44 | 200 | 200 |
-| hmi_annunciator | 200 | 200 | 103 | 159 | 0 | 41 | 200 | 200 |
+| hmi_annunciator | 200 | 200 | 126 | 170 | 0 | 30 | 200 | 200 |
 | hmi_gauge | 200 | 200 | 13 | 172 | 0 | 28 | 200 | 200 |
-| hmi_lcd | 200 | 200 | 38 | 189 | 0 | 11 | 200 | 200 |
+| hmi_lcd | 200 | 200 | 198 | 180 | 0 | 20 | 200 | 200 |
 | hmi_pid_count | 200 | 200 | 46 | 194 | 0 | 6 | 200 | 200 |
-| hmi_shift_diff | 200 | 200 | 165 | 200 | 0 | 0 | 200 | 200 |
-| hmi_trend | 200 | 200 | 90 | 142 | 0 | 58 | 200 | 200 |
-| TOTAL | 1400 | 1400 | 483 | 1212 | 0 | 188 | 1400 | 1400 |
+| hmi_shift_diff | 200 | 200 | 197 | 200 | 0 | 0 | 200 | 200 |
+| hmi_trend | 200 | 200 | 336 | 145 | 0 | 55 | 200 | 200 |
+| TOTAL | 1400 | 1400 | 944 | 1217 | 0 | 183 | 1400 | 1400 |
 
 - re-derived ok = PNG SHA-256 matches the manifest, `measure()` re-reads the answer from the decoded pixels, and the scorer accepts the key. **1400/1400**.
-- rejected at build = candidate scenes the factory threw away because their pixels did not re-derive the answer (sum of `meta.attempt`; run.json says 483).
+- rejected at build = candidate scenes the factory threw away because their pixels did not re-derive the answer (sum of `meta.attempt`; run.json says 944).
 - tasks.jsonl matches the manifest: ok.
 
 ## Independent pixel checker
-`scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 156/200, annunciator 159/200, gauge 172/200, lcd 189/200, pid_count 194/200, shift_diff 200/200, trend 142/200.
+`scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 156/200, annunciator 170/200, gauge 172/200, lcd 180/200, pid_count 194/200, shift_diff 200/200, trend 145/200.
 Disagreements: **0**.
 
 What each checker cannot read yet (it abstains there, never guesses):
@@ -29,7 +29,7 @@ What each checker cannot read yet (it abstains there, never guesses):
 - gauge: a panel face not recognised as dial, bar or 7-segment after degradation (kind 5), panel layout unclear (2), a 7-segment value unread (1); 8 of 200
 - lcd: plate layout unclear (7), digits too faint to fit segments (seg-fit 5), a blank well or a digit that fits no glyph (2 each); 16 of 200
 - pid_count: deep sheets (d>=8) where a crossover chain has no readable junction dot, or a crossover valve tag scores under 0.6 (4 of 200)
-- shift_diff: none on seed 42 (200/200); would abstain on a tied largest change, an amps line that disagrees with the box colour, or a feeder count other than 10/12/14 on a deep screen
+- shift_diff: none on seed 42 (200/200); would abstain on a tied largest change, an amps line that disagrees with the box colour, or a feeder count other than 10-22 (even) on a deep screen
 - trend: a pen hidden under another at the asked minute (hidden, 39); a legend tag unread (1); 41 of 200
 
 ## Mutation tests (the checks are not lenient)

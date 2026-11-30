@@ -41,7 +41,7 @@ CANNOT_READ = {  # top abstain reasons per checker on the seed-42 run (scripts/a
     "pid_count": "deep sheets (d>=8) where a crossover chain has no readable junction dot, or a crossover "
                  "valve tag scores under 0.6 (4 of 200)",
     "shift_diff": "none on seed 42 (200/200); would abstain on a tied largest change, an amps line that "
-                  "disagrees with the box colour, or a feeder count other than 10/12/14 on a deep screen",
+                  "disagrees with the box colour, or a feeder count other than 10-22 (even) on a deep screen",
     "trend": "a pen hidden under another at the asked minute (hidden, 39); a legend tag unread (1); 41 of 200",
 }
 
