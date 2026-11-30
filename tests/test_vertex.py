@@ -83,6 +83,7 @@ def test_spend_cap_persists_across_runs(task, tmp_path, monkeypatch):
 
 
 def test_gemini_path_counts_thinking_as_output(task, tmp_path):
+    pytest.importorskip("google.genai")  # optional SDK, not in the Docker image
     seen = {}
 
     class Models:
