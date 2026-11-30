@@ -4,7 +4,9 @@
 (alarm logs, annunciator panels, gauges, 7-segment LCDs, P&ID symbol counts, shift-handover diffs, trend
 charts) and asks questions about them. Every answer is true by construction, re-derived from the pixels before
 the task is kept, and cross-checked by an independent pixel checker that never imports the generator.
-Ten difficulty levels per module find the point where a vision model breaks.
+Fourteen difficulty levels per module (d1-d14) find the point where a vision model breaks.
+
+**Demo video:** VIDEO_URL_HERE (walkthrough: `make install`, `make demo` and `make docker-demo` from a fresh shell, then the results)
 
 ## Why it matters
 
@@ -107,3 +109,21 @@ Opus 5.5 holds above 50% to d14 on 6 of 7 modules (annunciator breaks at d13); K
 - 20-25 tasks per (module, level) point: one task moves a point by 4-5%.
 - Gemini results are excluded from the leaderboard (cached answers no longer match the regenerated images).
 - Gemma and Qwen ran on part of the set only (labelled PARTIAL in `reports/RESULTS.md`).
+
+## Credits and licences
+
+SceneTruth is MIT licensed ([LICENSE](LICENSE)). Reused parts keep their own licences:
+
+| part | licence |
+|---|---|
+| Pillow | MIT-CMU (HPND) |
+| NumPy, SciPy | BSD-3-Clause |
+| Matplotlib | Matplotlib licence (PSF-style, BSD-compatible) |
+| ImageHash | BSD-2-Clause |
+| PyWavelets, Typer, pytest | MIT |
+| DejaVu Sans / Sans Mono fonts (bundled in `scenetruth/assets/`) | Bitstream Vera / DejaVu font licence, [scenetruth/assets/LICENSE_DEJAVU](scenetruth/assets/LICENSE_DEJAVU) |
+| SmolVLM-500M-Instruct weights (downloaded at `make docker-build`, not in the repo) | Apache-2.0 |
+| mlx, mlx-vlm (optional, local models only) | MIT |
+
+Model APIs used for evaluation (Claude, Gemini / Vertex AI, Amazon Bedrock) are called through their public
+endpoints with our own keys (read from the environment, never stored in the repo); no model weights are redistributed.

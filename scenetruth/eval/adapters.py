@@ -171,7 +171,7 @@ class VertexAdapter:
                  token_fn=None, http_post=None, ledger: str | None = None):
         self.version = model or os.environ.get("SCENETRUTH_VERTEX_MODEL", "gemini-3.8-flash")
         self.project = os.environ.get("SCENETRUTH_VERTEX_PROJECT", "scenetruth-eval-1129")
-        self.account = os.environ.get("SCENETRUTH_VERTEX_ACCOUNT", "kandukuriagrigroup@gmail.com")
+        self.account = os.environ.get("SCENETRUTH_VERTEX_ACCOUNT", "")  # "" = gcloud active account
         self.cap_inr = float(os.environ.get("SCENETRUTH_VERTEX_CAP_INR", "2000"))
         self.ledger = ledger or os.environ.get("SCENETRUTH_VERTEX_LEDGER", "out/vertex-ledger.jsonl")
         self.text_only = self.version in VERTEX_TEXT_ONLY
@@ -452,17 +452,20 @@ BEDROCK_RETRY = {"ThrottlingException", "ServiceUnavailableException", "ModelNot
 
 
 def _bedrock_client(region: str):
-    """boto3 bedrock-runtime as the thatched-bedrock user; the secret is read per process via
-    secret-get and never printed or written."""
+    """boto3 bedrock-runtime. Default: the standard AWS credential chain (env vars, ~/.aws, role).
+    If SCENETRUTH_BEDROCK_KEY_ID is set, the matching secret is read per process via the
+    `secret-get` helper and never printed or written."""
     import subprocess
     import boto3
     from botocore.config import Config
-    key_id = os.environ.get("SCENETRUTH_BEDROCK_KEY_ID", "AWS_KEY_ID_REMOVED")
-    secret = subprocess.run(["secret-get", "aws-thatched-bedrock", key_id], capture_output=True,
-                            text=True, check=True).stdout.strip()
+    cfg = Config(read_timeout=300, retries={"max_attempts": 1}, max_pool_connections=32)
+    key_id = os.environ.get("SCENETRUTH_BEDROCK_KEY_ID", "")
+    if not key_id:
+        return boto3.client("bedrock-runtime", region_name=region, config=cfg)
+    secret = subprocess.run(["secret-get", os.environ.get("SCENETRUTH_BEDROCK_SECRET_SERVICE", "aws-thatched-bedrock"),
+                             key_id], capture_output=True, text=True, check=True).stdout.strip()
     return boto3.client("bedrock-runtime", region_name=region, aws_access_key_id=key_id,
-                        aws_secret_access_key=secret,
-                        config=Config(read_timeout=300, retries={"max_attempts": 1}, max_pool_connections=32))
+                        aws_secret_access_key=secret, config=cfg)
 
 
 class BedrockAdapter:
