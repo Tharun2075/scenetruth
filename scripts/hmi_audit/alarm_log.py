@@ -300,11 +300,52 @@ def solve(q, R, ro_fn, choices):
     raise core.Abstain("unknown-template")
 
 
+BAR_H, BAR_GAP = 64, 10  # COPIED: d13+ LIVE VALUES bar height and tag-to-bar spacing
+
+
+def bars(rgb, go):
+    """d13+: one (tag, above) per red HI tick in LIVE VALUES; the fill bottom places the bar, the tag is the
+    text line BAR_GAP px above the bar top. A fill edge within 2 px of the tick centre abstains."""
+    out = []
+    lh = core.line_h(RO)
+    _, top_bot, _ = core.bank(RO, True)
+    for t in core.tick_marks(rgb, 0):
+        cx, cy = (t["x0"] + t["x1"]) / 2, t["cy"]
+        hw = max(2, int(t["w"] * 0.18))
+        top, bot = core.vbar_top(rgb, int(cx - hw), int(cx + hw), int(cy) - 70, int(cy) + 70)
+        if abs(top - cy) < 4:
+            raise core.Abstain("margin<2px")
+        ty = bot + 1 - BAR_H - BAR_GAP - lh
+        bb = core.ink_bbox(go, (cx - 34, ty - 3, cx + 34, ty + lh + 2))  # 3-column cells are ~70 px
+        if bb is None:
+            raise core.Abstain("bar-tag-missing")
+        out.append((_tag(go, bb[0] - 1, bb[1] - top_bot[0], RO), top < cy))
+    if len(out) not in (10, 16) or len({b[0] for b in out}) != len(out):
+        raise core.Abstain(f"bar-count {len(out)}")
+    return out
+
+
 def check(rgb: np.ndarray, task: dict):
     a = rgb.astype(np.float64)
     g = core.lum(a)
     ix0, iy0 = header(g)
     go = g if core.theme_of(a) == "dark" else 255.0 - g  # glyph bank is light-on-dark
+    q = task["question"]
+    if "red HI tick" in q:
+        B = bars(rgb, go)
+        if "UNACK" not in q:
+            return sum(ab for _, ab in B), {"bars": len(B)}
+        R = rows(a, go, ix0, iy0)
+        st = {r[1]: r[3] for r in R}
+        n = 0
+        for tg, ab in B:
+            if tg not in st:  # a suffix letter is the weakest glyph: match on the AA-999 stem when unique
+                stem = [k for k in st if k[:6] == tg[:6]]
+                if len(stem) != 1 or sum(b[0][:6] == tg[:6] for b in B) != 1:
+                    raise core.Abstain(f"bar-tag-not-in-list {tg}")
+                tg = stem[0]
+            n += ab and st[tg] == "UNACK"
+        return n, {"bars": len(B), "rows": len(R)}
     R = rows(a, go, ix0, iy0)
     cache = {}
 

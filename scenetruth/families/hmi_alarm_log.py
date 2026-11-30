@@ -17,7 +17,7 @@ from . import _hmi as K
 
 LEVELS = {1: (5, 4), 2: (7, 4), 3: (9, 5), 4: (11, 6), 5: (13, 6),  # list rows, readouts
           6: (15, 6), 7: (17, 7), 8: (19, 8), 9: (19, 8), 10: (19, 8),
-          11: (26, 8), 12: (32, 10), 13: (38, 10), 14: (44, 12)}  # d11+: alarm flood on a taller screen
+          11: (26, 8), 12: (32, 10), 13: (38, 10), 14: (44, 16)}  # d11+: alarm flood on a taller screen
 PRI_FILL = {"HIGH": K.ALARM, "MED": K.WARN, "LOW": K.CYAN}
 DESC = {"PT": ["PRESS HI", "PRESS LO", "PRESS HIHI"], "TT": ["TEMP HI", "TEMP LO", "TEMP HIHI"],
         "FT": ["FLOW LO", "FLOW HI", "FLOW LOLO"], "LT": ["LEVEL HI", "LEVEL LO", "LEVEL LOLO"],
@@ -63,7 +63,7 @@ def _draw_rows(dr, rng, th, theme, shown, cols, xs, hy, iy1, n):
 
 
 def answer(facts, params):
-    rows, ro = facts["rows"], dict(facts["readouts"])
+    rows, ro = facts["rows"], dict(facts.get("readouts", []))
     q = params["q"]
     if q == "latest":
         return max(rows, key=lambda r: r[0])[1]
@@ -119,6 +119,11 @@ def answer(facts, params):
         s = sorted(rows)
         g = sorted((_mins(b[0]) - _mins(a[0]), b[1]) for a, b in zip(s, s[1:]))
         return g[-1][1] if len(g) >= 2 and g[-1][0] > g[-2][0] else None
+    if q in ("bar_above", "bar_hop"):  # d13+: LIVE VALUES bar fill vs its red HI tick (px from the bar bottom)
+        st = {r[1]: r[3] for r in rows}
+        if q == "bar_hop" and any(t not in st for t, _, _ in facts["bars"]):
+            return None
+        return sum(f > hi and (q == "bar_above" or st[t] == "UNACK") for t, f, hi in facts["bars"])
     if q == "count_where":  # every condition at once: priority x state x time cut (x tag prefix)
         return sum(r[2] in params["pris"] and r[3] in params["sts"] and r[1][:2] in (params.get("pref") or r[1][:2])
                    and (r[0] > params["t"] if params["side"] == "after" else r[0] < params["t"]) for r in rows)
@@ -377,6 +382,8 @@ def _generate_hard(rng, d):
     cuts = [(_mins(a[0]) + _mins(b[0])) // 2 for a, b in zip(rows_t, rows_t[1:]) if _mins(b[0]) - _mins(a[0]) >= 2]
     if len(cuts) < 8 or sum(r[3] == "UNACK" for r in rows) < 5:
         raise Reject("flood too even")
+    if d >= 13:
+        return _generate_bar(rng, d, rows, cuts, theme)
     # LIVE VALUES: tags of several UNACK and HIGH rows (so the sums have 2+ terms), the rest random
     pool = [r[1] for r in rows if r[3] == "UNACK" or r[2] == "HIGH"]
     pool = [pool[int(i)] for i in rng.permutation(len(pool))][: nro - 2]
@@ -462,6 +469,106 @@ def _generate_hard(rng, d):
     return Instance(image=img, scene=scene, qas=qas)
 
 
+BAR_H = 64
+
+
+def _generate_bar(rng, d, rows, cuts, theme):
+    """d13/d14: the LIVE VALUES panel shows a tick-only vertical bar per tag (green fill, red HI tick, no
+    digits). Every fill edge sits 8..13 px (d14: 8..9) from its tick centre, >= MARGIN_PX clear rows.
+    d13 asks how many bars are above HI (target count uniform 2..8) and keeps the three-condition list count
+    with a tag prefix; d14 asks only the cross-panel hop: bars above HI whose alarm row is still UNACK
+    (target count uniform 1..6) over 16 bars in three columns, 10..12 of them UNACK, so nearly every bar
+    is a fine read that counts, plus a lookup in a 44-row list sorted by priority."""
+    n, nro = LEVELS[d]
+    th = K.THEMES[theme]
+    un = [r[1] for r in rows if r[3] == "UNACK"]
+    other = [r[1] for r in rows if r[3] != "UNACK"]
+    nu = int(rng.integers(nro // 2, nro // 2 + 3)) if d == 13 else int(rng.integers(10, 13))
+    if len(un) < nu or len(other) < nro - nu:
+        raise Reject("too few unack for bars")
+    ut = [un[int(i)] for i in rng.permutation(len(un))[:nu]]
+    ot = [other[int(i)] for i in rng.permutation(len(other))[:nro - nu]]
+    if d == 13:
+        tags = [t for t in ut + ot]
+        tags = [tags[int(i)] for i in rng.permutation(len(tags))]
+        k = int(rng.integers(2, 9))
+        above = set(tags[:k])
+    else:
+        k = int(rng.integers(1, 7))
+        above = set(ut[:k]) | {t for t in ot if rng.random() < 0.5}
+        tags = ut + ot
+    tags = [tags[int(i)] for i in rng.permutation(len(tags))]
+    bars, gaps = [], []
+    for tg in tags:
+        g = int(rng.integers(8, 14 if d == 13 else 10))
+        hi = int(rng.integers(18, 49))
+        f = hi + g if tg in above else hi - g
+        bars.append((tg, f, hi))
+        gaps.append(K.edge_gap(f, hi))
+    if not all(K.margin_ok(g) for g in gaps):
+        raise Reject("bar margin")
+    shown = sorted(rows, key=lambda r: (SORT_RANK[r[2]], r[1]))
+    facts = {"rows": shown, "bars": bars}
+
+    rh = 18
+    hgt = max(K.H, 36 + 30 + 22 + n * rh + 12)
+    img, dr, (x0, y0, x1, y1) = K.chassis(rng, theme, K.plant_name(rng), "ALARM SUMMARY", h=hgt)
+    split = x0 + 522
+    ix0, iy0, ix1, iy1 = K.panel(dr, (x0, y0, split, y1), th, "ACTIVE ALARMS  SORT: PRIORITY", cap_size=RO)
+    cols = {"TIME": ix0 + 8, "TAG": ix0 + 76, "DESCRIPTION": ix0 + 170, "PRI": ix0 + 360, "STATE": ix0 + 450}
+    for name, x in cols.items():
+        K.draw_mono(dr, (x, iy0), name, 10, th["dim"], bold=True)
+    hy = iy0 + K.line_h(10) + 3
+    dr.line([(ix0, hy), (ix1, hy)], fill=th["grid"])
+    rrec = _draw_rows(dr, rng, th, theme, shown, cols, (ix0, ix1), hy, min(iy1, hy + 4 + n * rh), n)
+
+    jx0, jy0, jx1, jy1 = K.panel(dr, (split + 6, y0, x1, y1), th, "LIVE VALUES", cap_size=RO)
+    nc = 2 if d == 13 else 3
+    nr = (nro + nc - 1) // nc
+    cw, step = (jx1 - jx0) // nc, min(130, (jy1 - jy0) // nr)
+    brec = []
+    for j, (tg, f, hi) in enumerate(bars):
+        r, c = divmod(j, nc)
+        cx0, cy0 = jx0 + c * cw, jy0 + r * step
+        txy = (cx0 + (cw - K.mono_w(tg, RO)) // 2, cy0 + 6)
+        K.draw_mono(dr, txy, tg, RO, th["text"], bold=True)
+        by = cy0 + 6 + K.line_h(RO) + 10
+        box = (cx0 + cw // 2 - 8, by, cx0 + cw // 2 + 8, by + BAR_H)
+        K.draw_vbar(dr, box, f / BAR_H, hi / BAR_H, {"well": th["well"], "frame": th["lo"]})
+        brec.append({"box": box, "tag_xy": txy})
+        if r:
+            dr.line([(jx0 + 2, cy0), (jx1 - 2, cy0)], fill=th["grid"])
+    img, deg = K.degrade(img, rng, 3)
+    scene = {"theme": theme, "rows": shown, "bars": bars, "render": {"rows": rrec, "bars": brec},
+             "degradation": deg}
+    ax = lambda kind, depth, cross: K.axes(kind, depth, n + nro, cross, True, deg)  # noqa: E731
+    near = sum(1 for g in gaps if g <= 12)
+    meta = {"margin_px": int(min(gaps)), "near_n": int(near)}
+    qas = []
+    if d == 13:
+        pris = pick(rng, [["HIGH"], ["HIGH", "MED"], ["MED", "LOW"]])
+        sts = pick(rng, [["UNACK"], ["ACK", "SHLVD"], ["UNACK", "SHLVD"]])
+        side = pick(rng, ["after", "before"])
+        tcut = _hhmm(cuts[int(rng.integers(len(cuts) // 4, 3 * len(cuts) // 4))])
+        pref = pick(rng, sorted({r[1][:2] for r in rows}))
+        params = {"q": "count_where", "pris": pris, "sts": sts, "side": side, "t": tcut, "pref": pref,
+                  "axes": ax("colour+text", 4, False)}
+        qas.append(QA("count_where", f"How many alarms in the list have priority {_either(pris)}, state "
+                      f"{_either(sts)}, and were raised {side} {tcut}, with a tag starting {pref}?", "int",
+                      answer(facts, params), params=params))
+        params = {"q": "bar_above", **meta, "axes": ax("graphical", nro, False)}
+        text = ("Each tag in the LIVE VALUES panel has a vertical bar (green fill rising from the bottom) with a "
+                "red HI tick across it; the values are not printed. How many bars have their green fill reaching "
+                "above the red HI tick?")
+    else:
+        params = {"q": "bar_hop", **meta, "axes": ax("graphical+text", 2 * nro, True)}
+        text = ("Each tag in the LIVE VALUES panel has a vertical bar (green fill rising from the bottom) with a "
+                "red HI tick across it; the values are not printed. How many of those tags have their green fill "
+                "reaching above the red HI tick AND an alarm that is still unacknowledged (UNACK) in the list?")
+    qas.append(QA(params["q"], text, "int", answer(facts, params), params=params))
+    return Instance(image=img, scene=scene, qas=qas)
+
+
 def measure(arr, scene, mask):
     bright = scene["theme"] == "dark"
     rows, seen = [], set()
@@ -480,6 +587,16 @@ def measure(arr, scene, mask):
             return None
         seen.add(tg)
         rows.append((tm, tg, pri, st))
+    if "bars" in scene["render"]:  # d13+: tag above a tick-only bar
+        bars = []
+        for rec in scene["render"]["bars"]:
+            tg = K.read_tag(arr, rec["tag_xy"], RO, bright, bold=True)
+            r = K.read_vbar(arr, rec["box"])
+            if tg is None or r is None:
+                return None
+            y1 = rec["box"][3]
+            bars.append((tg, y1 - r["fill_top_y"], y1 - r["tick_y"]))
+        return {"rows": rows, "bars": bars}
     ro = []
     for o in scene["render"]["readouts"]:
         tg = K.read_tag(arr, o["tag_xy"], RO, bright, bold=True)

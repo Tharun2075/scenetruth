@@ -4,7 +4,7 @@ import pytest
 from scenetruth import factory
 from scenetruth.families import _hmi
 
-FAMS = ["hmi_lcd", "hmi_shift_diff", "hmi_trend", "hmi_annunciator"]
+FAMS = ["hmi_lcd", "hmi_shift_diff", "hmi_trend", "hmi_annunciator", "hmi_alarm_log"]
 
 
 def test_margin_constant():
