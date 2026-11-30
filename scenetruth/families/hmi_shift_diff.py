@@ -481,7 +481,7 @@ def _measure_deep(arr, scene, bright):
 
 
 # d13/d14: the amps digits give way to a 48 px load bar per feeder with that feeder's rating tick (3 px,
-# same rating in both shifts, no digits). Every fill edge sits 8..13 px from the tick centre, so each read is a
+# same rating in both shifts, no digits). Every fill edge sits 8..13 px (d14: 8..10) from the tick centre, so each read is a
 # close call that stays decidable (>= MARGIN_PX clear rows); the target count is drawn uniformly.
 BAR_H, BAR_W = 48, 12
 
@@ -506,14 +506,14 @@ def _bar_pairs(rng, d, nc):
     for i in range(nc):
         t = int(rng.integers(14, 35))
         ua, ub = pick(rng, combos_t if i in hit else combos_n)
-        f = [t + int(rng.integers(8, 14)) * (1 if u else -1) for u in (ua, ub)]
+        f = [t + int(rng.integers(8, 14 if d == 13 else 11)) * (1 if u else -1) for u in (ua, ub)]
         out.append((t, f[0], f[1]))
     return out
 
 
-def _one_bar(rng):
+def _one_bar(rng, d):
     t = int(rng.integers(14, 35))
-    return t, t + int(rng.integers(8, 14)) * pick(rng, [1, -1])
+    return t, t + int(rng.integers(8, 14 if d == 13 else 11)) * pick(rng, [1, -1])
 
 
 def _generate_bar(rng, d):
@@ -530,7 +530,7 @@ def _generate_bar(rng, d):
         rows["A"][t], rows["B"][t] = (tk, fa), (tk, fb)
     for s, extra in (("A", removed), ("B", added)):
         for t in extra:
-            rows[s][t] = _one_bar(rng)
+            rows[s][t] = _one_bar(rng, d)
     facts = {}
     for s, src in (("A", common + removed), ("B", common + added)):
         order = [src[int(i)] for i in rng.permutation(n)]

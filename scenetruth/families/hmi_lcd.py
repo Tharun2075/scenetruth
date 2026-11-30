@@ -328,7 +328,7 @@ def _bar_levels(rng, d, n):
     targets = set(int(i) for i in rng.choice(n, size=k, replace=False))
     out = []
     for i in range(n):
-        g = int(rng.integers(8, 14))  # centre distance 8..13 -> 6..11 clear rows between edges
+        g = int(rng.integers(8, 14 if d == 13 else 11))  # centre distance 8..13 (d14: 8..10) -> >= 6 clear rows
         if d == 13:
             hi, lo = int(rng.integers(18, 49)), None
             f = hi + g if i in targets else hi - g
