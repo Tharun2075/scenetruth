@@ -6,7 +6,7 @@ charts) and asks questions about them. Every answer is true by construction, re-
 the task is kept, and cross-checked by an independent pixel checker that never imports the generator.
 Fourteen difficulty levels per module (d1-d14) find the point where a vision model breaks.
 
-**Demo video:** VIDEO_URL_HERE (walkthrough: `make install`, `make demo` and `make docker-demo` from a fresh shell, then the results)
+**Demo video:** https://youtu.be/EPge50dGVic (walkthrough: `make install`, `make demo` and `make docker-demo` from a fresh shell, then the results)
 
 ## Why it matters
 
@@ -107,7 +107,7 @@ Opus 5.5 holds above 50% to d14 on 6 of 7 modules (annunciator breaks at d13); K
   (most on trend and alarm_log); those 152 rest on the generator's own pixel re-derivation only.
 - Several modules (lcd, annunciator, shift_diff, trend) are near 100% for Claude models: they saturate early.
 - 20-25 tasks per (module, level) point: one task moves a point by 4-5%.
-- Gemini results are excluded from the leaderboard (cached answers no longer match the regenerated images).
+- Gemini rows are marked PARTIAL: they cover fewer tasks (cached answers older than the regenerated images were dropped), so they are not ranked against the full runs.
 - Gemma and Qwen ran on part of the set only (labelled PARTIAL in `reports/RESULTS.md`).
 
 ## Credits and licences
