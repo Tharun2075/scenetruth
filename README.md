@@ -24,6 +24,8 @@ Difficulty levels d1-d14 (12-14 levels per module) find the point where a vision
     make demo         # 20 fresh tasks, 5 shown, answered by the seeded random baseline (offline)
     make docker-demo  # no keys: random baseline, then a local CPU VLM (SmolVLM-500M, Apache-2.0, weights baked in) on the 20 demo tasks
 
+Ran on a fresh clone on 2026-12-06 (macOS, Apple silicon, OrbStack Docker, 24 CPUs; local uv and Docker caches present): the three commands above, exactly as written, all exit 0; `make install` 1 s, `make demo` 8 s (random 5/20), `make docker-demo` 216 s (random 5/20, SmolVLM-500M 8/20). A machine without caches also downloads the Python wheels and the ~1 GB model weights.
+
 More: `make test` (284 tests: 281 passed + 3 skipped on macOS, 2026-12-06; 274 passed + 10 skipped in Docker), `make docker-test` (the suite in the container), `make validate` (re-derive all 1400 tasks + independent checker),
 `make determinism` (3 builds from scratch, byte-identical), `make report` (re-render every published number
 from the stored run `results/hmi-seed42/`, no API key).
