@@ -9,6 +9,7 @@ the task is kept, and cross-checked by an independent pixel checker that never i
 Difficulty levels d1-d14 (12-14 levels per module) find the point where a vision model breaks.
 
 **Demo video:** https://youtu.be/EPge50dGVic (2.5 min: the problem, how SceneTruth builds and checks each task, and where 12 models break)
+**Live demo (no install):** https://tharun2075.github.io/scenetruth/ (12 real tasks with model answers, the SAFE/HUMAN/UNSAFE matrix and break-point charts)
 
 ## Why it matters
 
