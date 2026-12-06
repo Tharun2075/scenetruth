@@ -93,6 +93,20 @@ Opus 5.5 holds above 50% to d14 on 6 of 7 modules (annunciator breaks at d13); K
 
 ![break-point search d1-d14](reports/breaksearch.png)
 
+## See vs think: the same questions without the image
+
+The text-vs-image check: send the exact same question, options and format hint with NO image. If a model
+still scores well, the task tests reasoning or priors, not seeing. Rows 1-2: same model, same 1400 tasks.
+
+| set | model | text only, no image | with image | random baseline |
+|---|---|---|---|---|
+| v1, 1400 tasks, d1-d10 | Haiku 5.5 | 21.3% (298/1400) | 89.0% (1246/1400) | 13.1% |
+| v1, 1400 tasks, d1-d10 | Sonnet 5.5 | 19.1% (268/1400) | 92.9% (1301/1400) | 13.1% |
+| final, same 700 tasks, d1-d14 | gpt-oss-120b (text) vs Opus 5.5 (image) | 11.6% | 84.4% | - |
+
+Without the image every model lands within 9 points of the random baseline; the image adds 68-74 points. A small leak remains
+(blind > random + 10 pts: pid_count for both models, gauge for Haiku, annunciator for Sonnet), listed per template in [validation/blind-baseline.md](validation/blind-baseline.md).
+
 ## One sample sheet per module
 
 | | |
