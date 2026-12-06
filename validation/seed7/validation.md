@@ -25,7 +25,7 @@ Disagreements: **1**:
 - hmi_gauge-s7-00098 key=25 checker=35 ({'kind': 'bar', 'v': 70, 'hi': 105, 'max': 150})
   Opened by hand (2026-12-06): the bar fill sits at about 80 BAR and the HI band starts at 105, so the key 25 is right; the independent checker misread the bar level as 70 on this glare-degraded (level 3) screen. A checker miss, not a wrong key.
 
-What each checker cannot read yet (it abstains there, never guesses):
+What each checker cannot read yet (it abstains there, never guesses; reasons and counts from the seed-42 audit, scripts/audit_hmi.py):
 - alarm_log: a readout tag whose suffix and stem both miss the LIVE VALUES wells (tag-not-in-live 9), wells missed after a smear (wells-missed 4), an unsure ack marker or blank well (3 each); 27 of 200
 - annunciator: d>=6 three-panel screens whose panel captions are hidden (9), an unclear lamp colour (cell-colour 8), a deep panel whose border split leaves no whole tile (4); 25 of 200
 - gauge: a panel face not recognised as dial, bar or 7-segment after degradation (kind 5), panel layout unclear (2), a 7-segment value unread (1); 8 of 200

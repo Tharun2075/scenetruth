@@ -173,7 +173,7 @@ def _report(run, per, rows, meta, jsonl) -> str:
     for r in dis:
         p(f"- {r['task_id']} key={r['answer']} checker={r['checker_answer']} ({r['checker_info']})")
     p()
-    p("What each checker cannot read yet (it abstains there, never guesses):")
+    p("What each checker cannot read yet (it abstains there, never guesses; reasons and counts from the seed-42 audit, scripts/audit_hmi.py):")
     for f, why in CANNOT_READ.items():
         p(f"- {f}: {why}")
     p()

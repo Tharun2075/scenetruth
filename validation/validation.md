@@ -23,7 +23,7 @@ Per-task rows: [validation.csv](validation.csv). Code: `scenetruth/validate.py`.
 `scripts/hmi_audit/` imports nothing from scenetruth: it finds tags, tiles, dials and breakers in the PNG itself and answers from that reading alone; it abstains when unsure. Coverage (answered / tasks): alarm_log 165/200, annunciator 178/200, gauge 172/200, lcd 185/200, pid_count 193/200, shift_diff 200/200, trend 155/200.
 Disagreements: **0**.
 
-What each checker cannot read yet (it abstains there, never guesses):
+What each checker cannot read yet (it abstains there, never guesses; reasons and counts from the seed-42 audit, scripts/audit_hmi.py):
 - alarm_log: a readout tag whose suffix and stem both miss the LIVE VALUES wells (tag-not-in-live 9), wells missed after a smear (wells-missed 4), an unsure ack marker or blank well (3 each); 27 of 200
 - annunciator: d>=6 three-panel screens whose panel captions are hidden (9), an unclear lamp colour (cell-colour 8), a deep panel whose border split leaves no whole tile (4); 25 of 200
 - gauge: a panel face not recognised as dial, bar or 7-segment after degradation (kind 5), panel layout unclear (2), a 7-segment value unread (1); 8 of 200

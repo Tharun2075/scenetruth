@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 NUMS = ROOT / "reports" / "numbers.json"
 DOCS = ["README.md", "TECH.md", "DATASET_CARD.md", "validation/validation.md", "validation/REJECTIONS.md",
-        "reports/hmi-audit/summary.md", "docs/INDUSTRY-MAPPING.md", "reports/truth-audit.md"]
+        "reports/hmi-audit/summary.md", "docs/INDUSTRY-MAPPING.md", "reports/truth-audit.md", "docs/index.html"]
 
 # (pattern, numbers.json keys for its groups); every match in every doc is checked
 PATTERNS = [
