@@ -28,7 +28,7 @@ Difficulty levels d1-d14 (12-14 levels per module) find the point where a vision
 
 Ran on a fresh clone on 2026-12-06 (macOS, Apple silicon, OrbStack Docker, 24 CPUs; local uv and Docker caches present): the three commands above, exactly as written, all exit 0; `make install` 1 s, `make demo` 8 s (random 5/20), `make docker-demo` 216 s (random 5/20, SmolVLM-500M 8/20). A machine without caches also downloads the Python wheels and the ~1 GB model weights.
 
-More: `make test` (286 tests, 2026-12-06: 284 passed + 2 skipped on macOS; 274 passed + 12 skipped in Docker, where the docs and stored runs that some tests check are not shipped), `make docker-test` (the suite in the container), `make validate` (re-derive all 1400 tasks + independent checker),
+More: `make test` (287 tests, 2026-12-06: 284 passed + 3 skipped on GitHub CI ubuntu-latest; 274 passed + 13 skipped in Docker, where the docs and stored runs that some tests check are not shipped), `make docker-test` (the suite in the container), `make validate` (re-derive all 1400 tasks + independent checker),
 `make determinism` (3 builds from scratch, byte-identical), `make report` (re-render every published number
 from the stored run `results/hmi-seed42/`, no API key).
 
@@ -48,7 +48,7 @@ leave it out for the v1 set (d1-d10). `--sample N` / `--limit N` run a smaller s
 
 | criterion | evidence in this repo |
 |---|---|
-| Working implementation & repeatability | `make test` 286 tests (284 passed, 2 skipped on macOS; `make docker-test` 274 passed, 12 skipped in Docker); `make docker-demo` with no keys scores random 5/20 = 25% and the baked-in CPU model SmolVLM-500M 8/20 = 40% in 216-280 s across runs (OrbStack, 24 CPUs; image grows 1.07 GB to 3.89 GB: 0.97 GB weights, 0.62 GB CPU torch, rest layers); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
+| Working implementation & repeatability | `make test` 287 tests (284 passed, 3 skipped on GitHub CI ubuntu-latest; `make docker-test` 274 passed, 13 skipped in Docker); `make docker-demo` with no keys scores random 5/20 = 25% and the baked-in CPU model SmolVLM-500M 8/20 = 40% in 216-280 s across runs (OrbStack, 24 CPUs; image grows 1.07 GB to 3.89 GB: 0.97 GB weights, 0.62 GB CPU torch, rest layers); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
 | Accuracy & validation | `make validate`: 1400/1400 answers re-derived from pixels, 1400/1400 wrong keys and flat images rejected, independent checker 1248 agree / 0 disagree / 152 abstain (`validation/validation.md`); 505 candidate scenes thrown away at build (1400 kept of 1905, `validation/REJECTIONS.md`); every count from one file, `reports/numbers.json` (`make report`) |
 | Meaningful variation | 7 modules, 12-14 levels per module (d1-d14); axes: encoding, routing depth, clutter, degradation, temporal, cross-panel multi-hop; 696 distinct question texts in the final set, 1400 distinct images in the final set (0 duplicates; `reports/numbers.json`; v1 d1-d10 axis report: `reports/variation.md`) |
 | Break-point finding | dense sweep (`reports/leaderboard.md`), binary search d1-d14 on fresh probes, 4 models (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |
