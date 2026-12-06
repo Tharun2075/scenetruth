@@ -60,5 +60,6 @@ Set: HMI v1 (7 HMI modules x 200 tasks, d1-d10).
   template x difficulty. Blind agree 136/140, judge yes 139/140; every miss was opened and ruled by hand:
   **140/140 ground truths correct**, no generator fix needed.
 - Pixel checker (`scripts/hmi_audit/`, imports nothing from scenetruth): LCD only, 29 agree, 0 disagree,
-  171 abstain (`reports/hmi-audit/summary.md`, `verdicts.csv`). The other six modules have no pixel
+  171 abstain at that time. Superseded: the checker now reads all 7 modules on the final set, 1248 agree / 0 disagree / 152 abstain
+  (`reports/hmi-audit/summary.md`, `verdicts.csv`). At the v1 audit the other six modules had no pixel
   method yet (they need OCR of the drawn labels), so they rest on the model audit alone.

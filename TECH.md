@@ -40,10 +40,13 @@
 
 ## Model choices
 
-- Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 via the Anthropic API (all 1400 tasks).
-- Gemma 4 31B (4-bit, mlx) and Qwen2.5-VL-3B-Instruct (4-bit, mlx) run locally, offline, on the subset cached.
-- A seeded random baseline answers from the task's choice set or answer type (the keyless demo).
-- Gemini was run on the first generator version, but its cached answers do not match the current images; no new calls, so it is excluded.
+12 models in the final eval on `out/b21-seed42` (table: `results/final-summary.md`):
+- Claude Opus 5.5 (700-task weighted sample), Sonnet 5.5 and Haiku 5.5 (all 1400) via the Anthropic API.
+- Amazon Bedrock: Kimi K2.5, Qwen3-VL 235B, Mistral Large 3, Gemma 3 27B (all 1400 each).
+- Gemini 3.8 Flash and Gemini 3.1 Pro preview via Vertex AI (PARTIAL: stopped at the spend cap).
+- Gemma 4 31B (4-bit, mlx, PARTIAL) and Qwen2.5-VL-3B-Instruct (4-bit, mlx, all 1400) run locally, offline.
+- gpt-oss-120b as a TEXT-ONLY baseline (no image, same 700 tasks as Opus).
+- A seeded random baseline answers from the task's choice set or answer type (the keyless demo); it is not one of the 12.
 - Model weights are never bundled. Users download them under each model's own terms
   (check the model card; some small Qwen checkpoints carry a research-only licence).
 

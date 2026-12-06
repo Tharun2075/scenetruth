@@ -6,10 +6,11 @@ SceneTruth HMI is a synthetic benchmark of industrial operator screens (alarm li
 gauges, loop faceplates, P&ID line-ups, switchgear one-lines, trends), each with one question that
 has exactly one correct answer. Every answer is computed from the generator's scene graph and then
 re-derived from the rendered PNG pixels; a scene is kept only when the two agree. The canonical run
-(seed 42) holds **1400 tasks**, 200 for each of 7 modules, at difficulty levels 1-10
-(levels 1-8: 160 tasks each, levels 9-10: 60 each). Source: `out/hmi-seed42/tasks.jsonl` and
-`out/hmi-seed42/run.json`, rebuilt by `make validate`; the stored copy is `results/hmi-seed42/tasks.jsonl.gz`
-with hashes in `results/hmi-seed42/MANIFEST.json`.
+(seed 42, `out/b21-seed42`) holds **1400 tasks**, 200 for each of 7 modules, at difficulty levels 1-14
+(12-14 levels per module; levels 1-8 and 11-14: 106-113 tasks each, levels 9-10: 42 each, because four
+modules have no d9-d10). Source: `out/b21-seed42/tasks.jsonl` and `out/b21-seed42/run.json`, rebuilt by
+`make validate`; every count is in `reports/numbers.json` (`make report`). The earlier v1 set (d1-d10) is
+stored as `results/hmi-seed42/tasks.jsonl.gz` with hashes in `results/hmi-seed42/MANIFEST.json`.
 
 ## Schema
 
@@ -19,10 +20,10 @@ One JSON object per line in `tasks.jsonl`; one 768 x 480 RGB PNG per task in `im
 |---|---|---|
 | task_id | str | `<family>-s<seed>-<index>`, e.g. `hmi_gauge-s42-00252` |
 | family | str | module: hmi_alarm_log, hmi_annunciator, hmi_gauge, hmi_lcd, hmi_pid_count, hmi_shift_diff, hmi_trend |
-| difficulty | int | level 1-10 |
+| difficulty | int | level 1-14 |
 | image_path | str | PNG path relative to the run folder |
 | question | str | the question shown to the model |
-| answer_type | str | `int` (911 tasks), `choice` (449) or `str` (40) |
+| answer_type | str | `int` (1038 tasks), `choice` (332) or `str` (30) |
 | choices | list or null | options for `choice` questions |
 | answer | int or str | the correct answer |
 | meta | object | `seed`, `index`, `attempt` (rejected scenes before this one), `template`, `params` (difficulty axes), `tolerance`, `norm`, `png_sha256`, `pixel_sha256` |
@@ -66,10 +67,10 @@ Scoring rules (exact match, numeric tolerance where `meta.tolerance` is set) are
 
 - Synthetic rendering in a generic ISA-101 style; no vendor DCS/SCADA look, no camera photos.
 - One image, one question; no process context or alarm history.
-- Question templates are finite (776 distinct question strings in the seed-42 run); answer priors exist
+- Question templates are finite (696 distinct question texts in the final set, seed 42); answer priors exist
   in some modules (pid_count, gauge, annunciator show a text-only leak above random + 10 points).
 - English only; Latin digits and tag letters only.
-- Verdicts pool levels 1-10 and hold for one model version, one prompt and one setting.
+- SAFE/HUMAN/UNSAFE verdicts come from the v1 set, pool levels 1-10 and hold for one model version, one prompt and one setting.
 
 ## Licence
 

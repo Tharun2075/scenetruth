@@ -4,7 +4,7 @@
 (alarm logs, annunciator panels, gauges, 7-segment LCDs, P&ID symbol counts, shift-handover diffs, trend
 charts) and asks questions about them. Every answer is true by construction, re-derived from the pixels before
 the task is kept, and cross-checked by an independent pixel checker that never imports the generator.
-Fourteen difficulty levels per module (d1-d14) find the point where a vision model breaks.
+Difficulty levels d1-d14 (12-14 levels per module) find the point where a vision model breaks.
 
 **Demo video:** https://youtu.be/EPge50dGVic (2.5 min: the problem, how SceneTruth builds and checks each task, and where 12 models break)
 
@@ -22,7 +22,7 @@ Fourteen difficulty levels per module (d1-d14) find the point where a vision mod
     make demo         # 20 fresh tasks, 5 shown, answered by the seeded random baseline (offline)
     make docker-demo  # no keys: random baseline, then a local CPU VLM (SmolVLM-500M, Apache-2.0, weights baked in) on the 20 demo tasks
 
-More: `make test` (284 tests; 274 passed + 10 skipped in Docker), `make docker-test` (the suite in the container), `make validate` (re-derive all 1400 tasks + independent checker),
+More: `make test` (284 tests: 281 passed + 3 skipped on macOS, 2026-12-06; 274 passed + 10 skipped in Docker), `make docker-test` (the suite in the container), `make validate` (re-derive all 1400 tasks + independent checker),
 `make determinism` (3 builds from scratch, byte-identical), `make report` (re-render every published number
 from the stored run `results/hmi-seed42/`, no API key).
 
@@ -42,15 +42,15 @@ leave it out for the v1 set (d1-d10). `--sample N` / `--limit N` run a smaller s
 
 | criterion | evidence in this repo |
 |---|---|
-| Working implementation & repeatability | `make docker-test` (274 passed, 10 skipped in Docker); `make docker-demo` with no keys scores random 5/20 = 25% and the baked-in CPU model SmolVLM-500M 8/20 = 40% in 280 s (OrbStack, 24 CPUs; image grows 1.07 GB to 3.89 GB: 0.97 GB weights, 0.62 GB CPU torch, rest layers); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
+| Working implementation & repeatability | `make test` 284 tests (281 passed, 3 skipped on macOS; `make docker-test` 274 passed, 10 skipped in Docker); `make docker-demo` with no keys scores random 5/20 = 25% and the baked-in CPU model SmolVLM-500M 8/20 = 40% in 280 s (OrbStack, 24 CPUs; image grows 1.07 GB to 3.89 GB: 0.97 GB weights, 0.62 GB CPU torch, rest layers); PNG SHA-256 identical across runs on the same OS/image; decoded pixels and Q/A identical Mac vs Linux Docker 1400/1400 (`validation/determinism.log`, `reports/repeatability.md`) |
 | Accuracy & validation | `make validate`: 1400/1400 answers re-derived from pixels, 1400/1400 wrong keys and flat images rejected, independent checker 1248 agree / 0 disagree / 152 abstain (`validation/validation.md`); 505 candidate scenes thrown away at build (1400 kept of 1905, `validation/REJECTIONS.md`); every count from one file, `reports/numbers.json` (`make report`) |
-| Meaningful variation | 7 modules x 8-10 levels; axes: encoding, routing depth, clutter, degradation, temporal, cross-panel multi-hop; 774 distinct questions, 0% duplicate images (`reports/variation.md`) |
+| Meaningful variation | 7 modules, 12-14 levels per module (d1-d14); axes: encoding, routing depth, clutter, degradation, temporal, cross-panel multi-hop; 696 distinct question texts in the final set, 1400 distinct images in the final set (0 duplicates; `reports/numbers.json`; v1 d1-d10 axis report: `reports/variation.md`) |
 | Break-point finding | dense sweep (`reports/leaderboard.md`), binary search d1-d14 on fresh probes, 4 models (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |
 | Originality & engineering | pixel-level answer re-derivation, mutation tests, a second checker with its own OCR and geometry (`scripts/hmi_audit/`); design notes in `TECH.md` |
 
 ## Final eval (B28): seed 42, 1400 tasks, d1-d14
 
-Set `out/b21-seed42` (d1-d14, validated 1400/1400 with 0 checker disagreements in [validation/validation.md](validation/validation.md)); one harness, prompt and parser for every model, temperature 0. Full table with Wilson 95% CIs, d14 per-module accuracy, break-points, $/1000 reads and latency: [results/final-summary.md](results/final-summary.md) (raw counts: [results/final-summary.csv](results/final-summary.csv)).
+12 models in the final eval (11 vision models + 1 text-only baseline). Set `out/b21-seed42` (d1-d14, validated 1400/1400 with 0 checker disagreements in [validation/validation.md](validation/validation.md)); one harness, prompt and parser for every model, temperature 0. Full table with Wilson 95% CIs, d14 per-module accuracy, break-points, $/1000 reads and latency: [results/final-summary.md](results/final-summary.md) (raw counts: [results/final-summary.csv](results/final-summary.csv)).
 
 <!-- final:start -->
 | model | n | accuracy (95% CI) | d1-d10 | d11-d14 | $/1000 reads | note |

@@ -14,6 +14,14 @@
  "hmi_audit_agree": 1248,
  "hmi_audit_disagree": 0,
  "hmi_audit_abstain": 152,
+ "distinct_questions": 696,
+ "distinct_images": 1400,
+ "levels_min": 12,
+ "levels_max": 14,
+ "answer_type_choice": 332,
+ "answer_type_int": 1038,
+ "answer_type_str": 30,
+ "models_final_eval": 12,
  "modules": {
   "hmi_alarm_log": {
    "tasks": 200,

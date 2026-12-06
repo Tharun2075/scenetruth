@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 NUMS = ROOT / "reports" / "numbers.json"
 DOCS = ["README.md", "TECH.md", "DATASET_CARD.md", "validation/validation.md", "validation/REJECTIONS.md",
-        "reports/hmi-audit/summary.md"]
+        "reports/hmi-audit/summary.md", "docs/INDUSTRY-MAPPING.md", "reports/truth-audit.md"]
 
 # (pattern, numbers.json keys for its groups); every match in every doc is checked
 PATTERNS = [
@@ -26,6 +26,12 @@ PATTERNS = [
       "wrong_key_rejected", "flat_pixels_rejected")),
     (r"(\d+)/(\d+) answers re-derived", ("rederived_ok", "tasks_kept")),
     (r"checker answers (\d+) of (\d+) tasks", ("checker_agree", "tasks_kept")),
+    (r"(\d+) distinct question texts in the final set", ("distinct_questions",)),
+    (r"(\d+) distinct images in the final set", ("distinct_images",)),
+    (r"(\d+)-(\d+) levels per module", ("levels_min", "levels_max")),
+    (r"(\d+) models in the final eval", ("models_final_eval",)),
+    (r"`int` \((\d+) tasks\), `choice` \((\d+)\) or `str` \((\d+)\)",
+     ("answer_type_int", "answer_type_choice", "answer_type_str")),
 ]
 
 

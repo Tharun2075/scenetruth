@@ -33,4 +33,4 @@ pixels identical 999/1000; the one residual pixel diff is documented above.
 `scenetruth make --seed 42 --n 1400` with the 7 HMI modules.
 - Mac run 1 vs run 2: 1400/1400 identical (PNG bytes, pixels, question/answer/choices, task ids).
 - Mac vs Docker: decoded pixels 1400/1400 and question/answer/choices 1400/1400 identical; PNG bytes
-  0/1400 (zlib, as above). Docker test suite: 272 passed, 1 skipped (optional google-genai SDK absent; 273 pass on Mac).
+  0/1400 (zlib, as above). Docker test suite at that check: 272 passed, 1 skipped (optional google-genai SDK absent; 273 pass on Mac). Current suite: 284 tests, see README.

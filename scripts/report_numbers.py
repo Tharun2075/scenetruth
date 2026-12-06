@@ -3,7 +3,7 @@
     python scripts/report_numbers.py            # part of: make report
 
 Reads only out/b21-seed42/{run.json,tasks.jsonl} (the canonical set), validation/validation.csv (written by
-`make validate`) and reports/hmi-audit/verdicts.csv (written by scripts/audit_hmi.py). Every count is
+`make validate`), results/final-summary.csv (the final eval) and reports/hmi-audit/verdicts.csv (written by scripts/audit_hmi.py). Every count is
 re-derived from per-task rows, never copied from a doc. tests/test_numbers.py fails when README.md, TECH.md,
 DATASET_CARD.md, validation/*.md or reports/hmi-audit/summary.md state a different number.
 """
@@ -48,6 +48,10 @@ def derive(root: Path = ROOT) -> dict:
     for c in per_mod.values():
         tot.update(c)
     n = len(tasks)
+    levels = defaultdict(set)
+    for t in tasks:
+        levels[t["family"]].add(int(t["difficulty"]))
+    final_models = sorted({r["model"] for r in csv.DictReader((root / "results" / "final-summary.csv").open())})
     modules = {m: {"tasks": c["tasks"], "rejected_at_build": rejected_by_mod[m],
                    "checker_agree": c["checker_agree"], "checker_disagree": c["checker_disagree"],
                    "checker_abstain": c["checker_abstain"]} for m, c in sorted(per_mod.items())}
@@ -61,6 +65,11 @@ def derive(root: Path = ROOT) -> dict:
         "checker_modules_answered": sum(1 for c in per_mod.values() if c["checker_agree"] > 0),
         "hmi_audit_agree": audit["agree"], "hmi_audit_disagree": audit["disagree"],
         "hmi_audit_abstain": audit["abstain"],
+        "distinct_questions": len({t["question"] for t in tasks}),
+        "distinct_images": len({t["meta"]["png_sha256"] for t in tasks}),
+        "levels_min": min(len(v) for v in levels.values()), "levels_max": max(len(v) for v in levels.values()),
+        **{"answer_type_" + k: v for k, v in sorted(Counter(t["answer_type"] for t in tasks).items())},
+        "models_final_eval": len(final_models),
         "modules": modules,
     }
 
