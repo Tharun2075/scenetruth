@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SceneTruth demo</title>
+<meta name="description" content="SceneTruth: synthetic control-room screens with exact answers, and where vision models break on them. Sample tasks, real model replies, safe-model matrix.">
+<style>
+/* Colours: BRAND.lock (scenetruth v1, approved 2026-11-29), verbatim. */
+:root {
+  --bg:#F5F5F5; --surface:#E5E5E5; --ink:#212121; --muted:#4B4F58; --line:#CCCCCC;
+  --accent:#087887; --tint:#D3E9EC; --highlight:#F2B01E;
+  --success:#2E7D4F; --warn:#B26A00; --error:#C62828;
+  --card:#F5F5F5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#1E1E1E; --surface:#2A2A2A; --ink:#E0E0E0; --muted:#9E9E9E; --line:#3A3A3A;
+    --accent:#3FB8C8; --tint:#16373C; --highlight:#F2B01E;
+    --success:#5CB77E; --warn:#FFB300; --error:#FF6B63;
+    --card:#2A2A2A;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#1E1E1E; --surface:#2A2A2A; --ink:#E0E0E0; --muted:#9E9E9E; --line:#3A3A3A;
+  --accent:#3FB8C8; --tint:#16373C; --highlight:#F2B01E;
+  --success:#5CB77E; --warn:#FFB300; --error:#FF6B63;
+  --card:#2A2A2A;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.mono { font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+a { color:var(--accent); }
+.wrap { max-width:1160px; margin:0 auto; padding:0 16px; }
+header { border-bottom:1px solid var(--line); padding:40px 0 28px; }
+h1 { font-size:clamp(28px,5vw,44px); line-height:1.1; margin:0 0 12px; letter-spacing:-0.02em; }
+h1 span { color:var(--accent); }
+.lede { font-size:clamp(17px,2.2vw,20px); max-width:62ch; margin:0 0 20px; }
+.cta { display:flex; flex-wrap:wrap; gap:10px; }
+.btn { display:inline-block; padding:10px 16px; border-radius:6px; text-decoration:none; font-weight:600;
+  border:1px solid var(--accent); }
+.btn.primary { background:var(--accent); color:var(--bg); }
+.btn.ghost { color:var(--accent); background:transparent; }
+.facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:28px 0 0; padding:0; list-style:none; }
+.facts li { background:var(--surface); border-radius:8px; padding:12px 14px; }
+.facts b { display:block; font-size:24px; }
+.facts span { color:var(--muted); font-size:14px; }
+section { padding:40px 0 8px; }
+h2 { font-size:clamp(22px,3vw,28px); margin:0 0 8px; }
+.sub { color:var(--muted); margin:0 0 20px; max-width:75ch; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:18px; }
+.task { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+.shot { display:block; background:#1E1E1E; }
+.shot img { display:block; width:100%; height:auto; }
+.body { padding:14px 16px 16px; }
+.meta { margin:0 0 6px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+.chip { background:var(--tint); color:var(--ink); border-radius:4px; padding:1px 8px; font-weight:600; }
+.id { font-size:12px; }
+.q { margin:0 0 6px; font-weight:600; }
+.choices { margin:0 0 6px; font-size:14px; color:var(--muted); }
+.truth { margin:0 0 10px; padding:6px 10px; border-left:3px solid var(--highlight); background:var(--surface); border-radius:0 4px 4px 0; }
+.replies { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.reply { font-size:14px; border:1px solid var(--line); border-radius:6px; padding:6px 8px; overflow-wrap:anywhere; }
+.badge { display:inline-block; min-width:56px; text-align:center; font-size:11px; font-weight:700; letter-spacing:.04em;
+  border-radius:3px; padding:1px 6px; margin-right:8px; color:#F5F5F5; }
+.right .badge { background:var(--success); }
+.wrong .badge { background:var(--error); }
+.who { font-weight:600; margin-right:4px; }
+details { margin-top:4px; }
+summary { cursor:pointer; color:var(--muted); font-size:13px; }
+.resp { margin:4px 0 0; font-size:13px; color:var(--muted); }
+.cons { margin:10px 0 0; font-size:14px; color:var(--muted); }
+.cons b { color:var(--ink); }
+.scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+thead th { background:var(--surface); font-size:13px; }
+tbody tr:last-child > * { border-bottom:0; }
+td.safe { color:var(--success); font-weight:600; }
+td.human { color:var(--warn); font-weight:600; }
+td.unsafe { color:var(--error); font-weight:600; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; margin:10px 0 0; color:var(--muted); }
+.legend b.safe { color:var(--success); } .legend b.human { color:var(--warn); } .legend b.unsafe { color:var(--error); }
+figure { margin:20px 0 0; }
+figure img { display:block; width:100%; height:auto; border-radius:8px; background:#F5F5F5; padding:8px; border:1px solid var(--line); }
+figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+footer { border-top:1px solid var(--line); margin-top:40px; padding:24px 0 40px; color:var(--muted); font-size:14px; }
+@media (max-width:480px) {
+  .gallery { grid-template-columns:1fr; }
+  header { padding-top:28px; }
+  th, td { padding:6px 8px; font-size:13px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Scene<span>Truth</span></h1>
+    <p class="lede">A task factory for control-room screens: it draws synthetic HMI / SCADA displays (alarm logs, annunciators, gauges, 7-segment LCDs, P&amp;ID, shift diffs, trends), asks questions whose answers are true by construction, and finds the difficulty where each vision model breaks.</p>
+    <div class="cta">
+      <a class="btn primary" href="{{VIDEO}}">Watch the 2.5 min demo video</a>
+      <a class="btn ghost" href="{{REPO}}">Code and data on GitHub</a>
+    </div>
+    <ul class="facts">
+      <li><b>1400</b><span>tasks in the stored run, 7 modules x 200</span></li>
+      <li><b>1400 / 1400</b><span>answers re-derived from the pixels, 0 checker disagreements</span></li>
+      <li><b>d1 to d14</b><span>difficulty levels per module</span></li>
+      <li><b>0</b><span>installs needed to look at this page</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="tasks">
+  <h2>12 tasks, real model replies</h2>
+  <p class="sub">Each card is a real task from the stored run (seed 42) with its exact answer and the parsed reply of three Claude models, copied from <span class="mono">results/hmi-seed42/</span>. These are the hard cases from the failure casebook; at low levels the same models are near-perfect. Open "reply text" for the end of the model's own words. Click a screen for full size.</p>
+  <div class="gallery">
+{{CARDS}}
+  </div>
+</section>
+
+<section id="matrix">
+  <h2>Which model may read which screen unattended</h2>
+  <p class="sub">Verdict on the lower bound of the Wilson 95% interval, so a small sample cannot earn SAFE. Accuracy over levels 1-10 pooled, n = 200 per cell (Gemma and some Qwen cells are partial runs). From <span class="mono">reports/SAFE-MODEL-MATRIX.md</span>.</p>
+  {{SAFE}}
+  <p class="legend"><span><b class="safe">SAFE</b> CI low &ge; 95%</span><span><b class="human">HUMAN</b> in the loop, CI low 80-95%</span><span><b class="unsafe">UNSAFE</b> CI low &lt; 80%</span></p>
+</section>
+
+<section id="breaks">
+  <h2>Where each model breaks</h2>
+  <p class="sub">Break-point = first difficulty level where accuracy drops below 50%; "&gt;14" = never, up to the hardest level. Binary search on fresh seeds, from <span class="mono">reports/breaksearch.md</span>.</p>
+  {{BREAK}}
+  <figure>
+    <a href="assets/breaksearch.png"><img src="assets/breaksearch.png" alt="Probe accuracy against difficulty d1-d14 per module for Opus, Sonnet, Haiku and Kimi K2.5, dotted line at each break-point" width="2184" height="832" loading="lazy"></a>
+    <figcaption>Break-point search, d1-d14, per module.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/breakpoints.png"><img src="assets/breakpoints.png" alt="Accuracy against difficulty per module for the seed-42 run: Claude models, Gemma 4, a local small model and the random baseline" width="1638" height="1248" loading="lazy"></a>
+    <figcaption>Dense sweep on the stored seed-42 run, with the random baseline for scale.</figcaption>
+  </figure>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">SceneTruth, Innodata AI Hackathon, Track 2. Screens are synthetic; a SAFE verdict here is necessary, not sufficient, for plant use. Every number on this page comes from files in the <a href="{{REPO}}">repository</a> and is rebuilt by <span class="mono">python docs/build_demo_page.py</span>.</div>
+</footer>
+</body>
+</html>
