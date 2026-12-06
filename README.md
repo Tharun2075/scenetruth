@@ -1,5 +1,7 @@
 # SceneTruth
 
+[![CI](https://github.com/Tharun2075/scenetruth/actions/workflows/ci.yml/badge.svg)](https://github.com/Tharun2075/scenetruth/actions/workflows/ci.yml) (CI on every push: `make install`, the keyless 20-task `make demo`, `make test` on ubuntu-latest)
+
 **A visual task factory for control-room screens.** SceneTruth draws synthetic industrial HMI / SCADA screens
 (alarm logs, annunciator panels, gauges, 7-segment LCDs, P&ID symbol counts, shift-handover diffs, trend
 charts) and asks questions about them. Every answer is true by construction, re-derived from the pixels before

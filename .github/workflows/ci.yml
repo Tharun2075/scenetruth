@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: System libs (same as Dockerfile)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libfribidi0
+      - name: Install (make install)
+        run: make install
+      - name: Keyless 20-task demo (seeded random baseline, offline)
+        run: make demo
+      - name: Test suite
+        run: make test
