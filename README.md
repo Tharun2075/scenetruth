@@ -48,7 +48,7 @@ leave it out for the v1 set (d1-d10). `--sample N` / `--limit N` run a smaller s
 | Accuracy & validation | `make validate`: 1400/1400 answers re-derived from pixels, 1400/1400 wrong keys and flat images rejected, independent checker 1248 agree / 0 disagree / 152 abstain (`validation/validation.md`); 505 candidate scenes thrown away at build (1400 kept of 1905, `validation/REJECTIONS.md`); every count from one file, `reports/numbers.json` (`make report`) |
 | Meaningful variation | 7 modules, 12-14 levels per module (d1-d14); axes: encoding, routing depth, clutter, degradation, temporal, cross-panel multi-hop; 696 distinct question texts in the final set, 1400 distinct images in the final set (0 duplicates; `reports/numbers.json`; v1 d1-d10 axis report: `reports/variation.md`) |
 | Break-point finding | dense sweep (`reports/leaderboard.md`), binary search d1-d14 on fresh probes, 4 models (`reports/breaksearch.md`), difficulty curve 14/14 cells monotone (`validation/difficulty-curve.md`) |
-| Originality & engineering | pixel-level answer re-derivation, mutation tests, a second checker with its own OCR and geometry (`scripts/hmi_audit/`); design notes in `TECH.md` |
+| Originality & engineering | pixel-level answer re-derivation, mutation tests, a second checker with its own OCR and geometry (`scripts/hmi_audit/`); design notes in `TECH.md`; how it compares with ChartQA, PlotQA, CLEVR and a P&ID dataset, including where they are ahead: [TECH.md, Compared with](TECH.md#compared-with) |
 
 ## Final eval (B28): seed 42, 1400 tasks, d1-d14
 

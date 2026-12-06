@@ -18,6 +18,20 @@
   degradation together, and the top levels add temporal and cross-panel questions.
 - **Scoring:** exact match for tags and states, numeric tolerance per template for read values.
 
+## Compared with
+
+Sizes and methods below are from each paper's arXiv abstract page (checked 2026-12-06) unless marked.
+
+| benchmark | images | where answers come from | difficulty ladder | where they are ahead of SceneTruth |
+|---|---|---|---|---|
+| ChartQA (Masry et al., ACL Findings 2022, [arXiv 2203.10244](https://arxiv.org/abs/2203.10244)) | real charts | 9.6K human-written questions + 23.1K generated from human-written chart summaries | no | real-world images and human phrasing; widely used, so scores compare with published work |
+| PlotQA (Methani et al., WACV 2020, [arXiv 1909.00997](https://arxiv.org/abs/1909.00997)) | 224,377 plots of real-world data | 28.9M QA pairs from crowd-sourced templates | no | scale (millions of QA pairs) and open-vocabulary answers |
+| CLEVR (Johnson et al., [arXiv 1612.06890](https://arxiv.org/abs/1612.06890); CVPR 2017, size and program-based answers from the paper, not re-checked) | synthetic 3D object scenes | answers computed by a functional program over the scene graph | per-question reasoning annotations | the reference design for program-checked synthetic VQA; each question carries its reasoning program |
+| Dataset-P&ID from Digitize-PID (Paliwal et al., PAKDD 2021, [arXiv 2109.03794](https://arxiv.org/abs/2109.03794)) | 500 synthetic annotated P&ID sheets | annotations of symbols, lines and text for digitisation (detection, not VQA) | no | full-sheet P&IDs with pipes and symbols annotated; far more P&ID detail than our `pid_count` module |
+| SceneTruth (this repo) | synthetic HMI/SCADA screens, 7 modules, 1400 tasks per seed (any seed) | scene graph, re-derived from the PNG pixels, plus an independent checker (1248 agree / 0 disagree / 152 abstain) | d1-d14, break-point search per model | - (behind: synthetic only, no real plant screenshot; 696 distinct question texts in the final set, so templates are finite) |
+
+A rival entry also cites TopoPID-VQA / PIDQA for P&ID question answering; we could not verify those, so they are not listed.
+
 ## Assumptions
 
 - A correct reading of the rendered screen is the ground truth; we do not model what a human operator
