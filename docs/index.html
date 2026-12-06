@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SceneTruth demo</title>
+<meta name="description" content="SceneTruth: synthetic control-room screens with exact answers, and where vision models break on them. Sample tasks, real model replies, safe-model matrix.">
+<style>
+/* Colours: BRAND.lock (scenetruth v1, approved 2026-11-29), verbatim. */
+:root {
+  --bg:#F5F5F5; --surface:#E5E5E5; --ink:#212121; --muted:#4B4F58; --line:#CCCCCC;
+  --accent:#087887; --tint:#D3E9EC; --highlight:#F2B01E;
+  --success:#2E7D4F; --warn:#B26A00; --error:#C62828;
+  --card:#F5F5F5;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#1E1E1E; --surface:#2A2A2A; --ink:#E0E0E0; --muted:#9E9E9E; --line:#3A3A3A;
+    --accent:#3FB8C8; --tint:#16373C; --highlight:#F2B01E;
+    --success:#5CB77E; --warn:#FFB300; --error:#FF6B63;
+    --card:#2A2A2A;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#1E1E1E; --surface:#2A2A2A; --ink:#E0E0E0; --muted:#9E9E9E; --line:#3A3A3A;
+  --accent:#3FB8C8; --tint:#16373C; --highlight:#F2B01E;
+  --success:#5CB77E; --warn:#FFB300; --error:#FF6B63;
+  --card:#2A2A2A;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.mono { font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+a { color:var(--accent); }
+.wrap { max-width:1160px; margin:0 auto; padding:0 16px; }
+header { border-bottom:1px solid var(--line); padding:40px 0 28px; }
+h1 { font-size:clamp(28px,5vw,44px); line-height:1.1; margin:0 0 12px; letter-spacing:-0.02em; }
+h1 span { color:var(--accent); }
+.lede { font-size:clamp(17px,2.2vw,20px); max-width:62ch; margin:0 0 20px; }
+.cta { display:flex; flex-wrap:wrap; gap:10px; }
+.btn { display:inline-block; padding:10px 16px; border-radius:6px; text-decoration:none; font-weight:600;
+  border:1px solid var(--accent); }
+.btn.primary { background:var(--accent); color:var(--bg); }
+.btn.ghost { color:var(--accent); background:transparent; }
+.facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:28px 0 0; padding:0; list-style:none; }
+.facts li { background:var(--surface); border-radius:8px; padding:12px 14px; }
+.facts b { display:block; font-size:24px; }
+.facts span { color:var(--muted); font-size:14px; }
+section { padding:40px 0 8px; }
+h2 { font-size:clamp(22px,3vw,28px); margin:0 0 8px; }
+.sub { color:var(--muted); margin:0 0 20px; max-width:75ch; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:18px; }
+.task { background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; display:flex; flex-direction:column; }
+.shot { display:block; background:#1E1E1E; }
+.shot img { display:block; width:100%; height:auto; }
+.body { padding:14px 16px 16px; }
+.meta { margin:0 0 6px; font-size:13px; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+.chip { background:var(--tint); color:var(--ink); border-radius:4px; padding:1px 8px; font-weight:600; }
+.id { font-size:12px; }
+.q { margin:0 0 6px; font-weight:600; }
+.choices { margin:0 0 6px; font-size:14px; color:var(--muted); }
+.truth { margin:0 0 10px; padding:6px 10px; border-left:3px solid var(--highlight); background:var(--surface); border-radius:0 4px 4px 0; }
+.replies { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.reply { font-size:14px; border:1px solid var(--line); border-radius:6px; padding:6px 8px; overflow-wrap:anywhere; }
+.badge { display:inline-block; min-width:56px; text-align:center; font-size:11px; font-weight:700; letter-spacing:.04em;
+  border-radius:3px; padding:1px 6px; margin-right:8px; color:#F5F5F5; }
+.right .badge { background:var(--success); }
+.wrong .badge { background:var(--error); }
+.who { font-weight:600; margin-right:4px; }
+details { margin-top:4px; }
+summary { cursor:pointer; color:var(--muted); font-size:13px; }
+.resp { margin:4px 0 0; font-size:13px; color:var(--muted); }
+.cons { margin:10px 0 0; font-size:14px; color:var(--muted); }
+.cons b { color:var(--ink); }
+.scroll { overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--card); }
+table { border-collapse:collapse; width:100%; font-size:14px; }
+th, td { padding:8px 10px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+thead th { background:var(--surface); font-size:13px; }
+tbody tr:last-child > * { border-bottom:0; }
+td.safe { color:var(--success); font-weight:600; }
+td.human { color:var(--warn); font-weight:600; }
+td.unsafe { color:var(--error); font-weight:600; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:14px; margin:10px 0 0; color:var(--muted); }
+.legend b.safe { color:var(--success); } .legend b.human { color:var(--warn); } .legend b.unsafe { color:var(--error); }
+figure { margin:20px 0 0; }
+figure img { display:block; width:100%; height:auto; border-radius:8px; background:#F5F5F5; padding:8px; border:1px solid var(--line); }
+figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
+footer { border-top:1px solid var(--line); margin-top:40px; padding:24px 0 40px; color:var(--muted); font-size:14px; }
+@media (max-width:480px) {
+  .gallery { grid-template-columns:1fr; }
+  header { padding-top:28px; }
+  th, td { padding:6px 8px; font-size:13px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Scene<span>Truth</span></h1>
+    <p class="lede">A task factory for control-room screens: it draws synthetic HMI / SCADA displays (alarm logs, annunciators, gauges, 7-segment LCDs, P&amp;ID, shift diffs, trends), asks questions whose answers are true by construction, and finds the difficulty where each vision model breaks.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://youtu.be/EPge50dGVic">Watch the 2.5 min demo video</a>
+      <a class="btn ghost" href="https://github.com/Tharun2075/scenetruth">Code and data on GitHub</a>
+    </div>
+    <ul class="facts">
+      <li><b>1400</b><span>tasks in the stored run, 7 modules x 200</span></li>
+      <li><b>1400 / 1400</b><span>answers re-derived from the pixels, 0 checker disagreements</span></li>
+      <li><b>d1 to d14</b><span>difficulty levels per module</span></li>
+      <li><b>0</b><span>installs needed to look at this page</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+<section id="tasks">
+  <h2>12 tasks, real model replies</h2>
+  <p class="sub">Each card is a real task from the stored run (seed 42) with its exact answer and the parsed reply of three Claude models, copied from <span class="mono">results/hmi-seed42/</span>. These are the hard cases from the failure casebook; at low levels the same models are near-perfect. Open "reply text" for the end of the model's own words. Click a screen for full size.</p>
+  <div class="gallery">
+<article class="task">
+  <a href="assets/tasks/hmi_alarm_log-s42-00048.jpg" class="shot"><img src="assets/tasks/hmi_alarm_log-s42-00048.jpg" alt="SceneTruth alarm_log screen, task hmi_alarm_log-s42-00048" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">alarm_log</span> level 7 <span class="mono id">hmi_alarm_log-s42-00048</span></p>
+    <p class="q">Take the tag of the most recent UNACK alarm and the tag of the oldest ACK alarm. What is the difference between their live values (larger minus smaller)?</p>
+    <p class="truth">Exact answer: <b class="mono">2914</b></p>
+    <ul class="replies"><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Opus 5.5</span> answered <b class="mono">214</b><details><summary>reply text</summary><p class="resp">... ** AT-944B at 08:49. - **Oldest ACK alarm:** PT-340 at 07:52. On the live-value panel I read AT-944B as about 465 and PT-340 as about 251. These seven-segment digits are hard to make out, so both readings are uncertain. Difference: 465 − 251 = 214. ANSWER: 214</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Sonnet 5.5</span> answered <b class="mono">214</b><details><summary>reply text</summary><p class="resp">...  - TT-197: 936? - FT-980A: 602? - PT-485A: 821? - AT-196: 123? - PT-340: 251? AT-944B appears to read 465 in the seven-segment display, shown as &quot;H65&quot; in the image, so I take it as 465. PT-340 appears to read 251. The difference is 465 − 251 = 214. ANSWER: 214</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Haiku 5.5</span> answered <b class="mono">3104</b><details><summary>reply text</summary><p class="resp">The most recent UNACK alarm is AT-944B (08:49), and the oldest ACK alarm is PT-340 (07:52). I read their live values as roughly 4165 and 1061, but the display is hard to read precisely, so this is an estimate. 4165 − 1061 = 3104 ANSWER: 3104</p></details></li></ul><p class="cons"><b>If this were a plant:</b> A difference of 2914 is reported as 214; the operator under-rates how far apart two alarmed loops are.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_alarm_log-s42-00412.jpg" class="shot"><img src="assets/tasks/hmi_alarm_log-s42-00412.jpg" alt="SceneTruth alarm_log screen, task hmi_alarm_log-s42-00412" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">alarm_log</span> level 9 <span class="mono id">hmi_alarm_log-s42-00412</span></p>
+    <p class="q">Of the tags in the LIVE VALUES panel whose alarm is still unacknowledged (UNACK), which one shows the highest live value?</p><p class="choices">Choices: FT-420, AT-833C, AT-899B, TT-701</p>
+    <p class="truth">Exact answer: <b class="mono">TT-701</b></p>
+    <ul class="replies"><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Opus 5.5</span> answered <b class="mono">AT-833C</b><details><summary>reply text</summary><p class="resp">...  tags that are UNACK (TT-188, AT-833C, AT-424, TT-701), only AT-833C and TT-701 are options; FT-420 and AT-899B are acknowledged. The digits are hard to read, but AT-833C appears to show about 265 and TT-701 about 193, so AT-833C looks highest. ANSWER: AT-833C</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Sonnet 5.5</span> answered <b class="mono">AT-833C</b><details><summary>reply text</summary><p class="resp">...  the candidates are AT-833C and TT-701. Reading the displays: AT-833C looks like &quot;245&quot; or &quot;265&quot;, and TT-701 looks like &quot;193&quot; or &quot;913&quot;. The digits are hard to make out, but AT-833C appears to start with 2 and TT-701 with 1, so AT-833C is higher. ANSWER: AT-833C</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Haiku 5.5</span> answered <b class="mono">TT-701</b><details><summary>reply text</summary><p class="resp">...  (digits &quot;3,0,5,5&quot; approx). - TT-701: UNACK (20:36, TEMP LO), live value 7813 approx. - AT-899B: ACK, not relevant. - FT-420: ACK, not relevant. Among unacknowledged options: AT-833C (value ~3055) and TT-701 (value ~7813). The highest is TT-701. ANSWER: TT-701</p></details></li></ul><p class="cons"><b>If this were a plant:</b> The wrong unacknowledged tag is named as the highest, so attention goes to the wrong loop first.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_annunciator-s42-00941.jpg" class="shot"><img src="assets/tasks/hmi_annunciator-s42-00941.jpg" alt="SceneTruth annunciator screen, task hmi_annunciator-s42-00941" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">annunciator</span> level 7 <span class="mono id">hmi_annunciator-s42-00941</span></p>
+    <p class="q">How many tiles on ANNUNCIATOR B are in WARN and sit at the same row and column position as a lit tile (ALARM or WARN) on ANNUNCIATOR C?</p>
+    <p class="truth">Exact answer: <b class="mono">4</b></p>
+    <ul class="replies"><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Opus 5.5</span> answered <b class="mono">5</b><details><summary>reply text</summary><p class="resp">... 68C in WARN → counts. - Row 5, col 1 (PT-927): C has PT-597A in ALARM → counts. - Row 5, col 2 (LT-823): C has ST-595, which is NORMAL → does not count. That gives 5 matching tiles. If the hidden tile on C were actually NORMAL, the answer would be 4. ANSWER: 5</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Sonnet 5.5</span> answered <b class="mono">4</b><details><summary>reply text</summary><p class="resp">... is probably normal (gray); the tile appears gray. Checking each B warn tile against C: - (1,1): C warn, lit → count - (2,2): C gray, normal → no - (3,2): C warn → count - (3,3): C warn → count - (5,1): C alarm → count - (5,2): C normal → no Total = 4 ANSWER: 4</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Haiku 5.5</span> answered <b class="mono">4</b><details><summary>reply text</summary><p class="resp">...  (2,2): unlit on C, does not count - (3,2): lit on C, counts - (3,3): lit on C, counts - (5,1): lit on C, counts - (5,2): unlit on C, does not count That gives 4. The (2,2) cell is partly hidden by the popup, so that one is the least certain reading. ANSWER: 4</p></details></li></ul><p class="cons"><b>If this were a plant:</b> One extra coincident alarm is counted, which can suggest a common cause that is not there.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_gauge-s42-00385.jpg" class="shot"><img src="assets/tasks/hmi_gauge-s42-00385.jpg" alt="SceneTruth gauge screen, task hmi_gauge-s42-00385" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">gauge</span> level 8 <span class="mono id">hmi_gauge-s42-00385</span></p>
+    <p class="q">How many TT instruments on this screen are above their HI alarm limit?</p>
+    <p class="truth">Exact answer: <b class="mono">1</b></p>
+    <ul class="replies"><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Opus 5.5</span> answered <b class="mono">0</b><details><summary>reply text</summary><p class="resp">... 5–200, so the reading is just below it. This is the closest call and is read from the image only approximately. - **TT-988:** The needle is at about 90, below the red zone that starts around 130. - **TT-409C:** It reads 96, below its HI limit of 120. ANSWER: 0</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Sonnet 5.5</span> answered <b class="mono">0</b><details><summary>reply text</summary><p class="resp">...  (580,175) onwards. So the needle is not in the red zone. TT-988: the needle points to about 90, which is below the red arc starting at about 130. TT-409C: the value is 96 with HI 120, so it is below. None of the TT instruments is above its HI limit. ANSWER: 0</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Haiku 5.5</span> answered <b class="mono">1</b><details><summary>reply text</summary><p class="resp">...  the red alarm zone (above roughly 160), so it is the only one above its HI limit. TT-539C&#x27;s bar fill (about 60) is well below its red marker (about 185), TT-988&#x27;s needle sits near the middle of the scale, and TT-409C reads 96 against a HI 120 limit. ANSWER: 1</p></details></li></ul><p class="cons"><b>If this were a plant:</b> A temperature transmitter above its HI limit is reported as normal: a missed alarm.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_gauge-s42-01057.jpg" class="shot"><img src="assets/tasks/hmi_gauge-s42-01057.jpg" alt="SceneTruth gauge screen, task hmi_gauge-s42-01057" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">gauge</span> level 8 <span class="mono id">hmi_gauge-s42-01057</span></p>
+    <p class="q">How many instruments on this screen are above their HI alarm limit (the red zone of a dial or bar, or the HI value under a digital readout)?</p>
+    <p class="truth">Exact answer: <b class="mono">5</b></p>
+    <ul class="replies"><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Opus 5.5</span> answered <b class="mono">4</b><details><summary>reply text</summary><p class="resp">... er edge. - **PT-629:** 155 is above HI 140, so it is **over**. - **TT-253C (bar):** about 72, below the red zone near 80, so it is not over. That gives 4 instruments above their HI alarm limit. The dial and bar positions are estimated from the image. ANSWER: 4</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Sonnet 5.5</span> answered <b class="mono">4</b><details><summary>reply text</summary><p class="resp">... o 0 at y=222, so 145 px per 100. The fill top is at y≈117, which is about 72. The red marker spans y=77 to 109, which is about 78 to 100. The fill is below, so it is below the limit. Above the limit: PT-928B, PT-885, TT-787 and PT-629, which makes 4. ANSWER: 4</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Haiku 5.5</span> answered <b class="mono">2</b><details><summary>reply text</summary><p class="resp">... d 195-200 → below. - PT-865: reads 182, HI 160 → above. - TT-787: bar at about 88, red marker at about 90 → below. - PT-629: reads 155, HI 140 → above. - TT-253C: bar at about 72, red marker around 90 → below. Count above HI limit: PT-865 and PT-629. ANSWER: 2</p></details></li></ul><p class="cons"><b>If this were a plant:</b> One of five instruments above HI is missed: an alarm summary that is one short.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_lcd-s42-00739.jpg" class="shot"><img src="assets/tasks/hmi_lcd-s42-00739.jpg" alt="SceneTruth lcd screen, task hmi_lcd-s42-00739" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">lcd</span> level 6 <span class="mono id">hmi_lcd-s42-00739</span></p>
+    <p class="q">Which loop&#x27;s PV is furthest from its setpoint (largest |PV - SP|)?</p><p class="choices">Choices: PC-604, PC-482, PC-467C, TC-556A, LC-618, PC-149B, TC-952</p>
+    <p class="truth">Exact answer: <b class="mono">PC-482</b></p>
+    <ul class="replies"><li class="reply right"><span class="badge">RIGHT</span><span class="who">Opus 5.5</span> answered <b class="mono">PC-482</b><details><summary>reply text</summary><p class="resp">... --|---|---| | PC-149B | 361 | 363 | 2 | | PC-482 | 488 | 398 | 90 | | TC-556A | 638 | 633 | 5 | | PC-467C | 548 | 473 | 75 | | TC-952 | 112 | 107 | 5 | | LC-618 | 57 | 58 | 1 | | PC-604 | 460 | 431 | 29 | PC-482 has the largest deviation, at 90. ANSWER: PC-482</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Sonnet 5.5</span> answered <b class="mono">PC-482</b><details><summary>reply text</summary><p class="resp">... ce 2 - PC-482: 488 vs 398, difference 90 - TC-556A: 638 vs 633, difference 5 - PC-467C: 548 vs 473, difference 75 - TC-952: 112 vs 107, difference 5 - LC-618: 57 vs 58, difference 1 - PC-604: 460 vs 431, difference 29 PC-482 has the largest gap. ANSWER: PC-482</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Haiku 5.5</span> answered <b class="mono">PC-467C</b><details><summary>reply text</summary><p class="resp">... P| for each loop: - PC-149B: PV 361, SP 363 → 2 - PC-482: PV 388, SP 398 → 10 - TC-556A: PV 638, SP 633 → 5 - PC-467C: PV 548, SP 473 → 75 - TC-952: PV 112, SP 107 → 5 - LC-618: PV 57, SP 58 → 1 - PC-604: PV 460, SP 431 → 29 Largest is PC-467C. ANSWER: PC-467C</p></details></li></ul><p class="cons"><b>If this were a plant:</b> PC-482 PV 488 is read as 388, so the loop furthest from setpoint (PC-482, 90 bar) is missed.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_lcd-s42-01159.jpg" class="shot"><img src="assets/tasks/hmi_lcd-s42-01159.jpg" alt="SceneTruth lcd screen, task hmi_lcd-s42-01159" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">lcd</span> level 6 <span class="mono id">hmi_lcd-s42-01159</span></p>
+    <p class="q">How many loops have PV above SP by more than 16?</p>
+    <p class="truth">Exact answer: <b class="mono">2</b></p>
+    <ul class="replies"><li class="reply right"><span class="badge">RIGHT</span><span class="who">Opus 5.5</span> answered <b class="mono">2</b><details><summary>reply text</summary><p class="resp">... | | FC-622 | 81 | 101 | −20 | No | | TC-489 | 160 | 140 | +20 | **Yes** | | PC-918A | 59 | 106 | −47 | No | | LC-665 | 1192 | 1385 | −193 | No | | TC-419 | 1155 | 1055 | +100 | **Yes** | Two loops, TC-489 and TC-419, have PV above SP by more than 16. ANSWER: 2</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Sonnet 5.5</span> answered <b class="mono">1</b><details><summary>reply text</summary><p class="resp">...  1055, the decimal appears to be missing in several fields, such as 410 and 592 for PC-630 in BAR. With a scale of one decimal place, TC-419 gives a difference of 10, which is not above 16. Only TC-489 qualifies under that reading, so the count is 1. ANSWER: 1</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Haiku 5.5</span> answered <b class="mono">2</b><details><summary>reply text</summary><p class="resp">... -630: PV 410, SP 592 → PV below SP (no) - FC-622: PV 81, SP 101 → below (no) - TC-489: PV 160, SP 140 → diff 20 (yes) - PC-918A: PV 59, SP 106 → below (no) - LC-665: PV 1192, SP 1385 → below (no) - TC-419: PV 1155, SP 1055 → diff 100 (yes) Count = 2. ANSWER: 2</p></details></li></ul><p class="cons"><b>If this were a plant:</b> A loop 100 units above setpoint is rescaled to 10 and dropped; one real deviation goes unreported.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_pid_count-s42-00555.jpg" class="shot"><img src="assets/tasks/hmi_pid_count-s42-00555.jpg" alt="SceneTruth pid_count screen, task hmi_pid_count-s42-00555" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">pid_count</span> level 10 <span class="mono id">hmi_pid_count-s42-00555</span></p>
+    <p class="q">If valve XV-440B were closed (every other valve as shown), how many destination vessels that receive flow now would lose it? Flow passes only OPEN valves; crossover lines count. A crossover that hops over a line (semicircle bump) does NOT connect to it; a dot marks a real junction.</p>
+    <p class="truth">Exact answer: <b class="mono">2</b></p>
+    <ul class="replies"><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Opus 5.5</span> answered <b class="mono">3</b><details><summary>reply text</summary><p class="resp">... ffect of closing XV-440B** - Row 3 loses its only source, so DR-451A loses flow. - Through the x≈382 crossover, row 2 loses flow, so HX-538 (via XV-810A) loses flow. - Through the same crossover, row 4 loses flow, so TK-643A (via XV-303B) loses flow. ANSWER: 3</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Sonnet 5.5</span> answered <b class="mono">0</b><details><summary>reply text</summary><p class="resp">... 655C. **Closing XV-440B:** R1 is still fed through the main row, since XV-440B is only a vertical connector. The vertical x=522 from R1 goes to R2 through XV-440B, but R2 is a bump, so it does not matter. RX-523 and VS-655C both keep flow. Loss is 0. ANSWER: 0</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Haiku 5.5</span> answered <b class="mono">0</b><details><summary>reply text</summary><p class="resp">... n that branch, XV-329C, is closed, so the branch doesn&#x27;t reach DR-451A or anything further down. RX-523 is fed directly through XV-848B on the header, not through XV-440B. Currently XV-440B delivers flow to no destination, so closing it removes none. ANSWER: 0</p></details></li></ul><p class="cons"><b>If this were a plant:</b> Closing one valve is said to starve 3 vessels instead of 2; the isolation plan is judged worse than it is.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_pid_count-s42-00835.jpg" class="shot"><img src="assets/tasks/hmi_pid_count-s42-00835.jpg" alt="SceneTruth pid_count screen, task hmi_pid_count-s42-00835" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">pid_count</span> level 10 <span class="mono id">hmi_pid_count-s42-00835</span></p>
+    <p class="q">How many valves shown OPEN (line and crossover valves) are cut off from pump P-262, i.e. flow cannot reach either side of them? Flow passes only OPEN valves; crossover lines count. A crossover that hops over a line (semicircle bump) does NOT connect to it; a dot marks a real junction.</p>
+    <p class="truth">Exact answer: <b class="mono">1</b></p>
+    <ul class="replies"><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Opus 5.5</span> answered <b class="mono">3</b><details><summary>reply text</summary><p class="resp">... no flow on either side. - **DR-542B, right of XV-232:** XV-232 is in fault, and the right crossover hops over this line. So open **XV-907A** gets no flow on either side. That gives three open valves cut off from the pump: XV-940B, XV-754 and XV-907A. ANSWER: 3</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Sonnet 5.5</span> answered <b class="mono">1</b><details><summary>reply text</summary><p class="resp">... 0C and XV-639C carry flow up to rows 2 and 1. This reaches XV-940B and XV-754. - **Rows 5 and 6:** XV-200 and XV-973C are open and connect directly to the header, so they are fed. Every other open valve is reached by flow, so only XV-907A is cut off. ANSWER: 1</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Haiku 5.5</span> answered <b class="mono">(no parsable answer)</b><details><summary>reply text</summary><p class="resp"></p></details></li></ul><p class="cons"><b>If this were a plant:</b> Three open valves are called dead-ended instead of one; a line-up check flags the wrong valves.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_shift_diff-s42-00271.jpg" class="shot"><img src="assets/tasks/hmi_shift_diff-s42-00271.jpg" alt="SceneTruth shift_diff screen, task hmi_shift_diff-s42-00271" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">shift_diff</span> level 7 <span class="mono id">hmi_shift_diff-s42-00271</span></p>
+    <p class="q">Counting only breaker tags that are shown in BOTH shifts, how many are in a different OPEN/CLOSED state in SHIFT B than in SHIFT A?</p>
+    <p class="truth">Exact answer: <b class="mono">4</b></p>
+    <ul class="replies"><li class="reply right"><span class="badge">RIGHT</span><span class="who">Opus 5.5</span> answered <b class="mono">4</b><details><summary>reply text</summary><p class="resp">...  they are excluded. **Changed state (4):** - CB-398A: open → closed - CB-555B: open → closed - CB-593A: closed → open - CB-593: open → closed **Unchanged (7):** - CB-698, CB-555A, CB-524, CB-524B, CB-398C and CB-689C stay closed. - CB-689 stays open. ANSWER: 4</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Sonnet 5.5</span> answered <b class="mono">4</b><details><summary>reply text</summary><p class="resp">... - CB-524: closed, closed, same. - CB-524B: closed, closed, same. - CB-398C: closed, closed, same. - CB-689C: closed, closed, same. CB-398 appears only in A, and CB-539 only in B, so both are excluded. Different: CB-593A, CB-593, CB-555B, CB-398A = 4. ANSWER: 4</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Haiku 5.5</span> answered <b class="mono">3</b><details><summary>reply text</summary><p class="resp">...  CB-593A: closed in A, open in B (changed) - CB-593: open in A, closed in B (changed) - CB-555B: open in A, closed in B (changed) - The other eight shared tags (CB-698, CB-555A, CB-689, CB-398A, CB-524, CB-524B, CB-398C, CB-689C) keep the same state. ANSWER: 3</p></details></li></ul><p class="cons"><b>If this were a plant:</b> One breaker that changed state between shifts is not reported at handover.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_trend-s42-01030.jpg" class="shot"><img src="assets/tasks/hmi_trend-s42-01030.jpg" alt="SceneTruth trend screen, task hmi_trend-s42-01030" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">trend</span> level 4 <span class="mono id">hmi_trend-s42-01030</span></p>
+    <p class="q">On this trend, what did TI-549A read at 21:04, in DEGC?</p>
+    <p class="truth">Exact answer: <b class="mono">77</b> (tolerance &plusmn;10)</p>
+    <ul class="replies"><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Opus 5.5</span> answered <b class="mono">90</b><details><summary>reply text</summary><p class="resp">Reading TI-549A (green trace) at 21:04: just after its local peak of about 94 near 21:03, it reads about 90 DEGC. This is an estimate from the plotted line, so it may be off by a degree or two. ANSWER: 90</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Sonnet 5.5</span> answered <b class="mono">77</b><details><summary>reply text</summary><p class="resp">... hen falls to about y=252 at x=563 and y=259 at x=575. Reading the shape: the green line is at about 83 near x=507–520, rises to about 94 at x=540, drops to about 77 at x=563, and is about 73 at x=585. For y=253, the value is (366 − 253) / 1.47 ≈ 77. ANSWER: 77</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Haiku 5.5</span> answered <b class="mono">74</b><details><summary>reply text</summary><p class="resp">Reading the green TI-549A line at 21:04, which falls about two-thirds of the way between the 21:00 and 21:10 gridlines, the value is roughly 74 °C. ANSWER: 74</p></details></li></ul><p class="cons"><b>If this were a plant:</b> The value at 21:04 is given as 90 instead of 77 DEGC; an incident timeline gets a wrong reading.</p>
+  </div>
+</article>
+<article class="task">
+  <a href="assets/tasks/hmi_trend-s42-00330.jpg" class="shot"><img src="assets/tasks/hmi_trend-s42-00330.jpg" alt="SceneTruth trend screen, task hmi_trend-s42-00330" width="768" height="480" loading="lazy"></a>
+  <div class="body">
+    <p class="meta"><span class="chip">trend</span> level 8 <span class="mono id">hmi_trend-s42-00330</span></p>
+    <p class="q">Which pen was the SECOND one to cross the dashed HI alarm line going upward in this window (count each pen only at its first upward crossing)?</p><p class="choices">Choices: TI-594C, TI-819A, TI-875, TI-970</p>
+    <p class="truth">Exact answer: <b class="mono">TI-875</b></p>
+    <ul class="replies"><li class="reply right"><span class="badge">RIGHT</span><span class="who">Opus 5.5</span> answered <b class="mono">TI-875</b><details><summary>reply text</summary><p class="resp">... oughly 13:54. 3. **TI-594C** starts at about 52, reaches about 62 near 13:58, and crosses at roughly 13:59. 4. **TI-580B** dips first, then rises steeply to about 89, crossing at roughly 14:06. The second pen to cross upward is therefore TI-875. ANSWER: TI-875</p></details></li><li class="reply wrong"><span class="badge">WRONG</span><span class="who">Sonnet 5.5</span> answered <b class="mono">TI-594C</b><details><summary>reply text</summary><p class="resp">... and rises to about 69 at 13:52, which is a crossing. TI-580B (green) starts at about 55 and crosses later. Neither is among the options. Among the options, TI-875 crosses first (about 13:55) and TI-594C second (about 14:02), with TI-819A third. ANSWER: TI-594C</p></details></li><li class="reply right"><span class="badge">RIGHT</span><span class="who">Haiku 5.5</span> answered <b class="mono">TI-875</b><details><summary>reply text</summary><p class="resp">... - **TI-580B (green)** crosses around 14:03, fourth. - **TI-819A (yellow)** crosses around 14:33, fifth. - **TI-970 (magenta)** never rises above 65. The second pen to cross is TI-875. (TI-725 is not among the options but is still first overall.) ANSWER: TI-875</p></details></li></ul><p class="cons"><b>If this were a plant:</b> The second pen to cross HI is named wrongly; a sequence-of-events review gets the order wrong.</p>
+  </div>
+</article>
+  </div>
+</section>
+
+<section id="matrix">
+  <h2>Which model may read which screen unattended</h2>
+  <p class="sub">Verdict on the lower bound of the Wilson 95% interval, so a small sample cannot earn SAFE. Accuracy over levels 1-10 pooled, n = 200 per cell (Gemma and some Qwen cells are partial runs). From <span class="mono">reports/SAFE-MODEL-MATRIX.md</span>.</p>
+  <div class="scroll"><table class="sm"><thead><tr><th scope=col>module</th><th scope=col>Opus 5.5</th><th scope=col>Sonnet 5.5</th><th scope=col>Haiku 5.5</th><th scope=col>Gemma 4 31B (4-bit, local)</th><th scope=col>Qwen2.5-VL-3B (4-bit, local)</th></tr></thead><tbody><tr><th scope=row class="mono">hmi_alarm_log</th><td class="unsafe">UNSAFE 82.00%</td><td class="unsafe">UNSAFE 78.00%</td><td class="unsafe">UNSAFE 72.50%</td><td class="unsafe">UNSAFE 66.67%</td><td class="unsafe">UNSAFE 41.94%</td></tr><tr><th scope=row class="mono">hmi_annunciator</th><td class="safe">SAFE 99.50%</td><td class="safe">SAFE 98.50%</td><td class="safe">SAFE 98.50%</td><td class="unsafe">UNSAFE 75.00%</td><td class="unsafe">UNSAFE 23.00%</td></tr><tr><th scope=row class="mono">hmi_gauge</th><td class="human">HUMAN 98.00%</td><td class="human">HUMAN 86.00%</td><td class="unsafe">UNSAFE 74.00%</td><td class="unsafe">UNSAFE 52.50%</td><td class="unsafe">UNSAFE 20.50%</td></tr><tr><th scope=row class="mono">hmi_lcd</th><td class="safe">SAFE 100.00%</td><td class="safe">SAFE 99.50%</td><td class="safe">SAFE 98.50%</td><td class="unsafe">UNSAFE 67.39%</td><td class="unsafe">UNSAFE 35.00%</td></tr><tr><th scope=row class="mono">hmi_pid_count</th><td class="human">HUMAN 96.50%</td><td class="human">HUMAN 89.50%</td><td class="unsafe">UNSAFE 83.00%</td><td class="unsafe">UNSAFE 36.36%</td><td class="unsafe">UNSAFE 46.67%</td></tr><tr><th scope=row class="mono">hmi_shift_diff</th><td class="safe">SAFE 100.00%</td><td class="safe">SAFE 100.00%</td><td class="safe">SAFE 99.00%</td><td class="unsafe">UNSAFE 40.62%</td><td class="unsafe">UNSAFE 40.50%</td></tr><tr><th scope=row class="mono">hmi_trend</th><td class="safe">SAFE 99.50%</td><td class="safe">SAFE 99.00%</td><td class="human">HUMAN 97.50%</td><td class="unsafe">UNSAFE 68.75%</td><td class="unsafe">UNSAFE 35.00%</td></tr></tbody></table></div>
+  <p class="legend"><span><b class="safe">SAFE</b> CI low &ge; 95%</span><span><b class="human">HUMAN</b> in the loop, CI low 80-95%</span><span><b class="unsafe">UNSAFE</b> CI low &lt; 80%</span></p>
+</section>
+
+<section id="breaks">
+  <h2>Where each model breaks</h2>
+  <p class="sub">Break-point = first difficulty level where accuracy drops below 50%; "&gt;14" = never, up to the hardest level. Binary search on fresh seeds, from <span class="mono">reports/breaksearch.md</span>.</p>
+  <div class="scroll"><table class="bp"><thead><tr><th scope=col>module</th><th scope=col>opus 5.5</th><th scope=col>sonnet 5.5</th><th scope=col>haiku 5.5</th><th scope=col>kimi-k2.5</th></tr></thead><tbody><tr><th scope=row class="mono">hmi_alarm_log</th><td class="safe">&gt;14</td><td class="safe">&gt;14</td><td class="unsafe">10</td><td class="unsafe">6</td></tr><tr><th scope=row class="mono">hmi_annunciator</th><td class="human">13</td><td class="human">13</td><td class="human">13</td><td class="unsafe">8</td></tr><tr><th scope=row class="mono">hmi_gauge</th><td class="safe">&gt;14</td><td class="unsafe">11</td><td class="unsafe">8</td><td class="unsafe">6</td></tr><tr><th scope=row class="mono">hmi_lcd</th><td class="safe">&gt;14</td><td class="safe">&gt;14</td><td class="human">13</td><td class="human">13</td></tr><tr><th scope=row class="mono">hmi_pid_count</th><td class="safe">&gt;14</td><td class="human">14</td><td class="unsafe">10</td><td class="unsafe">7</td></tr><tr><th scope=row class="mono">hmi_shift_diff</th><td class="safe">&gt;14</td><td class="safe">&gt;14</td><td class="human">13</td><td class="human">12</td></tr><tr><th scope=row class="mono">hmi_trend</th><td class="safe">&gt;14</td><td class="human">14</td><td class="human">14</td><td class="unsafe">11</td></tr></tbody></table></div>
+  <figure>
+    <a href="assets/breaksearch.png"><img src="assets/breaksearch.png" alt="Probe accuracy against difficulty d1-d14 per module for Opus, Sonnet, Haiku and Kimi K2.5, dotted line at each break-point" width="2184" height="832" loading="lazy"></a>
+    <figcaption>Break-point search, d1-d14, per module.</figcaption>
+  </figure>
+  <figure>
+    <a href="assets/breakpoints.png"><img src="assets/breakpoints.png" alt="Accuracy against difficulty per module for the seed-42 run: Claude models, Gemma 4, a local small model and the random baseline" width="1638" height="1248" loading="lazy"></a>
+    <figcaption>Dense sweep on the stored seed-42 run, with the random baseline for scale.</figcaption>
+  </figure>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">SceneTruth, Innodata AI Hackathon, Track 2. Screens are synthetic; a SAFE verdict here is necessary, not sufficient, for plant use. Every number on this page comes from files in the <a href="https://github.com/Tharun2075/scenetruth">repository</a> and is rebuilt by <span class="mono">python docs/build_demo_page.py</span>.</div>
+</footer>
+</body>
+</html>
